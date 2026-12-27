@@ -1,0 +1,7 @@
+[project]
+name = "kickout-lane-jobs"
+version = "0.0.0"
+description = "Jobs of Kickout Lane that build the dataset and fit and export the defect verifier."
+requires-python = ">=3.12,<3.13"
+license = "MIT"
+dependencies = []

@@ -1,0 +1,9 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "tsBuildInfoFile": "../node_modules/.tmp/evals.tsbuildinfo"
+  },
+  "include": ["src", "../core/src"],
+  "exclude": ["../core/src/**/*.test.ts"]
+}

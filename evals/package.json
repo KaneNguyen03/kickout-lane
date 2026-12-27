@@ -1,0 +1,8 @@
+{
+  "name": "@kickout-lane/evals",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

@@ -1,0 +1,416 @@
+# Kickout Lane: build plan
+
+Status: approved by Kane on 26 December 2026, with these choices: vision, not voice (D1); visitors may use a camera on their own device, and its frames never leave that device (D3); the name Kickout Lane (D2). D4, D5 and D6 in section 8 are still open.
+
+A real-time visual quality-control inspector that runs in the visitor's browser. It finds parts on a moving video, tracks each one from frame to frame, collects evidence over several frames and gives one of three verdicts: PASS, FAIL (with the defect boxed) or HOLD (no verdict, with the reason). It withholds the verdict when the picture is too dark, blurred or moving to judge. Camera frames never leave the device, and there is no server code.
+
+"Kickout Lane" is the name Kane chose (owner decision D2, section 8); the first draft's working name was Reject Chute. Every source is listed in section 11 with the date I read it, all on 2026-12-25. Markers such as [R11] point there.
+
+## Changes since the first draft
+
+1. **D1 re-argued.** Free dialogue models run in the browser (WebLLM [R41]; Chrome's Prompt API on desktop [R43]). Vision now wins only on download size, device reach, sound and bystander consent.
+2. **Honest claims.** One fixed sentence labels every synthetic result (section 1). Real-camera claims come only from real clips. Locator recall and ID switches on synthetic data became sanity checks, not CI gates.
+3. **Real camera early.** New owner step G0 before entry 8: five phone clips, about ten minutes. Entries 9–22 continue beside it.
+4. **Counting and calibration.** The unit is the source image; parts get a bootstrap clustered by image. Calibration uses held-out normal images. A near-duplicate check runs across splits. AUROC is also reported on VisA's official split.
+5. **Withholding cannot be gamed.** Always-HOLD baseline, coverage floor per condition, coverage beside every error rate.
+6. **Runtime facts corrected** [R40]. The default import loads the 29.5 MB `jsep` WASM, so the plan imports `onnxruntime-web/wasm`. The `webgpu` build is the 28.7 MB `asyncify`; `jspi` carries WebGPU in 17.9 MB, under the 25 MiB limit. S1 proves that throttling reaches the worker.
+7. **S1's false exit removed.** MediaPipe cannot run our parts without a trained LiteRT model [R10]. The exit is now "narrow the claim".
+8. **CI time.** Stated budget; fixed subset on each pull request; full suite nightly in shards.
+9. **Entries split.** Old entry 8 became 10–12 (gate, tracker, evidence). Old entry 9 became 13–15 (verifier fit, export, locator).
+10. **Defaults, not questions.** MIT, public from the first commit, the coordinator merges after independent review, `main` requires green CI and `qa-review`. Host, test pack and threshold policy are defaults too.
+11. **Smaller fixes.** Thresholds freeze at entry 7; per-category gates became reported intervals; device p95 is counted per run; CSP adds `'wasm-unsafe-eval'`; the VisA pack carries a modification notice; timm weights (Apache-2.0) replace torchvision's; real cashews are firm in the shot list; S2 is called a smoke test.
+12. **Name.** The recommendation moved to Kickout Lane: "reject chute" appears in 45 GitHub READMEs about sorting lines (section 8).
+
+## 1. What a visitor can do and see
+
+### The demo in two minutes
+
+| Time | What the visitor sees |
+|---|---|
+| 0:00 | A recorded line of capsules and candles with boxes, track numbers and verdicts. A banner says **Recorded trace**: results computed earlier, not on this device. |
+| ~0:10 | The models finish loading. The banner changes to **Replay: running on your device**, with a tier badge such as "WASM · 4 threads · 14 fps". Every box and verdict is now computed in the visitor's browser. |
+| 0:20 | The track ledger fills up: ID, frames seen, usable frames, evidence bar, verdict. A cracked capsule turns FAIL with its defect boxed. |
+| 0:40 | The visitor drags **Light** down. Parts show HOLD "Too dark" instead of a guess, and the coverage figure drops in view. **Blur** and **Shake** do the same. |
+| 0:55 | **Drop frames 30 %**: tracks keep their IDs. The latency strip counts dropped frames, which are never queued; per-stage p50/p95 stay inside budget. |
+| 1:10 | The sliders return to normal and verdicts resume. The ledger reads "Verdict after 11 usable frames (0.37 s)". |
+| 1:25 | **Scorecard**: synthetic results under their label, with coverage and 95 % intervals; real-device table; real-clip smoke test (after entry 25). |
+| 1:45 | Optional **Use my camera** (if D3 allows it): a panel explains what happens before the browser asks; the visitor points it at cashews or the printable card. |
+
+The default path needs no camera and no sound, so it works in an open office.
+
+### What proves the skill
+
+- **Real-time state.** Each part's state machine (Seen, Collecting, PASS, FAIL, HOLD, Left) shows in the ledger, and a track survives dropped frames.
+- **Latency bottlenecks.** A live per-stage timing strip measured on the visitor's own device, a dropped-frame counter, and the adaptive step-down happening on screen.
+- **Graceful fallback.** HOLD with a reason instead of a wrong verdict, and coverage shown beside every error rate so that holding everything cannot look good.
+
+### What is claimed, and when
+
+The sentence a visitor reads above every synthetic result, on the scorecard and in the replay's info panel:
+
+> **"These results come from still photographs that this project sets in motion and degrades on purpose. They show how the inspector behaves under that controlled noise, not how robust it is on a real production line or through a real camera."**
+
+| Stage | Claimed | Not claimed |
+|---|---|---|
+| Before any real clip (launch can happen here only with D6) | Timings and frame rate measured live on the visitor's device. Behaviour under controlled degradation, under the sentence above. Single-frame defect scoring on VisA still photos, also on the official split so it compares with papers. | Anything about a real camera, real objects or robustness |
+| After G0 (5 clips) | Nothing public; the clips steer engineering only (entry 8) | Any number from 5 clips |
+| After entry 25 (40 clips) | "Smoke test on 40 phone clips filmed by the author: N of M verdicts committed, K wrong", with intervals | Robustness on a production line, certification |
+
+Every page also says: "Trained on four VisA product types whose defects were made by hand [R46]. Not a certified inspection system."
+
+### Voice or vision (owner decision D1)
+
+| | Vision: inspection line (recommended) | Voice: booking agent with an in-browser LLM |
+|---|---|---|
+| Stack | Classical locator, MobileNetV3 verifier, tracker, multi-frame verdict, all on ONNX Runtime Web WASM | Silero VAD, about 2 MB, MIT [R1], via `@ricky0123/vad-web` (ISC) [R7]; Moonshine Tiny ASR, 27.1 M parameters, MIT [R3]; WebLLM 0.2.89, Apache-2.0, "no server support", WebGPU [R41]; browser speech synthesis, 95.66 % support [R26]; optional Smart Turn v3.2, 8 MB, BSD-2 [R8] |
+| First download | About 25 MB: ORT WASM 14.8 MB [R20] plus models (section 3) | About 240–735 MB: Moonshine Tiny int8, 7.9 MB encoder plus 20.2 MB decoder [R42]; SmolLM2-360M q4f16, 207 MB, up to Llama-3.2-1B q4f16, 705 MB [R42]; VAD 2 MB |
+| Devices that can run it | Any browser with WASM, including phones without WebGPU | The LLM needs WebGPU [R41]: Chrome and Edge 113+ on Windows, macOS and ChromeOS (Linux from 144, Intel Gen12+ only); Chrome Android 121+; Safari 26; Firefox 141+ on Windows and 145+ on Apple-silicon macOS; not Firefox Android [R39]. 376–879 MB of GPU memory [R41]. The Prompt API is desktop Chrome 148+ only, with 22 GB free disk and more than 4 GB VRAM or 16 GB RAM; Android and iOS are not supported [R43]. |
+| Sound | None needed | Needed. On mute, the interruption moment (its best feature) is lost. |
+| Bystanders | The camera is optional and pointed at objects; frames stay on the device | The microphone hears everyone in the room. Test recordings need every speaker's consent. |
+| What it would prove | Back-pressure, frame dropping, tracking, decisions over several frames, verdicts withheld under poor input | End-of-speech detection, barge-in reaction time, half-heard input, time to first token of a small LLM |
+| Honest limits | Real-camera claims wait for real clips | Booking-dialogue quality of 360 M–1 B models is unmeasured; word error rate needs consented recordings |
+
+**Recommendation: vision.** It downloads about one-tenth as much, runs on phones without WebGPU, reads with the sound off and records no bystanders.
+
+What would change it:
+- Kane values prop-free live interaction above reach, and accepts live voice on WebGPU devices only, with a recorded fallback elsewhere.
+- G0 and the GPU slot show the camera path cannot work on a real desk.
+- The roles he targets ask for voice agents by name.
+
+## 2. Architecture
+
+```
+camera or <video> replay ─▶ main thread: requestVideoFrameCallback ─▶ ImageBitmap (downscaled)
+   └─▶ one-slot mailbox (latest frame wins; a replaced frame is counted as dropped)
+        └─▶ inference worker: quality gate ─▶ part locator ─▶ tracker ─▶ defect verifier (≤2 crops/frame)
+             ─▶ evidence per track (sequential test, distinct views only) ─▶ verdict state machine
+        ◀── one result per processed frame (sequence number, boxes, states, stage timings)
+   main thread: drops results older than the one on screen; draws on the next animation frame
+```
+
+| Choice | Reason | Rejected |
+|---|---|---|
+| Everything in the browser, static hosting, no server code | Nothing to abuse or pay for; frames stay on the device | A server path: no free GPU host for strangers; Workers AI fully allocated |
+| ONNX Runtime Web 1.31.1, MIT [R20], imported as `onnxruntime-web/wasm`. Its bundle loads `ort-wasm-simd-threaded.wasm`, 14,848,852 B [R40]. | Under the 25 MiB static file limit [R29]; runs on every browser with WASM | The default import: it loads `jsep.wasm`, 29,520,971 B, over the limit [R40] |
+| Optional WebGPU tier via `onnxruntime-web/jspi`. It registers the WebGPU backend and loads `jspi.wasm`, 17,920,659 B [R40]. JSPI ships in Chrome 137, Firefox 153 and Safari 27 [R39]. | Same-origin, under the limit; tested at S1 and on real devices (entry 24) | `onnxruntime-web/webgpu`, which loads `asyncify.wasm`, 28,747,738 B [R40]. A CDN copy, which would break COEP and `connect-src 'self'`. |
+| WASM threads through COOP `same-origin` + COEP `require-corp` [R31], set in `_headers` [R30] | Threads need `crossOriginIsolated`; ORT defaults to min(cores/2, 4) threads [R19]. `credentialless` is missing in Safari [R39]. | GitHub Pages: no header control found (not verified) |
+| Inference in a dedicated worker that loads ORT itself | Keeps the UI at camera rate. ORT's proxy worker cannot use WebGPU or run under a strict CSP [R19]. | Main-thread inference |
+| `requestVideoFrameCallback`: Chrome 83, Firefox 132, Safari 15.4 [R39] | One callback per real video frame, for camera and replay alike | `requestAnimationFrame` polling |
+| Part locator v1: classical. Background model plus contours, for the uniform but textured backgrounds VisA uses (grey cloth, black grain [R47]). | No training, no GPU. G0 tests it on a real desk. | MediaPipe stock detectors: trained on COCO; custom ones need a LiteRT model with metadata [R10] |
+| Learned locator (conditional, entry 26): YOLOX-Nano, 0.91 M parameters, Apache-2.0 [R14]; ONNX file 3,659,407 B [R15] | Small enough for WASM | Ultralytics YOLO: AGPL-3.0 extends to weights and project [R17]. RF-DETR Nano: 30.5 M parameters [R13], 194 ms on one native CPU thread on a Pixel 11 Pro XL [R10]. |
+| Verifier: timm `mobilenetv3_small_100.lamb_in1k` features (model card apache-2.0, trained on imagenet-1k [R49]) plus per-category Gaussian statistics of normal patches (PaDiM-style) | Fitting is statistics, so it runs on a CPU. A heatmap gives the defect box. About 2.5 M parameters for this architecture [R23]. | torchvision weights: "may have their own licenses… your responsibility" [R50]. anomalib: OpenVINO export, ONNX not stated [R16]. |
+| Sequential test over calibrated per-frame scores, from usable distinct views only | Withholds when evidence runs out; frames repeating the same view cannot pile up evidence | A fixed-window majority vote |
+| Tracker: IoU matching with constant-velocity prediction; coasts 10 frames | Enough for a line or a hand; a few dozen lines | ByteTrack-class trackers |
+| React + Vite, strict TypeScript; `core/` imports no DOM, so Node runs it in CI with onnxruntime-node 1.31.1, MIT [R21] | One pipeline, two runtimes | Transformers.js 4.3.2 [R37]: a layer this needs not |
+
+**Where the state lives.** The worker is the single writer of tracks, evidence, quality history and tier. The main thread holds the latest result and a ring of 300 frame traces for the latency strip. Nothing about the visitor is persisted.
+
+**Back-pressure.** The mailbox holds one frame; a newer frame replaces it, and the replaced frame is counted. The worker never queues. When the rolling p95 is over budget for 30 frames, it steps down: locator input 416 → 320 → 256, then the verifier every second frame per track, then one crop per frame. It steps up after 5 s under 60 % of budget. If the lowest step still misses, live mode stops and says why, and replay falls back to the recorded trace.
+
+**Latency budget** (targets; S1 measures a proxy, entry 24 measures real devices)
+
+| Stage | Laptop, WASM 4 threads | Phone-class, WASM 1 thread |
+|---|---|---|
+| Capture to worker | 3 ms | 6 ms |
+| Quality gate (160×120 luma: brightness, Laplacian variance, frame difference) | 2 ms | 4 ms |
+| Locator | 35 ms | 70 ms |
+| Tracker and state machine | 1 ms | 2 ms |
+| Verifier (≤2 crops of 224 px) | 25 ms | 50 ms |
+| Render | 4 ms | 8 ms |
+| **Glass to box, p95** | **≤120 ms** | **≤220 ms** |
+| Processed frames per second | ≥15 | ≥8 |
+
+**Decisions over several frames.**
+- **Usable frame:** passes the gate, shows the whole part, and the part is at least 64 px wide.
+- **Distinct view:** a usable frame adds evidence only if the part has moved at least a quarter of its width since the last counted frame, or its crop differs from every counted crop (SSIM below 0.95). Each frame's log-likelihood ratio is clipped to ±1.5.
+- **FAIL:** total ratio ≥ log 19, and the defect box agrees (IoU ≥ 0.3, in part coordinates) on 3 distinct views.
+- **PASS:** total ratio ≤ −log 19 with at least 4 distinct views.
+- **HOLD:** the part leaves the view first, or 3 s pass. The verdict names the main reason: too dark, blurred, moving, too small, partly out of view, or not a known part.
+- **Sticky verdicts:** reversing one needs the opposite threshold, and the ledger shows "verdict revised".
+
+**A device that cannot run it.** On load, a probe checks WASM SIMD, threads, JSPI and WebGPU, times 20 frames of a bundled clip and picks a tier: A (WebGPU through `jspi`, if S1 and entry 24 keep it), B (WASM threads), C (WASM, 1 thread, 256 px, 8 fps) or D (too slow). Tier D gets the **Recorded trace**, labelled plainly.
+
+**No code comments.** Entry 1 copies `eslint-rules/no-comments.ts`, `eslint-rules/no-comments.test.ts` and `eslint.no-comments.config.js` from `countersign-desk`, with their tests (present there on 2026-12-25).
+
+## 3. Where it runs and what it costs
+
+**Defaults, taken from Kane's other repositories:** MIT licence and public from the first commit (`countersign-desk` is both, read through the GitHub API). The coordinator merges after an independent review; `main` requires green `lint`, `types`, `test` and `evals`, plus a `qa-review` status. The site goes on Cloudflare static assets on his existing account. A compact VisA test pack is committed with its licence notice.
+
+All of it sits on free tiers: no Workers AI, no paid model, no paid host. Kane's computer is never on the serving path.
+
+| Item | Limit or price | Source |
+|---|---|---|
+| Static asset requests | Free and unlimited; no storage charge | [R28] |
+| Static asset files | 25 MiB each; 20,000 per version on Free | [R29] |
+| `_headers` | Up to 100 rules, 2,000 characters a line; not applied to Worker responses | [R30] |
+| Compression | On zones, `application/wasm` is compressed by default; `application/octet-stream` (`.onnx`) is not [R52]. Whether this covers Workers static assets is not verified, so budgets use uncompressed sizes. | [R52] |
+| GitHub Actions, public repository | Standard runners free [R32]; 4 vCPU, 16 GB RAM [R44]; 6 h per job, 256 jobs per matrix, 20 concurrent jobs on Free [R45] | [R32][R44][R45] |
+| GitHub Actions, if it were private | $12/month of compute [R32] on 2 vCPU / 8 GB runners [R44]; about 2,000 minutes by arithmetic at $0.006/min | [R32][R44] |
+| VisA archive | 1,929,840,640 B (HEAD request) [R47]; fetched only by the fit job and the nightly job, kept in the 10 GB Actions cache [R32] | [R47] |
+| Repository | Block at 100 MiB per file; ideally under 1 GB in total | [R34] |
+| First load | ORT WASM 14.8 MB plus 0.4 MB JS [R20]; verifier backbone at most 9.8 MB fp32 [R23] plus statistics; classical locator about 0 MB. Budget ≤25 MB, about 20 s at 10 Mbit/s (arithmetic). The recorded trace plays meanwhile. | arithmetic |
+
+**CI time budget** (arithmetic, to be measured in entry 7):
+
+| Run | Content | Frames | At 3–15 ms per frame |
+|---|---|---|---|
+| Each pull request (`evals`, limit 15 min) | Fixed stratified subset: 80 images (10 defective and 10 normal per category) × 8 conditions × conveyor motion × 90 frames | 57,600 | 3–14 min |
+| Nightly and before launch | All 400 test images × 25 conditions × 2 motions × 90 frames, in 8 matrix shards | 1.8 M | 1.5–7.5 h in total, so about 11–56 min per shard, under the 6 h job limit [R45] |
+
+**Where free cannot do the job.**
+- **Device coverage.** A paid real-device lab (price not checked) would cover many phones. Free covers Kane's laptop and phone plus a labelled headless proxy.
+- **Explanations in words.** An LLM that explains each verdict is out of scope.
+
+## 4. Evaluation
+
+**Golden dataset.** VisA: CC BY 4.0, 10,821 images, 100 anomalous per category, image labels and pixel masks [R11]. Images were taken with a 4,000×6,000 sensor; defects were "manually generated"; there are 5–20 images per defect type, and an image may hold several defects [R46]. Entry 2 records the pixel size of the distributed files. Categories: Capsules and Candles, with many parts per image (about 20 capsules or 4 candles in the README figure [R47]), and PCB1 and Cashew, with one part per image. MVTec AD is rejected: CC BY-NC-SA 4.0 [R12].
+
+**Split** (seeded; frozen by a SHA-256 manifest), per category:
+
+| | Fit | Calibration | Test |
+|---|---|---|---|
+| Normal | the rest (Capsules: 502 of 602 [R11]) | 50 | 50 |
+| Anomalous | none | 50 | 50 |
+
+- **Near duplicates.** dHash (Hamming ≤6) and backbone cosine (≥0.97) run across all splits. An independent QA agent reviews the flagged pairs, and duplicates move into one split. The paper does not say whether one physical item was photographed more than once [R46].
+- **Comparability.** Single-frame AUROC is also reported on the official `split_csv/1cls.csv` [R47].
+- **Licence notice.** The committed test pack carries the creators, a link to the licence and this notice: "resized and cropped by this project". CC BY 4.0 §3(a)(1)(B) requires that you "indicate if You modified the Licensed Material" [R51].
+- **Overlay QA.** The QA pass over 100 overlays also checks for brand markings and people. PCB1 carries printed markings in the README figure [R47].
+
+**The unit counted** is the **source image**: one sequence per image per condition. An image is FAIL if any track is FAIL, PASS if every known part is PASS, HOLD otherwise. Images are independent within a condition, so CI thresholds use Wilson intervals over images; comparisons between conditions are paired by image. Part-level results (defective parts are those whose box overlaps the mask) are reported only with a bootstrap clustered by image (2,000 resamples).
+
+**Noise suite.**
+- **Motion:** the whole photograph slides across a larger synthetic belt canvas, with seeded speed, small in-plane rotation, scale and short occlusions. No cut-outs, because compositing leaves artefacts.
+- **Degradations:** dim light with Poisson-Gaussian noise, motion blur, defocus, sensor noise, JPEG, glare, frame drops and jitter, each mild, moderate or severe and **held for the whole sequence** with temporally correlated variation.
+- **Untested by design:** out-of-plane rotation, moving glare, rolling shutter, auto-exposure lag, parallax, real sensor noise, real phone compression.
+- Entry 8 may re-set the severity ranges from the G0 clips, before any pipeline result exists.
+
+**Metrics.** Quality gate: HOLD share by condition. Verifier, single frame: AUROC, and recall at 5 % false alarm. Image verdicts: defect recall, false alarm, committed-wrong (wrong among PASS and FAIL), **coverage** (1 − HOLD), time to verdict at p50 and p95. Latency: per-stage p50/p95, glass to box, dropped share. Sanity checks only, never CI gates on synthetic data: locator recall (its ground truth comes from the same background method) and ID switches (the motion is smooth by construction).
+
+**Baselines** (entry 7): always PASS, always FAIL, **always HOLD**, random at the prior, and an oracle-verdict ceiling. Each fixed baseline must fail at least one threshold; always-HOLD fails the coverage floors.
+
+**Thresholds that fail CI.** They are frozen at entry 7, before any feature exists. Coverage is printed beside every error rate on every scorecard row.
+
+| Metric (unit: image) | Threshold | 95 % interval at n = 200 per class |
+|---|---|---|
+| Defect recall, clean | ≥0.85 | at 0.90: 0.851–0.934 |
+| False alarm, clean | ≤0.08 | at 0.05: 0.027–0.090 |
+| Coverage: clean / each mild / each moderate condition | ≥0.90 / ≥0.75 / ≥0.50 | at 0.80: 0.739–0.850; at 0.50 (n = 400): 0.451–0.549 |
+| Committed-wrong, each mild or moderate condition | ≤0.05 | at 0.03 on 200 committed: 0.014–0.064 |
+| Committed share, severe conditions | ≤0.20 | at 0.10 (n = 400): about 0.07–0.13 |
+| Time to verdict, clean, p50 / p95 | ≤15 / ≤45 frames | deterministic on the virtual clock |
+| Verifier AUROC, mean of 4 categories | ≥0.85 | per category at 0.90 on 50+50: 0.837–0.963 (Hanley–McNeil), reported, not gated |
+
+The pull-request subset applies the same thresholds to 40 images per class. Its interval at 0.90 is 0.769–0.960, so it catches regressions; the scorecard's numbers come from the nightly full run. Intervals were computed for this plan.
+
+**Comparisons.**
+- **Multi-frame vs single-frame, and gate on vs off.** Paired on 400 images. A drop in error from 10.5 % to 1.5 % gives 9.0 ± 3.3 points; from 6 % to 2 % gives 4.0 ± 2.7. Both are labelled "under our noise model": frames from one still share content, so real multi-frame gain is shown only on real clips.
+- **Device latency.** The unit is a whole run: 5 runs of 60 s per device. Reported as the median of per-run p95 with the range, because frame timings are autocorrelated.
+- **Real clips (entry 25).** With one item per clip and 20 normal-light, steady clips: 0 wrong of 20 has an upper bound of 0.161; 1 of 10 spans 0.018–0.404. This is a smoke test, not an estimate.
+
+**Repeated without a microphone, camera or GPU.** Node runs `core/` on a virtual clock, so verdicts are deterministic. Headless Chromium drives the real camera path with `--use-fake-ui-for-media-stream` and `--use-file-for-fake-video-capture` [R36], asserting parity with Node and a same-origin network log. Wall-clock timing in CI is only a regression guard: a run fails at more than twice the committed p95.
+
+**Published:** `evals/results/*.json`, `docs/evals/results.md`, the `/scorecard` page built from the same JSON, and `compare` to diff two results files. Logs live in `docs/qa/` and CI artefacts.
+
+## 5. Safety, abuse and privacy
+
+- **What leaves the device:** no camera frame, ever.
+- **Requests the host sees:** loading the site still sends ordinary request data (IP address, user agent) to Cloudflare, as every website does.
+- **CSP:** `default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'`. Without `'wasm-unsafe-eval'`, WebAssembly "is blocked from loading and executing" [R53]; it is supported since Chrome 97, Firefox 102 and Safari 16 [R39]. No analytics; fonts and scripts are self-hosted. CI fails on any request to another origin.
+- **Stored:** nothing about the visitor. Models sit in the HTTP cache.
+- **Before the camera** (only after a click on "Use my camera"; entry 19 finalises the copy):
+
+  > "Your camera video stays on this device: it is analysed in this tab and never uploaded or saved. Loading this page, like any page, sends your IP address and browser type to the host. The camera stops when you press Stop, switch tabs or leave. Point it at cashews or the printed card; anything else shows 'not a known part'."
+
+- **Camera hygiene:** `getUserMedia` (HTTPS, 97.35 % support [R25]) is called only after that click. Tracks stop on Stop, on a hidden tab, and after 2 minutes without a known part.
+- **Hostile client:** no server code exists. A visitor can only fetch public static files, and those requests are free [R28]. Nothing one visitor does reaches another.
+- **Supply chain:** lockfile, exact versions, and a check that served files match the build manifest.
+- **Guardrails on claims:** the quality gate, "not a known part", distinct-view evidence, sticky verdicts with visible revisions, the synthetic label sentence, and VisA attribution on every screen that shows its images.
+
+## 6. Design
+
+**Look.** An inspection station: a graphite frame around a large video stage and tabular monospace numbers. PASS is green with a tick; FAIL is red with a cross and a dashed defect box; HOLD is amber with a pause glyph and a reason chip. Shape and text always carry the state, so colour is never the only signal. WCAG 2.2 AA contrast and a reduced-motion mode. Fonts are self-hosted; entry 3 checks their licences.
+
+| Screen | Real data it shows |
+|---|---|
+| Landing and replay inspector | VisA capsules and candles on the line; live boxes, IDs, verdicts, tier badge |
+| Track ledger (chips under the video on phones) | Frames seen and usable, distinct views, evidence, verdict and reason |
+| Latency strip | Per-stage p50/p95 on this device, drops, step-down events |
+| "Make it worse" | Light, blur, shake, noise and frame-drop sliders; coverage updates live |
+| Scorecard | Synthetic section under the sentence; coverage beside errors; device table; real-clip smoke test |
+| How it works | Pipeline diagram with the measured budget |
+| Live camera (if D3) | Pre-permission panel, then the inspector; link to the printable card |
+
+Mock-ups (entry 3) use real VisA frames from entry 2. Screenshots at 390 px and 1440 px go to Kane through the coordinator at entries 3, 18 and 22. His feedback goes into entry 22 and blocks nothing.
+
+## 7. Pull-request plan
+
+Each entry is one pull request, reviewed independently, and merged once CI and `qa-review` are green. Logs go to `docs/qa/`; every document goes under `docs/`, indexed in `docs/README.md`.
+
+**Phase A: foundation**
+
+1. **Scaffold and CI.** Vite, React and strict TypeScript; ESLint, Prettier and Vitest; the no-comments rule with its tests from `countersign-desk`; MIT `LICENSE`; `docs/README.md`, `docs/plan.md` and `AGENTS.md`; jobs `lint`, `types`, `test`, `evals`. Verifiable: a pull request shows the four jobs green and the no-comments tests pass. Depends on: none.
+2. **Dataset builder.** Download the archive with a pinned SHA-256; four categories; record the pixel size; part and defect boxes; the split with normal calibration held out; near-duplicate grouping; the official split; the test pack with its CC BY notice. Verifiable: `npm run dataset` reproduces the manifest; QA log of 100 overlays, including brands and people. Depends on: 1.
+3. **Design brief and mock-ups.** Seven screens with real VisA images; screenshots to Kane. Verifiable: screenshots and a contrast check committed. Depends on: 2.
+
+**Phase B: riskiest unknowns first**
+
+4. **Spike S1: browser speed and payload (proxy gate).** Times a classical-locator prototype, YOLOX-Nano and the timm backbone on `onnxruntime-web/wasm` at 1 and 4 threads, plus `onnxruntime-web/jspi` wherever WebGPU exists, in headless Chromium at 1×, 4× and 6× CPU throttle.
+   - **Throttle proof:** a fixed kernel inside the worker must run 3–5× slower at 4×; if not, the proxy runs the same code on the main thread.
+   - **Host calibration:** benchmarkIndex. Lighthouse maps 4× from high-end desktop to mid-tier mobile, range 2–10×, on Chrome m86-era data [R48]. 5 repeats, host load logged.
+   - **Pass bar:** at 4× with 1 thread, locator plus 2 crops ≤120 ms p95; at 1× with 4 threads ≤50 ms; payload ≤25 MB, every file ≤25 MiB. **Exit on failure:** smaller inputs and verifier cadence, then narrow the claim to "live on laptops, recorded trace elsewhere". Device claims come only from entry 24.
+   - Verifiable: `docs/spikes/s1.md` with raw logs. Depends on: 2.
+5. **Camera probe kit.** The G0 shot list, an intake script (frame statistics, classical-locator overlays) and the decision rule, all written before any clip exists. Verifiable: the kit runs on a sample video made from VisA stills. Depends on: 4.
+
+**Phase C: evals before the features they judge**
+
+6. **Sequence generator and noise suite** (section 4). Verifiable: the same seed gives the same hashes; Laplacian variance falls as blur rises; a degradation persists across its sequence. Depends on: 2.
+7. **Eval harness.** Image unit, Wilson and clustered bootstrap, coverage, the five baselines, frozen thresholds, the pull-request subset, nightly shards. Verifiable: every baseline fails as specified; the `evals` job takes ≤15 min. Depends on: 6.
+
+**═══ G0. Kane, about 10 minutes: five phone clips ═══**
+
+Shot list:
+1. Six real cashews, 3 whole and 3 broken or burnt, on a plain desk under normal light, phone held steady.
+2. The same in dim light.
+3. The same with the phone moving.
+4. The printed card, steady.
+5. The desk empty for 5 s, then a hand placing a cashew.
+
+No faces, audio off. Kane sends the files to the coordinator; they stay out of the repository unless he agrees.
+
+Decided from them, in entry 8: whether the classical locator survives a real desk or the GPU slot (entry 26) moves forward; whether live mode targets cashews or the card; whether the noise ranges match real phone footage.
+
+Entries 9–18 and 20–22 need nothing from these clips and continue beside G0.
+
+8. **Camera probe result.** Runs the kit on the five clips and records the three decisions with their evidence. Verifiable: `docs/spikes/g0.md` with statistics and overlays (shown only if Kane agrees). Depends on: G0, 5.
+
+**Phase D: real-time core** (beside G0)
+
+9. **Frame scheduler.** Mailbox, worker protocol, stage clocks, and adapters for camera, `<video>` and the virtual clock. Verifiable: property tests show the queue never exceeds one, every replaced frame is counted and no stale result is drawn. Depends on: 7.
+10. **Quality gate.** Brightness, Laplacian variance and frame difference, calibrated on the calibration split; HOLD reasons. Verifiable: committed share ≤0.20 on severe conditions with oracle detections. Depends on: 9.
+11. **Tracker.** IoU matching, constant velocity, coasting. Verifiable: property tests; ID switches reported as a sanity check. Depends on: 9.
+12. **Evidence and state machine.** Distinct-view rule, ratio clipping, sticky verdicts. Verifiable: a test for each transition; with oracle scores, clean coverage ≥0.90. Depends on: 10, 11.
+13. **Verifier fit.** Pinned Python environment; timm features; per-category statistics; calibration on the held-out normal and anomalous sets; AUROC on both splits. Verifiable: mean AUROC ≥0.85; both splits reported. Depends on: 2, 7.
+14. **Verifier export.** ONNX export, statistics file, size report; the export job runs when its files change and nightly. Verifiable: Node output matches Python within tolerance. Depends on: 13.
+15. **Locator v1.** The classical locator from the S1 prototype. Verifiable: sanity metrics on the synthetic suite; overlays on VisA stills checked by QA. Depends on: 4, 7.
+16. **End-to-end evaluation in Node.** Image-level thresholds with coverage; multi- vs single-frame and gate on vs off, labelled as under our noise model. Verifiable: all thresholds pass on the pull-request subset and in the nightly run. Depends on: 12, 14, 15.
+
+**Phase E: the browser product**
+
+17. **Browser runtime.** Worker, `onnxruntime-web/wasm`, the `jspi` tier behind the probe, step-down, `_headers` and CSP. Verifiable: headless parity with Node on three clips; `crossOriginIsolated` true. Depends on: 16.
+18. **Replay inspector.** Mode banners, ledger, latency strip, sliders with live coverage, the synthetic sentence; screenshots to Kane. Verifiable: a browser test that the banner names the right mode. Depends on: 3, 17.
+19. **Live camera mode** (dropped if D3 says no). Pre-permission panel, stop rules, live subject from entry 8, "not a known part". Verifiable: CI drives it with a file as the camera; tracks stop on a hidden tab. Depends on: 8, 18.
+20. **Scorecard and How it works.** Generated from JSON; the synthetic sentence; coverage beside errors; the hand-made-defects note. Verifiable: page values equal the JSON. Depends on: 16, 18.
+21. **Privacy and safety hardening.** Network test, privacy page, `docs/safety.md`. Verifiable: zero requests to other origins in CI. Depends on: 18 (and 19 when it exists).
+22. **Design QA and accessibility.** Phone widths, keyboard use, contrast, reduced motion; Kane's feedback. Verifiable: audit log and final screenshots. Depends on: 20, 21.
+
+**═══ Gate A. Kane, about 20 minutes: deploy credential and benchmark ═══**
+
+23. **Owner. Preview deploy.** Kane adds a Cloudflare deploy token as a repository secret, or approves reuse of an existing one. The preview is not announced. Verifiable: COOP, COEP and CSP headers present; `crossOriginIsolated` true; compression of `.wasm` and `.onnx` recorded. Depends on: 22.
+24. **Owner. Real-device rows.** Kane opens `/bench` on his laptop and phone (5 runs each, about 10 minutes in all, including the `jspi` tier where present) and pastes the JSON. Verifiable: device table beside the S1 proxy. Depends on: 23.
+
+**═══ Gate B. Kane, about 60 minutes: 40 clips; GPU slot only if needed ═══**
+
+25. **Owner. Real clips and the S2 smoke test.** 40 clips with one item per clip: 20 cashews in normal light, steady (10 whole, 10 broken); 10 dim; 10 shaky; card shots inside these. No faces, no audio. Labels come by construction, since Kane pre-sorts the items; a QA agent relabels blind from the frames, and disagreements go to Kane. **Bar:** on the 20 normal-light, steady clips, committed-wrong ≤2 and coverage ≥0.5. **Exit:** entry 26, then live mode is labelled "experimental". May start any time after entry 16. Verifiable: `docs/spikes/s2.md` with intervals. Depends on: 16.
+26. **Owner, conditional. Learned locator and verifier** in one GPU slot of up to 3 h (D5), if entry 8 or 25 calls for it. Verifiable: paired comparison on the real clips; thresholds still pass. Depends on: 8 or 25.
+27. **Final scorecard and launch.** Real-clip smoke test, a README for recruiters, launch checklist; **Owner** approves the launch (D6). Verifiable: signed checklist in `docs/qa/`. Depends on: 24, 25.
+
+**Counts.** G0: 7 entries before it and 20 after; only entry 8 waits for the clips, and entry 19 needs entry 8. Gate A: 22 before and 5 after. Gate B: entries 25–26; entry 25 can run beside 17–24.
+
+## 8. Owner decisions
+
+| # | Decision | Options | Recommendation and reason |
+|---|---|---|---|
+| D1 | Domain | Vision inspection line / voice booking agent | **Decided on 26 December 2026: vision, not voice.** **Vision:** about 25 MB against 240–735 MB, runs without WebGPU, reads on mute, records no bystanders (section 1). |
+| D2 | Name | Kickout Lane / Reject Chute / Quarantine Tray | **Decided on 26 December 2026: Kickout Lane.** **Kickout Lane:** no GitHub repository or README uses the phrase; the npm name `kickout` belongs to an unrelated git release tool. It may read as sport. |
+| D3 | May visitors use a camera on his site? | Yes, on-device, behind a click and the panel / replay only | **Decided on 26 December 2026: yes, on the visitor's own device; frames never leave it.** **Yes.** It is the only live proof, and frames stay on the device. Without it, entry 19 is dropped. |
+| D4 | His filming and benchmark time | G0 (10 min), Gate A (20 min), Gate B (60 min) / skip Gate B | **All three.** Without Gate B, no real-camera claim is possible. |
+| D5 | GPU slot on Kane's computer | One slot of up to 3 h, only if entry 8 or 25 calls for it / none | **Conditional.** Only real clips can show a learned model is needed. |
+| D6 | Launch: announce and link from his portfolio | After entry 27 / after entry 22 with no real-clip claims | **After 27.** The page then carries a real-camera smoke test, not only synthetic results. |
+
+**Kane's total time:** about 2.5 hours over the build: answering D1–D6 15 min, G0 10 min, three screenshot glances 15 min, Gate A 20 min, Gate B 60 min (including sorting cashews and printing the card), launch review 20 min. The GPU slot, if needed, is 3 hours of machine time and about 10 minutes of his attention.
+
+**Name search** (2026-12-25; GitHub repository search [R38], `in:readme` added on recheck; npm registry [R54]):
+
+| Name | Repository names | READMEs | npm | Finding |
+|---|---|---|---|---|
+| Kickout Lane | "kickout lane" 0; "kickout defect" 0; "kickout inspection" 0; "kickout vision" 1 (Gaelic football) | 0 | `kickout` is a git release tool; `kickout-lane` free | Clearest |
+| Reject Chute | "reject chute" 0; "chute defect" 0; "chute inspection" 0 | 45, mostly sorting lines: the same domain, as a component name | `reject-chute` free | Accurate jargon; collides in the domain's READMEs |
+| Quarantine Tray | "quarantine tray" 0; "quarantine inspection" 4, none visual | 20 (antivirus) | `quarantine-tray` free | Matches HOLD; reads first as disease |
+
+Dropped: Hold Point (38 repositories), Second Look (100+), Witness Mark (6), Reject Bin (9, including an industrial reject-bin project).
+
+Not searched: GitHub code search, GitLab, Codeberg, PyPI, domains, trademarks, app stores. The independent review also found no Hugging Face repository using the three phrases (not rechecked by me).
+
+## 9. Risks
+
+| Risk | Effect | Mitigation |
+|---|---|---|
+| The classical locator fails on a real desk | Live mode unusable | G0 before entry 8; GPU slot pulled forward |
+| The synthetic suite grades its own design | Over-claimed robustness | The fixed sentence; locator and tracker metrics as sanity checks only; real claims from real clips |
+| A printed card is a photo of a photo | Live mode misleads | Real cashews as the firm live subject; the card is secondary |
+| CPU throttling misses the worker, or misjudges phones | Wrong speed claims | Worker kernel proof; benchmarkIndex; device rows only from entry 24 |
+| JSPI with WebGPU fails in some browsers | No GPU tier | WASM baseline is complete without it |
+| ImageNet origin of the timm weights | Licence question | Card states apache-2.0 [R49]; the ImageNet terms were not read; noted in the model card |
+| Brands or people in VisA images | Rights question | QA check in entry 2; affected images dropped |
+| CI time grows | Slow pull requests | 15-min subset; sharded nightly job; budget logged in entry 7 |
+| Kane's time | Launch waits | 20 entries continue beside G0; every gate step is short and listed |
+
+## 10. Not verified
+
+- Whether Chrome's CPU throttling reaches dedicated workers and ORT's thread workers (S1 tests it).
+- The pixel size of the VisA files, and whether one physical item appears in several images [R46].
+- The ImageNet terms behind the timm weights.
+- How Workers static assets compress `.wasm` and `.onnx`; how long Cloudflare keeps request logs.
+- Whether ORT's `jspi` WebGPU path runs in Firefox and Safari. Only the bundle code [R40] and compatibility data [R39] were read.
+- Any measured browser speed of these models on a laptop or phone (S1 and entry 24).
+- Booking-dialogue quality of 360 M–1 B browser LLMs. Whether WebLLM's shards fit 25 MiB: the largest SmolLM2 file is 33,459,840 B [R42], so as-is they do not.
+- GitHub Pages COOP/COEP headers; the file formats `--use-file-for-fake-video-capture` accepts [R36].
+- CI run time (the figures in section 3 are arithmetic).
+- The price of a real-device testing service.
+
+## 11. Sources (all read 2026-12-25)
+
+- R1 Silero VAD: https://github.com/snakers4/silero-vad
+- R3 Moonshine Tiny card: https://huggingface.co/UsefulSensors/moonshine-tiny
+- R7 vad-web: https://github.com/ricky0123/vad ; https://registry.npmjs.org/@ricky0123/vad-web/latest
+- R8 Smart Turn v3.2: https://github.com/pipecat-ai/smart-turn
+- R10 MediaPipe Object Detector: https://developers.google.com/edge/mediapipe/solutions/vision/object_detector
+- R11 VisA README: https://github.com/amazon-science/spot-diff
+- R12 MVTec AD: https://www.mvtec.com/company/research/datasets/mvtec-ad
+- R13 RF-DETR: https://github.com/roboflow/rf-detr
+- R14 YOLOX: https://github.com/Megvii-BaseDetection/YOLOX
+- R15 YOLOX release assets (GitHub API): https://github.com/Megvii-BaseDetection/YOLOX/releases
+- R16 anomalib: https://github.com/open-edge-platform/anomalib
+- R17 Ultralytics licence: https://www.ultralytics.com/license
+- R19 ORT Web env flags: https://onnxruntime.ai/docs/tutorials/web/env-flags-and-session-options.html
+- R20 onnxruntime-web 1.31.1 files: https://data.jsdelivr.com/v1/packages/npm/onnxruntime-web@1.31.1 ; https://registry.npmjs.org/onnxruntime-web/latest
+- R21 onnxruntime-node 1.31.1: https://registry.npmjs.org/onnxruntime-node/latest
+- R23 torchvision MobileNetV3-Small: https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.mobilenet_v3_small.html
+- R25 Can I use, getUserMedia: https://caniuse.com/stream
+- R26 Can I use, Speech Synthesis: https://caniuse.com/speech-synthesis
+- R28 Cloudflare static assets billing: https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/
+- R29 Cloudflare Workers limits (modified 2026-12-22): https://developers.cloudflare.com/workers/platform/limits/
+- R30 Cloudflare `_headers`: https://developers.cloudflare.com/workers/static-assets/headers/
+- R31 MDN crossOriginIsolated: https://developer.mozilla.org/en-US/docs/Web/API/Window/crossOriginIsolated
+- R32 GitHub Actions billing: https://docs.github.com/en/billing/concepts/product-billing/github-actions
+- R34 GitHub large files: https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github
+- R36 WebRTC testing flags: https://webrtc.org/getting-started/testing
+- R37 @huggingface/transformers 4.3.2: https://registry.npmjs.org/@huggingface/transformers/latest
+- R38 GitHub repository search (via `gh`): https://github.com/search?type=repositories
+- R39 MDN browser-compat-data 8.1.14 (WebGPU, JSPI, COEP credentialless, CSP wasm-unsafe-eval, requestVideoFrameCallback): https://cdn.jsdelivr.net/npm/@mdn/browser-compat-data@8.1.14/data.json
+- R40 onnxruntime-web 1.31.1 export map and bundles: https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/package.json ; https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/
+- R41 WebLLM README and 0.2.89 model list: https://github.com/mlc-ai/web-llm ; https://registry.npmjs.org/@mlc-ai/web-llm/latest ; https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.89/lib/index.js
+- R42 Hugging Face file sizes: https://huggingface.co/api/models/mlc-ai/SmolLM2-360M-Instruct-q4f16_1-MLC/tree/main ; https://huggingface.co/api/models/mlc-ai/Llama-3.2-1B-Instruct-q4f16_1-MLC/tree/main ; https://huggingface.co/api/models/onnx-community/moonshine-tiny-ONNX/tree/main/onnx
+- R43 Chrome Prompt API (updated 2026-10-21): https://developer.chrome.com/docs/ai/prompt-api
+- R44 GitHub-hosted runners: https://docs.github.com/en/actions/reference/runners/github-hosted-runners
+- R45 GitHub Actions limits: https://docs.github.com/en/actions/reference/limits
+- R46 VisA paper §4.1: https://arxiv.org/html/2207.14315v1
+- R47 VisA archive (HEAD), split files and sample figure: https://amazon-visual-anomaly.s3.us-west-2.amazonaws.com/VisA_20220922.tar ; https://github.com/amazon-science/spot-diff/tree/main/split_csv ; https://github.com/amazon-science/spot-diff/blob/main/figures/VisA_samples.png
+- R48 Lighthouse throttling: https://github.com/GoogleChrome/lighthouse/blob/main/docs/throttling.md
+- R49 timm mobilenetv3_small_100.lamb_in1k: https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k
+- R50 torchvision models, weight licences: https://docs.pytorch.org/vision/stable/models.html
+- R51 CC BY 4.0 legal code: https://creativecommons.org/licenses/by/4.0/legalcode.en
+- R52 Cloudflare compression: https://developers.cloudflare.com/speed/optimization/content/compression/
+- R53 MDN CSP script-src: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/script-src
+- R54 npm registry: https://registry.npmjs.org/kickout ; https://registry.npmjs.org/kickout-lane ; https://registry.npmjs.org/reject-chute ; https://registry.npmjs.org/quarantine-tray
