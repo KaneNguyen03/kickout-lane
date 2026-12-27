@@ -650,8 +650,10 @@ def git_python_files(*options: str) -> list[str]:
     return git_files(*options, "--", "*.py", "*.pyi")
 
 
-def is_python_that_no_check_reads(name: str) -> bool:
-    path = repository / name
+runs_python = re.compile(rb"^#!.*(?:python|pypy|\buv\s+run\b)")
+
+
+def is_python_that_no_check_reads(path: Path) -> bool:
     if path.suffix in (".py", ".pyi"):
         return False
     if path.suffix.lower() in (".py", ".pyi", ".pyw"):
@@ -660,14 +662,39 @@ def is_python_that_no_check_reads(name: str) -> bool:
         return False
     with path.open("rb") as file:
         first_line = file.readline(256)
-    return first_line.startswith(b"#!") and b"python" in first_line
+    return runs_python.match(first_line) is not None
+
+
+shebangs = {
+    "a Python shebang": (b"#!/usr/bin/env python3\n", True),
+    "a uv script": (b"#!/usr/bin/env -S uv run --script\n", True),
+    "uv run with Python named": (b"#!/usr/bin/env -S uv run python\n", True),
+    "PyPy": (b"#!/usr/bin/pypy3\n", True),
+    "a shell script": (b"#!/bin/sh\n", False),
+    "a Node script": (b"#!/usr/bin/env node\n", False),
+    "uv named outside a shebang": (b"uv run python\n", False),
+}
+
+
+@pytest.mark.parametrize(
+    ("first_line", "is_python"), shebangs.values(), ids=shebangs.keys()
+)
+def test_reads_a_first_line_that_runs_python(
+    tmp_path: Path, first_line: bytes, is_python: bool
+) -> None:
+    script = tmp_path / "fetch-visa"
+    script.write_bytes(first_line + b'print("fetch")\n')
+
+    assert is_python_that_no_check_reads(script) is is_python
 
 
 def test_finds_no_python_file_that_no_check_reads() -> None:
     files = git_files("--cached", "--others", "--exclude-standard")
 
     assert "tools/no_comments.py" in files
-    assert [name for name in files if is_python_that_no_check_reads(name)] == []
+    assert [
+        name for name in files if is_python_that_no_check_reads(repository / name)
+    ] == []
 
 
 def test_ruff_checks_every_python_file_that_git_tracks_or_would_add() -> None:

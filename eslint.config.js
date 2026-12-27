@@ -17,35 +17,59 @@ const filesIn = (workspace) => [
   `${workspace}/**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}`,
 ];
 
-const workspaceImports = (workspace, allowed) => [
-  {
-    group: [
-      "@kickout-lane/*",
-      ...[workspace, ...allowed].map((name) => `!@kickout-lane/${name}`),
-    ],
-    message:
-      allowed.length === 0
-        ? `${workspace} imports no other workspace.`
-        : `${workspace} imports no workspace but ${allowed.join(", ")}.`,
-  },
-  {
-    regex: String.raw`(?:^|/)\.\./(?:\.\.?/)*(?:${workspaces
-      .filter((name) => name !== workspace)
-      .join("|")})(?:/|$)`,
-    message: `${workspace} reaches another workspace by its package name, never by a relative path.`,
-  },
-];
+const otherWorkspaceByName = (workspace, allowed) =>
+  `^@kickout-lane/(?!(?:${[workspace, ...allowed].join("|")})$)`;
 
-const coreImports = [
-  ...workspaceImports("core", []),
+const otherWorkspaceByPath = (workspace) =>
+  String.raw`(?:^|/)\.\./(?:\.\.?/)*(?:${workspaces
+    .filter((name) => name !== workspace)
+    .join("|")})(?:/|$)`;
+
+const throughNodeModules = "(?:^|/)node_modules(?:/|$)";
+
+const workspaceRules = (workspace, allowed) => {
+  const byName = `${workspace} imports no workspace but ${[...allowed, "itself"].join(" and ")}.`;
+  const byPath = `${workspace} reaches another workspace by its package name, never by a relative path.`;
+  const viaNodeModules = `${workspace} reaches a package by its name, never by a path through node_modules.`;
+  const forImport = (pattern) =>
+    `ImportExpression[source.value=/${pattern.replaceAll("/", String.raw`\x2f`)}/]`;
+  const forImportType = (pattern) =>
+    `TSImportType[source.value=/${pattern.replaceAll("/", String.raw`\x2f`)}/]`;
+  const refusals = [
+    [otherWorkspaceByName(workspace, allowed), byName],
+    [otherWorkspaceByPath(workspace), byPath],
+    [throughNodeModules, viaNodeModules],
+  ];
+  return {
+    imports: refusals.map(([regex, message]) => ({ regex, message })),
+    syntax: refusals.flatMap(([pattern, message]) => [
+      { selector: forImport(pattern), message },
+      { selector: forImportType(pattern), message },
+    ]),
+  };
+};
+
+const reactAndVite = [
   {
     group: ["react", "react/*", "react-dom", "react-dom/*"],
-    message: "core runs without React.",
+    message: "runs without React.",
   },
   {
     group: ["vite", "vite/*", "@vitejs/*"],
-    message: "core runs without Vite.",
+    message: "runs without Vite.",
   },
+];
+
+const core = workspaceRules("core", []);
+const evals = workspaceRules("evals", ["core"]);
+const site = workspaceRules("site", ["core"]);
+
+const coreImports = [
+  ...core.imports,
+  ...reactAndVite.map(({ group, message }) => ({
+    group,
+    message: `core ${message}`,
+  })),
   {
     group: ["node:*", ...builtinModules],
     message: "core runs without Node: no node: module and no Node built-in.",
@@ -56,6 +80,17 @@ const coreImports = [
   },
 ];
 
+const evalsImports = [
+  ...evals.imports,
+  ...reactAndVite.map(({ group, message }) => ({
+    group,
+    message: `evals ${message}`,
+  })),
+];
+
+const ambientMessage =
+  "core declares nothing ambient: a declaration hides a DOM, Node or clock global from tsc and lint.";
+
 const coreSyntax = [
   "error",
   {
@@ -65,6 +100,16 @@ const coreSyntax = [
   {
     selector: "TSImportType",
     message: "core names no type through import().",
+  },
+  { selector: "VariableDeclaration[declare=true]", message: ambientMessage },
+  { selector: "TSDeclareFunction[declare=true]", message: ambientMessage },
+  { selector: "ClassDeclaration[declare=true]", message: ambientMessage },
+  { selector: "TSModuleDeclaration", message: ambientMessage },
+  {
+    selector:
+      'Identifier[name="globalThis"]:not(MemberExpression[computed=false] > Identifier.object)',
+    message:
+      "core reads globalThis only as globalThis.<name>, so lint sees which global it takes.",
   },
 ];
 
@@ -79,6 +124,8 @@ const clocks = [
 ];
 const clockMessage =
   "core has no clock of its own: the caller passes the time in.";
+const codeFromStrings = ["Function", "eval"];
+const codeFromStringMessage = "core runs no code built from a string.";
 
 export default defineConfig(
   ignores,
@@ -99,6 +146,10 @@ export default defineConfig(
       "no-restricted-globals": [
         "error",
         ...clocks.map((name) => ({ name, message: clockMessage })),
+        ...codeFromStrings.map((name) => ({
+          name,
+          message: codeFromStringMessage,
+        })),
       ],
       "no-restricted-properties": [
         "error",
@@ -107,6 +158,13 @@ export default defineConfig(
           property,
           message: clockMessage,
         })),
+        ...codeFromStrings.map((property) => ({
+          object: "globalThis",
+          property,
+          message: codeFromStringMessage,
+        })),
+        { object: "globalThis", property: "Intl", message: clockMessage },
+        { object: "Intl", property: "DateTimeFormat", message: clockMessage },
       ],
     },
   },
@@ -129,21 +187,30 @@ export default defineConfig(
     },
   },
   {
+    files: ["core/**/*.{js,mjs,cjs,jsx}"],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector: "Program",
+          message:
+            "core is TypeScript only: tsc does not read a JavaScript file, so nothing checks its globals.",
+        },
+      ],
+    },
+  },
+  {
     files: filesIn("evals"),
     rules: {
-      "no-restricted-imports": [
-        "error",
-        { patterns: workspaceImports("evals", ["core"]) },
-      ],
+      "no-restricted-imports": ["error", { patterns: evalsImports }],
+      "no-restricted-syntax": ["error", ...evals.syntax],
     },
   },
   {
     files: filesIn("site"),
     rules: {
-      "no-restricted-imports": [
-        "error",
-        { patterns: workspaceImports("site", ["core"]) },
-      ],
+      "no-restricted-imports": ["error", { patterns: site.imports }],
+      "no-restricted-syntax": ["error", ...site.syntax],
     },
   },
 );
