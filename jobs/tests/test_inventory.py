@@ -21,6 +21,7 @@ def tree(root: Path) -> list[dict[str, object]]:
             "sha256": hashlib.sha256(b"anomaly").hexdigest(),
             "mask": "candle/Data/Masks/Anomaly/000.png",
             "mask_sha256": hashlib.sha256(b"mask").hexdigest(),
+            "kinds": ["chunk of wax missing", "wax melded out of the candle"],
         },
         {
             "id": "candle/normal/0000",
@@ -28,14 +29,23 @@ def tree(root: Path) -> list[dict[str, object]]:
             "sha256": hashlib.sha256(b"normal").hexdigest(),
             "mask": None,
             "mask_sha256": None,
+            "kinds": [],
         },
     ]
+
+
+KINDS = {
+    "candle/anomaly/000": "chunk of wax missing,wax melded out of the candle",
+    "candle/normal/0000": "normal",
+    "candle/normal/0001": "normal",
+}
 
 
 def test_agrees_with_the_manifest_it_was_made_from(tmp_path: Path) -> None:
     committed = tree(tmp_path)
     assert (
-        against_manifest(list_images(tmp_path, ("candle",)), tmp_path, committed) == []
+        against_manifest(list_images(tmp_path, ("candle",)), tmp_path, committed, KINDS)
+        == []
     )
 
 
@@ -49,7 +59,7 @@ def test_names_a_picture_changed_removed_or_added_and_a_changed_mask(
     (tmp_path / "candle/Data/Images/Anomaly/000.JPG").unlink()
 
     assert against_manifest(
-        list_images(tmp_path, ("candle",)), tmp_path, committed
+        list_images(tmp_path, ("candle",)), tmp_path, committed, KINDS
     ) == [
         "candle/anomaly/000: in the manifest, not in the archive",
         "candle/normal/0000: its bytes differ from the manifest",
@@ -62,5 +72,14 @@ def test_names_a_mask_that_differs(tmp_path: Path) -> None:
     plant(tmp_path, "candle/Data/Masks/Anomaly/000.png", b"other mask")
 
     assert against_manifest(
-        list_images(tmp_path, ("candle",)), tmp_path, committed
+        list_images(tmp_path, ("candle",)), tmp_path, committed, KINDS
     ) == ["candle/anomaly/000: its mask differs from the manifest"]
+
+
+def test_names_a_defect_name_that_differs(tmp_path: Path) -> None:
+    committed = tree(tmp_path)
+    renamed = KINDS | {"candle/anomaly/000": "weird candle wick"}
+
+    assert against_manifest(
+        list_images(tmp_path, ("candle",)), tmp_path, committed, renamed
+    ) == ["candle/anomaly/000: its defect names differ from the manifest"]

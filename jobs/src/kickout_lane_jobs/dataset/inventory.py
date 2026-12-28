@@ -102,12 +102,19 @@ def official_split(entries: list[Entry], text: str) -> tuple[dict[str, str], lis
     return splits, found
 
 
+def kind_list(kind: str) -> list[str]:
+    return [] if kind == "normal" else kind.split(",")
+
+
 def sha256_of(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def against_manifest(
-    entries: list[Entry], root: Path, committed: list[dict[str, Any]]
+    entries: list[Entry],
+    root: Path,
+    committed: list[dict[str, Any]],
+    kinds: dict[str, str],
 ) -> list[str]:
     known = {image["id"]: image for image in committed}
     present = {entry.id: entry for entry in entries}
@@ -128,4 +135,6 @@ def against_manifest(
             and sha256_of(root / entry.mask) != image["mask_sha256"]
         ):
             found.append(f"{name}: its mask differs from the manifest")
+        elif name in kinds and kind_list(kinds[name]) != image["kinds"]:
+            found.append(f"{name}: its defect names differ from the manifest")
     return found

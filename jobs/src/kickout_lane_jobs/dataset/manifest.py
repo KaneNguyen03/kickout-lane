@@ -25,7 +25,7 @@ from kickout_lane_jobs.dataset.images import (
     halve,
     jpeg_header,
 )
-from kickout_lane_jobs.dataset.inventory import Entry
+from kickout_lane_jobs.dataset.inventory import Entry, kind_list
 from kickout_lane_jobs.dataset.split import QUOTA, SEED, Item, place
 
 TURNING = "pcb1"
@@ -87,9 +87,13 @@ def features(record: Record) -> tuple[int, ...]:
 def read_record(root: Path, entry: Entry, kind: str, official: str) -> Record:
     data = (root / entry.image).read_bytes()
     width, height, orientation = jpeg_header(data)
-    kinds = [] if kind == "normal" else kind.split(",")
     record = Record(
-        entry, hashlib.sha256(data).hexdigest(), width, height, kinds, official
+        entry,
+        hashlib.sha256(data).hexdigest(),
+        width,
+        height,
+        kind_list(kind),
+        official,
     )
     if orientation not in (None, 1):
         record.flags.append("orientation")

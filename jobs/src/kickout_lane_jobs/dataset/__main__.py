@@ -86,7 +86,7 @@ def build() -> int:
     official, missing = official_split(entries, split_text(sources["split"]))
     if MANIFEST.is_file():
         committed = json.loads(MANIFEST.read_text(encoding="utf-8"))["images"]
-        disagreements += against_manifest(entries, EXTRACTED, committed)
+        disagreements += against_manifest(entries, EXTRACTED, committed, kinds)
     if disagreements + missing:
         for line in disagreements + missing:
             print(f"disagreement: {line}")
