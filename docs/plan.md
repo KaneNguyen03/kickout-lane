@@ -212,6 +212,16 @@ The pull-request subset applies the same thresholds to 40 images per class. Its 
 
 **Published:** `evals/results/*.json`, `docs/evals/results.md`, the `/scorecard` page built from the same JSON, and `compare` to diff two results files. Logs live in `docs/qa/` and CI artefacts.
 
+**Amendment of 28 December 2026: the background tells the label.** Approved by the plan's coordinator; Kane is told.
+- **Reason.** Entry 2 found that the cloth round the parts, where no part lies, tells VisA's anomalous pictures from its normal ones, because they were taken in other sessions. A probe that sees only the cloth's colour, spread and sharpness, and for PCB1 which way the board lies, reaches an AUROC of 0.73 to 0.97 on all the pictures of the four categories (500 to 1,004 normal and 100 anomalous per category, every picture scored), and 0.67 to 0.96 on all twelve; shuffled labels give about 0.5. These are VisA's still photographs, as they were taken. Entry 2 now draws each held-out normal picture as the partner of an anomalous one with like cloth, which lowers this on the held-out pictures (100 normal and 100 anomalous per category) to 0.45 to 0.83, but does not cure it (`docs/data.md`, "The background"). Without the rules below, a verifier could pass every gate of this section on how the pictures were taken.
+- No image-level figure stands without the background's own figure beside it: the probe's AUROC on the same pictures.
+- For candles and capsules, the verifier is judged on the good and the defective parts of the same photographs, which no light or cloth can tell apart.
+- For all four categories, the scorecard says whether the heatmap's peak lies on the defect, against the chance that the defect's area gives.
+- The gate of 0.85 on the mean verifier AUROC (the table above, and entry 13) no longer decides alone. Entry 7 sets the gates on these figures before any score exists.
+- Entry 13 turns every PCB1 board one way before the fit.
+- Entries 20 and 27: the site and the README say this in one plain sentence.
+- The test pack holds whole pictures, with no crop, so its notice reads "resized by this project".
+
 ## 5. Safety, abuse and privacy
 
 - **What leaves the device:** no camera frame, ever.

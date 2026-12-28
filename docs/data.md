@@ -1,6 +1,6 @@
 # The dataset
 
-Entry 2 of the plan (`docs/plan.md`, section 7) built the dataset every later number is counted on: which pictures fit the verifier, which calibrate it, which judge it, where each part is and where its defect is. Nothing here is a result; no model has scored these pictures.
+Entry 2 of the plan (`docs/plan.md`, section 7) built the dataset every later number is counted on: which pictures fit the verifier, which calibrate it, which judge it, where each part is and where its defect is. No model of the inspector has scored these pictures; the only figures counted on them are a probe's that sees the background alone ("The background").
 
 ## Source
 
@@ -19,9 +19,12 @@ VisA's README states no checksum. The SHA-256 was recorded on the first complete
 `npm run dataset` (or `npm run dataset -- fetch`) reads the archive in one pass from its address and never keeps it on disk:
 
 - Every byte is counted and hashed as it is read. A stream longer than the pinned size is refused as soon as it passes it, a shorter one at its end.
-- Members of the four categories are unpacked into `data/extracted/visa.partial/`; everything else is skipped while reading. Refused: a member with a path outside the archive (absolute, with `..`, or with a backslash); a link or a device inside the four categories; a member larger than 64 MiB; a member whose bytes run short of its header, a size that lies; a tar that ends early.
-- Only when the stream has ended with the pinned size and SHA-256 is the staging folder renamed to `data/extracted/visa/`, with `ARCHIVE.json` recording what it came from. A refused fetch deletes the staging folder and leaves the last good copy as it was. A build checks `ARCHIVE.json` against the pin before it reads a picture.
+- Members of the four categories are unpacked into `data/extracted/visa.partial/`; everything else is skipped while reading. Refused: a member with a path outside the archive (absolute, with `..`, or with a backslash); a link or a device inside the four categories; a member larger than 64 MiB; a header that claims more bytes than the tar holds; a member's name that appears twice; a tar that ends early.
+- Only when the stream has ended with the pinned size and SHA-256 is the staging folder promoted to `data/extracted/visa/`, with `ARCHIVE.json` recording what it came from. The last good copy is renamed aside, the staging folder renamed into its place, and only then is the old copy removed; a rename that fails puts the old copy back whole. A refused fetch deletes the staging folder and leaves the last good copy as it was.
+- A build checks `ARCHIVE.json` against the pin, then compares every picture and mask with the committed manifest by name and SHA-256 before it reads one. A picture changed, added or taken away since the fetch stops the build with a `disagreement:` line and exit 1.
 - Peak disk is 0.75 GB, the four categories, never the 1.93 GB archive beside them.
+
+Only the pin stops three things, because the reading takes them as an archive that parses: a member whose header gives a size that lies but still parses (a smaller size keeps fewer bytes, a larger one swallows the next member); a category folder at depth 2, which is skipped without a word; and another top folder holding a category, such as `__MACOSX/candle/…`, which is unpacked into that category. Each would change the archive's bytes, so the SHA-256 refuses it before promotion, and the comparison with the manifest refuses what got past both.
 
 The order is not "compare, then unpack". The brief asked both for a comparison before anything is unpacked and for never keeping the whole archive beside the pictures; with one read of 1.93 GB both cannot hold, so the pictures go into a staging folder that nothing reads until the comparison has passed. A first download that only hashes would hold the order to the letter, at twice the requests to the archive's host.
 
@@ -63,7 +66,7 @@ Flags in the manifest name what the boxes cannot settle:
 
 ## The split
 
-Decided by the seed `kickout-lane-split-1` before anybody looked at a score. Within each category, the groups of pictures are ordered by the SHA-256 of the seed and the group's first name, then placed first-fit:
+Decided by the seed `kickout-lane-split-1` before anybody looked at a score. Within each category, the groups of pictures are ordered by the SHA-256 of the seed and the group's first name:
 
 | Split       | Per category                                      |
 | ----------- | ------------------------------------------------- |
@@ -71,12 +74,20 @@ Decided by the seed `kickout-lane-split-1` before anybody looked at a score. Wit
 | calibration | 50 normal and 50 anomalous                        |
 | fit         | every other normal picture: 900, 502, 400 and 904 |
 
-A group is one picture, or the pictures that must stay together: the same bytes under two names, always, and the pairs a reviewer judged to be one scene (below). An anomalous picture never reaches the fit. No two pictures in the archive share their bytes, so the four groups are the reviewed pairs: candle anomalous 015 and 016 and candle normal 0129 and 0130 sit in calibration, candle normal 0469 and 0470 and PCB1 normal 0187 and 0188 in the fit. `data/manifest.json` records each picture's split and group, and VisA's own split (`official`) beside them, so that single-frame scores can also be given on VisA's split, for comparison with papers (plan section 4).
+A group is one picture, or the pictures that must stay together: the same bytes under two names, always, and the pairs the readers judged to be one scene (below). An anomalous picture never reaches the fit.
+
+- **Anomalous pictures** are placed first-fit in the seed's order, test first, as before; none moved in this round.
+- **Held-out normal pictures are drawn as partners** (see "The background"). In the seed's order, each held-out anomalous picture takes the unused normal group whose cloth is most like its own and, for PCB1, whose board lies the same way round, provided the group fits in what is left of the 50; both go into the same split. The distance adds, over the cloth's five numbers, the square of each difference counted in hundredths of that number's spread (90th less 10th percentile) among the category's normal pictures, in whole numbers. A tie goes to the group first in the seed's order. Normal groups left over fill any room, then the fit. The manifest records each anomalous picture's `partner`.
+- The seed's old draw, which placed normal groups first-fit as well, is kept in the code (`place(…, partners=False)`) so that the probe below can measure it.
+
+The partner draw moved most held-out normals: of the 100 that the old draw held out per category, 12 candle, 21 capsule, 21 cashew and 10 PCB1 pictures are still held out, and the rest went to the fit, their places taken by as many from it. No anomalous picture moved.
+
+No two pictures in the archive share their bytes, so the eight groups are the pairs read as one scene. Candle anomalous 015 and 016 sit in calibration, candle normal 0469 and 0470 in test, and the other six in the fit. PCB1 normal 0042 and 0043, which the old draw had put in calibration and the fit, are now both in the fit. `data/manifest.json` records each picture's split and group, and VisA's own split (`official`) beside them, so that single-frame scores can also be given on VisA's split, for comparison with papers (plan section 4).
 
 | VisA's split, then ours |   fit | calibration | test |
 | ----------------------- | ----: | ----------: | ---: |
-| VisA train (all normal) | 2,428 |         187 |  181 |
-| VisA test               |   278 |         213 |  219 |
+| VisA train (all normal) | 2,440 |         179 |  177 |
+| VisA test               |   266 |         221 |  223 |
 
 ## Near duplicates
 
@@ -111,9 +122,77 @@ Centring is enough for the cosine. It is not enough for dHash on candles and PCB
 - "same": candle anomalous 015 and 016, candle normal 0469 and 0470, PCB1 normal 0187 and 0188 (the three cosine flags), and candle normal 0129 and 0130, the pair just outside the cosine limit. Each is two shots of one scene; the reviewer named the matching chip, specks or pin bends.
 - "different": all 40 sampled dHash flags of candles and PCB1 and all 6 of capsules and cashew. The closest calls were five PCB1 pairs that differ only by a few pixels of placement and the light on the mesh.
 
-The four "same" pairs move into one split each; that is the whole of the moving. A dHash flag of candles or PCB1 that was not sampled stays where the seed put it: in the sample none of 40 was a repeat, and the cosine, which separates repeats here, flags none of them. The verdicts, each with its line, are in `data/duplicates.json`.
+A dHash flag of candles or PCB1 that was not sampled stays where the seed put it: in the sample none of 40 was a repeat. The backbone's cosine does not separate repeats here, as an earlier version of this page said it did. The independent review of this entry found four more repeats, all of them neighbours by number, that it does not flag: candle normal 0171 and 0172 and 0928 and 0929, capsules normal 459 and 460, and PCB1 normal 0042 and 0043, which the old draw had put in calibration and in the fit.
+
+**A third measure, fine detail.** The picture in grey, shrunk to 200 pixels wide with `INTER_AREA`, less its own Gaussian blur (sigma 3), less its category's mean of the same, and then the cosine of what is left. It reads the specks, wicks, pin bends and capsule outlines that a whole-picture measure averages away. It ran on a GitHub runner (task `detail`, run 52300526367).
+
+| Fine detail               | Candles | Capsules | Cashew | PCB1 |
+| ------------------------- | ------: | -------: | -----: | ---: |
+| pairs at 0.80 or more     |      90 |        1 |      0 |   20 |
+| of them read as one scene |       5 |        1 |      0 |    2 |
+
+The next pair below 0.80 stands at 0.799. Every one of the 111 pairs from 0.80 up has a verdict in `data/duplicates.json`, with each reading and who made it:
+
+- The independent review of this entry read 130 pairs twice, blind, each reading without the other; 46 of the 111 are among them.
+- Entry 2's first blind reader, an AI reviewer that did not build this, had read the backbone's 50 pairs; 5 of the 111 are among them, 4 of them also in the review's.
+- Entry 2's second blind reader, a fresh AI agent, read the 64 pairs that nobody had read, with 5 pairs already read mixed in as controls. It read candle 0928 and 0929 "same" and candle 0000 and 0476 and 0308 and 0313 "different", as the review had.
+
+Eight pairs are one scene: the four above, and the four the review found. The readers agree on every pair but one. On capsules 459 and 460 the first blind reader said "different", because one capsule had been laid anew, and the second said "same", because the other nineteen lie where they lay. The plan's coordinator ruled it one scene. The second blind reader marked PCB1 0042 and 0043 "unsure" at the sheet's resolution; both of the review's readings call it the same scene.
+
+The eight groups move into one split each; that is the whole of the moving for duplicates.
 
 The backbone ran on a GitHub runner (`.github/workflows/dataset.yml`, task `duplicates`), because PyTorch is never installed on the build machine. Its pairs and the verdicts are committed in `data/duplicates.json`, so `npm run dataset` rebuilds the manifest with no backbone. Two runs on two runners gave counts at the raw 0.97 limit that differ by 0.2 % (281,328 against 280,675 candle pairs), as CPU kernels differ between runners; the committed file is the one the manifest reads.
+
+## The background
+
+**The cloth tells the label.** The independent review of this entry found that the cloth round the parts, where no part lies, tells anomalous pictures from normal ones in every category. It is the shooting session, not the defect. Cashew's cloth changes at normal picture 462, and the anomalous pictures look like the 38 normal ones after it. All 214 normal PCB1 boards that lie with their pins down are numbered 610 to 832, and 96 of the 100 anomalous boards lie pins down. Dividing by the cloth's colour does not cure it and lets the part's own colour tell more.
+
+**What the manifest records**, per picture, in whole numbers so that ARM and x86 agree (`background`):
+
+- The frame: the picture halved by exact 2 × 2 means, a border 6 % of its shorter side wide, with each part box and a gap of 3 % round it taken out. When fewer than 2,000 pixels are left, the whole border.
+- `median`: the lower median of each channel, blue, green and red. `spread`: the 90th less the 10th percentile of grey. `sharpness`: the mean absolute Laplacian of grey, times ten, rounded down. `pixels`: the size of the frame.
+- For PCB1, `pins`: how much the grey changes from column to column in a band 8 to 55 half-pixels above and below the board's blue band, in the middle 40 % of its box; and `turned`, true when the band above changes more, that is when the board lies pins up. 790 of the 1,004 normal boards are turned, and 4 of the 100 anomalous ones (082, 083, 084 and 086).
+
+**The probe**, `npm run dataset -- background`, sees nothing but these numbers. A ridge regression on the five cloth numbers, their squares and, for PCB1, the turn, with the two labels weighted equally, is scored by five folds that the seed `kickout-lane-probe-1` fixes per picture. Its figure is the area under the ROC curve (AUROC) for anomalous against normal, ties counted half; 0.5 says nothing. Tests plant a difference, which it finds, and none, which it does not. `data/background.json` holds the figures. Every figure here is counted on VisA's still photographs, with every picture of the subset scored and none held back; the counts are normal plus anomalous pictures.
+
+| Probe AUROC                             |          Candles |       Capsules |         Cashew |             PCB1 |
+| --------------------------------------- | ---------------: | -------------: | -------------: | ---------------: |
+| every picture                           | 0.90 (1,000+100) | 0.73 (602+100) | 0.97 (500+100) | 0.95 (1,004+100) |
+| held out, the seed's old draw           |   0.90 (100+100) | 0.71 (100+100) | 0.96 (100+100) |   0.94 (100+100) |
+| held out, the partner draw              |   0.59 (100+100) | 0.45 (100+100) | 0.83 (100+100) |   0.76 (100+100) |
+| test split alone, the partner draw      |     0.45 (50+50) |   0.39 (50+50) |   0.58 (50+50) |     0.61 (50+50) |
+| VisA's test split                       |   0.89 (100+100) |  0.75 (60+100) |  0.96 (50+100) |   0.93 (100+100) |
+| held out, partner draw, labels shuffled |   0.47 (100+100) | 0.47 (100+100) | 0.48 (100+100) |   0.46 (100+100) |
+
+Better, not cured. Cashew keeps 0.83 on the held-out pictures, because only 38 normal pictures share the anomalous ones' cloth, and PCB1 keeps 0.76. VisA's own split carries the whole of it. For chance on 100 + 100 the 95 % range of an AUROC is about 0.42 to 0.58, and on 50 + 50 about 0.39 to 0.61 (Hanley and McNeil); the test split's figures sit at its edges, and a figure under 0.5 means the probe has learned nothing that holds on the held-out fold. For PCB1, the held-out normal boards now lie the way their partners do: 4 of 100 turned, as the anomalous ones, where the old draw had 77.
+
+**All twelve categories**, once, from a GitHub runner that streamed the archive and checked it against its pin: `data/background-all12.json`, run https://github.com/KaneNguyen03/kickout-lane/actions/runs/52301979924. With no part boxes for the eight other categories, the frame there is the whole 6 % border, and PCB1 has no turn; every picture of each category is counted.
+
+| Category   | Normal + anomalous | Probe AUROC | Labels shuffled |
+| ---------- | -----------------: | ----------: | --------------: |
+| candle     |          1,000+100 |        0.91 |            0.48 |
+| capsules   |            602+100 |        0.72 |            0.48 |
+| cashew     |            500+100 |        0.96 |            0.51 |
+| chewinggum |            503+100 |        0.71 |            0.49 |
+| fryum      |            500+100 |        0.95 |            0.45 |
+| macaroni1  |          1,000+100 |        0.92 |            0.53 |
+| macaroni2  |          1,000+100 |        0.67 |            0.56 |
+| pcb1       |          1,004+100 |        0.86 |            0.46 |
+| pcb2       |          1,001+100 |        0.90 |            0.57 |
+| pcb3       |          1,006+100 |        0.82 |            0.51 |
+| pcb4       |          1,005+100 |        0.82 |            0.47 |
+| pipe_fryum |            500+100 |        0.95 |            0.48 |
+
+Every category has it, from 0.67 to 0.96, so changing categories is no way out, and the four stay.
+
+**Rules for later entries.** Plan section 4 carries them as an amendment of 28 December 2026:
+
+- No image-level figure stands without the background's own figure beside it: the probe's AUROC on the same pictures.
+- For candles and capsules, the verifier is judged on the good and the defective parts of the same photographs, which no light or cloth can tell apart.
+- For all four categories, whether the heatmap's peak lies on the defect, against the chance that the defect's area gives.
+- The gate of 0.85 on the mean AUROC no longer decides alone; entry 7 sets the gates on these figures before any score exists.
+- Entry 13 turns every PCB1 board one way before the fit, by the manifest's `turned`.
+- Entries 20 and 27: the site and the README say this in one plain sentence.
 
 ## The overlay check
 
@@ -126,32 +205,41 @@ The backbone ran on a GitHub runner (`.github/workflows/dataset.yml`, task `dupl
 
 ## The test pack
 
-`data/pack/` holds the 400 test pictures (50 normal and 50 anomalous per category) and the 200 masks of the anomalous ones: 600 files, 49.5 MB in all (49,508,643 bytes), with `pack.json` and the notice beside them. That size buys a pack that the pull-request evaluation and the site can use with no fetch of the archive: every test picture, large enough that a capsule's box keeps a median 92 pixels on its short side. The plan's usable part is at least 64 pixels wide; 9 of the 1,718 single-capsule boxes in the pack are narrower, at 58 pixels or more. The nightly job of entry 7 and the fit of entry 13 fetch the archive, as planned.
+`data/pack/` holds the 400 test pictures (50 normal and 50 anomalous per category), whole, and the 200 masks of the anomalous ones: 600 files, 54.0 MB in all (53,997,003 bytes), with `pack.json` and the notice beside them. That size buys a pack that the pull-request evaluation and the site can use with no fetch of the archive: every test picture, large enough that a capsule's box keeps a median 90 pixels on its short side. The plan's usable part is at least 64 pixels wide; 26 of the 1,731 single-capsule boxes in the pack are narrower, at 57 pixels or more. The nightly job of entry 7 and the fit of entry 13 fetch the archive, as planned.
 
-- The step, `npm run dataset -- pack`: crop to the box round all the parts, widened by 6 % of its longer side and clipped to the picture; shrink with `INTER_LINEAR_EXACT` so that the longer side is at most 1,024 pixels; store as JPEG at quality 85. Masks are cropped the same way, set to 0 and 255, shrunk with `INTER_NEAREST_EXACT` and stored as PNG.
-- `data/pack/pack.json` lists every file with its SHA-256, the source picture's SHA-256, the crop, the size and the boxes moved into the pack's pixels.
-- `data/pack/NOTICE.md` is the notice CC BY 4.0 section 3(a) asks for: the creators, the copyright notice, a link to the material, the licence and its disclaimer, and "resized and cropped by this project" with the step.
+- The step, `npm run dataset -- pack`: no crop. Shrink the whole picture with `INTER_LINEAR_EXACT` so that its longer side is 1,024 pixels, and store it as JPEG at quality 75. Masks are set to 0 and 255, shrunk to the same size with `INTER_NEAREST_EXACT` and stored as PNG. Packing again removes any picture the pack no longer lists.
+- An earlier version cropped each picture to its parts with a 6 % margin. The crop cut defects off where a box leaves the pins out (in PCB1 anomalous 065, one region kept 158 of its 421 pixels), and where it fell told the label. On the earlier draw's test pictures, whole pictures came to 73.4 MB at quality 85, over the 60 MB the brief allows, and 58.5 MB at 78, too close to it; so the quality is 75 for every picture.
+- A test reads every pack mask and fails when a defect region keeps less than 85 % of its shrunk area, less 4 pixels for the smallest. Another fails when the folder holds a picture that `pack.json` does not list, or lacks one it does.
+- `data/pack/pack.json` lists every file with its SHA-256, the source picture's SHA-256, the size and the boxes moved into the pack's pixels.
+- `data/pack/NOTICE.md` is the notice CC BY 4.0 section 3(a) asks for: the creators, the copyright notice, a link to the material, the licence and its disclaimer, and "resized by this project" with the step.
 - Every file is on the allow list `tools/allowed_media.json` by path and SHA-256, with the source `VisA` and the licence `CC-BY-4.0`. The media gate refuses any other picture.
 - The pack, `pack.json` and the allow list were made twice, here (ARM) and on a GitHub runner (x86), and came out byte for byte the same.
 
 ## What it cannot show
 
-- Whether one physical item was photographed for two pictures beyond the pairs the review saw: for candles and PCB1 the dHash flags were sampled, and mass-produced boards look the same in every picture.
+- Whether one physical item was photographed for two pictures beyond the pairs the readers saw: for candles and PCB1 the dHash flags were sampled, every fine-detail pair from 0.80 up was read, and nobody looked below it.
+- Whether the cloth and the board's turn are all that tells the label besides the defect: the probe sees those numbers only. The tray's place in candle pictures, the light on the part and anything else were not recorded or balanced.
 - Whether each anomalous picture's defect is visible to a camera: the masks say where VisA's annotators put it, and 48 of the 100 overlays set a mask against its picture.
 - Anything about a real camera, a moving part or another light: these are still photographs on one stand, and the sentence of plan section 1 applies to every number counted on them.
 - The pixel size before VisA scaled the files down.
 
 ## What later entries must know
 
-- **Entry 3, design:** show the pack's pictures, with the notice. PCB1 carries printed text ("HC-SR04", "Vcc Trig Echo Gnd", "T", "R"); the overlay log says what else was seen.
-- **Entry 6, sequences:** read parts from `pack.json` or the manifest. Touching capsules are one box, flagged; cut parts are flagged. A PCB1 box often leaves the pins out: a crop of the board must reach past the box on the side the pins stand. Draw test sequences from test pictures only.
-- **Entry 7, harness:** the unit is the source image (plan section 4); draw the pull-request subset from `data/pack/` by a seed of its own; report locator figures as sanity checks only.
-- **Entry 13, fit:** fit on `split == "fit"` only and calibrate on `calibration`; VisA's split is `official`. Duplicate groups already sit inside one split. For PCB1, 35 of the 100 anomalous pictures have bent or missing pins: a crop to the part box alone would cut many of them out, so crop with the defect boxes, or with a margin that holds the pins.
+- **Every entry that publishes an image-level figure** follows the rules under "The background": the probe's figure beside it, the same photographs' good and defective parts for candles and capsules, and the heatmap's peak against chance for all four.
+- **Entry 3, design:** show the pack's pictures, with the notice. PCB1 carries printed text ("HC-SR04", "Vcc Trig Echo Gnd", "T", "R"); the overlay log says what else was seen. The media gate keeps a picture only when it is VisA's under CC BY 4.0 on its allow list or signed off by Kane, so it refuses this project's own icon and screenshot, with no way to allow them: entry 3 adds that way. The gate also lets through formats it does not name (JPEG XL, BigTIFF and OpenEXR without a suffix, Ogg, MPEG streams, HDF5), a PNG inside a font, a JPEG cut into two files and embedded forms other than plain base64; it catches accidents, as AGENTS.md says.
+- **Entry 6, sequences:** the pack holds whole photographs, so a sequence slides the whole photograph, as plan section 4 asks. Read parts from `pack.json` or the manifest. Touching capsules are one box, flagged; cut parts are flagged. A PCB1 box often leaves the pins out: a crop of the board must reach past the box on the side the pins stand. Draw test sequences from test pictures only.
+- **Entry 7, harness:** the unit is the source image (plan section 4); draw the pull-request subset from `data/pack/` by a seed of its own; report locator figures as sanity checks only. Set the gates on the background's figure, the same-photograph comparison and the heatmap's peak before any score exists. The label is in the pack's file names (`normal-…`, `anomaly-…`) and in `pack.json` (`label`, `kinds`, `defects`, `mask`): keep all of it from the inspector. Two limits of entry 1 are still open and pass to the next entry that edits the scripts or CI, which is this one: a local `uv run` re-locks a stale `uv.lock` when `UV_LOCKED` is not set, and CI floats on `node-version: 26` and `ubuntu-latest`, which `tools/test_pipeline.py` now holds as they are.
+- **Entry 13, fit:** fit on `split == "fit"` only and calibrate on `calibration`; VisA's split is `official`. Duplicate groups already sit inside one split. Turn every PCB1 board one way before the fit, by the manifest's `turned`: 786 of the 904 normal boards in the fit lie pins up, and 96 of the 100 anomalous boards pins down. For PCB1, 35 of the 100 anomalous pictures have bent or missing pins, and a crop to the part box alone would cut many of them out: crop with a margin that holds the pins, the same for every picture.
+- **Entry 14, export:** the media gate refuses an array file such as `.npz`, and has no list to allow one; the verifier's statistics need a format it does not refuse, or a way to allow them.
 - **Entry 15, locator:** its method is the boxes' method, so a figure against these boxes is agreement, not accuracy.
+- **Entry 16, end-to-end:** a part-level count inherits the boxes. A PCB1 box leaves the pins out in about half the pictures, so a defect on a pin belongs to no part (18 pictures are flagged `defect-off-part`), and touching capsules share one box in 562 pictures. Say so beside any part-level figure.
+- **Entries 20 and 27, site and README:** say in one plain sentence that in VisA the background alone tells many defective photographs from good ones, and which figures beat it.
 
 ## Commands
 
-- `npm run dataset`: fetch if needed, then write `data/manifest.json`; about seven minutes of processor time, which took 54 minutes of wall time on this machine's busiest hour and three on a GitHub runner. The file is the same on ARM and x86, SHA-256 `e721b9fd1ba8c9672dc8a6971475578914bb0fcc38285c3a1ec4c78b472cb962`.
+- `npm run dataset`: fetch if needed, compare every picture and mask with the committed manifest, then write `data/manifest.json`; about seven minutes of processor time, which took 54 minutes of wall time on this machine's busiest hour and three on a GitHub runner. The file is the same on ARM and x86, SHA-256 `efed43c5de944ba72688daa3155fdf833ee37ea4dd851d3be7505d3a895af17f`.
+- `npm run dataset -- background`: the probe's figures, from the manifest alone, into `data/background.json`.
 - `npm run dataset -- review`: draw the 100 overlays and the pair sheets into `data/extracted/review/`.
 - `npm run dataset -- pack`: write `data/pack/` and `tools/allowed_media.json`.
-- The backbone and the x86 manifest: `.github/workflows/dataset.yml`, by `workflow_dispatch`, tasks `lock`, `duplicates` and `manifest`.
+- `npm run dataset -- detail` and `npm run dataset -- background-all`: the fine-detail pairs into `data/extracted/detail.json`, and the probe on all twelve categories from the streamed archive into `data/background-all12.json`. Both ran once, on a GitHub runner.
+- The backbone, the fine-detail measure, the twelve categories and the x86 manifest: `.github/workflows/dataset.yml`, by `workflow_dispatch`, tasks `lock`, `duplicates`, `detail`, `all12` and `manifest`. The `manifest` task fails when the manifest, the probe's figures, the pack or the allow list it makes differ from the committed ones.
