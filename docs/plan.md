@@ -259,7 +259,7 @@ Each entry is one pull request, reviewed independently, and merged once CI and `
 
 1. **Scaffold and CI.** Vite, React and strict TypeScript; ESLint, Prettier and Vitest; the no-comments rule with its tests from `countersign-desk`; MIT `LICENSE`; `docs/README.md`, `docs/plan.md` and `AGENTS.md`; jobs `lint`, `types`, `test`, `evals`. Verifiable: a pull request shows the four jobs green and the no-comments tests pass. Depends on: none.
 2. **Dataset builder.** Download the archive with a pinned SHA-256; four categories; record the pixel size; part and defect boxes; the split with normal calibration held out; near-duplicate grouping; the official split; the test pack with its CC BY notice. Verifiable: `npm run dataset` reproduces the manifest; QA log of 100 overlays, including brands and people. Depends on: 1.
-3. **Design brief and mock-ups.** Seven screens with real VisA images; screenshots to Kane. Verifiable: screenshots and a contrast check committed. Depends on: 2.
+3. **Design brief and mock-ups.** Seven screens with real VisA images; screenshots to Kane. Verifiable: screenshots and a contrast check committed. Depends on: 2. Kane chose direction B, three exits, on 29 December 2026 (`docs/design/brief.md`); direction A stays in `docs/design/` as what was considered.
 
 **Phase B: riskiest unknowns first**
 

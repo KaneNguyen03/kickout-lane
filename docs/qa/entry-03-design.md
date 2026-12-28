@@ -58,7 +58,7 @@ Every screenshot was looked at, at both widths, before it was committed:
 - **Someone who builds such systems and looks for the lie.**
   - "Verdict after 11 usable frames (0.37 s)" cannot hold beside a badge of 14 fps. It now reads 0.79 s, and the other times follow.
   - The latency note said the next step-down would halve the verifier's cadence, but the plan steps the locator down to 256 px first. The note now says so.
-  - What they did not find: a number without its example mark, apart from the background's measured figures on the scorecard, which carry their sample size and probe.
+  - They missed what the review found: the exits' footers and reason chips carried no example mark, and committed-wrong stood without the background's figure. Round 2 below closes both.
 
 ## Sizes added
 
@@ -90,3 +90,55 @@ Every screenshot was looked at, at both widths, before it was committed:
 - **Rendering in Safari or Firefox, and on a real phone.** Every screenshot comes from headless Chromium on Linux.
 - **Geist's exact upstream version.**
 - **Whether every visitor reads "Set aside" as respectable.** No visitor has seen it.
+
+## Round 2: the review of `b50c425`
+
+The review (https://github.com/KaneNguyen03/kickout-lane/pull/3#pullrequestreview-6536228758) passed the design with five conditions and eight notes. Kane chose direction B, three exits, on 29 December 2026; it is recorded in `docs/design/brief.md` and at entry 3 of the plan. Direction A got no more work.
+
+### Red, then green
+
+| Point                     | Test                                                                    | Red                                                                                      | Green       |
+| ------------------------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ----------- |
+| S1, the door              | `test_refuses_what_comes_through_the_door_of_this_project`, seven cases | on the old gate: `7 failed, 58 passed`                                                   | `65 passed` |
+| S1, `shows` from the page | `test_each_picture_of_ours_names_what_its_page_shows`                   | one name taken out of `03-b-exits-1440-light.jpg`'s `shows`: `1 failed`                  | passed      |
+| S5, lengths from tokens   | `test_the_mockups_take_every_length_from_the_tokens`                    | before the tokens: `Left contains 106 more items`, first `text-underline-offset: 0.2em;` | passed      |
+
+The case that listed `this project` under `data/pack/` in the old licence test now expects a refusal, as S1 asks.
+
+### The review's probes, now
+
+| Probe                                                       | Now                                                                          |
+| ----------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| A camera frame under `data/unreviewed/`, `shows: []`        | refused: no picture of ours under `data/`                                    |
+| A VisA picture without its notice, listed as ours           | refused: a picture of ours may not carry a VisA picture's bytes              |
+| The same picture naming itself under `shows`                | refused, for the same reason                                                 |
+| An SVG that embeds a VisA picture                           | refused: an SVG of ours may not embed a picture                              |
+| An SVG with a script                                        | refused: an SVG of ours may not run a script                                 |
+| A stranger's photograph listed as ours under `docs/design/` | not seen; named in rule 6 and in `docs/design/README.md`, left to the reader |
+| An APNG with a hidden second frame                          | not seen; named the same way                                                 |
+
+### What else changed
+
+- **S2.** The loop's frame now carries "Photographs: VisA (Zou et al., ECCV 2022), CC BY 4.0", and it was rendered again.
+- **S3.** "Make it worse" and the landing show coverage alone; the worse page adds coverage as the light falls (94, 83, 41, 9 %, examples). The scorecard's table puts "wrong when it decided" beside the background's measured figure, 0.72 to 0.86.
+- **S4.** Each exit tray's footer and the reason chips carry the word "Example"; so do each of the scorecard's cards and tables. The README's sentence and this log's sentence that every figure was marked were not true, and now say what is.
+- **S5.** `mockups.css` takes every length from the tokens. The tokens gained strokes, two spaces, sizes and a 4 px radius. The crop's label is 11 px, and the slider's handle is 24 px. `loop.css` and `station.css` keep their own lengths, as the README says.
+- **N1.** Words a visitor would not know are gone from the pages of B:
+  - "as plan section 1 asks", "entry 25", the script's name and "if the spike keeps it" are gone;
+  - "glass to box" is "frame to box on screen", and "committed-wrong" is "wrong when it decided".
+- **N4.** Counts move at each verdict, and crops join a tray only when their part leaves. The trays on the landing hold no part still on the stage. The ledger reads All 51 = 37 + 5 + 6 + 3, and the end of the replay reads 51. The loop's Passed goes 35 → 37 → 38, and each crop flies as its part leaves the belt.
+- **The ledger's card** now ends with its rows, in both schemes.
+- **Candles or capsules.** A capsule line was drawn on the landing and rendered beside the candles at both widths. Candles stay:
+  - their defect, melted wax, is plain at 390 px, where the capsule's leak is a few pixels among twenty crowded brackets;
+  - three photographs on the belt read as a moving line, where one capsule photograph covers the belt.
+  - Capsules keep their green in the exits' crops and in "Make it worse".
+- **N2, N3 and N5 to N8** are limits for entries 18 to 22 in `docs/design/README.md`, "What entries 18 to 22 must know".
+
+### Pictures rendered again
+
+`tools/design_shots.py shots` and `… loop` rendered:
+
+- screenshots `03` to `20`, both schemes of the inspector included;
+- `docs/design/loop.png`.
+
+Direction A's `01` and `02` came out byte for byte the same.

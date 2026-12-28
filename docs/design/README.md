@@ -1,17 +1,17 @@
 # Design
 
-Plan entry 3: the design brief, two directions for the replay inspector, the seven screens of plan section 6 in the recommended direction, the inspector's states, the tokens, a contrast check and a moving loop. Entries 18 to 22 build the real screens from them. Every verdict, timing and score drawn here is an example until the first run; the design marks each one.
+Plan entry 3: the design brief, two directions for the replay inspector, the seven screens of plan section 6 in the recommended direction, the inspector's states, the tokens, a contrast check and a moving loop. Entries 18 to 22 build the real screens from them. Kane chose direction B on 29 December 2026. Every verdict, timing and score drawn here is an example until the first run: each panel, card, table and exit tray that holds one carries the word "Example", and headline figures add a dotted underline.
 
-| File                                                 | What it holds                                                                                                                                                                                         |
-| ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [brief.md](brief.md)                                 | The visitor, the one idea, the two directions and the choice, type, colour, space and motion, how the verdicts differ without colour, doubt, revisions, marks on a photograph, the states, the words. |
-| [contrast.md](contrast.md)                           | Every colour pair in both schemes, and every mark on the photographs, measured by `tools/contrast.py`.                                                                                                |
-| [`site/src/tokens.css`](../../site/src/tokens.css)   | The tokens the site will import: both schemes, type, space, radius, motion with its reduced form, the two font faces.                                                                                 |
-| [`site/src/fonts/`](../../site/src/fonts)            | Geist and Geist Mono, variable, latin subset, each with its SIL Open Font Licence text.                                                                                                               |
-| [`site/public/icon.svg`](../../site/public/icon.svg) | The icon: a lane that splits into three.                                                                                                                                                              |
-| [mockups/](mockups)                                  | Ten pages of plain HTML on `mockups.css` (direction B) and `station.css` (direction A), which take their colours, sizes, spaces and radii from the tokens.                                            |
-| [screenshots/](screenshots)                          | 20 JPEG screenshots, listed below.                                                                                                                                                                    |
-| [loop.png](loop.png)                                 | An animated PNG, 8 s at 10 frames a second, 640 × 360: the loop, rendered from [mockups/loop.html](mockups/loop.html).                                                                                |
+| File                                                 | What it holds                                                                                                                                                                                                                                                                                                                     |
+| ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [brief.md](brief.md)                                 | The visitor, the one idea, the two directions and the choice, type, colour, space and motion, how the verdicts differ without colour, doubt, revisions, marks on a photograph, the states, the words.                                                                                                                             |
+| [contrast.md](contrast.md)                           | Every colour pair in both schemes, and every mark on the photographs, measured by `tools/contrast.py`.                                                                                                                                                                                                                            |
+| [`site/src/tokens.css`](../../site/src/tokens.css)   | The tokens the site will import: both schemes, type, space, radius, motion with its reduced form, the two font faces.                                                                                                                                                                                                             |
+| [`site/src/fonts/`](../../site/src/fonts)            | Geist and Geist Mono, variable, latin subset, each with its SIL Open Font Licence text.                                                                                                                                                                                                                                           |
+| [`site/public/icon.svg`](../../site/public/icon.svg) | The icon: a lane that splits into three.                                                                                                                                                                                                                                                                                          |
+| [mockups/](mockups)                                  | Ten pages of plain HTML. `mockups.css` (direction B) takes every colour, size, space and radius from the tokens, and `tools/test_design_shots.py` fails on a raw length there. `station.css` (direction A, not chosen) and `loop.css` keep their own lengths: A gets no more work, and the loop is one fixed 1280 × 720 artboard. |
+| [screenshots/](screenshots)                          | 20 JPEG screenshots, listed below.                                                                                                                                                                                                                                                                                                |
+| [loop.png](loop.png)                                 | An animated PNG, 8 s at 10 frames a second, 640 × 360: the loop, rendered from [mockups/loop.html](mockups/loop.html).                                                                                                                                                                                                            |
 
 ## Screenshots
 
@@ -25,9 +25,9 @@ Phone screenshots are 390 CSS pixels wide at twice the density; desktop ones are
 6. [The same, phone](screenshots/06-b-exits-390-dark.jpg).
 7. [Track ledger, desktop](screenshots/07-ledger-1440-light.jpg): the ledger with its filters beside the stage, and how #215 was decided. Eight frames show which views counted, and a chart shows the evidence crossing log 19 at the third view.
 8. [Track ledger, phone](screenshots/08-ledger-390-light.jpg): the video, then the ledger as chips, then the decision.
-9. [Latency strip, desktop](screenshots/09-latency-1440-light.jpg): glass-to-box time of the last 300 frames against its budget, per-stage p50 and p95 against each stage's budget, and the step-down and dropped-frame events.
+9. [Latency strip, desktop](screenshots/09-latency-1440-light.jpg): frame-to-box time of the last 300 frames against its budget, per-stage p50 and p95 against each stage's budget, and the step-down and dropped-frame events.
 10. [Latency strip, phone](screenshots/10-latency-390-light.jpg).
-11. [Make it worse, desktop](screenshots/11-worse-1440-light.jpg): Light at 24 %, capsules on HOLD "too dark", coverage down to 41 %, and committed-wrong beside it.
+11. [Make it worse, desktop](screenshots/11-worse-1440-light.jpg): Light at 24 %, capsules on HOLD "too dark", coverage down to 41 %, and coverage as the light falls; nothing there counts right or wrong.
 12. [Make it worse, phone](screenshots/12-worse-390-light.jpg).
 13. [Scorecard, desktop](screenshots/13-scorecard-1440-light.jpg): the sentence of plan section 1 first, then what shows a defect was found (same-photograph parts, the heatmap's peak against chance as unions). Whole-photograph figures stand beside the background's measured figure. Then behaviour under noise with coverage, devices, and real clips, of which there are none yet.
 14. [Scorecard, phone](screenshots/14-scorecard-390-light.jpg).
@@ -42,7 +42,7 @@ Phone screenshots are 390 CSS pixels wide at twice the density; desktop ones are
 
 [loop.png](loop.png) is rendered frame by frame from [mockups/loop.html](mockups/loop.html), a page of HTML and CSS keyframes on one 8-second timeline; open the page in a browser for the full-rate movement.
 
-What happens: a photograph of four candles rides in from the left. Each candle's tag counts its views, one, two, three; the evidence gauge under #215 moves toward FAIL. At 4 s, #212 and #213 turn PASS, #215 turns FAIL with its defect boxed, and #214 follows at 4.6 s. Then #215's crop is kicked into the Kicked-out tray (4 → 5), and two passed crops slide into Passed (35 → 37).
+What happens: a photograph of four candles rides in from the left. Each candle's tag counts its views, one, two, three; the evidence gauge under #215 moves toward FAIL. At 4 s, #212 and #213 turn PASS, #215 turns FAIL with its defect boxed, and #214 follows at 4.6 s. Each verdict moves its count at once: Passed 35 → 37 → 38, Kicked out 4 → 5. As each part leaves the belt its crop slides into its tray, #215's kicked out. VisA's notice stands in the frame.
 
 Drawn by hand: everything but the photograph. That is the boxes and their places, the views, the evidence, the verdicts, the moments they happen, the crops' paths and the counts. No model or tracker ran. The page takes its colours from the tokens, and the site will not use its CSS; entry 18 draws the real movement from real results.
 
@@ -60,4 +60,21 @@ PCB1 is not shown in the screens. Its print was read before choosing: "HC-SR04",
 
 ## The media gate
 
-The allow list `tools/allowed_media.json` now takes this project's own pictures: by path and SHA-256, with the source `this project` and the licence `MIT`. A screenshot or the loop that shows VisA's pictures names each of them under `shows`, and the gate refuses it unless every one named stands on the same list as a VisA picture. `npm run dataset -- pack` keeps these entries when it writes the list again.
+The allow list `tools/allowed_media.json` now takes this project's own pictures: by path and SHA-256, with the source `this project` and the licence `MIT`, only under `docs/design/` and `site/public/`. It refuses one under `data/`, one with the bytes of a VisA picture, and an SVG that embeds a picture or runs a script. A screenshot or the loop names under `shows` each VisA picture it shows, every one of which must stand on the list, and `tools/test_design_shots.py` computes `shows` from each page and compares. Whose photograph a listed picture of ours is, and a hidden frame inside an animated picture, the gate does not see; that stays with the reader. `npm run dataset -- pack` keeps these entries when it writes the list again.
+
+## What entries 18 to 22 must know
+
+- **Words (entry 22).** No entry number, plan section, script name or plan term reaches page text. Say "frame to box on screen", not "glass to box", and "wrong when it decided", not "committed-wrong". A test that searches the built pages for such words would hold it.
+- **Counts (entry 18).** Each verdict adds one to its exit at once; a crop joins its tray when the part leaves the stage. Test three things: the whole equals the exits plus the parts still collecting; each verdict adds one to its exit; a crop enters its tray only when its part leaves.
+- **Image-level figures (entries 19 and 20).** "Make it worse" shows coverage alone, with coverage as the light falls; "wrong when it decided" stands only on the scorecard, beside the background's figure.
+- **Focus, target size and screen readers (entries 18 and 22).**
+  - Focus is drawn only for buttons and the slider's handle; the filters, chips, links and ledger rows need it too.
+  - The handle is now 24 px; check every other target.
+  - The ledger's crops need their track number in their label.
+  - A revised verdict must say "revised from HOLD" in words, not only by a strike-through.
+  - A verdict as it lands needs a polite live region.
+- **States not drawn (entry 18).** The still frame with a play button under reduced motion, a model that fails to load, and the badge "WASM · 1 thread" of tier C.
+- **Fonts (entries 18 and 21).** Ship the OFL texts beside the fonts in the build (18). Record Geist's upstream version and the source package's SHA-256 (21); the copyright lines name the italic source files, and the WOFF2 files hold no licence metadata.
+- **The licence label.** A screenshot or the loop is listed as `MIT` for the drawing; the VisA photographs its `shows` names stay CC BY 4.0, with their notice.
+- **What the media gate does not read (entry 21).** A picture inside a font passes, because the gate never classes a font as a picture.
+- **Weight (whoever touches the loop next).** The loop is 3.7 MB for 8 s at 640 × 360; fewer frames or a palette would save most of it. Direction A's two screenshots stay in history.

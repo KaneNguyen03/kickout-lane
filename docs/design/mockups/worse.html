@@ -1804,15 +1804,22 @@
                 >
               </div>
               <div class="total">
-                <span class="big ex">1.9 %</span
-                ><small>committed-wrong among the 41 % it decided</small>
+                <span
+                  class="lightbars"
+                  role="img"
+                  aria-label="Coverage at four light levels: 94 % at full light, 83 % at half, 41 % at 24 %, 9 % at 10 %"
+                  ><span style="height: 94%"></span
+                  ><span style="height: 83%"></span
+                  ><span class="now" style="height: 41%"></span
+                  ><span style="height: 9%"></span></span
+                ><small
+                  >coverage as the light falls to 100, 50, 24 and 10 %</small
+                >
               </div>
             </div>
             <p class="figure-note">
-              Coverage and committed-wrong count whole photographs. On VisA the
-              background alone tells many faulty photographs from good ones, so
-              neither shows that a defect was found; they show when it holds
-              back.
+              Coverage holds no count of right or wrong: it shows that the
+              inspector holds back as the light falls, instead of guessing.
             </p>
           </div>
         </section>

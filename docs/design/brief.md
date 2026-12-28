@@ -11,7 +11,7 @@ Someone who hires engineers for real-time vision, often on a phone, for about a 
 
 ## The one idea: three exits
 
-**Every part leaves by one of three exits: Passed, Kicked out, or Set aside.** The verdict becomes a place, not only a colour. Past the stage's right edge the lane splits into three trays. Each tray keeps a count and the crops of the parts that went there.
+**Every part leaves by one of three exits: Passed, Kicked out, or Set aside.** The verdict becomes a place, not only a colour. Past the stage's right edge the lane splits into three trays. Each verdict adds one to its tray's count at once, and the part's crop joins the tray when the part leaves the stage. So the whole equals the three counts plus the parts still collecting.
 
 - Setting a part aside gets a tray as large as the other two. That makes HOLD an answer, not an error.
 - The idea stops at the tray. Parts do not fly, fall or bounce: a crop slides into its tray in 320 ms, or simply appears there under reduced motion.
@@ -19,6 +19,8 @@ Someone who hires engineers for real-time vision, often on a phone, for about a 
 - The rest of each page is a calm document on a cool, light ground, so the photographs carry the colour.
 
 ## Two directions, and the choice
+
+**Kane chose B, three exits, on 29 December 2026:** "Hướng B, ba cửa ra". Direction A stays below and in the mock-ups as what was considered; no more work goes into it.
 
 - **A, Station** follows plan section 6: a graphite instrument panel with digital readouts, a monitor bezel with registration marks, a dense ledger, and console faders. It is honest and cheap to build. But the state lives in a table that must be read, the dark chassis looks like any monitoring dashboard, and on a phone the readouts come before the video.
 - **B, Three exits** is what I would do without the plan: the lane and its three exits on a light page, with the dark stage the only dark object. Holding back reads at a glance, and the photographs stand out.
@@ -89,4 +91,4 @@ Each state is drawn in [mockups/states.html](mockups/states.html):
 - **The sentence of plan section 1** stands in full above the scorecard's synthetic results and in the caption under the replay.
 - **One plain sentence where a figure stands:** "On VisA the background alone tells many faulty photographs from good ones." The scorecard follows it with the background's own figure (0.72 to 0.86 on the test split, measured), and the footer of every page with figures repeats it.
 - **Never claimed:** a production line, a real camera, accuracy, or certification. Every page ends with "Trained on four VisA product types whose defects were made by hand. Not a certified inspection system."
-- **Examples.** Every value no run has made yet is marked in the design itself: a violet dashed tag on its panel ("Example values · until the first run"), a dotted violet underline under headline figures, and "Example frame · drawn by hand" on the stage. The background's figures on the scorecard are real and carry no such mark.
+- **Examples.** Every value no run has made yet is marked in the design itself. Its panel, card, table or exit tray carries the violet word "Example", so that a crop of any of them still says it. Headline figures and the reason chips add a dotted violet underline, and the stage says "Example frame · drawn by hand". The background's figures on the scorecard are real and carry no such mark.

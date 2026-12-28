@@ -287,9 +287,7 @@
           These results come from still photographs that this project sets in
           motion and degrades on purpose. They show how the inspector behaves
           under that controlled noise, not how robust it is on a real production
-          line or through a real camera.<cite
-            >Above every synthetic result, as plan section 1 asks.</cite
-          >
+          line or through a real camera.
         </blockquote>
         <section>
           <h2>What shows that a defect was found</h2>
@@ -300,7 +298,10 @@
           </p>
           <div class="grid-2" style="margin-top: var(--space-4)">
             <article class="card">
-              <h3>Good against defective parts of the same photograph</h3>
+              <h3>
+                Good against defective parts of the same photograph
+                <span class="example-tag">Example</span>
+              </h3>
               <p class="muted">
                 Candles and capsules: the defective part must score above the
                 good ones beside it, under the same light, on the same cloth.
@@ -323,7 +324,10 @@
               </div>
             </article>
             <article class="card">
-              <h3>Heatmap peak on the defect, against chance</h3>
+              <h3>
+                Heatmap peak on the defect, against chance
+                <span class="example-tag">Example</span>
+              </h3>
               <p class="muted">
                 Chance is the defect's area over the area the heatmap covers,
                 both counted as unions.
@@ -377,7 +381,9 @@
             <thead>
               <tr>
                 <th>Category</th>
-                <th class="num">Verifier AUROC</th>
+                <th class="num">
+                  Verifier AUROC <span class="example-tag">Example</span>
+                </th>
                 <th class="num">Background's figure</th>
                 <th class="num">Photographs</th>
               </tr>
@@ -410,17 +416,19 @@
             </tbody>
           </table>
           <p class="figure-note">
-            Background's figure: the ridge probe of
-            <code>npm run dataset -- background</code>, which sees only the
-            cloth round the parts and the parts' own colour, never the defect.
-            Measured on this project's test split, 50 normal and 50 anomalous
-            photographs per category, every one scored (cashew's part colour on
-            46). These are VisA's still photographs, as they were taken.
-            Measured, not an example.
+            Background's figure: a probe that sees only the cloth round the
+            parts and the parts' own colour, never the defect. Measured on this
+            project's test split, 50 normal and 50 anomalous photographs per
+            category, every one scored (cashew's part colour on 46). These are
+            VisA's still photographs, as they were taken. Measured, not an
+            example.
           </p>
         </section>
         <section>
-          <h2>Behaviour under controlled noise</h2>
+          <h2>
+            Behaviour under controlled noise
+            <span class="example-tag">Example</span>
+          </h2>
           <p class="lede">
             Coverage stands beside every error rate, so holding everything back
             cannot look good. 400 sequences per condition, 95 % intervals.
@@ -430,7 +438,8 @@
               <tr>
                 <th>Condition</th>
                 <th class="num">Coverage</th>
-                <th class="num">Committed-wrong</th>
+                <th class="num">Wrong when it decided</th>
+                <th class="num">Background's figure</th>
                 <th class="num">Time to verdict p50 / p95</th>
               </tr>
             </thead>
@@ -439,6 +448,11 @@
                 <td>Clean</td>
                 <td class="num"><span class="ex">0.94 (0.92–0.96)</span></td>
                 <td class="num"><span class="ex">0.012 (0.006–0.024)</span></td>
+                <td class="num" rowspan="5">
+                  0.72–0.86<br /><small class="muted"
+                    >by category, measured on these photographs, 50 + 50</small
+                  >
+                </td>
                 <td class="num"><span class="ex">11 / 29 frames</span></td>
               </tr>
               <tr>
@@ -461,7 +475,7 @@
               </tr>
               <tr>
                 <td>Dim, severe</td>
-                <td class="num"><span class="ex">0.09 committed</span></td>
+                <td class="num"><span class="ex">0.09 decided</span></td>
                 <td class="num"><span class="ex">held back</span></td>
                 <td class="num"><span class="ex">—</span></td>
               </tr>
@@ -470,14 +484,14 @@
         </section>
         <section class="grid-2">
           <div>
-            <h2>On real devices</h2>
+            <h2>On real devices <span class="example-tag">Example</span></h2>
             <table class="table scroll" style="margin-top: var(--space-3)">
               <thead>
                 <tr>
                   <th>Device</th>
                   <th>Tier</th>
                   <th class="num">fps</th>
-                  <th class="num">Glass to box p95</th>
+                  <th class="num">Frame to box p95</th>
                   <th class="num">Runs</th>
                 </tr>
               </thead>
@@ -507,7 +521,7 @@
               </svg>
               <p>
                 No real clip has been measured yet. A smoke test on 40 phone
-                clips filmed by the author comes with entry 25, under its own
+                clips filmed by the author will come later, under its own
                 sentence.
               </p>
             </div>
