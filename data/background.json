@@ -1,0 +1,173 @@
+{
+ "probe": "ridge on the cloth's median colour, spread and sharpness and their squares (and, for PCB1, the board's turn), five folds by the seed kickout-lane-probe-1, area under the ROC curve for anomalous against normal",
+ "rows": [
+  {
+   "category": "candle",
+   "subset": "every picture",
+   "normal": 1000,
+   "anomalous": 100,
+   "auroc": 0.9
+  },
+  {
+   "category": "candle",
+   "subset": "held out, the old draw",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.9
+  },
+  {
+   "category": "candle",
+   "subset": "held out, the new draw",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.59
+  },
+  {
+   "category": "candle",
+   "subset": "test split, the new draw",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.45
+  },
+  {
+   "category": "candle",
+   "subset": "VisA's test split",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.89
+  },
+  {
+   "category": "candle",
+   "subset": "held out, the new draw, labels shuffled",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.47
+  },
+  {
+   "category": "capsules",
+   "subset": "every picture",
+   "normal": 602,
+   "anomalous": 100,
+   "auroc": 0.73
+  },
+  {
+   "category": "capsules",
+   "subset": "held out, the old draw",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.71
+  },
+  {
+   "category": "capsules",
+   "subset": "held out, the new draw",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.45
+  },
+  {
+   "category": "capsules",
+   "subset": "test split, the new draw",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.39
+  },
+  {
+   "category": "capsules",
+   "subset": "VisA's test split",
+   "normal": 60,
+   "anomalous": 100,
+   "auroc": 0.75
+  },
+  {
+   "category": "capsules",
+   "subset": "held out, the new draw, labels shuffled",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.47
+  },
+  {
+   "category": "cashew",
+   "subset": "every picture",
+   "normal": 500,
+   "anomalous": 100,
+   "auroc": 0.97
+  },
+  {
+   "category": "cashew",
+   "subset": "held out, the old draw",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.96
+  },
+  {
+   "category": "cashew",
+   "subset": "held out, the new draw",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.83
+  },
+  {
+   "category": "cashew",
+   "subset": "test split, the new draw",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.58
+  },
+  {
+   "category": "cashew",
+   "subset": "VisA's test split",
+   "normal": 50,
+   "anomalous": 100,
+   "auroc": 0.96
+  },
+  {
+   "category": "cashew",
+   "subset": "held out, the new draw, labels shuffled",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.48
+  },
+  {
+   "category": "pcb1",
+   "subset": "every picture",
+   "normal": 1004,
+   "anomalous": 100,
+   "auroc": 0.95
+  },
+  {
+   "category": "pcb1",
+   "subset": "held out, the old draw",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.94
+  },
+  {
+   "category": "pcb1",
+   "subset": "held out, the new draw",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.76
+  },
+  {
+   "category": "pcb1",
+   "subset": "test split, the new draw",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.61
+  },
+  {
+   "category": "pcb1",
+   "subset": "VisA's test split",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.93
+  },
+  {
+   "category": "pcb1",
+   "subset": "held out, the new draw, labels shuffled",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.46
+  }
+ ]
+}

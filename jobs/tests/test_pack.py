@@ -6,7 +6,13 @@ from typing import Any
 import cv2
 import numpy as np
 from kickout_lane_jobs.dataset.images import decode, jpeg_header
-from kickout_lane_jobs.dataset.pack import SIDE, pack_image, scaled, target_size
+from kickout_lane_jobs.dataset.pack import (
+    SIDE,
+    pack_image,
+    remove_unlisted,
+    scaled,
+    target_size,
+)
 from scenes import jpeg, png
 
 repository = Path(__file__).resolve().parents[2]
@@ -117,3 +123,37 @@ def test_every_defect_region_of_every_pack_picture_is_whole() -> None:
 
     assert sum(item["mask"] is not None for item in items) == 200
     assert found == []
+
+
+def test_the_pack_folder_holds_only_what_pack_json_lists() -> None:
+    folder = repository / "data/pack"
+    items = json.loads((folder / "pack.json").read_text(encoding="utf-8"))
+    listed = {item["file"] for item in items} | {
+        item["mask"] for item in items if item["mask"] is not None
+    }
+    on_disk = {
+        path.relative_to(folder).as_posix()
+        for path in folder.rglob("*")
+        if path.is_file() and path.name not in {"pack.json", "NOTICE.md"}
+    }
+
+    assert sorted(on_disk - listed) == []
+    assert sorted(listed - on_disk) == []
+
+
+def test_packing_again_removes_the_pictures_it_no_longer_lists(tmp_path: Path) -> None:
+    folder = tmp_path / "pack"
+    (folder / "capsules").mkdir(parents=True)
+    (folder / "capsules/normal-old.jpg").write_bytes(b"old")
+    (folder / "capsules/anomaly-old.png").write_bytes(b"old")
+    (folder / "capsules/normal-kept.jpg").write_bytes(b"kept")
+    (folder / "NOTICE.md").write_text("notice", encoding="utf-8")
+
+    removed = remove_unlisted(folder, {"capsules/normal-kept.jpg"})
+
+    assert removed == ["capsules/anomaly-old.png", "capsules/normal-old.jpg"]
+    assert sorted(p.relative_to(folder).as_posix() for p in folder.rglob("*")) == [
+        "NOTICE.md",
+        "capsules",
+        "capsules/normal-kept.jpg",
+    ]

@@ -83,3 +83,13 @@ def pack_image(root: Path, image: dict[str, Any], folder: Path) -> dict[str, Any
         item["mask"] = f"{stem}.png"
         item["mask_sha256"] = hashlib.sha256(mask_data).hexdigest()
     return item
+
+
+def remove_unlisted(folder: Path, listed: set[str]) -> list[str]:
+    removed = []
+    for path in sorted(folder.rglob("*")):
+        name = path.relative_to(folder).as_posix()
+        if path.suffix in {".jpg", ".png"} and path.is_file() and name not in listed:
+            path.unlink()
+            removed.append(name)
+    return removed
