@@ -4,7 +4,7 @@ Kickout Lane will be a visual inspection line that runs entirely in the visitor'
 
 ## Status
 
-Nothing is built or measured yet. This repository holds the scaffold only: npm workspaces for the real-time core, the evaluation and the site (one placeholder page), a Python project for the later dataset and verifier jobs, strict TypeScript, linting with a no-comments rule in both languages, formatting, tests and CI. There is no dataset, model, camera, worker, WebAssembly or deployment, and no number of any kind. The evaluation job runs and says that nothing is measured yet. The build plan is [docs/plan.md](docs/plan.md); its section 7 lists the entries in order.
+Nothing is measured yet. Entry 1 built the scaffold; entry 2 built the dataset: four categories of the public VisA photographs (capsules, candles, a circuit board and cashews), fetched by a pinned hash, split by seed into fit, calibration and test pictures, with part and defect boxes, a near-duplicate check, a privacy and licence gate for every picture in the repository, and a test pack of the 400 test pictures under their licence notice. There is no model, motion, camera, worker, WebAssembly or deployment, and no result of any kind. The evaluation job runs and says that nothing is measured yet. [docs/data.md](docs/data.md) describes the dataset; the build plan is [docs/plan.md](docs/plan.md), whose section 7 lists the entries in order.
 
 ## Run the checks
 
@@ -18,7 +18,10 @@ npm run typecheck
 npm test
 npm run evals
 npm run build
+npm run dataset
 ```
+
+`npm run dataset` fetches the 1.93 GB archive once, keeps 0.75 GB of it under `data/extracted/` (ignored by git), and rewrites `data/manifest.json` byte for byte.
 
 [AGENTS.md](AGENTS.md) describes the layout, the commands and the rules every change follows. [docs/README.md](docs/README.md) indexes the documents.
 

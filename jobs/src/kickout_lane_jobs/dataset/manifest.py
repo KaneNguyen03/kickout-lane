@@ -7,6 +7,7 @@ from typing import Any
 
 import cv2
 import numpy as np
+from numpy.typing import NDArray
 
 from kickout_lane_jobs.dataset.boxes import SETTINGS, find_defects, find_parts
 from kickout_lane_jobs.dataset.duplicates import (
@@ -94,7 +95,9 @@ def read_record(root: Path, entry: Entry, kind: str, official: str) -> Record:
     return record
 
 
-def read_mask(root: Path, record: Record, labels: Any, shape: tuple[int, int]) -> None:
+def read_mask(
+    root: Path, record: Record, labels: NDArray[np.int32], shape: tuple[int, int]
+) -> None:
     if record.entry.mask is None:
         record.flags.append("mask-missing")
         return

@@ -1,0 +1,121 @@
+# Entry 2: the dataset builder
+
+Plan entry 2 (`docs/plan.md`, section 7): the fetch of the VisA archive by a pinned hash, what is in it, part and defect boxes, the split, near duplicates, the overlay check, the test pack, `npm run dataset`, and four limits of entry 1. Run on 28 December 2026 (UTC) with Node 26.13.1, npm 11.20.0, uv 0.13.13 and CPython 3.12.16 on Linux (aarch64), each command under `nice -n 10` and `timeout`, on a shared machine whose load stood between 3 and 57 during the run. Heavy work ran on GitHub's x86 runners through `.github/workflows/dataset.yml`. [docs/data.md](../data.md) describes the dataset; this log holds the evidence. The CI run and the package list are in the pull request's "logs" comment.
+
+## Dependencies
+
+Kane allowed, on 28 December 2026, NumPy, OpenCV (`opencv-python-headless`), ONNX Runtime and PyTorch for the CPU with timm and ONNX, and what they pull in. This entry takes:
+
+| Where                                 | Package                 | Version    | Licence                                                                                             |
+| ------------------------------------- | ----------------------- | ---------- | --------------------------------------------------------------------------------------------------- |
+| `jobs/pyproject.toml`, installed here | numpy                   | 2.5.5      | BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0                                                  |
+| `jobs/pyproject.toml`, installed here | opencv-python-headless  | 5.1.0.95   | Apache-2.0                                                                                          |
+| `jobs/backbone/`, GitHub runners only | torch (CPU wheel)       | 2.14.1+cpu | Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND MIT |
+| `jobs/backbone/`, GitHub runners only | torchvision (CPU wheel) | 0.29.1+cpu | BSD                                                                                                 |
+| `jobs/backbone/`, GitHub runners only | timm                    | 1.0.32     | Apache-2.0                                                                                          |
+| `jobs/backbone/`, GitHub runners only | safetensors             | 0.8.0      | Apache-2.0                                                                                          |
+
+`opencv-python-headless` pulls in only NumPy. The backbone lock `jobs/backbone/uv.lock` was made on an x86 runner (dataset workflow, task `lock`) and holds 31 packages besides the project; through timm and torch it also pulls in, all listed in the "logs" comment with their licences: anyio, click, colorama, filelock, fsspec, h11, hf-xet, httpcore2, httpx2, httpx2-jsfetch, huggingface-hub, idna, jinja2, markupsafe, mpmath, networkx, packaging, pillow, pyyaml, setuptools, sympy, tqdm, truststore and typing-extensions. torch 2.14.1 rather than the newest 2.16.0, because torchvision 0.29.1 is the newest torchvision with a CPU wheel on PyTorch's index, and it asks for torch 2.14. ONNX Runtime and ONNX are not needed before entry 14 and are not added. No npm package is added. PyTorch is never installed on this machine: the root uv workspace excludes `jobs/backbone/`.
+
+The backbone's weights are fetched on the runner by address, revision `76b303e` of `timm/mobilenetv3_small_100.lamb_in1k`, and checked against SHA-256 `46d2c063…f697` before use; the model card says apache-2.0.
+
+## The gates, green
+
+| Command                          | Exit    | Result                                                                                                               |
+| -------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------- |
+| `npm run lint`                   | 0       | both ESLint passes, Prettier, Ruff check and format, the twin and the media gate pass; `36 files already formatted`  |
+| `npm run typecheck`              | 0       | `tsc -b`; `ruff check --select ANN`; mypy `Success: no issues found in 26 source files`                              |
+| `npm test`, three times in a row | 0, 0, 0 | 105 s, 97 s and 84 s; each ends `Tests 189 passed (189)` (Vitest) and `292 passed` (pytest)                          |
+| `npm run evals`                  | 0       | the same four lines, no digit                                                                                        |
+| `npm run build`                  | 0       | `dist/index.html 0.32 kB`, `dist/assets/index-….js 218.63 kB`                                                        |
+| `npm run dataset`                | 0       | 3,221 s here at a load of 14 to 57, about seven minutes of processor time; `data/manifest.json sha256 e721b9fd…b962` |
+
+## The fetch
+
+- The pin: 1,929,840,640 bytes, the size the plan's HEAD request recorded, and SHA-256 `2eb8690c803ab37de0324772964100169ec8ba1fa3f7e94291c9ca673f40f362`, recorded by `npm run dataset -- fetch --record-pin` on the first complete download (251 s, 3,910 files, 0.75 GB kept). VisA states no checksum to compare with.
+- A second download, on a GitHub runner (dataset workflow run 52252672196), unpacked against the pin and passed; the runner's cache then served the later runs, so the archive's host saw three requests in all: two here and one from the runner.
+- **A cut archive, for real.** The first download here was cut at about 0.74 GB when the agent's process was restarted. It left `data/extracted/visa.partial/` and no `data/extracted/visa/`; nothing read it. The next run deleted the staging folder, fetched again from the start and promoted only after the size and hash matched.
+- Peak disk for this entry: 0.75 GB of pictures, 27 MB of review sheets, 49 MB of pack, all under ignored folders except the pack.
+
+## Attacks
+
+Each has a test, and each test was shown red against a copy of the code with that one defence taken out (a mutant), then green again; the source files were restored by `git checkout` after each.
+
+| Attack                                                           | Test                                                                                                              | Mutant                             | Red       |
+| ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ---------------------------------- | --------- |
+| One picture under two names                                      | `test_joins_one_picture_under_two_names`, `test_keeps_one_picture_under_two_names_in_one_split`                   | same bytes never joined            | 1 failed  |
+| Two pictures of one candle from the same moment, in fit and test | `test_flags_two_shots_of_one_moment_and_keeps_them_together_once_confirmed`, and the reviewer's four "same" pairs | a reviewer's "same" ignored        | 2 failed  |
+| A mask that is empty                                             | `test_flags_a_mask_that_does_not_fit_its_picture[empty]`                                                          | flag removed                       | 1 failed  |
+| A mask that touches no part                                      | `…[off part]`                                                                                                     | flag removed                       | 1 failed  |
+| A defect between two parts                                       | `…[between]`                                                                                                      | flag removed                       | 1 failed  |
+| A part that touches its neighbour                                | `test_flags_parts_that_touch_their_neighbour`                                                                     | flag never set                     | 1 failed  |
+| An anomalous picture in the fit                                  | `test_never_puts_an_anomalous_picture_in_the_fit`                                                                 | anomalous groups may go to the fit | 1 failed  |
+| An archive cut half way, then fetched again                      | `test_refuses_an_archive_cut_half_way_and_keeps_the_last_good_copy`, `test_fetches_again_after_a_cut`             | size not compared                  | 1 failed  |
+| Another version of the archive                                   | `test_refuses_another_version_of_the_archive`                                                                     | hash not compared                  | 1 failed  |
+| A staging folder left after a refusal                            | the refusal tests                                                                                                 | staging not deleted                | 11 failed |
+| A link or a device in the archive                                | `test_refuses_a_member_that_escapes_or_links[symlink, hard link, fifo]`                                           | link check removed                 | 1 failed  |
+| A path outside the archive                                       | `…[dot-dot, absolute, dot-dot inside]`                                                                            | path check removed                 | 3 failed  |
+| A size that lies                                                 | `test_refuses_a_member_whose_size_lies`, `test_refuses_a_member_larger_than_any_picture`                          | size cap removed                   | 1 failed  |
+| Specks of one defect counted as many                             | `test_merges_specks_of_one_defect_and_keeps_distant_ones_apart`                                                   | no merge                           | 1 failed  |
+
+Limits, named instead of tested:
+
+- **An anomalous picture without a visible defect.** No mask is empty and every mask's classes match its labels, but whether a mark is visible cannot be tested from the files; 48 overlays set a mask against its picture, and in each the mark was visible at 1,000 pixels, some only just (010).
+- **The manifest made on ARM and on x86.** Not a test: the same command ran on both and the two files were compared byte for byte (below). A CI test would need the 1.93 GB archive in CI, which the plan keeps for the nightly job.
+- **Two pictures of one candle that the review did not see.** Candle and PCB1 dHash flags were sampled, 20 of about 2,950 each (`docs/data.md`).
+
+## The manifest on two platforms
+
+| Where                       | Run                                                                 | `data/manifest.json` SHA-256                                       |
+| --------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| this machine, Linux aarch64 | `npm run dataset`, 28 December 2026                                 | `e721b9fd1ba8c9672dc8a6971475578914bb0fcc38285c3a1ec4c78b472cb962` |
+| GitHub runner, Linux x86-64 | dataset workflow run 52262827975, task `manifest`, commit `b21d703` | the same                                                           |
+| GitHub runner, Linux x86-64 | dataset workflow run 52271723060, task `manifest`, commit `dfbb9ba` | the same                                                           |
+
+`cmp` of the ARM file against the first x86 file reported no difference. The same three inputs went in: the extracted archive (checked against the pin), `data/duplicates.json` and `1cls.csv`. Pictures are decoded with EXIF orientation ignored; the steps are integer (exact 2 × 2 means, integer grey, OpenCV's morphology and labelling on 8-bit masks) except Otsu's threshold, which NumPy works out in 64-bit floating point and returns as an integer level. The run of the morning, before the verdicts, gave `6b1ad60a…11c5` on ARM; the verdicts changed the four groups and therefore the hash.
+
+## Near duplicates and the review
+
+- The plan's measures as written flag 604,450 of 604,450 candle pairs by dHash and 280,675 by the raw cosine (median 0.968); `docs/data.md` gives every category. Centred on the category's mean, the cosine flags 3 pairs at 0.97 or more and 1 just outside; centred dHash flags 5,909 pairs, 2,954 of them candles and 2,949 PCB1.
+- The reviewer was a fresh AI agent with no part in building this, given 50 sheets of two pictures each and none of the numbers, and told to read nothing else and change nothing. It looked at all 50 one at a time and wrote one line each: 4 "same", 46 "different", 0 unsure. Its lines are in `data/duplicates.json`.
+- Moved: the 4 "same" pairs, each into one split (two in calibration, two in the fit). No pair spans splits now. Nothing else moved.
+- Two backbone runs on two runners gave candle counts at the raw 0.97 limit of 281,328 and 280,675; the second, which the committed file holds, is the one the manifest reads.
+
+## The test pack
+
+- 400 pictures and 200 masks, 49,508,643 bytes, 49.9 MB with `pack.json` and `NOTICE.md`; 50 normal and 50 anomalous per category, the whole test split.
+- Made twice: here (ARM) and in dataset workflow run 52271723060 (x86). `pack.json` (`f1e13a17…6343`) and `tools/allowed_media.json` (`ad5870f2…85f1`) are byte for byte the same on both, so every picture's hash is.
+- Single-capsule boxes in the pack: median 92 pixels on the short side, 9 of 1,718 under 64.
+- The media gate passes with the pack in the tree and refuses it the moment one hash in the allow list changes (above).
+
+## Entry 1's limits
+
+| Limit (entry 1 log)                                       | Closed by                                                                                                                                                                                       | Shown red                                                                                                                                                                                                                                                 |
+| --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A test that every step of `npm run lint` and of CI stands | `tools/test_pipeline.py`: the lint chain step by step, the other gate scripts, the four jobs and each of their steps, the triggers and rights, no `if:`, no `continue-on-error`, no `\|\| true` | lint without the media gate: `test_lint_runs_every_step_in_order` failed; `types` without `uv sync`: `test_each_job_keeps_every_step[types]` failed; `continue-on-error` on the evals step: `test_no_step_may_fail_quietly` failed                        |
+| A gate for media by content with the allow list           | `tools/privacy_gate.py`, from fair-copy's at `56832ca` (below), in `npm run lint`                                                                                                               | a VisA picture copied to `docs/capsule.jpg`: `docs/capsule.jpg: an image that is neither signed off … nor listed …`, exit 1; an MP4 header in `docs/clip.bin`: `a video …`, exit 1; one hash in the allow list changed: that pack picture refused, exit 1 |
+| Source files under another letter case                    | `eslint-rules/no-comments.test.ts`, `finds no source file under another letter case of its suffix`                                                                                              | `site/src/probe.JS`: `expected [ 'site/src/probe.JS' ] to deeply equal []`                                                                                                                                                                                |
+| A file name that is not UTF-8 is named, not a traceback   | `tools/no_comments.py` and `tools/privacy_gate.py` read git's listing as bytes and name such a file; tests in both                                                                              | `jobs/odd-\xff.py`: the twin prints `jobs/odd-\udcff.py:1:1: This file name is not UTF-8, …` and then reads the file; the gate prints `jobs/odd-\udcff.py: a file name that is not UTF-8, …`; both exit 1 without a traceback                             |
+
+**The media gate against fair-copy's.** Taken from fair-copy `main` at `56832ca`, its newest. Changed: the sources it allows by licence are `VisA` with `CC-BY-4.0` (fair-copy: FATURA and generated); videos are refused, by suffix (`.y4m` and `.mjpeg` included, the files a fake Chrome camera reads) and by first bytes (MP4 and QuickTime with a plausible box size, WebM and Matroska, AVI, YUV4MPEG2), and embedded as base64; camera raw suffixes count as images; a file name that is not UTF-8 is named. Dropped: fair-copy's checks for OCR text and spreadsheets, which guard CORD receipts there and have nothing to guard here. Its tests came with it, with the same changes, plus cases for each video form, two texts that name a video format in prose, and the file name.
+
+## Departures from the plan and the brief
+
+1. **The fetch unpacks into a staging folder while it reads, then compares.** The brief asks both to compare before unpacking and never to keep the whole archive beside the pictures; one read of 1.93 GB cannot do both. Nothing reads the staging folder until the size and hash match, and a refusal deletes it. Holding the order to the letter costs a second full download per fetch.
+2. **Near duplicates are measured on values centred per category.** The plan's two measures on whole pictures flag every candle pair (dHash) and half of them (cosine), which would leave no split. Centring keeps the plan's limits and measures and makes the cosine usable (3 flags); dHash still flags thousands of candle and PCB1 pairs.
+3. **Not every flagged pair was looked at.** Every cosine flag and every capsule and cashew flag were; of about 2,950 dHash flags each in candles and PCB1, a seeded 20 each. Only pairs a reviewer called "same", and pictures with the same bytes, move; an unreviewed flag stays where the seed put it.
+4. **The reviewer was an AI agent**, as was the overlay check's looker; neither was a person. The overlay check was done by the agent that built the boxes.
+5. **PCB1 part boxes leave the pins out in about half the pictures** (12 of 25 overlays). A growth step that would bring them in was tried and not kept, because it fixed some boards and not others and would have voided the overlay check. The limit is named in `docs/data.md` for entries 6, 13 and 15.
+6. **The test pack is the whole test split**, 400 pictures at up to 1,024 pixels, 49.5 MB, under the brief's 60 MB, not a smaller "compact" pack: it gives the pull-request evaluation every test picture without the archive.
+7. **torch 2.14.1, not the newest 2.16.0**, to pair with the newest CPU wheel of torchvision (0.29.1) on PyTorch's index.
+8. **The dataset workflow had a `push` trigger** limited to this branch and to a request file while the branch was open, because `workflow_dispatch` runs only workflows on the default branch. The last commit removes the trigger and the file, as fair-copy did; the workflow stays on `workflow_dispatch` only and is not part of CI.
+9. **Reading every picture ran here too**, once for the manifest (the brief asked for the manifest made on both platforms) and twice before it while the method settled; the backbone ran only on GitHub.
+
+## Not verified
+
+- Whether a pair of pictures of one physical item hides among the unsampled dHash flags of candles and PCB1.
+- Whether the backbone's centred cosine finds repeats as well on other categories; it was tuned on nothing, but read only these four.
+- The paper's original pixel size and the scaling VisA applied before release.
+- Whether each defect is visible to a camera at the pack's size; the overlays were looked at 1,000 pixels wide.
+- Windows and macOS. The manifest and pack were compared on Linux aarch64 and Linux x86-64 only, with one OpenCV and one NumPy build each.
+- That the archive at its address stays the same: the pin catches a change, it does not prevent one.

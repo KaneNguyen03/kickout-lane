@@ -57,6 +57,22 @@ def test_joins_one_picture_under_two_names(tmp_path: Path) -> None:
     ]
 
 
+def test_keeps_one_picture_under_two_names_in_one_split(tmp_path: Path) -> None:
+    data = jpeg(scene(FOUR))
+    records = [record(tmp_path, "000", data), record(tmp_path, "001", data)]
+    records += [
+        record(
+            tmp_path, f"{n:03d}", jpeg(scene([(20 + n * 3, 30 + n % 7 * 9, 500, 300)]))
+        )
+        for n in range(2, 120)
+    ]
+    manifest = assemble(records, SOURCES, [], 0.97)
+    split = {image["id"]: image["split"] for image in manifest["images"]}
+
+    assert manifest["duplicates"]["groups"] == 1
+    assert split["capsules/normal/000"] == split["capsules/normal/001"]
+
+
 def test_flags_two_shots_of_one_moment_and_keeps_them_together_once_confirmed(
     tmp_path: Path,
 ) -> None:
