@@ -10,6 +10,8 @@ from pathlib import Path
 SIGNOFF = Path("docs/qa/privacy-signoff.md")
 ALLOWED = Path("tools/allowed_media.json")
 LICENCES = {"VisA": "CC-BY-4.0", "this project": "MIT"}
+OWN_FOLDERS = ("docs/design/", "site/public/")
+active_svg = re.compile(rb"<script|<image|<foreignObject|data:|\son[a-z]+\s*=", re.I)
 
 image_suffixes = frozenset(
     {
@@ -176,10 +178,29 @@ def allowed_by_licence(root: Path) -> dict[str, str]:
         if LICENCES.get(entry.get("source")) == entry.get("licence")
     ]
     visa = {entry["path"] for entry in licensed if entry["source"] == "VisA"}
+    visa_bytes = {entry["sha256"] for entry in licensed if entry["source"] == "VisA"}
     return {
         entry["path"]: entry["sha256"]
         for entry in licensed
         if set(entry.get("shows", [])) <= visa
+        and (
+            entry["source"] == "VisA"
+            or (
+                entry["path"].startswith(OWN_FOLDERS)
+                and entry["sha256"] not in visa_bytes
+            )
+        )
+    }
+
+
+def own_paths(root: Path) -> set[str]:
+    source = root / ALLOWED
+    if not source.is_file():
+        return set()
+    return {
+        entry["path"]
+        for entry in json.loads(source.read_text(encoding="utf-8"))
+        if entry.get("source") == "this project"
     }
 
 
@@ -189,6 +210,7 @@ def printable(name: str) -> str:
 
 def findings(paths: list[Path], root: Path) -> list[str]:
     allowed = signed_off(root) | allowed_by_licence(root)
+    own = own_paths(root)
     found = []
     for path in paths:
         full = path if path.is_absolute() else root / path
@@ -199,7 +221,8 @@ def findings(paths: list[Path], root: Path) -> list[str]:
         kind = kind_of(path, data)
         if kind is None:
             continue
-        if allowed.get(name) == hashlib.sha256(data).hexdigest():
+        listed = allowed.get(name) == hashlib.sha256(data).hexdigest()
+        if listed and not (name in own and active_svg.search(data)):
             continue
         found.append(
             f"{printable(name)}: {kind} that is neither signed off in {SIGNOFF} "

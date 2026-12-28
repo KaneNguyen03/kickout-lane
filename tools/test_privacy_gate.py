@@ -199,7 +199,7 @@ def test_refuses_a_signed_off_name_at_another_path(tmp_path: Path) -> None:
         ("VisA", "MIT", False),
         ("G0", "CC-BY-4.0", False),
         ("visitor", "CC-BY-4.0", False),
-        ("this project", "MIT", True),
+        ("this project", "MIT", False),
         ("this project", "CC-BY-4.0", False),
     ],
 )
@@ -306,3 +306,66 @@ def test_refuses_a_screenshot_that_names_a_picture_not_on_the_visa_list(
 
     assert len(found) == 1
     assert found[0].startswith("docs/design/screenshots/03-b-exits.jpg: an image")
+
+
+def listed_as_own(
+    tmp_path: Path, name: str, data: bytes, shows: list[str] | None = None
+) -> list[str]:
+    visa = {
+        "path": "data/pack/candle/anomaly-097.jpg",
+        "sha256": hashlib.sha256(jpeg).hexdigest(),
+        "source": "VisA",
+        "licence": "CC-BY-4.0",
+    }
+    own = {
+        "path": name,
+        "sha256": hashlib.sha256(data).hexdigest(),
+        "source": "this project",
+        "licence": "MIT",
+        "shows": shows or [],
+    }
+    plant(tmp_path, "tools/allowed_media.json", json.dumps([visa, own]).encode())
+    plant(tmp_path, "data/pack/candle/anomaly-097.jpg", jpeg)
+    return findings([plant(tmp_path, name, data)], tmp_path)
+
+
+stranger = b"\xff\xd8\xff\xe1" + b"stranger" * 8
+hidden_frame = png + b"acTL" + bytes(8) + b"fdAT" + bytes(16)
+embedding = (
+    b'<svg xmlns="http://www.w3.org/2000/svg">'
+    b'<image href="data:image/jpeg;base64,/9j/4AAQ"/></svg>'
+)
+scripted = b'<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>'
+closed = {
+    "a camera frame waiting for sign-off": ("data/unreviewed/desk.jpg", stranger, []),
+    "a picture under data": ("data/pack/candle/ours.jpg", stranger, []),
+    "a VisA picture claimed as ours": ("docs/design/candle.jpg", jpeg, []),
+    "a VisA picture naming itself": (
+        "docs/design/candle.jpg",
+        jpeg,
+        ["data/pack/candle/anomaly-097.jpg"],
+    ),
+    "an SVG that embeds a picture": ("site/public/icon.svg", embedding, []),
+    "an SVG with a script": ("site/public/icon.svg", scripted, []),
+    "a picture outside the design and the site": ("docs/qa/frame.jpg", stranger, []),
+}
+
+
+@pytest.mark.parametrize(("name", "data", "shows"), closed.values(), ids=closed.keys())
+def test_refuses_what_comes_through_the_door_of_this_project(
+    tmp_path: Path, name: str, data: bytes, shows: list[str]
+) -> None:
+    assert len(listed_as_own(tmp_path, name, data, shows)) == 1
+
+
+unseen = {
+    "a stranger's photograph listed as ours": ("docs/design/desk.jpg", stranger),
+    "an APNG with a hidden second frame": ("docs/design/loop.png", hidden_frame),
+}
+
+
+@pytest.mark.parametrize(("name", "data"), unseen.values(), ids=unseen.keys())
+def test_does_not_see_what_a_listed_picture_of_ours_holds(
+    tmp_path: Path, name: str, data: bytes
+) -> None:
+    assert listed_as_own(tmp_path, name, data) == []
