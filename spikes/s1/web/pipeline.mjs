@@ -189,11 +189,12 @@ const locate = (frame, width) => {
 };
 
 const verify = async (frame, boxes) => {
-  const chosen =
-    boxes.length >= 2
-      ? boxes.slice(0, 2)
-      : [boxes[0] ?? [0, 0, 224, 224], [0, 0, 224, 224]];
-  const input = new Float32Array(2 * 3 * CROP * CROP);
+  const count = config.crops ?? 2;
+  const chosen = [...boxes, [0, 0, CROP, CROP], [0, 0, CROP, CROP]].slice(
+    0,
+    count,
+  );
+  const input = new Float32Array(count * 3 * CROP * CROP);
   chosen.forEach(([x, y, w, h], index) => {
     const data = pixels(
       frame,
@@ -212,7 +213,7 @@ const verify = async (frame, boxes) => {
       }
     }
   });
-  const tensor = new ort.Tensor("float32", input, [2, 3, CROP, CROP]);
+  const tensor = new ort.Tensor("float32", input, [count, 3, CROP, CROP]);
   const outputs = await backbone.run({ image: tensor });
   return Object.values(outputs).map((output) => output.dims);
 };

@@ -210,7 +210,8 @@ const run = async (cdp, origins, settings) => {
         : "/ort/ort.wasm.min.mjs",
       threads: settings.threads,
       webgpu: Boolean(settings.webgpu),
-      locatorWidth: 416,
+      locatorWidth: settings.locatorWidth ?? 416,
+      crops: settings.crops ?? 2,
       minimumShare: 0.002,
       models: !smoke,
       plantSleepMs: settings.plantSleepMs ?? 0,
@@ -358,6 +359,7 @@ const main = async () => {
     plan: { repeats, warm: warmCount },
     sizes: await sizes(),
     runs: [],
+    exits: [],
     planted: [],
   };
   const grid = smoke
@@ -382,6 +384,21 @@ const main = async () => {
       log.runs.push({
         repeat,
         ...(await run(cdp, origins, { where, threads, throttle })),
+      });
+    }
+  }
+  for (const exit of [
+    { threads: 1, throttle: 4, locatorWidth: 320 },
+    { threads: 1, throttle: 4, locatorWidth: 256 },
+    { threads: 1, throttle: 4, locatorWidth: 256, crops: 1 },
+    { threads: 4, throttle: 1, locatorWidth: 320 },
+    { threads: 4, throttle: 1, locatorWidth: 256 },
+    { threads: 2, throttle: 1 },
+  ]) {
+    for (let repeat = 1; repeat <= (smoke ? 1 : repeats); repeat += 1) {
+      log.exits.push({
+        repeat,
+        ...(await run(cdp, origins, { where: "main", ...exit })),
       });
     }
   }
