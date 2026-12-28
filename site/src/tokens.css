@@ -1,0 +1,182 @@
+@font-face {
+  font-family: "Geist";
+  src: url("./fonts/geist.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("./fonts/geist-mono.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-md: 0.9375rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-display: clamp(1.75rem, 1.1rem + 2.4vw, 3rem);
+  --leading-tight: 1.12;
+  --leading-snug: 1.3;
+  --leading-body: 1.55;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --tracking-caps: 0.07em;
+  --tracking-display: -0.025em;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --page-max: 90rem;
+  --page-gutter: clamp(1rem, 0.6rem + 1.6vw, 2.5rem);
+
+  --radius-frame: 2px;
+  --radius-chip: 6px;
+  --radius-control: 8px;
+  --radius-panel: 14px;
+  --radius-pill: 999px;
+
+  --duration-tick: 90ms;
+  --duration-quick: 160ms;
+  --duration-move: 320ms;
+  --duration-exit: 560ms;
+  --duration-belt: 7s;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.6, 0, 0.3, 1);
+  --ease-kick: cubic-bezier(0.5, 0, 0.75, 0.2);
+
+  --canvas: #eef0ec;
+  --surface: #fbfbf9;
+  --raised: #ffffff;
+  --sunken: #e2e5e0;
+  --line: #d3d7d1;
+  --line-strong: #727a75;
+  --text: #121619;
+  --text-muted: #4b5359;
+  --inverse: #121619;
+  --on-inverse: #f4f5f2;
+  --focus: #1d4ed8;
+
+  --pass: #11703f;
+  --pass-fill: #11703f;
+  --on-pass: #ffffff;
+  --pass-tint: #e1efe5;
+  --fail: #b5301b;
+  --fail-fill: #b5301b;
+  --on-fail: #ffffff;
+  --fail-tint: #f7e2dd;
+  --hold: #7a5200;
+  --hold-fill: #f2b200;
+  --on-hold: #1a1300;
+  --hold-tint: #faefcf;
+  --example: #5b4bb7;
+  --example-tint: #ecebf7;
+
+  --stage: #0c0e10;
+  --belt: #16191c;
+  --belt-seam: #23272b;
+  --on-stage: #f2f3f0;
+  --on-stage-muted: #b4bbc0;
+  --on-stage-example: #b4a9ff;
+  --mark-halo: #0b0d0f;
+  --mark-seen: #ffffff;
+  --mark-pass: #4cd890;
+  --mark-fail: #ff8c78;
+  --mark-hold: #ffc53d;
+  --tag-seen: #f2f3f0;
+  --on-tag-seen: #121619;
+  --tag-pass: #4cd890;
+  --on-tag-pass: #06170d;
+  --tag-fail: #ff8c78;
+  --on-tag-fail: #1d0603;
+  --tag-hold: #ffc53d;
+  --on-tag-hold: #1a1300;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-scheme="light"]) {
+    color-scheme: dark;
+    --canvas: #0e1113;
+    --surface: #15191c;
+    --raised: #1b2023;
+    --sunken: #0a0c0e;
+    --line: #293035;
+    --line-strong: #6f787f;
+    --text: #e9ecea;
+    --text-muted: #a3acb2;
+    --inverse: #e9ecea;
+    --on-inverse: #121619;
+    --focus: #8ab4ff;
+    --pass: #57c98f;
+    --pass-fill: #57c98f;
+    --on-pass: #06140c;
+    --pass-tint: #10261a;
+    --fail: #ff7d68;
+    --fail-fill: #ff7d68;
+    --on-fail: #1e0703;
+    --fail-tint: #2d1410;
+    --hold: #f3b93e;
+    --hold-fill: #f3b93e;
+    --on-hold: #1a1300;
+    --hold-tint: #2a2210;
+    --example: #b4a9ff;
+    --example-tint: #201d36;
+  }
+}
+
+:root[data-scheme="dark"] {
+  color-scheme: dark;
+  --canvas: #0e1113;
+  --surface: #15191c;
+  --raised: #1b2023;
+  --sunken: #0a0c0e;
+  --line: #293035;
+  --line-strong: #6f787f;
+  --text: #e9ecea;
+  --text-muted: #a3acb2;
+  --inverse: #e9ecea;
+  --on-inverse: #121619;
+  --focus: #8ab4ff;
+  --pass: #57c98f;
+  --pass-fill: #57c98f;
+  --on-pass: #06140c;
+  --pass-tint: #10261a;
+  --fail: #ff7d68;
+  --fail-fill: #ff7d68;
+  --on-fail: #1e0703;
+  --fail-tint: #2d1410;
+  --hold: #f3b93e;
+  --hold-fill: #f3b93e;
+  --on-hold: #1a1300;
+  --hold-tint: #2a2210;
+  --example: #b4a9ff;
+  --example-tint: #201d36;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-tick: 0ms;
+    --duration-quick: 120ms;
+    --duration-move: 0ms;
+    --duration-exit: 0ms;
+    --duration-belt: 0s;
+  }
+}
