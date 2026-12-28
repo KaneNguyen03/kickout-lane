@@ -54,6 +54,20 @@ def test_places_each_defect_on_its_part() -> None:
     assert find_defects(np.zeros((HEIGHT, WIDTH), np.uint8), labels) == []
 
 
+def test_merges_specks_of_one_defect_and_keeps_distant_ones_apart() -> None:
+    _, labels = find_parts(scene(FOUR), ANY)
+    specks = find_defects(
+        mask_of([(60, 50, 4, 4), (80, 52, 4, 4), (140, 80, 4, 4)]), labels
+    )
+    apart = find_defects(mask_of([(50, 50, 4, 4), (400, 50, 4, 4)]), labels)
+
+    assert [(d.box, d.area) for d in specks] == [
+        ((60, 50, 24, 6), 32),
+        ((140, 80, 4, 4), 16),
+    ]
+    assert len(apart) == 2
+
+
 def test_finds_the_threshold_between_two_levels() -> None:
     values = np.array([10] * 50 + [200] * 50, dtype=np.uint8)
     assert 10 <= otsu(values) < 200

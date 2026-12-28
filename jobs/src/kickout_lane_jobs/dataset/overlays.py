@@ -8,6 +8,9 @@ import numpy as np
 from kickout_lane_jobs.dataset.images import Image, decode
 
 SEED = "kickout-lane-overlays-1"
+REVIEW_SEED = "kickout-lane-review-1"
+REVIEW_ALL = 50
+REVIEW_SAMPLE = 20
 ANOMALOUS = 12
 NORMAL = 13
 WIDTH = 1000
@@ -103,3 +106,37 @@ def write_pairs(
         )
         written.append(file)
     return written
+
+
+def review_set(
+    flagged: list[dict[str, Any]], cosine: list[dict[str, Any]], limit: float
+) -> list[dict[str, Any]]:
+    chosen = [
+        {**pair, "reason": "flagged by the cosine"}
+        for pair in flagged
+        if pair["cosine"] is not None and pair["cosine"] >= limit
+    ]
+    chosen += [
+        {"a": pair["a"], "b": pair["b"], "dhash": None, "cosine": pair["cosine"]}
+        | {
+            "same_bytes": False,
+            "verdict": None,
+            "reason": "just under the cosine limit",
+        }
+        for pair in cosine
+        if pair["cosine"] < limit
+    ]
+    by_category: dict[str, list[dict[str, Any]]] = {}
+    for pair in flagged:
+        if pair["cosine"] is None or pair["cosine"] < limit:
+            by_category.setdefault(str(pair["a"]).split("/", 1)[0], []).append(pair)
+    for _, pairs in sorted(by_category.items()):
+        if len(pairs) <= REVIEW_ALL:
+            chosen += [{**pair, "reason": "flagged by the dHash"} for pair in pairs]
+            continue
+        pairs.sort(key=lambda pair: key(REVIEW_SEED, f"{pair['a']} {pair['b']}"))
+        chosen += [
+            {**pair, "reason": f"a seeded {REVIEW_SAMPLE} of {len(pairs)} dHash flags"}
+            for pair in pairs[:REVIEW_SAMPLE]
+        ]
+    return chosen

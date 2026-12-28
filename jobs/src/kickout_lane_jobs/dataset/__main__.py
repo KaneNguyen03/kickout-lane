@@ -17,7 +17,7 @@ from kickout_lane_jobs.dataset.archive import (
 from kickout_lane_jobs.dataset.duplicates import COSINE_LIMIT
 from kickout_lane_jobs.dataset.inventory import annotations, list_images, official_split
 from kickout_lane_jobs.dataset.manifest import assemble, read_record, serialise
-from kickout_lane_jobs.dataset.overlays import write_overlays, write_pairs
+from kickout_lane_jobs.dataset.overlays import review_set, write_overlays, write_pairs
 from kickout_lane_jobs.dataset.pack import pack_image
 
 SOURCES = Path("data/sources.json")
@@ -95,8 +95,16 @@ def review() -> int:
     for name, image in write_overlays(images, EXTRACTED, REVIEW / "overlays"):
         print(name, image)
     flagged = json.loads(MANIFEST.read_text(encoding="utf-8"))["duplicates"]["flagged"]
-    for name in write_pairs(images, flagged, EXTRACTED, REVIEW / "pairs"):
-        print(name)
+    duplicates = json.loads(DUPLICATES.read_text(encoding="utf-8"))
+    chosen = review_set(flagged, duplicates["pairs"], COSINE_LIMIT)
+    sheets = write_pairs(images, chosen, EXTRACTED, REVIEW / "pairs")
+    index = [
+        {"sheet": sheet, **pair} for sheet, pair in zip(sheets, chosen, strict=True)
+    ]
+    (REVIEW / "pairs" / "index.json").write_text(
+        json.dumps(index, indent=1) + "\n", encoding="utf-8"
+    )
+    print(f"{len(sheets)} pair sheets")
     return 0
 
 

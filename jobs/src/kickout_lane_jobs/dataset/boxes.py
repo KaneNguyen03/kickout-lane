@@ -24,6 +24,7 @@ SETTINGS = {
 }
 BORDER = 0.03
 TOUCHING = 1.7
+MERGE = 25
 
 
 @dataclass
@@ -127,9 +128,10 @@ def find_parts(
 def find_defects(
     mask: NDArray[np.uint8], part_labels: NDArray[np.int32]
 ) -> list[Defect]:
-    count, labels, stats, _ = cv2.connectedComponentsWithStats(
-        np.asarray(mask > 0, dtype=np.uint8), connectivity=8
-    )
+    marked = np.asarray(mask > 0, dtype=np.uint8)
+    grown = np.asarray(cv2.dilate(marked, ellipse(2 * MERGE + 1)), dtype=np.uint8)
+    count, regions = cv2.connectedComponents(grown, connectivity=8)
+    regions = np.asarray(regions, dtype=np.int64)
     full_parts = np.repeat(np.repeat(part_labels, 2, axis=0), 2, axis=1)
     padded = np.zeros(mask.shape, dtype=np.int32)
     rows = min(mask.shape[0], full_parts.shape[0])
@@ -137,9 +139,13 @@ def find_defects(
     padded[:rows, :columns] = full_parts[:rows, :columns]
     defects = []
     for label in range(1, count):
-        x, y, w, h, area = (int(value) for value in stats[label])
-        inside = labels == label
+        inside = (regions == label) & (marked > 0)
+        ys, xs = np.nonzero(inside)
+        if len(xs) == 0:
+            continue
+        x, y = int(xs.min()), int(ys.min())
+        box = (x, y, int(xs.max()) - x + 1, int(ys.max()) - y + 1)
         classes = sorted(int(value) for value in np.unique(mask[inside]))
         touched = sorted(int(value) - 1 for value in np.unique(padded[inside]) if value)
-        defects.append(Defect((x, y, w, h), area, classes, touched))
+        defects.append(Defect(box, len(xs), classes, touched))
     return defects
