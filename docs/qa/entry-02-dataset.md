@@ -119,3 +119,96 @@ Limits, named instead of tested:
 - Whether each defect is visible to a camera at the pack's size; the overlays were looked at 1,000 pixels wide.
 - Windows and macOS. The manifest and pack were compared on Linux aarch64 and Linux x86-64 only, with one OpenCV and one NumPy build each.
 - That the archive at its address stays the same: the pin catches a change, it does not prevent one.
+
+## Round 2: the review of 28 December 2026
+
+The independent review (https://github.com/KaneNguyen03/kickout-lane/pull/2#pullrequestreview-6530123631) failed this entry on three blockers and four points to fix, with notes. Each point was reproduced before it was fixed, and each point with code was shown red, then green. Round 2 supersedes round 1's split, near duplicates, pack and manifest hash above; those lines stay as they were run. Round 1 said "No pair spans splits now". That was wrong: PCB1 normal 0042 and 0043 sat in calibration and in the fit.
+
+### Reproduced first
+
+- **B1, the background.** The probe on the seed's old draw gives, on the held-out pictures (100 normal and 100 anomalous per category), AUROC 0.90 for candles, 0.71 for capsules, 0.96 for cashew and 0.94 for PCB1. The board's turn, read on all 1,104 PCB1 pictures: 790 normal boards pins up and 214 pins down, all 214 numbered 610 to 832; 96 anomalous boards pins down and 4 up (082, 083, 084, 086). Both agree with the review.
+- **B2, the pack.** The new repository test on the cropped pack: `pcb1/anomaly/065: region [428, 527, 75, 10] keeps 158 of 421 pixels`, `1 failed, 5 passed`.
+- **B3, the repeats.** The fine-detail measure (dataset workflow run 52300526367) puts PCB1 normal 0042 and 0043 at 0.987, candle normal 0171 and 0172 at 0.968, capsules normal 459 and 460 at 0.95 and candle normal 0928 and 0929 at 0.908. On the old manifest the new split test says `pcb1/normal/0042 in calibration, pcb1/normal/0043 in fit`.
+- **S2.** A member named twice raised `FileExistsError`, and a promotion whose rename failed left no good copy: `2 failed, 18 passed` on the new tests before the fix.
+- **S3.** The review's six bends of `.github/workflows/ci.yml`, one at a time, each `12 passed` on the old pipeline test.
+
+### Red, then green
+
+The mutants were made one at a time on the committed code and undone with `git checkout` after each run (`git status` clean after).
+
+| Point      | Test                                                                                          | Red                                                                                   | Green                                                             |
+| ---------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| S2, note 1 | `test_refuses_a_member_named_twice`, `test_a_promotion_that_breaks_leaves_the_old_copy_whole` | before the fix: `2 failed, 18 passed`                                                 | `21 passed`                                                       |
+| S2         | `test_verified_refuses_a_record_that_differs_from_the_pin`                                    | `verified()` ignoring the hash: `2 failed`; comparing 8 characters: `2 failed`        | `21 passed`                                                       |
+| S2         | `jobs/tests/test_inventory.py`, the comparison with the manifest                              | before the code: an import error; the mask not compared: `1 failed, 2 passed`         | `3 passed`                                                        |
+| S3         | `tools/test_pipeline.py`, whole blocks                                                        | each of the six bends: `1 failed, 10 passed`                                          | `11 passed`                                                       |
+| Note 3     | the `manifest` task's last step, `git diff --exit-code`                                       | run 52302913272, before the new manifest was committed: the step failed               | run 52306647737, with the new manifest committed: the step passed |
+| Note 8     | `test_otsu_picks_the_level_that_best_parts_two_classes`                                       | Otsu's level plus 10: `1 failed`                                                      | passed                                                            |
+| Note 8     | `test_keeps_the_shrunk_mask_to_0_and_255`                                                     | masks shrunk with `INTER_LINEAR`: `1 failed, 7 passed`                                | `8 passed`                                                        |
+| B2         | `test_every_defect_region_of_every_pack_picture_is_whole`                                     | the cropped pack: `1 failed` (above)                                                  | `8 passed`                                                        |
+| B2         | `test_the_pack_folder_holds_only_what_pack_json_lists`, `test_packing_again_removes_…`        | 180 pictures of the old draw left on disk: `1 failed`; the removal undone: `1 failed` | `8 passed`                                                        |
+| B1         | `test_the_probe_finds_a_planted_difference_in_the_cloth`, `…_finds_nothing_…`                 | the probe's scores set to 0: `1 failed, 5 passed`                                     | `6 passed`                                                        |
+| B1         | `test_reads_the_cloth_outside_every_part`                                                     | the parts left in the frame: `1 failed, 5 passed`                                     | `6 passed`                                                        |
+| B1         | `test_tells_which_way_the_board_lies`                                                         | the turn reversed: `1 failed, 5 passed`                                               | `6 passed`                                                        |
+| B1         | `test_draws_the_closest_unused_normal_…`, `test_partners_are_turned_the_same_way`             | the first free normal taken: `1 failed`; a partner of any turn: `2 failed`            | `10 passed`                                                       |
+| B3         | `test_two_shots_of_one_scene_meet_under_another_light`                                        | the blur not subtracted: the same scene at 0.108, `2 failed`                          | `2 passed`, 0.887 against at most −0.018                          |
+| B3         | `test_every_pair_read_as_one_scene_sits_in_one_split`                                         | on the old manifest: `pcb1/normal/0042 in calibration, pcb1/normal/0043 in fit`       | passed                                                            |
+
+S1 and S4 are words: the advice to entry 13 no longer names the defect boxes, and the README and `docs/README.md` name the pictures' licence with a link to `data/pack/NOTICE.md`.
+
+### The manifest and the pack on two platforms
+
+| Where                       | Run                                                                                                                                    | `data/manifest.json` SHA-256                                       |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| GitHub runner, Linux x86-64 | dataset workflow run 52302913272, task `manifest`, commit `57ed585`                                                                    | `efed43c5de944ba72688daa3155fdf833ee37ea4dd851d3be7505d3a895af17f` |
+| this machine, Linux aarch64 | `npm run dataset`, 28 December 2026: 70 min wall at a load of 12 to 24, 6 min 48 s user and 3 min 19 s system; no `disagreement:` line | the same; `cmp` with the x86 file: identical                       |
+| GitHub runner, Linux x86-64 | dataset workflow run 52306647737, task `manifest`, commit `c1d3916`                                                                    | the same, and its diff step passes                                 |
+
+- The pack, made here from that manifest in 84 s: 400 pictures, 600 files, 53,997,003 bytes. `pack.json` and `tools/allowed_media.json` are byte for byte those of run 52302913272 (`cmp`).
+- The background probe's figures, `data/background.json`, are those of the same run; the probe reads only the manifest.
+- Boxes and flags: the same for all 3,506 pictures as in round 1's manifest, so the 100 overlays were not drawn again.
+
+### What moved
+
+- No anomalous picture moved: the seed and the quotas stay.
+- Held-out normal pictures: of the 100 per category that the old draw held out, 12 candle, 21 capsule, 21 cashew and 10 PCB1 are still held out; 88, 79, 79 and 90 went to the fit and as many came from it. Counts per split are unchanged: 50 and 50, and 900, 502, 400 and 904 in the fit.
+- The eight groups, each in one split: candle anomalous 015 and 016 in calibration; candle normal 0469 and 0470 in test; candle normal 0129 and 0130, 0171 and 0172, 0928 and 0929, capsules normal 459 and 460, PCB1 normal 0042 and 0043, and 0187 and 0188 in the fit.
+- PCB1: 4 of the 100 held-out normal boards lie pins up, as 4 of the 100 anomalous ones do; the old draw had 77.
+
+### The background, before and after
+
+Probe AUROC on the held-out pictures, 100 normal and 100 anomalous per category, every picture scored; `docs/data.md` has every row with its counts.
+
+| Draw                   | Candles | Capsules | Cashew | PCB1 |
+| ---------------------- | ------: | -------: | -----: | ---: |
+| the seed's old draw    |    0.90 |     0.71 |   0.96 | 0.94 |
+| the partner draw       |    0.59 |     0.45 |   0.83 | 0.76 |
+| partner draw, shuffled |    0.47 |     0.47 |   0.48 | 0.46 |
+
+All twelve categories, from the streamed archive: https://github.com/KaneNguyen03/kickout-lane/actions/runs/52301979924, 0.67 (macaroni2) to 0.96 (cashew), committed in `data/background-all12.json`.
+
+### Who read the fine-detail pairs
+
+111 pairs from 0.80 up, each with a verdict in `data/duplicates.json`: the review's two blind readings cover 46; entry 2's first blind reader 5 (4 of them also the review's); entry 2's second blind reader, a fresh AI agent given only the 69 sheets, the 64 that nobody had read and 5 already read as controls. Its controls: candle 0928 and 0929 "same", candle 0000 and 0476 and 0308 and 0313 "different", as the review had; capsules 459 and 460 "same", against the first reader's "different"; PCB1 0042 and 0043 "unsure" at the sheet's size. The coordinator ruled 459 and 460 one scene.
+
+### The pipeline test and the sibling repositories (S3)
+
+`blocks()` splits a workflow into its header and one block per job, and each block is compared whole with the text it must be. None of the four sibling repositories on this machine (fair-copy, contact-sheet, countersign-desk, bantam-sql) has a test that reads its workflow. The splitter and the comparison would fit there as they are; the expected texts would not, as they hold this repository's four jobs, its `uv` steps and `UV_LOCKED`. Two of the siblings run no `uv`, and three have three jobs.
+
+### Limits named for later entries
+
+Notes 2, 4, 5 and 7 are in `docs/data.md` under "What later entries must know", with the entry that owns each: the media gate's refusal of a project's own icon and screenshot (entry 3) and of `.npz` statistics (entry 14); the local `uv run` that re-locks a stale lock and the floating `node-version: 26` and `ubuntu-latest` (entry 7, the next to edit CI); the label in the pack's file names and `pack.json` (entry 7); part-level counts that inherit the boxes (entry 16). Note 6 falls away: the pack holds whole pictures.
+
+### Departures in round 2
+
+1. **The distance of the partner draw** adds the squares of each difference in hundredths of that number's spread among the category's normal pictures; the brief named the numbers, not the distance.
+2. **The board's turn is read from texture** above and below the blue board, not by correlation with a turned board as the review did; they agree on every anomalous board the review checked by eye (083, 084, 086 turned; 049 not).
+3. **Quality 75**, not 85: whole pictures at 85 came to 73.4 MB.
+4. **Packing removes files the pack no longer lists**, found when the partner draw left 180 old pictures in the folder; the media gate would have refused them.
+5. **The twelve-category frame** is the whole 6 % border with no part taken out, as there are no boxes for the eight other categories, and PCB1 has no turn there.
+
+### Not verified in round 2
+
+- Whether the cloth and the turn are all that tells the label; the tray's place in candle pictures (0.82 in the review) and the light on the part were not recorded or balanced.
+- The second blind reader read 64 pairs once; nobody read them twice.
+- The chance ranges are Hanley and McNeil's approximation, not a permutation.
