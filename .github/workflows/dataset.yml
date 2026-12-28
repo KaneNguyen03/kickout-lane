@@ -8,9 +8,6 @@ on:
         required: true
         type: choice
         options: [lock, duplicates, manifest, detail, all12]
-  push:
-    branches: [KaneNguyen03/kl-02-dataset]
-    paths: [data/run-request.json]
 
 permissions: {}
 
@@ -38,7 +35,7 @@ jobs:
         env:
           REQUESTED: ${{ inputs.task }}
         run: |
-          task="${REQUESTED:-$(jq -r .task data/run-request.json)}"
+          task="$REQUESTED"
           case "$task" in lock|duplicates|manifest|detail|all12) ;; *) echo "unknown task $task"; exit 1 ;; esac
           echo "task=$task" >> "$GITHUB_OUTPUT"
 

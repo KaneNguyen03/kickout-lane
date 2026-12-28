@@ -224,3 +224,82 @@ Notes 2, 4, 5 and 7 are in `docs/data.md` under "What later entries must know", 
 - Whether the cloth and the turn are all that tells the label; the tray's place in candle pictures (0.82 in the review) and the light on the part were not recorded or balanced.
 - The second blind reader read 64 pairs once; nobody read them twice.
 - The chance ranges are Hanley and McNeil's approximation, not a permutation.
+
+## Round 3: the re-review of 28 December 2026
+
+The re-review (https://github.com/KaneNguyen03/kickout-lane/pull/2#pullrequestreview-6533462809) closed B2, B3 and S1 to S4 and kept B1 open, with two new points to fix (S5, S6) and ten notes. The coordinator's brief changed the premise: no draw makes VisA's image-level figures say that a defect was found, so the draw stays for what it does, and what may be claimed moves to comparisons that light cannot win (plan section 4, amendment of 28 December 2026). Round 3 supersedes the manifest, the probe's figures, the pack's normal pictures and the amendment of round 2.
+
+### Reproduced first
+
+- **B1.** Today's probe, on the five numbers the draw matched on, run on round 2's manifest (`fbc8fa7`) with folds that keep partners together: calibration 0.64, 0.60, **1.00** and 0.79, test 0.62, 0.49, 0.66 and 0.69 (candles, capsules, cashew, PCB1; 50 and 50 each). All 38 cashew normals of the anomalous session (462 on) sat in test.
+- **R05.** On round 2's code, drawing calibration first stayed green, as the review found; there was no test of the order.
+- **S6.** With `return 1` taken out of `build()`, all job tests stayed green; there was no test that the build stops.
+- **Note 3.** `candle/anomaly/039` has no partner: test's other 49 anomalies took 49 partners, one of them candle normal 0469, which brought 0470 with it.
+- **S5.** Over the 400 anomalous pictures, the median defect covers 0.15 %, 0.15 %, 0.15 % and 0.20 % of the picture, and 0.34 %, 0.38 %, 0.72 % and 0.56 % of the part boxes (2.2, 2.5, 4.9 and 2.8 times), as the review measured within rounding.
+- **Note 7.** Pictures that hold a defective and a good part: candles 50 of 50 in calibration and in test; capsules 46 of 50 and 49 of 50; 5 and 6 defective capsule boxes also hold a good capsule.
+
+### Red, then green
+
+Each mutant was made on committed code and undone with `git checkout` after its run (`git status` clean after). One bend was undone by `git checkout` before its code was committed, which wiped the uncommitted `ridge_fit`; mypy caught the missing name, the code was put back and the commit amended before any push, and R08 was run again on the committed code.
+
+| Point           | Test                                                                                           | Red                                                                                                        | Green       |
+| --------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ----------- |
+| S6, R07         | `test_a_build_that_disagrees_stops_and_leaves_the_manifest_as_it_was`                          | `return 1` taken out: `AssertionError: the build read a picture`, `1 failed, 1 passed`                     | passed      |
+| Note 2          | `test_names_a_defect_name_that_differs`                                                        | before the code: `TypeError`; the comparison taken out: `1 failed, 3 passed`                               | `4 passed`  |
+| Note 5, R02     | `test_the_distance_adds_the_squares_of_hundredths_of_each_scale`                               | the distance linear: `1 failed, 11 passed`                                                                 | passed      |
+| Note 5, R03     | `test_the_scale_runs_from_the_10th_to_the_90th_percentile`                                     | the scale over the full range: `1 failed, 11 passed`                                                       | passed      |
+| Note 5, R08     | `test_the_fit_weighs_the_two_labels_alike_however_many_pictures_each_has`                      | no class weights: `1 failed, 6 passed`                                                                     | passed      |
+| Note 5, R09     | `test_stores_a_packed_picture_at_quality_75`, `test_every_pack_picture_is_at_quality_75_and_…` | `QUALITY = 40`: `1 failed, 9 passed`; the pack made again at 40: all 400 pictures named, `1 failed`        | passed      |
+| Note 5, budget  | the same repository test                                                                       | a budget of 50 MB: `assert 53672672 <= 50000000`, `1 failed`                                               | passed      |
+| B1, R05         | `test_calibration_and_test_take_turns_and_share_a_rare_session`                                | calibration first: `1 failed, 13 passed`; test first, as in round 2: `1 failed, 13 passed`                 | `14 passed` |
+| Note 3          | `test_names_the_anomaly_left_without_a_partner`                                                | the anomaly not named: `1 failed, 13 passed`                                                               | passed      |
+| Note 1          | `test_refuses_a_category_too_small_for_the_folds`                                              | the refusal taken out: `1 failed, 11 passed, 1 warning`                                                    | passed      |
+| B1, folds       | `test_keeps_each_anomaly_its_partner_and_its_repeats_in_one_fold`                              | partners not joined: `1 failed, 11 passed`                                                                 | passed      |
+| B1, second set  | `test_reads_the_cloth_by_side_corner_step_and_noise_apart_from_any_part`                       | the parts left in the frame: `1 failed, 11 passed`                                                         | passed      |
+| B1, part colour | `test_reads_the_part_s_colour_outside_its_widened_defects`                                     | the defects kept: `1 failed`; the boxes not widened: `1 failed`                                            | passed      |
+| B1, left out    | `test_the_probe_reads_each_set_and_split_and_names_what_it_leaves_out`                         | the first x86 run (52344642324) stopped: `refused: cashew/anomaly/094 has no part to read its colour from` | passed      |
+| B1, shuffles    | the same test                                                                                  | one shuffle instead of 50: `1 failed, 2 passed`                                                            | passed      |
+
+The first version of the part-colour test stayed green with the defects kept, because its red patch was too small to move a median; it was made to hold both the removal and the widening before the commit.
+
+### The manifest and the pack on two platforms
+
+| Where                       | Run                                                                                       | `data/manifest.json` SHA-256                                       |
+| --------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| GitHub runner, Linux x86-64 | dataset workflow run 52346278150, task `manifest`, commit `b5f5b41`                       | `652798f4874de825cd5d075f23c6767dfcf14b7195f865e9b8a1b17e424226bc` |
+| this machine, Linux aarch64 | `npm run dataset`: 41 min wall, 8 min user and 1 min 48 s system; no `disagreement:` line | the same; `cmp` with the x86 file: identical                       |
+| GitHub runner, Linux x86-64 | dataset workflow run 52348602051, task `manifest`, commit `48afad9`                       | the same, and its diff step passed                                 |
+
+- The probe's figures were counted here from the x86 manifest (1 min 39 s), and run 52348602051 counted them again on x86: `data/background.json` is the same on both.
+- The pack, made here in 1 min 50 s: 400 pictures, 600 files, 53,672,672 bytes; 54 normal pictures left the pack and 54 came in. `pack.json` and `tools/allowed_media.json` are byte for byte those of run 52346278150, and run 52348602051 made them again unchanged.
+- Boxes and flags are as in rounds 1 and 2, so the overlays were not drawn again.
+
+### What moved
+
+- No anomalous picture moved.
+- Against round 2: 25 cashew normals went from calibration to test, 25 from test to calibration, and one each way between calibration and the fit; candles moved 28, capsules 12 and PCB1 34 normal pictures between the three splits.
+- Cashew's 38 normals of the anomalous session: 19 in calibration and 19 in test, where round 2 had all 38 in test.
+- `candle/anomaly/039` is still the one anomaly without a partner, named in the manifest under `without_partner`.
+
+### The background's figures
+
+`docs/data.md` gives them all; in short, the second set and the part's colour together, calibration and test of each draw (50 and 50 each, cashew's part colour on 48 and 46 anomalous):
+
+| Draw                                                 | Candles    | Capsules   | Cashew     | PCB1       |
+| ---------------------------------------------------- | ---------- | ---------- | ---------- | ---------- |
+| before any draw (every picture)                      | 0.97       | 0.87       | 0.97       | 0.97       |
+| the seed's old draw                                  | 0.87, 0.98 | 0.86, 0.75 | 0.96, 0.92 | 0.95, 0.93 |
+| the turns                                            | 0.71, 0.86 | 0.83, 0.79 | 0.85, 0.83 | 0.86, 0.72 |
+| the turns, labels shuffled 50 times, 95th percentile | 0.63, 0.65 | 0.62, 0.59 | 0.59, 0.64 | 0.58, 0.63 |
+
+On what was matched on, cashew's calibration falls from 1.00 (round 2) to 0.81.
+
+### Limits named in words
+
+Note 4 (the pipeline test reads only `ci.yml` and only the keys `blocks()` knows) is in AGENTS.md and under entry 7 in `docs/data.md`; note 7 (masks and shared capsule boxes) under the premise and entry 16; notes 8, 9 and 10 under "The background"; the 413 fine-detail pairs from 0.75 to 0.80 (dataset workflow run 52349852606) as what nobody looked at. Note 6 is the coordinator's: the pull request is merged as one squashed commit.
+
+### Not verified in round 3
+
+- Whether the part's own colour, read outside the widened defect boxes, carries some of the defect; the cloth's second set alone, which holds no part, still gives 0.76, 0.65, 0.85 and 0.78 on the test split.
+- That OpenCV's 8-bit Lab and 3 × 3 median agree on Windows and macOS; they agreed on Linux aarch64 and x86-64.
+- The probe with a model other than ridge; a stronger ridge changed the null band little (0.35 to 0.64 on the test split) and was not kept.
