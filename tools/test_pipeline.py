@@ -24,49 +24,65 @@ script_steps = {
     "test": ["vitest run", "uv run pytest"],
     "evals": ["node evals/src/run.ts"],
 }
-node_steps = [
-    "runs-on: ubuntu-latest",
-    "timeout-minutes: 10",
-    "- uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-    "persist-credentials: false",
-    "- uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-    "node-version: 26",
-    "- run: npm ci",
-]
-uv_steps = [
-    "- uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
-    'version: "0.13.13"',
-    "- run: uv sync",
-]
+header = """name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  UV_LOCKED: "1"
+
+"""
+checkout = """      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26
+          cache: npm
+"""
+uv = """      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.13.13"
+"""
+
+
+def job(script: str, with_uv: bool) -> str:
+    return (
+        "    runs-on: ubuntu-latest\n    timeout-minutes: 10\n    steps:\n"
+        + checkout
+        + (uv if with_uv else "")
+        + "      - run: npm ci\n"
+        + ("      - run: uv sync\n" if with_uv else "")
+        + f"      - run: {script}\n"
+    )
+
+
 jobs = {
-    "lint": [*node_steps, *uv_steps, "- run: npm run lint"],
-    "types": [*node_steps, *uv_steps, "- run: npm run typecheck"],
-    "test": [*node_steps, *uv_steps, "- run: npm test"],
-    "evals": [*node_steps, "- run: npm run evals"],
+    "lint": job("npm run lint", True),
+    "types": job("npm run typecheck", True),
+    "test": job("npm test", True),
+    "evals": job("npm run evals", False),
 }
-workflow_lines = [
-    "on:",
-    "  pull_request:",
-    "  push:",
-    "    branches: [main]",
-    "permissions:",
-    "  contents: read",
-    "env:",
-    '  UV_LOCKED: "1"',
-    "jobs:",
-]
 
 
-def job_blocks(text: str) -> dict[str, list[str]]:
-    blocks: dict[str, list[str]] = {}
-    current: list[str] | None = None
-    for line in text.split("jobs:\n", 1)[1].splitlines():
-        header = re.fullmatch(r"  ([\w-]+):", line)
-        if header:
-            current = blocks.setdefault(header[1], [])
-        elif current is not None and line.strip():
-            current.append(line.strip())
-    return blocks
+def blocks(text: str) -> dict[str, str]:
+    head, _, rest = text.partition("jobs:\n")
+    found = {"header": head}
+    name = None
+    for line in rest.splitlines(keepends=True):
+        named = re.fullmatch(r"  ([\w-]+):\n", line)
+        if named:
+            name = named[1]
+            found[name] = ""
+        elif name is not None and line.strip():
+            found[name] += line
+    return found
 
 
 def test_lint_runs_every_step_in_order() -> None:
@@ -78,33 +94,26 @@ def test_each_gate_script_runs_every_step(name: str) -> None:
     assert scripts[name].split(" && ") == script_steps[name]
 
 
-def test_the_workflow_runs_on_pull_requests_and_main_with_least_rights() -> None:
-    lines = workflow.splitlines()
-    assert [line for line in lines if line in workflow_lines] == workflow_lines
+def test_the_triggers_rights_and_environment_are_exactly_these() -> None:
+    assert blocks(workflow)["header"] == header
 
 
 def test_the_workflow_holds_exactly_the_four_jobs() -> None:
-    assert sorted(job_blocks(workflow)) == sorted(jobs)
+    assert sorted(blocks(workflow)) == sorted(["header", *jobs])
 
 
 @pytest.mark.parametrize("name", jobs)
-def test_each_job_keeps_every_step(name: str) -> None:
-    block = job_blocks(workflow)[name]
-    assert [step for step in jobs[name] if step not in block] == []
-    assert [line for line in block if line.startswith(("if:", "- if:"))] == []
+def test_each_job_is_exactly_its_block(name: str) -> None:
+    assert blocks(workflow)[name] == jobs[name]
 
 
-def test_no_step_may_fail_quietly() -> None:
-    assert "continue-on-error" not in workflow
-    assert "|| true" not in workflow
-
-
-def test_reads_the_jobs_of_a_workflow() -> None:
+def test_reads_the_blocks_of_a_workflow() -> None:
     text = (
-        "on:\n  pull_request:\njobs:\n  lint:\n    steps:\n      - run: npm ci\n"
+        "on:\n  pull_request:\njobs:\n  lint:\n    steps:\n      - run: npm ci\n\n"
         "  types:\n    steps:\n      - run: npm run typecheck\n"
     )
-    assert job_blocks(text) == {
-        "lint": ["steps:", "- run: npm ci"],
-        "types": ["steps:", "- run: npm run typecheck"],
+    assert blocks(text) == {
+        "header": "on:\n  pull_request:\n",
+        "lint": "    steps:\n      - run: npm ci\n",
+        "types": "    steps:\n      - run: npm run typecheck\n",
     }
