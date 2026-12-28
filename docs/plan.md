@@ -193,13 +193,13 @@ All of it sits on free tiers: no Workers AI, no paid model, no paid host. Kane's
 
 | Metric (unit: image) | Threshold | 95 % interval at n = 200 per class |
 |---|---|---|
-| Defect recall, clean | ≥0.85 | at 0.90: 0.851–0.934 |
-| False alarm, clean | ≤0.08 | at 0.05: 0.027–0.090 |
+| Defect recall, clean | none: reported, not gated (amendment of 28 December 2026) | at 0.90: 0.851–0.934 |
+| False alarm, clean | none: reported, not gated (amendment of 28 December 2026) | at 0.05: 0.027–0.090 |
 | Coverage: clean / each mild / each moderate condition | ≥0.90 / ≥0.75 / ≥0.50 | at 0.80: 0.739–0.850; at 0.50 (n = 400): 0.451–0.549 |
-| Committed-wrong, each mild or moderate condition | ≤0.05 | at 0.03 on 200 committed: 0.014–0.064 |
+| Committed-wrong, each mild or moderate condition | none: reported, not gated (amendment of 28 December 2026) | at 0.03 on 200 committed: 0.014–0.064 |
 | Committed share, severe conditions | ≤0.20 | at 0.10 (n = 400): about 0.07–0.13 |
 | Time to verdict, clean, p50 / p95 | ≤15 / ≤45 frames | deterministic on the virtual clock |
-| Verifier AUROC, mean of 4 categories | ≥0.85 | per category at 0.90 on 50+50: 0.837–0.963 (Hanley–McNeil), reported, not gated |
+| Verifier AUROC, mean of 4 categories | none: reported, not gated (amendment of 28 December 2026) | per category at 0.90 on 50+50: 0.837–0.963 (Hanley–McNeil) |
 
 The pull-request subset applies the same thresholds to 40 images per class. Its interval at 0.90 is 0.769–0.960, so it catches regressions; the scorecard's numbers come from the nightly full run. Intervals were computed for this plan.
 
@@ -212,15 +212,13 @@ The pull-request subset applies the same thresholds to 40 images per class. Its 
 
 **Published:** `evals/results/*.json`, `docs/evals/results.md`, the `/scorecard` page built from the same JSON, and `compare` to diff two results files. Logs live in `docs/qa/` and CI artefacts.
 
-**Amendment of 28 December 2026: the background tells the label.** Approved by the plan's coordinator; Kane is told.
-- **Reason.** Entry 2 found that the cloth round the parts, where no part lies, tells VisA's anomalous pictures from its normal ones, because they were taken in other sessions. A probe that sees only the cloth's colour, spread and sharpness, and for PCB1 which way the board lies, reaches an AUROC of 0.73 to 0.97 on all the pictures of the four categories (500 to 1,004 normal and 100 anomalous per category, every picture scored), and 0.67 to 0.96 on all twelve; shuffled labels give about 0.5. These are VisA's still photographs, as they were taken. Entry 2 now draws each held-out normal picture as the partner of an anomalous one with like cloth, which lowers this on the held-out pictures (100 normal and 100 anomalous per category) to 0.45 to 0.83, but does not cure it (`docs/data.md`, "The background"). Without the rules below, a verifier could pass every gate of this section on how the pictures were taken.
-- No image-level figure stands without the background's own figure beside it: the probe's AUROC on the same pictures.
-- For candles and capsules, the verifier is judged on the good and the defective parts of the same photographs, which no light or cloth can tell apart.
-- For all four categories, the scorecard says whether the heatmap's peak lies on the defect, against the chance that the defect's area gives.
-- The gate of 0.85 on the mean verifier AUROC (the table above, and entry 13) no longer decides alone. Entry 7 sets the gates on these figures before any score exists.
-- Entry 13 turns every PCB1 board one way before the fit.
-- Entries 20 and 27: the site and the README say this in one plain sentence.
-- The test pack holds whole pictures, with no crop, so its notice reads "resized by this project".
+**Amendment of 28 December 2026: what VisA's figures can show.** Approved by the plan's coordinator; Kane is told.
+- **Reason.** Entry 2 found that VisA's anomalous photographs were taken in other sessions than its normal ones, so the cloth round the parts and the parts' own colour tell the two labels apart without the defect. Drawing the held-out normal pictures as partners of the anomalous ones, matched on five numbers of the cloth, removes what it matched on, not the sessions: on numbers the draw never saw, a probe still separates the labels of this project's test split at an AUROC of 0.72 to 0.86 per category (50 normal and 50 anomalous pictures each, every picture scored, cashew's part colour on 46 anomalous), where 50 shuffles of the labels reach 0.59 to 0.65 at their 95th percentile. These are VisA's still photographs, as they were taken (`docs/data.md`, "The background"). No draw makes VisA's image-level figures say that a defect was found.
+1. **On VisA an image-level figure, AUROC or recall or false alarm, cannot show that a defect was found,** because the photographs of the two labels differ apart from it, whatever pictures are drawn. It is reported for comparison with papers, always beside the background's figure of the second set on the same pictures, and **no gate rests on it.** In the table above, defect recall, false alarm, committed-wrong and the verifier's AUROC are such figures: they are reported, and they no longer fail CI.
+2. **What can:** for candles and capsules, the good and the defective parts of the same photograph (all 50 candle pictures of calibration and of test hold both; 46 and 49 of 50 capsule pictures, the other five having a defect that touches no part box; VisA's masks leave a second spot out of candle anomalous 048, candle normal 0391 shows a drip, and touching capsules share a box). For all four categories, whether the heatmap's peak lies on the defect, against chance; **chance is the defect's area over the area the heatmap covers, both counted as unions.** Over the picture the median defect covers 0.15 % to 0.20 %, over the part boxes 0.34 % to 0.72 %, 2.2 to 4.9 times as much: a peak that merely lies on the part beats the picture's chance by that factor.
+3. **For cashew and PCB1 only the second of these exists.** The scorecard says so and claims no more.
+4. **Entry 7 sets the gates on these before any score exists; the old gate of 0.85 is gone, not softened.** Entries 13 and 16 carry the same words at their own place, and what "Verifiable" says of entry 13 changes with them.
+- Also: entry 13 turns every PCB1 board one way before the fit; entries 20 and 27 say in one plain sentence that on VisA the background alone tells many defective photographs from good ones, and which figures do not rest on it; the test pack holds whole pictures, so its notice reads "resized by this project".
 
 ## 5. Safety, abuse and privacy
 
@@ -300,10 +298,10 @@ Entries 9–18 and 20–22 need nothing from these clips and continue beside G0.
 10. **Quality gate.** Brightness, Laplacian variance and frame difference, calibrated on the calibration split; HOLD reasons. Verifiable: committed share ≤0.20 on severe conditions with oracle detections. Depends on: 9.
 11. **Tracker.** IoU matching, constant velocity, coasting. Verifiable: property tests; ID switches reported as a sanity check. Depends on: 9.
 12. **Evidence and state machine.** Distinct-view rule, ratio clipping, sticky verdicts. Verifiable: a test for each transition; with oracle scores, clean coverage ≥0.90. Depends on: 10, 11.
-13. **Verifier fit.** Pinned Python environment; timm features; per-category statistics; calibration on the held-out normal and anomalous sets; AUROC on both splits. Verifiable: mean AUROC ≥0.85; both splits reported. Depends on: 2, 7.
+13. **Verifier fit.** Pinned Python environment; timm features; per-category statistics; PCB1 boards turned one way before the fit; calibration on the held-out normal and anomalous sets; AUROC on both splits. On VisA an image-level figure cannot show that a defect was found (amendment of 28 December 2026, section 4): AUROC is reported for comparison with papers, beside the background's figure of the second set on the same pictures, and no gate rests on it. Verifiable: for candles and capsules, the defective parts against the good parts of the same photographs, and for all four, the heatmap's peak on the defect against chance (the defect's area over the area the heatmap covers, both as unions), each meeting the gate entry 7 set; AUROC on both splits reported beside the background's figure. Depends on: 2, 7.
 14. **Verifier export.** ONNX export, statistics file, size report; the export job runs when its files change and nightly. Verifiable: Node output matches Python within tolerance. Depends on: 13.
 15. **Locator v1.** The classical locator from the S1 prototype. Verifiable: sanity metrics on the synthetic suite; overlays on VisA stills checked by QA. Depends on: 4, 7.
-16. **End-to-end evaluation in Node.** Image-level thresholds with coverage; multi- vs single-frame and gate on vs off, labelled as under our noise model. Verifiable: all thresholds pass on the pull-request subset and in the nightly run. Depends on: 12, 14, 15.
+16. **End-to-end evaluation in Node.** Image-level figures with coverage; multi- vs single-frame and gate on vs off, labelled as under our noise model. On VisA an image-level figure, recall or false alarm, cannot show that a defect was found (amendment of 28 December 2026, section 4): it is reported beside the background's figure of the second set on the same pictures, and no gate rests on it; for cashew and PCB1 the scorecard says that only the heatmap's peak shows a defect found. Verifiable: the thresholds that remain gated and the gates entry 7 set on the same-photograph comparison and the heatmap's peak pass on the pull-request subset and in the nightly run. Depends on: 12, 14, 15.
 
 **Phase E: the browser product**
 
