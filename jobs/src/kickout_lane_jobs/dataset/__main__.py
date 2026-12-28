@@ -15,7 +15,12 @@ from kickout_lane_jobs.dataset.archive import (
     verified,
 )
 from kickout_lane_jobs.dataset.duplicates import COSINE_LIMIT
-from kickout_lane_jobs.dataset.inventory import annotations, list_images, official_split
+from kickout_lane_jobs.dataset.inventory import (
+    against_manifest,
+    annotations,
+    list_images,
+    official_split,
+)
 from kickout_lane_jobs.dataset.manifest import assemble, read_record, serialise
 from kickout_lane_jobs.dataset.overlays import review_set, write_overlays, write_pairs
 from kickout_lane_jobs.dataset.pack import pack_image
@@ -63,8 +68,13 @@ def build() -> int:
     entries = list_images(EXTRACTED, pin.categories)
     kinds, disagreements = annotations(entries, EXTRACTED)
     official, missing = official_split(entries, split_text(sources["split"]))
-    for line in disagreements + missing:
-        print(f"disagreement: {line}")
+    if MANIFEST.is_file():
+        committed = json.loads(MANIFEST.read_text(encoding="utf-8"))["images"]
+        disagreements += against_manifest(entries, EXTRACTED, committed)
+    if disagreements + missing:
+        for line in disagreements + missing:
+            print(f"disagreement: {line}")
+        return 1
     duplicates = json.loads(DUPLICATES.read_text(encoding="utf-8"))
     records = [
         read_record(EXTRACTED, entry, kinds[entry.id], official[entry.id])

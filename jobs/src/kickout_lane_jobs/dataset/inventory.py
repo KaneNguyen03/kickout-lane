@@ -1,7 +1,9 @@
 import csv
+import hashlib
 import io
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 LABELS = {"Normal": "normal", "Anomaly": "anomaly"}
 
@@ -98,3 +100,32 @@ def official_split(entries: list[Entry], text: str) -> tuple[dict[str, str], lis
         if entry.id not in splits
     ]
     return splits, found
+
+
+def sha256_of(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def against_manifest(
+    entries: list[Entry], root: Path, committed: list[dict[str, Any]]
+) -> list[str]:
+    known = {image["id"]: image for image in committed}
+    present = {entry.id: entry for entry in entries}
+    found = []
+    for name in sorted(known.keys() | present.keys()):
+        image, entry = known.get(name), present.get(name)
+        if entry is None:
+            found.append(f"{name}: in the manifest, not in the archive")
+        elif image is None:
+            found.append(f"{name}: in the archive, not in the manifest")
+        elif (
+            entry.image != image["image"]
+            or sha256_of(root / entry.image) != image["sha256"]
+        ):
+            found.append(f"{name}: its bytes differ from the manifest")
+        elif entry.mask != image["mask"] or (
+            entry.mask is not None
+            and sha256_of(root / entry.mask) != image["mask_sha256"]
+        ):
+            found.append(f"{name}: its mask differs from the manifest")
+    return found

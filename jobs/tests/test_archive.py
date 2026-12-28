@@ -1,6 +1,7 @@
 import hashlib
 import io
 import json
+import shutil
 import tarfile
 from pathlib import Path
 
@@ -156,3 +157,77 @@ def test_refuses_a_member_larger_than_any_picture(
     with pytest.raises(RefusedError, match="claims"):
         fetch(pin_of(good), destination, opener(good))
     assert verified(pin_of(good), destination)
+
+
+@pytest.mark.parametrize(
+    ("size", "sha256"),
+    [
+        (len(good), sha(good)[:-8] + "00000000"),
+        (len(good), sha(good)[:8] + "0" * 56),
+        (len(good) + 1, sha(good)),
+    ],
+    ids=["last characters differ", "only the first eight agree", "size differs"],
+)
+def test_verified_refuses_a_record_that_differs_from_the_pin(
+    tmp_path: Path, size: int, sha256: str
+) -> None:
+    destination = tmp_path / "visa"
+    fetch(pin_of(good), destination, opener(good))
+    pin = Pin(pin_of(good).url, size, sha256, CATEGORIES)
+
+    assert verified(pin_of(good), destination)
+    assert not verified(pin, destination)
+
+
+def test_refuses_a_member_named_twice(tmp_path: Path) -> None:
+    twice = tar_of(
+        ("VisA/candle/Data/Images/Normal/0000.JPG", b"first"),
+        ("VisA/candle/Data/Images/Normal/0000.JPG", b"second"),
+    )
+    refused_and_untouched(tmp_path, twice, pin_of(twice), "twice")
+
+
+def test_a_promotion_that_breaks_leaves_the_old_copy_whole(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    destination = tmp_path / "visa"
+    fetch(pin_of(good), destination, opener(good))
+    before = files_under(destination)
+    other = tar_of(("VisA/candle/Data/Images/Normal/0009.JPG", b"other"))
+    real_rename = Path.rename
+
+    def broken(self: Path, target: Path) -> Path:
+        if self.name == "visa.partial":
+            raise OSError("the disk is full")
+        return real_rename(self, target)
+
+    monkeypatch.setattr(Path, "rename", broken)
+    with pytest.raises(OSError, match="full"):
+        fetch(pin_of(other), destination, opener(other))
+
+    assert files_under(destination) == before
+    assert verified(pin_of(good), destination)
+
+
+def test_a_failed_removal_of_the_old_copy_leaves_the_new_one_whole(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    destination = tmp_path / "visa"
+    fetch(pin_of(good), destination, opener(good))
+    other = tar_of(("VisA/candle/Data/Images/Normal/0009.JPG", b"other"))
+    real_rmtree = shutil.rmtree
+
+    def broken(path: Path, ignore_errors: bool = False) -> None:
+        if Path(path).name == "visa.old":
+            next(Path(path).rglob("*.JPG")).unlink()
+            raise OSError("removal stopped half way")
+        real_rmtree(path, ignore_errors=ignore_errors)
+
+    monkeypatch.setattr(shutil, "rmtree", broken)
+    fetch(pin_of(other), destination, opener(other))
+
+    assert files_under(destination) == [
+        "ARCHIVE.json",
+        "candle/Data/Images/Normal/0009.JPG",
+    ]
+    assert verified(pin_of(other), destination)

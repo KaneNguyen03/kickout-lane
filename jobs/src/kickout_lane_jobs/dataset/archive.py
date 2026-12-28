@@ -90,6 +90,8 @@ def relative_member(member: tarfile.TarInfo, categories: tuple[str, ...]) -> str
 
 def copy_member(source: IO[bytes], target: Path, size: int) -> None:
     written = 0
+    if target.exists():
+        raise RefusedError(f"member {target.name!r} appears twice")
     with target.open("xb") as output:
         while chunk := source.read(CHUNK):
             written += len(chunk)
@@ -150,10 +152,27 @@ def fetch(
     except BaseException:
         shutil.rmtree(staging, ignore_errors=True)
         raise
-    if destination.exists():
-        shutil.rmtree(destination)
-    staging.rename(destination)
+    promote(staging, destination)
     return fetched
+
+
+def promote(staging: Path, destination: Path) -> None:
+    old = destination.with_name(destination.name + ".old")
+    if old.exists():
+        shutil.rmtree(old)
+    if destination.exists():
+        destination.rename(old)
+    try:
+        staging.rename(destination)
+    except BaseException:
+        if old.exists():
+            old.rename(destination)
+        shutil.rmtree(staging, ignore_errors=True)
+        raise
+    try:
+        shutil.rmtree(old)
+    except OSError:
+        pass
 
 
 def verified(pin: Pin, destination: Path) -> bool:
