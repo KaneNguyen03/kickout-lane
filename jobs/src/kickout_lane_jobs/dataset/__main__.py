@@ -183,22 +183,23 @@ def unmatched(image: dict[str, Any]) -> list[int]:
     ]
 
 
-def own_colour(image: dict[str, Any]) -> list[int]:
-    if image["part_colour"] is None:
-        raise RefusedError(f"{image['id']} has no part to read its colour from")
-    return list(image["part_colour"])
+def own_colour(image: dict[str, Any]) -> list[int] | None:
+    colour = image["part_colour"]
+    return None if colour is None else list(colour)
 
 
-Numbers = Callable[[dict[str, Any]], list[int]]
+def both(image: dict[str, Any]) -> list[int] | None:
+    colour = own_colour(image)
+    return None if colour is None else [*unmatched(image), *colour]
+
+
+Numbers = Callable[[dict[str, Any]], list[int] | None]
 
 SETS: dict[str, Numbers] = {
     "what was matched on": matched,
     "cloth, not matched on": unmatched,
     "the part's own colour": own_colour,
-    "cloth not matched on, and the part's own colour": lambda image: [
-        *unmatched(image),
-        *own_colour(image),
-    ],
+    "cloth not matched on, and the part's own colour": both,
 }
 
 
@@ -210,18 +211,22 @@ def probe_row(
     keys: dict[str, str] | None = None,
     shuffle: bool = False,
 ) -> dict[str, Any]:
-    labels = np.array([image["label"] == "anomaly" for image in chosen])
-    names = [image["id"] for image in chosen]
+    read = [(image, values(image)) for image in chosen]
+    kept = [(image, found) for image, found in read if found is not None]
+    labels = np.array([image["label"] == "anomaly" for image, _ in kept])
+    names = [image["id"] for image, _ in kept]
     if shuffle:
         order = sorted(range(len(names)), key=lambda i: fold_key(names[i]))
         labels = labels[order]
-    numbers = np.array([values(image) for image in chosen], dtype=np.float64)
-    row = {
+    numbers = np.array([found for _, found in kept], dtype=np.float64)
+    row: dict[str, Any] = {
         "category": category,
         "subset": subset,
         "normal": int((~labels).sum()),
         "anomalous": int(labels.sum()),
     }
+    if len(kept) < len(read):
+        row["left_out"] = sorted(image["id"] for image, found in read if found is None)
     try:
         found = probe(numbers, labels, [(keys or {}).get(name, name) for name in names])
     except TooFewError as refusal:
@@ -312,7 +317,8 @@ def background() -> int:
             "mean steps across and down, its noise against a 3 by 3 median, and "
             "its median L, a and b",
             "the part's own colour": "the median L, a and b inside the part boxes, "
-            "outside each defect box widened by 10 pixels",
+            "outside each defect box widened by 10 pixels; a picture whose widened "
+            "defect boxes cover its whole part is left out, and each row names it",
         },
         "rows": rows,
     }

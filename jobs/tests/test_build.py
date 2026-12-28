@@ -62,3 +62,53 @@ def test_a_build_that_agrees_goes_on_to_read_the_pictures(
 
     with pytest.raises(AssertionError, match="read a picture"):
         dataset.build()
+
+
+def picture(n: int, label: str, split: str, tone: int) -> dict[str, object]:
+    return {
+        "id": f"cashew/{label}/{n:03d}",
+        "category": "cashew",
+        "label": label,
+        "split": split,
+        "official": "test" if n % 2 else "train",
+        "group": None,
+        "partner": f"cashew/normal/{n:03d}" if label == "anomaly" else None,
+        "turned": None,
+        "background": {"median": [tone, 30, 30], "spread": 9, "sharpness": 40},
+        "background_second": {
+            "percentiles": [tone - 5, tone - 2, tone + 2, tone + 5],
+            "sides": [tone, tone, tone, tone],
+            "corners": tone,
+            "gradients": [10 + n % 3, 11],
+            "noise": 7 + n % 5,
+            "lab": [tone, 128, 128 + n % 2],
+        },
+        "part_colour": None if n == 7 and label == "anomaly" else [150, 130, tone],
+    }
+
+
+def test_the_probe_reads_each_set_and_split_and_names_what_it_leaves_out(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    images = [
+        picture(n, label, ("test", "calibration", "fit")[n % 3], 30 + n % 11)
+        for n in range(150)
+        for label in ("normal", "anomaly")
+        if label == "normal" or n % 3 < 2
+    ]
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(json.dumps({"images": images}), encoding="utf-8")
+    report = tmp_path / "background.json"
+    monkeypatch.setattr(dataset, "MANIFEST", manifest)
+    monkeypatch.setattr(dataset, "BACKGROUND", report)
+
+    assert dataset.background() == 0
+    rows = json.loads(report.read_text(encoding="utf-8"))["rows"]
+    colour = [row for row in rows if row["set"] == "the part's own colour"]
+    held = next(row for row in colour if row["subset"] == "the turns, calibration")
+
+    assert {row["set"] for row in rows} == set(dataset.SETS)
+    assert len(rows) == 4 * 11
+    assert all(isinstance(row["auroc"], float) for row in rows)
+    assert held["left_out"] == ["cashew/anomaly/007"]
+    assert held["anomalous"] == 49
