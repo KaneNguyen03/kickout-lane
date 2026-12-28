@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>States · Kickout Lane mock-up</title>
+    <link rel="stylesheet" href="mockups.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="g-pass" viewBox="0 0 20 20">
+        <circle cx="10" cy="10" r="9" fill="currentColor" />
+        <path
+          d="M5.6 10.4l3 3 5.8-6.4"
+          fill="none"
+          stroke="var(--glyph-ink, #fff)"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="g-fail" viewBox="0 0 20 20">
+        <rect
+          x="1.5"
+          y="1.5"
+          width="17"
+          height="17"
+          rx="2.5"
+          fill="currentColor"
+        />
+        <path
+          d="M6.5 6.5l7 7M13.5 6.5l-7 7"
+          fill="none"
+          stroke="var(--glyph-ink, #fff)"
+          stroke-width="2.2"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="g-hold" viewBox="0 0 20 20">
+        <path d="M10 0.8l9.2 9.2-9.2 9.2-9.2-9.2z" fill="currentColor" />
+        <path
+          d="M8 6.6v6.8M12 6.6v6.8"
+          fill="none"
+          stroke="var(--glyph-ink, #fff)"
+          stroke-width="2.2"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="g-open" viewBox="0 0 20 20">
+        <circle
+          cx="10"
+          cy="10"
+          r="8"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-dasharray="3 2.4"
+        />
+      </symbol>
+      <symbol id="g-brand" viewBox="0 0 32 32">
+        <rect width="32" height="32" rx="8" fill="currentColor" />
+        <path
+          d="M5 16h9.5"
+          stroke="var(--glyph-ink, #fff)"
+          stroke-width="2.6"
+          stroke-linecap="round"
+        />
+        <path
+          d="M14.5 16c3 0 4.5-6.5 8.5-6.5H27M14.5 16H27M14.5 16c3 0 4.5 6.5 8.5 6.5H27"
+          fill="none"
+          stroke="var(--glyph-ink, #fff)"
+          stroke-width="2.6"
+          stroke-linecap="round"
+        />
+        <circle cx="14.5" cy="16" r="2.6" fill="var(--glyph-ink, #fff)" />
+      </symbol>
+      <symbol id="g-camera" viewBox="0 0 24 24">
+        <path
+          d="M3.5 7.5h3l1.6-2.5h7.8l1.6 2.5h3v11h-17z"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linejoin="round"
+        />
+        <circle
+          cx="12"
+          cy="13"
+          r="3.6"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+        />
+      </symbol>
+      <symbol id="g-device" viewBox="0 0 24 24">
+        <rect
+          x="6"
+          y="2.5"
+          width="12"
+          height="19"
+          rx="2.5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+        />
+        <path
+          d="M10 18.5h4"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="g-stop" viewBox="0 0 24 24">
+        <rect
+          x="5"
+          y="5"
+          width="14"
+          height="14"
+          rx="2"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+        />
+      </symbol>
+      <symbol id="g-eye" viewBox="0 0 24 24">
+        <path
+          d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+        />
+        <circle
+          cx="12"
+          cy="12"
+          r="2.8"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+        />
+        <path
+          d="M4 20L20 4"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="g-card" viewBox="0 0 24 24">
+        <rect
+          x="3"
+          y="5"
+          width="18"
+          height="14"
+          rx="2"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+        />
+        <path
+          d="M7 10h4M7 14h7"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="g-download" viewBox="0 0 24 24">
+        <path
+          d="M12 3.5v11M7.5 10l4.5 4.5 4.5-4.5M4.5 19.5h15"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="g-slow" viewBox="0 0 24 24">
+        <path
+          d="M4 17a8 8 0 1116 0"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+        />
+        <path
+          d="M12 17L8 10"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="g-thread" viewBox="0 0 24 24">
+        <path
+          d="M5 6h14M5 12h8M5 18h4"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="g-question" viewBox="0 0 24 24">
+        <circle
+          cx="12"
+          cy="12"
+          r="9"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+        />
+        <path
+          d="M9.6 9.4a2.5 2.5 0 114 2c-.9.6-1.6 1.1-1.6 2.3M12 16.8v.2"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="g-replay" viewBox="0 0 24 24">
+        <path
+          d="M4.5 12a7.5 7.5 0 102.2-5.3M4.5 4.5v3.8h3.8"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="g-lock" viewBox="0 0 24 24">
+        <rect
+          x="5"
+          y="10.5"
+          width="14"
+          height="10"
+          rx="2"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+        />
+        <path
+          d="M8 10.5V8a4 4 0 018 0v2.5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+        />
+      </symbol>
+    </svg>
+    <div class="page">
+      <header class="top">
+        <a class="brand" href="b-exits.html"
+          ><svg
+            class="glyph"
+            style="--glyph-ink: var(--canvas)"
+            aria-hidden="true"
+          >
+            <use href="#g-brand" /></svg
+          >Kickout Lane</a
+        >
+        <span class="mode recorded"
+          ><span class="live" aria-hidden="true"></span>Recorded trace ·
+          computed earlier, not on this device</span
+        >
+        <nav class="nav" aria-label="Main">
+          <a class="text-link" href="b-exits.html" aria-current="page"
+            >Inspector</a
+          ><a class="text-link" href="how.html">How it works</a
+          ><a class="text-link" href="scorecard.html">Scorecard</a
+          ><a class="button" href="camera.html"
+            ><svg class="glyph" aria-hidden="true"><use href="#g-camera" /></svg
+            >Use my camera</a
+          >
+        </nav>
+      </header>
+    </div>
+    <main class="page">
+      <div class="doc" style="max-width: none; padding-bottom: 0">
+        <header>
+          <h1>States of the inspector</h1>
+          <p class="lede">
+            What the stage shows when it cannot do its usual work.
+          </p>
+        </header>
+      </div>
+      <div class="states">
+        <article class="state">
+          <div class="screen">
+            <img src="../../../data/pack/candle/anomaly-097.jpg" alt="" /><span
+              class="veil"
+            ></span
+            ><span class="message"
+              ><svg class="glyph" aria-hidden="true">
+                <use href="#g-download" /></svg
+              ><span
+                >Loading the models,
+                <span class="ex">9.6 of 24.8 MB</span></span
+              ><span class="progress"><span style="width: 39%"></span></span
+              ><small>The recorded trace plays meanwhile.</small></span
+            >
+          </div>
+          <div class="text">
+            <h2>Loading the models</h2>
+            <p>
+              Up to 25 MB the first time, then from the browser's cache. The
+              banner says Recorded trace until the models run.
+            </p>
+          </div>
+        </article>
+        <article class="state">
+          <div class="screen">
+            <img src="../../../data/pack/candle/anomaly-097.jpg" alt="" /><span
+              class="veil"
+            ></span
+            ><span class="message"
+              ><svg class="glyph" aria-hidden="true"><use href="#g-slow" /></svg
+              ><span>This device is too slow to inspect live</span
+              ><small>Showing the recorded trace, computed earlier</small></span
+            >
+          </div>
+          <div class="text">
+            <h2>Too slow for live</h2>
+            <p>
+              Tier D. Nothing pretends to run here; the banner reads Recorded
+              trace for the whole visit.
+            </p>
+          </div>
+        </article>
+        <article class="state">
+          <div class="screen">
+            <img src="../../../data/pack/candle/anomaly-097.jpg" alt="" /><span
+              class="veil"
+            ></span
+            ><span class="message"
+              ><svg class="glyph" aria-hidden="true">
+                <use href="#g-thread" /></svg
+              ><span>Running on one thread</span
+              ><small>256 px, about 8 frames a second</small></span
+            >
+          </div>
+          <div class="text">
+            <h2>No WebAssembly threads</h2>
+            <p>Tier C. Live, slower, and the badge says so: WASM · 1 thread.</p>
+          </div>
+        </article>
+        <article class="state">
+          <div class="screen">
+            <img src="../../../data/pack/candle/anomaly-097.jpg" alt="" /><span
+              class="veil"
+            ></span
+            ><span class="message"
+              ><svg class="glyph" aria-hidden="true">
+                <use href="#g-camera" /></svg
+              ><span>The camera was not allowed</span
+              ><small
+                >Nothing was recorded. The replay keeps running.</small
+              ></span
+            >
+          </div>
+          <div class="text">
+            <h2>Camera refused</h2>
+            <p>
+              No retry loop and no nagging; a link explains how to allow it
+              later in the browser's settings.
+            </p>
+          </div>
+        </article>
+        <article class="state">
+          <div class="screen">
+            <img src="../../../data/pack/candle/anomaly-097.jpg" alt="" /><span
+              class="veil"
+            ></span
+            ><span class="message"
+              ><svg class="glyph" aria-hidden="true">
+                <use href="#g-question" /></svg
+              ><span>Not a known part</span
+              ><small>Point it at cashews or the printed card</small></span
+            >
+          </div>
+          <div class="text">
+            <h2>No part known</h2>
+            <p>
+              Shown in place of boxes; the camera stops after 2 minutes of this.
+            </p>
+          </div>
+        </article>
+        <article class="state">
+          <div class="screen">
+            <img src="../../../data/pack/candle/anomaly-097.jpg" alt="" /><span
+              class="veil"
+            ></span
+            ><span class="message"
+              ><svg class="glyph" aria-hidden="true"><use href="#g-eye" /></svg
+              ><span>Paused while this tab is hidden</span
+              ><small>The camera is off. Come back to resume.</small></span
+            >
+          </div>
+          <div class="text">
+            <h2>Tab hidden</h2>
+            <p>The worker stops; no frame is taken while nobody looks.</p>
+          </div>
+        </article>
+        <article class="state">
+          <div class="screen">
+            <img src="../../../data/pack/candle/anomaly-097.jpg" alt="" /><span
+              class="veil"
+            ></span
+            ><span class="message"
+              ><svg class="glyph" aria-hidden="true">
+                <use href="#g-replay" /></svg
+              ><span>51 parts: 40 passed, 5 kicked out, 6 set aside</span
+              ><small class="ex">Example tally</small></span
+            >
+          </div>
+          <div class="text">
+            <h2>End of the replay</h2>
+            <p>
+              The last frame stays with the exits' tallies; Play again or Make
+              it worse.
+            </p>
+          </div>
+        </article>
+      </div>
+    </main>
+    <div class="page">
+      <footer class="foot">
+        <p>
+          <strong
+            >Trained on four VisA product types whose defects were made by hand.
+            Not a certified inspection system.</strong
+          >
+        </p>
+        <p>
+          Photographs: <a href="../../../data/pack/NOTICE.md">VisA</a> (Zou et
+          al., ECCV 2022), CC BY 4.0, resized by this project.
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>

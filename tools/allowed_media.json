@@ -3598,5 +3598,229 @@
     "sha256": "cef15c081565507683c1929f0c00f9412f83e9a453140604cd8e5b6d3d9196d5",
     "source": "VisA",
     "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "site/public/icon.svg",
+    "sha256": "b940aa0299d1c087cd463ff7d7d2f958bb4e2e6434e7e0a3eb4d1879c5b84217",
+    "source": "this project",
+    "licence": "MIT",
+    "shows": []
+  },
+  {
+    "path": "docs/design/screenshots/01-a-station-1440-dark.jpg",
+    "sha256": "3ced74ee9622818424579cdce3c9b6796e11974d1e1a5242fbc8b17beda07b39",
+    "source": "this project",
+    "licence": "MIT",
+    "shows": [
+      "data/pack/candle/anomaly-097.jpg",
+      "data/pack/candle/normal-0029.jpg",
+      "data/pack/candle/normal-0061.jpg"
+    ]
+  },
+  {
+    "path": "docs/design/screenshots/02-a-station-390-dark.jpg",
+    "sha256": "005cf563aaf8774c0bbe59736aece786c6a6e50c8ec768ad3048186653cc7c30",
+    "source": "this project",
+    "licence": "MIT",
+    "shows": [
+      "data/pack/candle/anomaly-097.jpg",
+      "data/pack/candle/normal-0029.jpg",
+      "data/pack/candle/normal-0061.jpg"
+    ]
+  },
+  {
+    "path": "docs/design/screenshots/03-b-exits-1440-light.jpg",
+    "sha256": "b02eb2d8b4e0046db3fe769d383ba715a02f439df490f859e3adf329e6581ccf",
+    "source": "this project",
+    "licence": "MIT",
+    "shows": [
+      "data/pack/candle/anomaly-068.jpg",
+      "data/pack/candle/anomaly-097.jpg",
+      "data/pack/candle/normal-0029.jpg",
+      "data/pack/candle/normal-0061.jpg",
+      "data/pack/capsules/anomaly-059.jpg",
+      "data/pack/capsules/normal-022.jpg"
+    ]
+  },
+  {
+    "path": "docs/design/screenshots/04-b-exits-390-light.jpg",
+    "sha256": "0fb880810b7704b9c6d4703d37e6af843114965abe27e9fcadaf57add1ffbea2",
+    "source": "this project",
+    "licence": "MIT",
+    "shows": [
+      "data/pack/candle/anomaly-068.jpg",
+      "data/pack/candle/anomaly-097.jpg",
+      "data/pack/candle/normal-0029.jpg",
+      "data/pack/candle/normal-0061.jpg",
+      "data/pack/capsules/anomaly-059.jpg",
+      "data/pack/capsules/normal-022.jpg"
+    ]
+  },
+  {
+    "path": "docs/design/screenshots/05-b-exits-1440-dark.jpg",
+    "sha256": "72a933683366ae3f5358be48c65406a30a3b1be9983bb8756f1ecf1751497cd2",
+    "source": "this project",
+    "licence": "MIT",
+    "shows": [
+      "data/pack/candle/anomaly-068.jpg",
+      "data/pack/candle/anomaly-097.jpg",
+      "data/pack/candle/normal-0029.jpg",
+      "data/pack/candle/normal-0061.jpg",
+      "data/pack/capsules/anomaly-059.jpg",
+      "data/pack/capsules/normal-022.jpg"
+    ]
+  },
+  {
+    "path": "docs/design/screenshots/06-b-exits-390-dark.jpg",
+    "sha256": "7ce0a1da706c707447e242f180bfcb426c92d2a2da9f697c311445587f8648b9",
+    "source": "this project",
+    "licence": "MIT",
+    "shows": [
+      "data/pack/candle/anomaly-068.jpg",
+      "data/pack/candle/anomaly-097.jpg",
+      "data/pack/candle/normal-0029.jpg",
+      "data/pack/candle/normal-0061.jpg",
+      "data/pack/capsules/anomaly-059.jpg",
+      "data/pack/capsules/normal-022.jpg"
+    ]
+  },
+  {
+    "path": "docs/design/screenshots/07-ledger-1440-light.jpg",
+    "sha256": "7d28308823a0b14750dcb95e4c906d24ea83fe3850f6949812bc9b81374bb947",
+    "source": "this project",
+    "licence": "MIT",
+    "shows": [
+      "data/pack/candle/anomaly-097.jpg",
+      "data/pack/candle/normal-0029.jpg",
+      "data/pack/candle/normal-0061.jpg",
+      "data/pack/capsules/anomaly-059.jpg",
+      "data/pack/capsules/normal-022.jpg"
+    ]
+  },
+  {
+    "path": "docs/design/screenshots/08-ledger-390-light.jpg",
+    "sha256": "1ba7b2c3aaee55c3e0fbee0c294a3ffe591715b9a62fd90cfc326a4b01c335a6",
+    "source": "this project",
+    "licence": "MIT",
+    "shows": [
+      "data/pack/candle/anomaly-097.jpg",
+      "data/pack/candle/normal-0029.jpg",
+      "data/pack/candle/normal-0061.jpg",
+      "data/pack/capsules/anomaly-059.jpg",
+      "data/pack/capsules/normal-022.jpg"
+    ]
+  },
+  {
+    "path": "docs/design/screenshots/09-latency-1440-light.jpg",
+    "sha256": "bc80f7ad106647aee6b5dc653fa8607e4a2605e6f244333938aa9d944e4c98a6",
+    "source": "this project",
+    "licence": "MIT",
+    "shows": [
+      "data/pack/candle/anomaly-097.jpg",
+      "data/pack/candle/normal-0029.jpg",
+      "data/pack/candle/normal-0061.jpg"
+    ]
+  },
+  {
+    "path": "docs/design/screenshots/10-latency-390-light.jpg",
+    "sha256": "610659374666a258eab4446b658ca29fd7382f76b147913298731a18df552999",
+    "source": "this project",
+    "licence": "MIT",
+    "shows": [
+      "data/pack/candle/anomaly-097.jpg",
+      "data/pack/candle/normal-0029.jpg",
+      "data/pack/candle/normal-0061.jpg"
+    ]
+  },
+  {
+    "path": "docs/design/screenshots/11-worse-1440-light.jpg",
+    "sha256": "d61e82299a64a9486fe2f25b753b448cbbb980682771d8578913b4c971611dee",
+    "source": "this project",
+    "licence": "MIT",
+    "shows": [
+      "data/pack/capsules/normal-022.jpg"
+    ]
+  },
+  {
+    "path": "docs/design/screenshots/12-worse-390-light.jpg",
+    "sha256": "ffab26a298e252cd351dae1827e1db86b541a40bf2704ef1b3ab9848646f39dc",
+    "source": "this project",
+    "licence": "MIT",
+    "shows": [
+      "data/pack/capsules/normal-022.jpg"
+    ]
+  },
+  {
+    "path": "docs/design/screenshots/13-scorecard-1440-light.jpg",
+    "sha256": "75423939b7a9f5a6d7a11b26abaeb8f6d8d1f7ba73b0ef47e11a26458e8ec46b",
+    "source": "this project",
+    "licence": "MIT",
+    "shows": []
+  },
+  {
+    "path": "docs/design/screenshots/14-scorecard-390-light.jpg",
+    "sha256": "19f6d750f2ebed7b31f61da5092dd931f332dae7f42eb29d17352a1456842669",
+    "source": "this project",
+    "licence": "MIT",
+    "shows": []
+  },
+  {
+    "path": "docs/design/screenshots/15-how-1440-light.jpg",
+    "sha256": "166714f69e15630ad8d5a92921768ecdca0cfaf0d916b86b3cad069513502e25",
+    "source": "this project",
+    "licence": "MIT",
+    "shows": []
+  },
+  {
+    "path": "docs/design/screenshots/16-how-390-light.jpg",
+    "sha256": "dd8abc531418fee151e636638b74c79d348529d2fb40ada6a7dab2027d6d72f6",
+    "source": "this project",
+    "licence": "MIT",
+    "shows": []
+  },
+  {
+    "path": "docs/design/screenshots/17-camera-1440-light.jpg",
+    "sha256": "37a31439433a5211d4930ea9f72d4b933be524106a41da673be25c4acd2b4aa0",
+    "source": "this project",
+    "licence": "MIT",
+    "shows": [
+      "data/pack/cashew/anomaly-032.jpg"
+    ]
+  },
+  {
+    "path": "docs/design/screenshots/18-camera-390-light.jpg",
+    "sha256": "f29387ff3e85dd2b4415068917858e5ef98c0e169041e15537d3dee56c00455a",
+    "source": "this project",
+    "licence": "MIT",
+    "shows": [
+      "data/pack/cashew/anomaly-032.jpg"
+    ]
+  },
+  {
+    "path": "docs/design/screenshots/19-states-1440-light.jpg",
+    "sha256": "e85c89449a05c5a52a4520802dc8c770f9ebbc215e9b66a257094e3f17198e31",
+    "source": "this project",
+    "licence": "MIT",
+    "shows": [
+      "data/pack/candle/anomaly-097.jpg"
+    ]
+  },
+  {
+    "path": "docs/design/screenshots/20-states-390-light.jpg",
+    "sha256": "aae6b87b0a4ab843bbea893d6b364ecbd6be3f1952ebf3665cb6e9c5c86cf168",
+    "source": "this project",
+    "licence": "MIT",
+    "shows": [
+      "data/pack/candle/anomaly-097.jpg"
+    ]
+  },
+  {
+    "path": "docs/design/loop.png",
+    "sha256": "119c3e59934ae31dcd272cfb759265a0169944075cb4fe316c83a425c3abaed5",
+    "source": "this project",
+    "licence": "MIT",
+    "shows": [
+      "data/pack/candle/anomaly-097.jpg"
+    ]
   }
 ]

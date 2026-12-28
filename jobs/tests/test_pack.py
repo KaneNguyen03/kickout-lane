@@ -12,6 +12,7 @@ from kickout_lane_jobs.dataset.pack import (
     remove_unlisted,
     scaled,
     target_size,
+    with_other_sources,
 )
 from scenes import jpeg, png
 
@@ -206,3 +207,11 @@ def test_every_pack_picture_is_at_quality_75_and_the_pack_keeps_its_budget() -> 
 
     assert other == []
     assert sum((folder / name).stat().st_size for name in files) <= BUDGET
+
+
+def test_packing_again_keeps_this_project_s_own_pictures_on_the_allow_list() -> None:
+    old_visa = {"path": "data/pack/a.jpg", "sha256": "1", "source": "VisA"}
+    own = {"path": "docs/design/loop.png", "sha256": "2", "source": "this project"}
+    new_visa = {"path": "data/pack/b.jpg", "sha256": "3", "source": "VisA"}
+
+    assert with_other_sources([old_visa, own], [new_visa]) == [new_visa, own]

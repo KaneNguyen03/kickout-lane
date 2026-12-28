@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Scorecard · Kickout Lane mock-up</title>
+    <link rel="stylesheet" href="mockups.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="g-pass" viewBox="0 0 20 20">
+        <circle cx="10" cy="10" r="9" fill="currentColor" />
+        <path
+          d="M5.6 10.4l3 3 5.8-6.4"
+          fill="none"
+          stroke="var(--glyph-ink, #fff)"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="g-fail" viewBox="0 0 20 20">
+        <rect
+          x="1.5"
+          y="1.5"
+          width="17"
+          height="17"
+          rx="2.5"
+          fill="currentColor"
+        />
+        <path
+          d="M6.5 6.5l7 7M13.5 6.5l-7 7"
+          fill="none"
+          stroke="var(--glyph-ink, #fff)"
+          stroke-width="2.2"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="g-hold" viewBox="0 0 20 20">
+        <path d="M10 0.8l9.2 9.2-9.2 9.2-9.2-9.2z" fill="currentColor" />
+        <path
+          d="M8 6.6v6.8M12 6.6v6.8"
+          fill="none"
+          stroke="var(--glyph-ink, #fff)"
+          stroke-width="2.2"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="g-open" viewBox="0 0 20 20">
+        <circle
+          cx="10"
+          cy="10"
+          r="8"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-dasharray="3 2.4"
+        />
+      </symbol>
+      <symbol id="g-brand" viewBox="0 0 32 32">
+        <rect width="32" height="32" rx="8" fill="currentColor" />
+        <path
+          d="M5 16h9.5"
+          stroke="var(--glyph-ink, #fff)"
+          stroke-width="2.6"
+          stroke-linecap="round"
+        />
+        <path
+          d="M14.5 16c3 0 4.5-6.5 8.5-6.5H27M14.5 16H27M14.5 16c3 0 4.5 6.5 8.5 6.5H27"
+          fill="none"
+          stroke="var(--glyph-ink, #fff)"
+          stroke-width="2.6"
+          stroke-linecap="round"
+        />
+        <circle cx="14.5" cy="16" r="2.6" fill="var(--glyph-ink, #fff)" />
+      </symbol>
+      <symbol id="g-camera" viewBox="0 0 24 24">
+        <path
+          d="M3.5 7.5h3l1.6-2.5h7.8l1.6 2.5h3v11h-17z"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linejoin="round"
+        />
+        <circle
+          cx="12"
+          cy="13"
+          r="3.6"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+        />
+      </symbol>
+      <symbol id="g-device" viewBox="0 0 24 24">
+        <rect
+          x="6"
+          y="2.5"
+          width="12"
+          height="19"
+          rx="2.5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+        />
+        <path
+          d="M10 18.5h4"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="g-stop" viewBox="0 0 24 24">
+        <rect
+          x="5"
+          y="5"
+          width="14"
+          height="14"
+          rx="2"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+        />
+      </symbol>
+      <symbol id="g-eye" viewBox="0 0 24 24">
+        <path
+          d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+        />
+        <circle
+          cx="12"
+          cy="12"
+          r="2.8"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+        />
+        <path
+          d="M4 20L20 4"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="g-card" viewBox="0 0 24 24">
+        <rect
+          x="3"
+          y="5"
+          width="18"
+          height="14"
+          rx="2"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+        />
+        <path
+          d="M7 10h4M7 14h7"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="g-download" viewBox="0 0 24 24">
+        <path
+          d="M12 3.5v11M7.5 10l4.5 4.5 4.5-4.5M4.5 19.5h15"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="g-slow" viewBox="0 0 24 24">
+        <path
+          d="M4 17a8 8 0 1116 0"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+        />
+        <path
+          d="M12 17L8 10"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="g-thread" viewBox="0 0 24 24">
+        <path
+          d="M5 6h14M5 12h8M5 18h4"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="g-question" viewBox="0 0 24 24">
+        <circle
+          cx="12"
+          cy="12"
+          r="9"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+        />
+        <path
+          d="M9.6 9.4a2.5 2.5 0 114 2c-.9.6-1.6 1.1-1.6 2.3M12 16.8v.2"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="g-replay" viewBox="0 0 24 24">
+        <path
+          d="M4.5 12a7.5 7.5 0 102.2-5.3M4.5 4.5v3.8h3.8"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="g-lock" viewBox="0 0 24 24">
+        <rect
+          x="5"
+          y="10.5"
+          width="14"
+          height="10"
+          rx="2"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+        />
+        <path
+          d="M8 10.5V8a4 4 0 018 0v2.5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+        />
+      </symbol>
+    </svg>
+    <div class="page">
+      <header class="top">
+        <a class="brand" href="b-exits.html"
+          ><svg
+            class="glyph"
+            style="--glyph-ink: var(--canvas)"
+            aria-hidden="true"
+          >
+            <use href="#g-brand" /></svg
+          >Kickout Lane</a
+        >
+        <span class="mode"
+          ><span class="live" aria-hidden="true"></span
+          ><span>Replay<span class="long"> · running</span> on your device</span
+          ><span class="tier"
+            >WASM · 4<span class="long"> threads</span
+            ><span class="short">×</span> · <span class="ex">14 fps</span></span
+          ></span
+        >
+        <nav class="nav" aria-label="Main">
+          <a class="text-link" href="b-exits.html">Inspector</a
+          ><a class="text-link" href="how.html">How it works</a
+          ><a class="text-link" href="scorecard.html" aria-current="page"
+            >Scorecard</a
+          ><a class="button" href="camera.html"
+            ><svg class="glyph" aria-hidden="true"><use href="#g-camera" /></svg
+            >Use my camera</a
+          >
+        </nav>
+      </header>
+    </div>
+    <main class="page">
+      <div class="doc">
+        <header>
+          <h1>Scorecard</h1>
+          <p class="lede">
+            What the inspector does on the test photographs, and what each
+            figure can and cannot show.
+            <span class="example-tag"
+              >Example values · until the first nightly run</span
+            >
+          </p>
+        </header>
+        <blockquote class="sentence-block">
+          These results come from still photographs that this project sets in
+          motion and degrades on purpose. They show how the inspector behaves
+          under that controlled noise, not how robust it is on a real production
+          line or through a real camera.
+        </blockquote>
+        <section>
+          <h2>What shows that a defect was found</h2>
+          <p class="lede">
+            Only comparisons that the light and the cloth cannot win. For cashew
+            and PCB1 the second is the only one; this page claims no more for
+            them.
+          </p>
+          <div class="grid-2" style="margin-top: var(--space-4)">
+            <article class="card">
+              <h3>
+                Good against defective parts of the same photograph
+                <span class="example-tag">Example</span>
+              </h3>
+              <p class="muted">
+                Candles and capsules: the defective part must score above the
+                good ones beside it, under the same light, on the same cloth.
+              </p>
+              <div class="grid-2" style="margin-top: var(--space-3)">
+                <p class="figure">
+                  <span class="big ex">0.91</span
+                  ><small
+                    >candles: share of pairs ranked right; 50 photographs, all
+                    with both kinds</small
+                  >
+                </p>
+                <p class="figure">
+                  <span class="big ex">0.84</span
+                  ><small
+                    >capsules: 49 of 50 photographs hold both; one box may hold
+                    two capsules</small
+                  >
+                </p>
+              </div>
+            </article>
+            <article class="card">
+              <h3>
+                Heatmap peak on the defect, against chance
+                <span class="example-tag">Example</span>
+              </h3>
+              <p class="muted">
+                Chance is the defect's area over the area the heatmap covers,
+                both counted as unions.
+              </p>
+              <table class="table" style="margin-top: var(--space-2)">
+                <thead>
+                  <tr>
+                    <th>Category</th>
+                    <th class="num">Peak on defect</th>
+                    <th class="num">Chance</th>
+                    <th class="num">Photographs</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Candles</td>
+                    <td class="num"><span class="ex">71 %</span></td>
+                    <td class="num"><span class="ex">0.3 %</span></td>
+                    <td class="num">50</td>
+                  </tr>
+                  <tr>
+                    <td>Capsules</td>
+                    <td class="num"><span class="ex">64 %</span></td>
+                    <td class="num"><span class="ex">0.4 %</span></td>
+                    <td class="num">50</td>
+                  </tr>
+                  <tr>
+                    <td>Cashew</td>
+                    <td class="num"><span class="ex">68 %</span></td>
+                    <td class="num"><span class="ex">0.7 %</span></td>
+                    <td class="num">50</td>
+                  </tr>
+                  <tr>
+                    <td>PCB1</td>
+                    <td class="num"><span class="ex">57 %</span></td>
+                    <td class="num"><span class="ex">0.5 %</span></td>
+                    <td class="num">50</td>
+                  </tr>
+                </tbody>
+              </table>
+            </article>
+          </div>
+        </section>
+        <section>
+          <h2>Whole-photograph figures, for comparison with papers</h2>
+          <p class="lede">
+            On VisA the background alone tells many faulty photographs from good
+            ones, so these figures gate nothing.
+          </p>
+          <table class="table scroll" style="margin-top: var(--space-3)">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th class="num">
+                  Verifier AUROC <span class="example-tag">Example</span>
+                </th>
+                <th class="num">Background's figure</th>
+                <th class="num">Photographs</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Candles</td>
+                <td class="num"><span class="ex">0.93</span></td>
+                <td class="num">0.86</td>
+                <td class="num">50 + 50</td>
+              </tr>
+              <tr>
+                <td>Capsules</td>
+                <td class="num"><span class="ex">0.88</span></td>
+                <td class="num">0.79</td>
+                <td class="num">50 + 50</td>
+              </tr>
+              <tr>
+                <td>Cashew</td>
+                <td class="num"><span class="ex">0.95</span></td>
+                <td class="num">0.83</td>
+                <td class="num">50 + 50</td>
+              </tr>
+              <tr>
+                <td>PCB1</td>
+                <td class="num"><span class="ex">0.90</span></td>
+                <td class="num">0.72</td>
+                <td class="num">50 + 50</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="figure-note">
+            Background's figure: a probe that sees only the cloth round the
+            parts and the parts' own colour, never the defect. Measured on this
+            project's test split, 50 normal and 50 anomalous photographs per
+            category, every one scored (cashew's part colour on 46). These are
+            VisA's still photographs, as they were taken. Measured, not an
+            example.
+          </p>
+        </section>
+        <section>
+          <h2>
+            Behaviour under controlled noise
+            <span class="example-tag">Example</span>
+          </h2>
+          <p class="lede">
+            Coverage stands beside every error rate, so holding everything back
+            cannot look good. 400 sequences per condition, 95 % intervals.
+          </p>
+          <table class="table scroll" style="margin-top: var(--space-3)">
+            <thead>
+              <tr>
+                <th>Condition</th>
+                <th class="num">Coverage</th>
+                <th class="num">Wrong when it decided</th>
+                <th class="num">Background's figure</th>
+                <th class="num">Time to verdict p50 / p95</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Clean</td>
+                <td class="num"><span class="ex">0.94 (0.92–0.96)</span></td>
+                <td class="num"><span class="ex">0.012 (0.006–0.024)</span></td>
+                <td class="num" rowspan="5">
+                  0.72–0.86<br /><small class="muted"
+                    >by category, measured on these photographs, 50 + 50</small
+                  >
+                </td>
+                <td class="num"><span class="ex">11 / 29 frames</span></td>
+              </tr>
+              <tr>
+                <td>Dim, mild</td>
+                <td class="num"><span class="ex">0.83 (0.80–0.86)</span></td>
+                <td class="num"><span class="ex">0.018 (0.010–0.031)</span></td>
+                <td class="num"><span class="ex">14 / 37 frames</span></td>
+              </tr>
+              <tr>
+                <td>Dim, moderate</td>
+                <td class="num"><span class="ex">0.61 (0.57–0.65)</span></td>
+                <td class="num"><span class="ex">0.021 (0.011–0.039)</span></td>
+                <td class="num"><span class="ex">17 / 44 frames</span></td>
+              </tr>
+              <tr>
+                <td>Motion blur, moderate</td>
+                <td class="num"><span class="ex">0.58 (0.54–0.62)</span></td>
+                <td class="num"><span class="ex">0.026 (0.014–0.046)</span></td>
+                <td class="num"><span class="ex">18 / 45 frames</span></td>
+              </tr>
+              <tr>
+                <td>Dim, severe</td>
+                <td class="num"><span class="ex">0.09 decided</span></td>
+                <td class="num"><span class="ex">held back</span></td>
+                <td class="num"><span class="ex">—</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+        <section class="grid-2">
+          <div>
+            <h2>On real devices <span class="example-tag">Example</span></h2>
+            <table class="table scroll" style="margin-top: var(--space-3)">
+              <thead>
+                <tr>
+                  <th>Device</th>
+                  <th>Tier</th>
+                  <th class="num">fps</th>
+                  <th class="num">Frame to box p95</th>
+                  <th class="num">Runs</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Laptop, Chrome</td>
+                  <td>B · WASM ×4</td>
+                  <td class="num"><span class="ex">14.2</span></td>
+                  <td class="num"><span class="ex">96 ms (91–104)</span></td>
+                  <td class="num">5</td>
+                </tr>
+                <tr>
+                  <td>Phone, Chrome Android</td>
+                  <td>C · WASM ×1</td>
+                  <td class="num"><span class="ex">8.1</span></td>
+                  <td class="num"><span class="ex">188 ms (176–203)</span></td>
+                  <td class="num">5</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <h2>On real clips</h2>
+            <div class="empty" style="margin-top: var(--space-3)">
+              <svg class="glyph" aria-hidden="true">
+                <use href="#g-camera" />
+              </svg>
+              <p>
+                No real clip has been measured yet. A smoke test on 40 phone
+                clips filmed by the author will come later, under its own
+                sentence.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <div class="page">
+      <footer class="foot">
+        <p>
+          <strong
+            >Trained on four VisA product types whose defects were made by hand.
+            Not a certified inspection system.</strong
+          >
+          On VisA the background alone tells many faulty photographs from good
+          ones, so no figure here that compares whole photographs shows that a
+          defect was found.
+        </p>
+        <p>
+          Photographs: <a href="../../../data/pack/NOTICE.md">VisA</a> (Zou et
+          al., ECCV 2022), CC BY 4.0, resized by this project.
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>

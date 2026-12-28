@@ -6,6 +6,7 @@ Every document in this repository is listed here. Add a row when you add a docum
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [plan.md](plan.md)           | The approved build plan: the demo, architecture, free limits, evaluation, privacy, design, the entries, the owner's decisions and the risks.                                    |
 | [data.md](data.md)           | The dataset of entry 2: the four VisA categories, how they are fetched, counted, boxed, split and checked for near duplicates, the test pack, and what later entries must know. |
+| [design/](design/README.md)  | The design of entry 3: the brief, two directions for the inspector, the seven screens and their states as HTML mock-ups and screenshots, the loop, the contrast of the tokens.  |
 | [qa/](qa/README.md)          | Test logs, one per entry.                                                                                                                                                       |
 | [../AGENTS.md](../AGENTS.md) | The layout, what may import what, the commands and the rules every pull request follows.                                                                                        |
 | [../README.md](../README.md) | What the project is, its status and how to run the checks.                                                                                                                      |
