@@ -5,6 +5,7 @@ from kickout_lane_jobs.dataset.background import (
     frame_mask,
     pins_up,
     probe,
+    ridge_fit,
 )
 
 rng = np.random.default_rng(11)
@@ -62,3 +63,17 @@ def board(pins_above: bool) -> np.ndarray:
 def test_tells_which_way_the_board_lies() -> None:
     assert pins_up(board(True), [200, 300, 400, 200])[0]
     assert not pins_up(board(False), [200, 300, 400, 200])[0]
+
+
+def test_the_fit_weighs_the_two_labels_alike_however_many_pictures_each_has() -> None:
+    design = np.c_[rng.normal(0, 1, (40, 2)), np.ones(40)]
+    marked = np.arange(40) < 10
+    design[marked, 0] += 1.5
+    normal = ~marked
+    once = ridge_fit(design, marked)
+    thrice = ridge_fit(
+        np.r_[design, design[normal], design[normal]],
+        np.r_[marked, marked[normal], marked[normal]],
+    )
+
+    assert np.allclose(once, thrice, rtol=0.05, atol=0.01)

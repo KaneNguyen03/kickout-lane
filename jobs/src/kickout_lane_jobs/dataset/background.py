@@ -120,13 +120,20 @@ def probe(
         spread = numbers[train].std(axis=0) + 1e-9
         z = (numbers - mean) / spread
         design = np.c_[z, z**2, np.ones(len(z))]
-        weight = np.where(
-            labels[train], 0.5 / labels[train].sum(), 0.5 / (~labels[train]).sum()
-        )
-        a = design[train] * weight[:, None]
-        solution = np.linalg.solve(
-            a.T @ design[train] + RIDGE * np.eye(design.shape[1]) / len(design),
-            a.T @ (2.0 * labels[train] - 1),
-        )
+        solution = ridge_fit(design[train], labels[train], RIDGE / len(design))
         scores[~train] = design[~train] @ solution
     return auroc(scores, labels)
+
+
+def ridge_fit(
+    design: NDArray[np.float64], labels: NDArray[np.bool_], ridge: float = 0.0
+) -> NDArray[np.float64]:
+    weight = np.where(labels, 0.5 / labels.sum(), 0.5 / (~labels).sum())
+    a = design * weight[:, None]
+    return np.asarray(
+        np.linalg.solve(
+            a.T @ design + ridge * np.eye(design.shape[1]),
+            a.T @ (2.0 * labels - 1),
+        ),
+        dtype=np.float64,
+    )

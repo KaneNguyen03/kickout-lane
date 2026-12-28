@@ -157,3 +157,52 @@ def test_packing_again_removes_the_pictures_it_no_longer_lists(tmp_path: Path) -
         "capsules",
         "capsules/normal-kept.jpg",
     ]
+
+
+BUDGET = 60_000_000
+
+
+def quantisation_tables(data: bytes) -> list[bytes]:
+    tables = []
+    start = 2
+    while start + 4 <= len(data) and data[start] == 0xFF:
+        marker = data[start + 1]
+        length = int.from_bytes(data[start + 2 : start + 4], "big")
+        if marker == 0xDB:
+            tables.append(data[start + 4 : start + 2 + length])
+        if marker == 0xDA:
+            break
+        start += 2 + length
+    return tables
+
+
+def tables_at_quality_75() -> list[bytes]:
+    ok, encoded = cv2.imencode(
+        ".jpg", np.zeros((8, 8, 3), np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 75]
+    )
+    assert ok
+    return quantisation_tables(encoded.tobytes())
+
+
+def test_stores_a_packed_picture_at_quality_75(tmp_path: Path) -> None:
+    item = pack_big(tmp_path, "one")
+    data = (tmp_path / "one" / item["file"]).read_bytes()
+
+    assert quantisation_tables(data) == tables_at_quality_75()
+
+
+def test_every_pack_picture_is_at_quality_75_and_the_pack_keeps_its_budget() -> None:
+    folder = repository / "data/pack"
+    items = json.loads((folder / "pack.json").read_text(encoding="utf-8"))
+    expected = tables_at_quality_75()
+    files = [item["file"] for item in items] + [
+        item["mask"] for item in items if item["mask"] is not None
+    ]
+    other = [
+        item["file"]
+        for item in items
+        if quantisation_tables((folder / item["file"]).read_bytes()) != expected
+    ]
+
+    assert other == []
+    assert sum((folder / name).stat().st_size for name in files) <= BUDGET

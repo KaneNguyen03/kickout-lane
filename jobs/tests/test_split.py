@@ -1,7 +1,13 @@
 from collections import Counter
 
 import pytest
-from kickout_lane_jobs.dataset.split import Item, connected_groups, place
+from kickout_lane_jobs.dataset.split import (
+    Item,
+    connected_groups,
+    distance,
+    place,
+    scales,
+)
 
 normals = [Item(f"capsules/normal/{n:03d}", "capsules", "normal") for n in range(200)]
 anomalies = [
@@ -131,3 +137,17 @@ def test_a_partner_brings_its_duplicate_group_and_the_quota_holds() -> None:
 
 def test_the_old_draw_ignores_the_numbers() -> None:
     assert place(boards, []).split != place(boards, [], partners=True).split
+
+
+def test_the_distance_adds_the_squares_of_hundredths_of_each_scale() -> None:
+    first = Item("x/normal/a", "x", "normal", (10, 20))
+    second = Item("x/normal/b", "x", "normal", (13, 24))
+
+    assert distance(first, second, [1, 2]) == 300**2 + 200**2
+
+
+def test_the_scale_runs_from_the_10th_to_the_90th_percentile() -> None:
+    spread = [Item(f"x/normal/{n:03d}", "x", "normal", (n, 7)) for n in range(100)]
+    far = Item("x/normal/far", "x", "normal", (10_000, 7))
+
+    assert scales([*spread, far]) == [80, 1]
