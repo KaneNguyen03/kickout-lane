@@ -52,7 +52,7 @@ The sentence a visitor reads above every synthetic result, on the scorecard and 
 
 | Stage | Claimed | Not claimed |
 |---|---|---|
-| Before any real clip (launch can happen here only with D6) | Timings and frame rate measured live on the visitor's device. Behaviour under controlled degradation, under the sentence above. Single-frame defect scoring on VisA still photos, also on the official split so it compares with papers. | Anything about a real camera, real objects or robustness |
+| Before any real clip (launch can happen here only with D6) | Timings and frame rate measured live on the visitor's device. Behaviour under controlled degradation, under the sentence above. That a defect was found, only where light cannot win (amendment of 28 December 2026, section 4): for candles and capsules, the defective parts against the good parts of the same photographs, and for all four categories, the heatmap's peak on the defect against chance. Single-frame scores on VisA still photos, also on the official split, are reported for comparison with papers, beside the background's figure. | Anything about a real camera, real objects or robustness; that an image-level score shows a defect was found |
 | After G0 (5 clips) | Nothing public; the clips steer engineering only (entry 8) | Any number from 5 clips |
 | After entry 25 (40 clips) | "Smoke test on 40 phone clips filmed by the author: N of M verdicts committed, K wrong", with intervals | Robustness on a production line, certification |
 
@@ -201,7 +201,7 @@ All of it sits on free tiers: no Workers AI, no paid model, no paid host. Kane's
 | Time to verdict, clean, p50 / p95 | ≤15 / ≤45 frames | deterministic on the virtual clock |
 | Verifier AUROC, mean of 4 categories | none: reported, not gated (amendment of 28 December 2026) | per category at 0.90 on 50+50: 0.837–0.963 (Hanley–McNeil) |
 
-The pull-request subset applies the same thresholds to 40 images per class. Its interval at 0.90 is 0.769–0.960, so it catches regressions; the scorecard's numbers come from the nightly full run. Intervals were computed for this plan.
+The pull-request subset applies the rows that stay gated (coverage, committed share in severe conditions, time to verdict) and the gates entry 7 sets on the same-photograph comparison and the heatmap's peak, on 40 images per class; the scorecard's numbers come from the nightly full run. Intervals were computed for this plan.
 
 **Comparisons.**
 - **Multi-frame vs single-frame, and gate on vs off.** Paired on 400 images. A drop in error from 10.5 % to 1.5 % gives 9.0 ± 3.3 points; from 6 % to 2 % gives 4.0 ± 2.7. Both are labelled "under our noise model": frames from one still share content, so real multi-frame gain is shown only on real clips.
