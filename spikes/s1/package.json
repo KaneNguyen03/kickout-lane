@@ -1,0 +1,10 @@
+{
+  "name": "kickout-lane-spike-s1",
+  "private": true,
+  "type": "module",
+  "description": "Spike S1: browser speed and payload of the locator and the backbone; runs on GitHub Actions.",
+  "license": "MIT",
+  "dependencies": {
+    "onnxruntime-web": "1.31.1"
+  }
+}
