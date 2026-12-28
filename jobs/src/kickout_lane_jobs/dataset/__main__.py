@@ -42,7 +42,11 @@ from kickout_lane_jobs.dataset.inventory import (
 )
 from kickout_lane_jobs.dataset.manifest import assemble, read_record, serialise
 from kickout_lane_jobs.dataset.overlays import review_set, write_overlays, write_pairs
-from kickout_lane_jobs.dataset.pack import pack_image, remove_unlisted
+from kickout_lane_jobs.dataset.pack import (
+    pack_image,
+    remove_unlisted,
+    with_other_sources,
+)
 from kickout_lane_jobs.dataset.split import Item, place
 
 SOURCES = Path("data/sources.json")
@@ -424,7 +428,11 @@ def pack() -> int:
         | {"licence": "CC-BY-4.0"}
         for file, digest in files
     ]
-    ALLOWED.write_text(json.dumps(allowed, indent=2) + "\n", encoding="utf-8")
+    previous = (
+        json.loads(ALLOWED.read_text(encoding="utf-8")) if ALLOWED.is_file() else []
+    )
+    listed = with_other_sources(previous, allowed)
+    ALLOWED.write_text(json.dumps(listed, indent=2) + "\n", encoding="utf-8")
     removed = remove_unlisted(PACK, {file for file, _ in files})
     print(f"{len(removed)} files no longer in the pack removed")
     size = sum((PACK / file).stat().st_size for file, _ in files)

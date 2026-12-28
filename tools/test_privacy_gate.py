@@ -199,6 +199,8 @@ def test_refuses_a_signed_off_name_at_another_path(tmp_path: Path) -> None:
         ("VisA", "MIT", False),
         ("G0", "CC-BY-4.0", False),
         ("visitor", "CC-BY-4.0", False),
+        ("this project", "MIT", True),
+        ("this project", "CC-BY-4.0", False),
     ],
 )
 def test_allows_visa_files_by_name_hash_and_licence(
@@ -268,3 +270,39 @@ def test_names_a_file_name_that_is_not_utf8(tmp_path: Path) -> None:
         "frame-\\udcff.png: a file name that is not UTF-8, which this gate "
         "cannot match against the lists"
     )
+
+
+def own_screenshot(tmp_path: Path, shows: list[str]) -> list[str]:
+    visa = {
+        "path": "data/pack/candle/anomaly-097.jpg",
+        "sha256": hashlib.sha256(jpeg).hexdigest(),
+        "source": "VisA",
+        "licence": "CC-BY-4.0",
+    }
+    shot = {
+        "path": "docs/design/screenshots/03-b-exits.jpg",
+        "sha256": hashlib.sha256(png).hexdigest(),
+        "source": "this project",
+        "licence": "MIT",
+        "shows": shows,
+    }
+    plant(tmp_path, "tools/allowed_media.json", json.dumps([visa, shot]).encode())
+    plant(tmp_path, "data/pack/candle/anomaly-097.jpg", jpeg)
+    return findings(
+        [plant(tmp_path, "docs/design/screenshots/03-b-exits.jpg", png)], tmp_path
+    )
+
+
+def test_keeps_a_screenshot_that_names_the_visa_pictures_it_shows(
+    tmp_path: Path,
+) -> None:
+    assert own_screenshot(tmp_path, ["data/pack/candle/anomaly-097.jpg"]) == []
+
+
+def test_refuses_a_screenshot_that_names_a_picture_not_on_the_visa_list(
+    tmp_path: Path,
+) -> None:
+    found = own_screenshot(tmp_path, ["data/unreviewed/desk.jpg"])
+
+    assert len(found) == 1
+    assert found[0].startswith("docs/design/screenshots/03-b-exits.jpg: an image")

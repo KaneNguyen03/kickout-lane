@@ -93,3 +93,9 @@ def remove_unlisted(folder: Path, listed: set[str]) -> list[str]:
             path.unlink()
             removed.append(name)
     return removed
+
+
+def with_other_sources(
+    previous: list[dict[str, Any]], visa: list[dict[str, Any]]
+) -> list[dict[str, Any]]:
+    return visa + [entry for entry in previous if entry.get("source") != "VisA"]

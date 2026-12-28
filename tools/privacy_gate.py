@@ -9,7 +9,7 @@ from pathlib import Path
 
 SIGNOFF = Path("docs/qa/privacy-signoff.md")
 ALLOWED = Path("tools/allowed_media.json")
-LICENCES = {"VisA": "CC-BY-4.0"}
+LICENCES = {"VisA": "CC-BY-4.0", "this project": "MIT"}
 
 image_suffixes = frozenset(
     {
@@ -169,10 +169,17 @@ def allowed_by_licence(root: Path) -> dict[str, str]:
     source = root / ALLOWED
     if not source.is_file():
         return {}
+    entries = json.loads(source.read_text(encoding="utf-8"))
+    licensed = [
+        entry
+        for entry in entries
+        if LICENCES.get(entry.get("source")) == entry.get("licence")
+    ]
+    visa = {entry["path"] for entry in licensed if entry["source"] == "VisA"}
     return {
         entry["path"]: entry["sha256"]
-        for entry in json.loads(source.read_text(encoding="utf-8"))
-        if LICENCES.get(entry.get("source")) == entry.get("licence")
+        for entry in licensed
+        if set(entry.get("shows", [])) <= visa
     }
 
 
