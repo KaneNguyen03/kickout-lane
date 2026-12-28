@@ -7,6 +7,8 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
+import numpy as np
+
 from kickout_lane_jobs.dataset.archive import (
     USER_AGENT,
     RefusedError,
@@ -14,7 +16,14 @@ from kickout_lane_jobs.dataset.archive import (
     load_pin,
     verified,
 )
-from kickout_lane_jobs.dataset.duplicates import COSINE_LIMIT
+from kickout_lane_jobs.dataset.duplicates import (
+    COSINE_LIMIT,
+    DETAIL_FLOOR,
+    centred,
+    cosine_pairs,
+    detail_vector,
+)
+from kickout_lane_jobs.dataset.images import decode
 from kickout_lane_jobs.dataset.inventory import (
     against_manifest,
     annotations,
@@ -30,6 +39,7 @@ EXTRACTED = Path("data/extracted/visa")
 SPLIT_FILE = Path("data/fetched/1cls.csv")
 DUPLICATES = Path("data/duplicates.json")
 MANIFEST = Path("data/manifest.json")
+DETAIL = Path("data/extracted/detail.json")
 REVIEW = Path("data/extracted/review")
 PACK = Path("data/pack")
 ALLOWED = Path("tools/allowed_media.json")
@@ -93,6 +103,38 @@ def build() -> int:
     return 0
 
 
+def detail() -> int:
+    pin = load_pin(SOURCES)
+    if not verified(pin, EXTRACTED):
+        fetch(pin, EXTRACTED)
+    entries = list_images(EXTRACTED, pin.categories)
+    vectors = []
+    for entry in entries:
+        picture = decode((EXTRACTED / entry.image).read_bytes())
+        if picture is None:
+            raise RefusedError(f"{entry.id} cannot be decoded")
+        vectors.append(detail_vector(picture))
+    ids = [entry.id for entry in entries]
+    categories = [entry.category for entry in entries]
+    pairs = cosine_pairs(ids, categories, centred(categories, np.stack(vectors)), 0.5)
+    DETAIL.parent.mkdir(parents=True, exist_ok=True)
+    DETAIL.write_text(
+        json.dumps(
+            [
+                {"a": first, "b": second, "detail": round(value, 3)}
+                for first, second, value in sorted(pairs, key=lambda pair: -pair[2])
+            ],
+            indent=1,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    print(
+        f"{sum(value >= DETAIL_FLOOR for _, _, value in pairs)} pairs at 0.80 or more"
+    )
+    return 0
+
+
 def manifest_images() -> list[dict[str, Any]]:
     images: list[dict[str, Any]] = json.loads(MANIFEST.read_text(encoding="utf-8"))[
         "images"
@@ -149,7 +191,7 @@ def main(arguments: list[str]) -> int:
         "command",
         nargs="?",
         default="build",
-        choices=["fetch", "build", "review", "pack"],
+        choices=["fetch", "build", "review", "pack", "detail"],
     )
     parser.add_argument("--record-pin", action="store_true")
     options = parser.parse_args(arguments)
@@ -160,6 +202,8 @@ def main(arguments: list[str]) -> int:
             return review()
         if options.command == "pack":
             return pack()
+        if options.command == "detail":
+            return detail()
         pin = load_pin(SOURCES)
         fetched = fetch(pin, EXTRACTED, record=options.record_pin)
     except RefusedError as error:

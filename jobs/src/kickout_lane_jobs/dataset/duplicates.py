@@ -1,9 +1,10 @@
 from collections.abc import Sequence
 
+import cv2
 import numpy as np
 from numpy.typing import NDArray
 
-from kickout_lane_jobs.dataset.images import hamming
+from kickout_lane_jobs.dataset.images import Image, hamming
 
 DHASH_LIMIT = 6
 COSINE_LIMIT = 0.97
@@ -75,3 +76,16 @@ def cosine_spread(
             )
         }
     return spread
+
+
+DETAIL_WIDTH = 200
+DETAIL_BLUR = 3.0
+DETAIL_FLOOR = 0.80
+
+
+def detail_vector(image: Image) -> NDArray[np.float32]:
+    grey = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY).astype(np.float32)
+    height = round(DETAIL_WIDTH * grey.shape[0] / grey.shape[1])
+    small = cv2.resize(grey, (DETAIL_WIDTH, height), interpolation=cv2.INTER_AREA)
+    blurred = cv2.GaussianBlur(small, (0, 0), DETAIL_BLUR)
+    return np.asarray(small - blurred, dtype=np.float32).ravel()

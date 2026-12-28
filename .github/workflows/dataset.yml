@@ -7,7 +7,10 @@ on:
         description: What to run
         required: true
         type: choice
-        options: [lock, duplicates, manifest]
+        options: [lock, duplicates, manifest, detail]
+  push:
+    branches: [KaneNguyen03/kl-02-dataset]
+    paths: [data/run-request.json]
 
 permissions: {}
 
@@ -35,8 +38,8 @@ jobs:
         env:
           REQUESTED: ${{ inputs.task }}
         run: |
-          task="$REQUESTED"
-          case "$task" in lock|duplicates|manifest) ;; *) echo "unknown task $task"; exit 1 ;; esac
+          task="${REQUESTED:-$(jq -r .task data/run-request.json)}"
+          case "$task" in lock|duplicates|manifest|detail) ;; *) echo "unknown task $task"; exit 1 ;; esac
           echo "task=$task" >> "$GITHUB_OUTPUT"
 
   lock:
@@ -63,7 +66,7 @@ jobs:
 
   data:
     needs: plan
-    if: needs.plan.outputs.task == 'duplicates' || needs.plan.outputs.task == 'manifest'
+    if: needs.plan.outputs.task != 'lock'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     permissions:
@@ -110,6 +113,11 @@ jobs:
           uv run python -m kickout_lane_jobs.dataset pack
           cp data/pack/pack.json out/pack-x86.json
           cp tools/allowed_media.json out/allowed-x86.json
+      - if: env.TASK == 'detail'
+        run: |
+          mkdir -p out
+          uv run python -m kickout_lane_jobs.dataset detail
+          cp data/extracted/detail.json out/detail.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: dataset-${{ env.TASK }}
