@@ -3,7 +3,7 @@ import json
 import shutil
 import tarfile
 import urllib.request
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 from typing import IO, Protocol, cast
@@ -181,3 +181,35 @@ def verified(pin: Pin, destination: Path) -> bool:
         return False
     data = json.loads(record.read_text(encoding="utf-8"))
     return bool(data.get("sha256") == pin.sha256 and data.get("size") == pin.size)
+
+
+def stream_pictures(
+    pin: Pin, opener: Opener = open_url
+) -> Iterator[tuple[str, str, str, bytes]]:
+    reader = CountingReader(opener(pin.url), pin.size)
+    try:
+        with tarfile.open(fileobj=cast(IO[bytes], reader), mode="r|") as archive:
+            for member in archive:
+                parts = [
+                    part for part in PurePosixPath(member.name).parts if part != "."
+                ]
+                if not member.isfile() or "Images" not in parts:
+                    continue
+                at = parts.index("Images")
+                folder = parts[at + 1] if at + 2 < len(parts) else ""
+                if at < 2 or folder not in ("Normal", "Anomaly"):
+                    continue
+                if member.size > MEMBER_LIMIT:
+                    raise RefusedError(
+                        f"member {member.name!r} claims {member.size} bytes"
+                    )
+                source = archive.extractfile(member)
+                if source is None:
+                    raise RefusedError(f"member {member.name!r} cannot be read")
+                label = "normal" if folder == "Normal" else "anomaly"
+                yield parts[at - 2], label, PurePosixPath(parts[-1]).stem, source.read()
+        reader.drain()
+    except tarfile.TarError as error:
+        raise RefusedError(f"the archive is not a whole tar: {error}") from error
+    if reader.count != pin.size or reader.digest.hexdigest() != pin.sha256:
+        raise RefusedError("the streamed archive does not match its pin")

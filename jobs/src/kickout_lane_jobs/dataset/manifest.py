@@ -9,17 +9,26 @@ import cv2
 import numpy as np
 from numpy.typing import NDArray
 
+from kickout_lane_jobs.dataset.background import cloth, pins_up
 from kickout_lane_jobs.dataset.boxes import SETTINGS, find_defects, find_parts
 from kickout_lane_jobs.dataset.duplicates import (
     COSINE_WATCH,
+    DETAIL_FLOOR,
     DHASH_LIMIT,
     DHASH_WATCH,
     dhash_pairs,
 )
-from kickout_lane_jobs.dataset.images import blocks, decode, dhash_of, jpeg_header
+from kickout_lane_jobs.dataset.images import (
+    blocks,
+    decode,
+    dhash_of,
+    halve,
+    jpeg_header,
+)
 from kickout_lane_jobs.dataset.inventory import Entry
 from kickout_lane_jobs.dataset.split import QUOTA, SEED, Item, place
 
+TURNING = "pcb1"
 CLASS_NAMES = {
     "candle": [
         "chunk of wax missing",
@@ -60,6 +69,19 @@ class Record:
     parts: list[dict[str, Any]] = field(default_factory=list)
     defects: list[dict[str, Any]] = field(default_factory=list)
     flags: list[str] = field(default_factory=list)
+    background: dict[str, Any] | None = None
+    pins: list[int] | None = None
+
+
+def features(record: Record) -> tuple[int, ...]:
+    if record.background is None:
+        return ()
+    cloth_numbers = record.background
+    return (
+        *cloth_numbers["median"],
+        cloth_numbers["spread"],
+        cloth_numbers["sharpness"],
+    )
 
 
 def read_record(root: Path, entry: Entry, kind: str, official: str) -> Record:
@@ -90,6 +112,11 @@ def read_record(root: Path, entry: Entry, kind: str, official: str) -> Record:
         record.flags.append("part-cut")
     if any(part.touching for part in parts):
         record.flags.append("parts-touching")
+    half = halve(image)
+    record.background = cloth(half, [part["box"] for part in record.parts])
+    if entry.category == TURNING and parts:
+        _, above, below = pins_up(half, record.parts[0]["box"])
+        record.pins = [above, below]
     if entry.label == "anomaly":
         read_mask(root, record, labels, (height, width))
     return record
@@ -158,6 +185,7 @@ def duplicate_pairs(
     cosine: list[dict[str, Any]],
     verdicts: dict[tuple[str, str], str],
     cosine_limit: float,
+    detail: list[dict[str, Any]] | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     hashes = centred_hashes(records)
     ids = sorted(hashes)
@@ -166,6 +194,7 @@ def duplicate_pairs(
     near = dhash_pairs(ids, categories, [hashes[name][1] for name in ids], DHASH_WATCH)
     distance = {(first, second): value for first, second, value in near}
     similarity = {(pair["a"], pair["b"]): pair["cosine"] for pair in cosine}
+    fine = {(pair["a"], pair["b"]): pair["detail"] for pair in detail or []}
     same_bytes: dict[str, list[str]] = {}
     for record in records:
         same_bytes.setdefault(record.sha256, []).append(record.entry.id)
@@ -181,12 +210,14 @@ def duplicate_pairs(
             "same_bytes": key in identical,
             "dhash": distance.get(key),
             "cosine": similarity.get(key),
+            "detail": fine.get(key),
             "verdict": verdicts.get(key),
         }
         for key in sorted(
             identical
             | {key for key, value in distance.items() if value <= DHASH_LIMIT}
             | {key for key, value in similarity.items() if value >= cosine_limit}
+            | {key for key, value in fine.items() if value >= DETAIL_FLOOR}
         )
     ]
     by_category = sorted(set(categories))
@@ -218,14 +249,24 @@ def assemble(
     cosine: list[dict[str, Any]],
     cosine_limit: float,
     verdicts: dict[tuple[str, str], str] | None = None,
+    detail: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     verdicts = verdicts or {}
-    flagged, watch = duplicate_pairs(records, cosine, verdicts, cosine_limit)
+    flagged, watch = duplicate_pairs(records, cosine, verdicts, cosine_limit, detail)
     joined = [(pair["a"], pair["b"]) for pair in flagged if pair["same_bytes"]] + [
         key for key, verdict in sorted(verdicts.items()) if verdict == "same"
     ]
-    items = [Item(r.entry.id, r.entry.category, r.entry.label) for r in records]
-    placement = place(items, joined)
+    items = [
+        Item(
+            r.entry.id,
+            r.entry.category,
+            r.entry.label,
+            features(r),
+            None if r.pins is None else r.pins[0] > r.pins[1],
+        )
+        for r in records
+    ]
+    placement = place(items, joined, partners=True)
     counts: Counter[tuple[str, str, str]] = Counter(
         (r.entry.category, r.entry.label, placement.split[r.entry.id]) for r in records
     )
@@ -253,6 +294,12 @@ def assemble(
                 "parts": record.parts,
                 "defects": record.defects,
                 "flags": record.flags,
+                "background": record.background,
+                "pins": record.pins,
+                "turned": None
+                if record.pins is None
+                else record.pins[0] > record.pins[1],
+                "partner": placement.partners.get(name),
             }
         )
     return {
@@ -261,6 +308,8 @@ def assemble(
         "official_split": {key: sources["split"][key] for key in ("url", "sha256")},
         "seed": SEED,
         "quota": QUOTA,
+        "draw": "each held-out anomalous picture takes, in the seed's order, the "
+        "unused normal picture whose cloth is most alike, turned the same way",
         "duplicates": {
             "dhash_limit": DHASH_LIMIT,
             "cosine_limit": cosine_limit,

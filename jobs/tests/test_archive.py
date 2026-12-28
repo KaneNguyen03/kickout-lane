@@ -231,3 +231,20 @@ def test_a_failed_removal_of_the_old_copy_leaves_the_new_one_whole(
         "candle/Data/Images/Normal/0009.JPG",
     ]
     assert verified(pin_of(other), destination)
+
+
+def test_streams_every_picture_of_every_category_and_checks_the_pin() -> None:
+    data = tar_of(
+        ("VisA/fryum/Data/Images/Normal/000.JPG", b"f"),
+        ("VisA/candle/Data/Images/Anomaly/001.JPG", b"c"),
+        ("VisA/candle/Data/Masks/Anomaly/001.png", b"m"),
+        ("split_csv/1cls.csv", b"x"),
+    )
+    pictures = list(archive.stream_pictures(pin_of(data), opener(data)))
+
+    assert pictures == [
+        ("fryum", "normal", "000", b"f"),
+        ("candle", "anomaly", "001", b"c"),
+    ]
+    with pytest.raises(RefusedError, match="pin"):
+        list(archive.stream_pictures(pin_of(good), opener(data + bytes(0))))

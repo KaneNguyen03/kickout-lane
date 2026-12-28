@@ -1,6 +1,7 @@
 import argparse
 import hashlib
 import json
+import os
 import sys
 import urllib.request
 from collections import Counter
@@ -14,8 +15,10 @@ from kickout_lane_jobs.dataset.archive import (
     RefusedError,
     fetch,
     load_pin,
+    stream_pictures,
     verified,
 )
+from kickout_lane_jobs.dataset.background import PROBE_SEED, cloth, probe
 from kickout_lane_jobs.dataset.duplicates import (
     COSINE_LIMIT,
     DETAIL_FLOOR,
@@ -23,7 +26,7 @@ from kickout_lane_jobs.dataset.duplicates import (
     cosine_pairs,
     detail_vector,
 )
-from kickout_lane_jobs.dataset.images import decode
+from kickout_lane_jobs.dataset.images import decode, halve
 from kickout_lane_jobs.dataset.inventory import (
     against_manifest,
     annotations,
@@ -33,6 +36,7 @@ from kickout_lane_jobs.dataset.inventory import (
 from kickout_lane_jobs.dataset.manifest import assemble, read_record, serialise
 from kickout_lane_jobs.dataset.overlays import review_set, write_overlays, write_pairs
 from kickout_lane_jobs.dataset.pack import pack_image
+from kickout_lane_jobs.dataset.split import Item, place
 
 SOURCES = Path("data/sources.json")
 EXTRACTED = Path("data/extracted/visa")
@@ -40,6 +44,8 @@ SPLIT_FILE = Path("data/fetched/1cls.csv")
 DUPLICATES = Path("data/duplicates.json")
 MANIFEST = Path("data/manifest.json")
 DETAIL = Path("data/extracted/detail.json")
+BACKGROUND = Path("data/background.json")
+ALL12 = Path("data/background-all12.json")
 REVIEW = Path("data/extracted/review")
 PACK = Path("data/pack")
 ALLOWED = Path("tools/allowed_media.json")
@@ -93,7 +99,14 @@ def build() -> int:
     verdicts = {
         (entry["a"], entry["b"]): entry["verdict"] for entry in duplicates["verdicts"]
     }
-    manifest = assemble(records, sources, duplicates["pairs"], COSINE_LIMIT, verdicts)
+    manifest = assemble(
+        records,
+        sources,
+        duplicates["pairs"],
+        COSINE_LIMIT,
+        verdicts,
+        duplicates["detail"]["pairs"],
+    )
     text = serialise(manifest)
     MANIFEST.write_text(text, encoding="utf-8")
     flags = Counter(flag for image in manifest["images"] for flag in image["flags"])
@@ -136,6 +149,135 @@ def detail() -> int:
     print(
         f"{sum(value >= DETAIL_FLOOR for _, _, value in pairs)} pairs at 0.80 or more"
     )
+    return 0
+
+
+def numbers_of(image: dict[str, Any]) -> list[float]:
+    cloth_numbers = image["background"]
+    found = [
+        *cloth_numbers["median"],
+        cloth_numbers["spread"],
+        cloth_numbers["sharpness"],
+    ]
+    if image["turned"] is not None:
+        found.append(int(image["turned"]))
+    return [float(value) for value in found]
+
+
+def probe_row(
+    category: str, subset: str, chosen: list[dict[str, Any]], shuffle: bool = False
+) -> dict[str, Any]:
+    labels = np.array([image["label"] == "anomaly" for image in chosen])
+    names = [image["id"] for image in chosen]
+    if shuffle:
+        order = sorted(range(len(names)), key=lambda i: fold_key(names[i]))
+        labels = labels[order]
+    numbers = np.array([numbers_of(image) for image in chosen])
+    return {
+        "category": category,
+        "subset": subset,
+        "normal": int((~labels).sum()),
+        "anomalous": int(labels.sum()),
+        "auroc": round(probe(numbers, labels, names), 2),
+    }
+
+
+def table_line(row: dict[str, Any]) -> str:
+    counts = f"{row['normal']:5} {row['anomalous']:4}"
+    return f"{row['category']:11} {row['subset']:42} {counts} {row['auroc']:.2f}"
+
+
+def fold_key(name: str) -> str:
+    return hashlib.sha256(f"shuffle:{name}".encode()).hexdigest()
+
+
+def background() -> int:
+    images = manifest_images()
+    pairs = []
+    by_group: dict[int, list[str]] = {}
+    for image in images:
+        if image["group"] is not None:
+            by_group.setdefault(image["group"], []).append(image["id"])
+    for members in by_group.values():
+        pairs += [(members[0], other) for other in members[1:]]
+    items = [Item(image["id"], image["category"], image["label"]) for image in images]
+    old = place(items, pairs).split
+    rows = []
+    for category in sorted({image["category"] for image in images}):
+        mine = [image for image in images if image["category"] == category]
+        rows += [
+            probe_row(category, "every picture", mine),
+            probe_row(
+                category,
+                "held out, the old draw",
+                [i for i in mine if old[i["id"]] != "fit"],
+            ),
+            probe_row(
+                category,
+                "held out, the new draw",
+                [i for i in mine if i["split"] != "fit"],
+            ),
+            probe_row(
+                category,
+                "test split, the new draw",
+                [i for i in mine if i["split"] == "test"],
+            ),
+            probe_row(
+                category,
+                "VisA's test split",
+                [i for i in mine if i["official"] == "test"],
+            ),
+            probe_row(
+                category,
+                "held out, the new draw, labels shuffled",
+                [i for i in mine if i["split"] != "fit"],
+                shuffle=True,
+            ),
+        ]
+    report = {
+        "probe": "ridge on the cloth's median colour, spread and sharpness and their "
+        "squares (and, for PCB1, the board's turn), five folds by the seed "
+        f"{PROBE_SEED}, area under the ROC curve for anomalous against normal",
+        "rows": rows,
+    }
+    BACKGROUND.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
+    for row in rows:
+        print(table_line(row))
+    return 0
+
+
+def background_all() -> int:
+    pin = load_pin(SOURCES)
+    rows: list[dict[str, Any]] = []
+    for category, label, stem, data in stream_pictures(pin):
+        picture = decode(data)
+        if picture is None:
+            raise RefusedError(f"{category}/{label}/{stem} cannot be decoded")
+        numbers = cloth(halve(picture), [])
+        rows.append(
+            {"id": f"{category}/{label}/{stem}", "category": category, "label": label}
+            | {"background": numbers, "turned": None}
+        )
+    table = []
+    for category in sorted({row["category"] for row in rows}):
+        mine = [row for row in rows if row["category"] == category]
+        table += [
+            probe_row(category, "every picture", mine),
+            probe_row(category, "labels shuffled", mine, shuffle=True),
+        ]
+    server = os.environ.get("GITHUB_SERVER_URL", "")
+    repository = os.environ.get("GITHUB_REPOSITORY", "")
+    run = f"{server}/{repository}/actions/runs/{os.environ.get('GITHUB_RUN_ID', '')}"
+    report = {
+        "run": run if server else "not on GitHub",
+        "archive": {"url": pin.url, "size": pin.size, "sha256": pin.sha256},
+        "frame": "the picture's border, 6 per cent of its shorter side, "
+        "with no part taken out",
+        "rows": table,
+    }
+    ALL12.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
+    for row in table:
+        print(table_line(row))
     return 0
 
 
@@ -195,7 +337,15 @@ def main(arguments: list[str]) -> int:
         "command",
         nargs="?",
         default="build",
-        choices=["fetch", "build", "review", "pack", "detail"],
+        choices=[
+            "fetch",
+            "build",
+            "review",
+            "pack",
+            "detail",
+            "background",
+            "background-all",
+        ],
     )
     parser.add_argument("--record-pin", action="store_true")
     options = parser.parse_args(arguments)
@@ -208,6 +358,10 @@ def main(arguments: list[str]) -> int:
             return pack()
         if options.command == "detail":
             return detail()
+        if options.command == "background":
+            return background()
+        if options.command == "background-all":
+            return background_all()
         pin = load_pin(SOURCES)
         fetched = fetch(pin, EXTRACTED, record=options.record_pin)
     except RefusedError as error:

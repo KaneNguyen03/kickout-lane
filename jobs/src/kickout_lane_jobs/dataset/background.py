@@ -1,3 +1,4 @@
+import hashlib
 from typing import Any
 
 import numpy as np
@@ -82,3 +83,50 @@ def pins_up(half: Image, box: list[int]) -> tuple[bool, int, int]:
     above = texture(top - far, top - near)
     below = texture(bottom + near, bottom + far)
     return above > below, above, below
+
+
+FOLDS = 5
+RIDGE = 1.0
+PROBE_SEED = "kickout-lane-probe-1"
+
+
+def auroc(scores: NDArray[np.float64], labels: NDArray[np.bool_]) -> float:
+    order = np.argsort(scores, kind="stable")
+    ranks = np.empty(len(scores), dtype=np.float64)
+    ranks[order] = np.arange(1, len(scores) + 1)
+    for value in np.unique(scores):
+        tied = scores == value
+        ranks[tied] = ranks[tied].mean()
+    positive = int(labels.sum())
+    negative = len(labels) - positive
+    return float(
+        (ranks[labels].sum() - positive * (positive + 1) / 2) / (positive * negative)
+    )
+
+
+def fold_of(name: str) -> int:
+    digest = hashlib.sha256(f"{PROBE_SEED}:{name}".encode()).hexdigest()
+    return int(digest[:8], 16) % FOLDS
+
+
+def probe(
+    numbers: NDArray[np.float64], labels: NDArray[np.bool_], names: list[str]
+) -> float:
+    folds = np.array([fold_of(name) for name in names])
+    scores = np.zeros(len(labels), dtype=np.float64)
+    for fold in range(FOLDS):
+        train = folds != fold
+        mean = numbers[train].mean(axis=0)
+        spread = numbers[train].std(axis=0) + 1e-9
+        z = (numbers - mean) / spread
+        design = np.c_[z, z**2, np.ones(len(z))]
+        weight = np.where(
+            labels[train], 0.5 / labels[train].sum(), 0.5 / (~labels[train]).sum()
+        )
+        a = design[train] * weight[:, None]
+        solution = np.linalg.solve(
+            a.T @ design[train] + RIDGE * np.eye(design.shape[1]) / len(design),
+            a.T @ (2.0 * labels[train] - 1),
+        )
+        scores[~train] = design[~train] @ solution
+    return auroc(scores, labels)

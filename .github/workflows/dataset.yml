@@ -7,7 +7,7 @@ on:
         description: What to run
         required: true
         type: choice
-        options: [lock, duplicates, manifest, detail]
+        options: [lock, duplicates, manifest, detail, all12]
   push:
     branches: [KaneNguyen03/kl-02-dataset]
     paths: [data/run-request.json]
@@ -39,7 +39,7 @@ jobs:
           REQUESTED: ${{ inputs.task }}
         run: |
           task="${REQUESTED:-$(jq -r .task data/run-request.json)}"
-          case "$task" in lock|duplicates|manifest|detail) ;; *) echo "unknown task $task"; exit 1 ;; esac
+          case "$task" in lock|duplicates|manifest|detail|all12) ;; *) echo "unknown task $task"; exit 1 ;; esac
           echo "task=$task" >> "$GITHUB_OUTPUT"
 
   lock:
@@ -109,10 +109,16 @@ jobs:
           uv run python -m kickout_lane_jobs.dataset build
           cp data/manifest.json out/manifest-x86.json
           sha256sum data/manifest.json | tee out/manifest-x86.sha256
-          git diff --exit-code --stat -- data/manifest.json
+          uv run python -m kickout_lane_jobs.dataset background
+          cp data/background.json out/background-x86.json
           uv run python -m kickout_lane_jobs.dataset pack
           cp data/pack/pack.json out/pack-x86.json
           cp tools/allowed_media.json out/allowed-x86.json
+      - if: env.TASK == 'all12'
+        run: |
+          mkdir -p out
+          uv run python -m kickout_lane_jobs.dataset background-all
+          cp data/background-all12.json out/background-all12.json
       - if: env.TASK == 'detail'
         run: |
           mkdir -p out
@@ -123,3 +129,5 @@ jobs:
           name: dataset-${{ env.TASK }}
           path: out/
           retention-days: 7
+      - if: env.TASK == 'manifest'
+        run: git diff --exit-code --stat -- data/manifest.json data/background.json data/pack tools/allowed_media.json
