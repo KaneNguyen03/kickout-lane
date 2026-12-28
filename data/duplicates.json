@@ -105,5 +105,457 @@
   }
  ],
  "run": "dataset workflow run 52254434852 on x86, commit 6e532a9",
- "verdicts": []
+ "verdicts": [
+  {
+   "a": "candle/anomaly/015",
+   "b": "candle/anomaly/016",
+   "verdict": "same",
+   "note": "identical chip on top-left rim, same wick shapes, specks and candle positions",
+   "why_reviewed": "flagged by the cosine",
+   "dhash": 0,
+   "cosine": 0.9717
+  },
+  {
+   "a": "candle/normal/0469",
+   "b": "candle/normal/0470",
+   "verdict": "same",
+   "note": "wicks, speck on top-left candle, positions and shadows all match",
+   "why_reviewed": "flagged by the cosine",
+   "dhash": 2,
+   "cosine": 0.9856
+  },
+  {
+   "a": "pcb1/normal/0187",
+   "b": "pcb1/normal/0188",
+   "verdict": "same",
+   "note": "board position, pin bends, edge fluff and background texture match",
+   "why_reviewed": "flagged by the cosine",
+   "dhash": 2,
+   "cosine": 0.9764
+  },
+  {
+   "a": "candle/normal/0129",
+   "b": "candle/normal/0130",
+   "verdict": "same",
+   "note": "same lint mark on background at top, wick shapes and rim notch match",
+   "why_reviewed": "just under the cosine limit",
+   "dhash": null,
+   "cosine": 0.9686
+  },
+  {
+   "a": "candle/normal/0533",
+   "b": "candle/normal/0871",
+   "verdict": "different",
+   "note": "background specks in different places, top-right wick tilt differs, lighting differs",
+   "why_reviewed": "a seeded 20 of 2952 dHash flags",
+   "dhash": 6,
+   "cosine": null
+  },
+  {
+   "a": "candle/normal/0309",
+   "b": "candle/normal/0335",
+   "verdict": "different",
+   "note": "right has specks below top-left and bottom-right; left has rim chip on top-right",
+   "why_reviewed": "a seeded 20 of 2952 dHash flags",
+   "dhash": 2,
+   "cosine": null
+  },
+  {
+   "a": "candle/normal/0564",
+   "b": "candle/normal/0650",
+   "verdict": "different",
+   "note": "dark curl on background only in right; specks and lighting differ",
+   "why_reviewed": "a seeded 20 of 2952 dHash flags",
+   "dhash": 6,
+   "cosine": null
+  },
+  {
+   "a": "candle/normal/0603",
+   "b": "candle/normal/0780",
+   "verdict": "different",
+   "note": "wick visibility and shapes differ, positions shifted, lighting differs",
+   "why_reviewed": "a seeded 20 of 2952 dHash flags",
+   "dhash": 5,
+   "cosine": null
+  },
+  {
+   "a": "candle/normal/0083",
+   "b": "candle/normal/0724",
+   "verdict": "different",
+   "note": "bottom-right wick-hole shape differs; line on top-right only in right",
+   "why_reviewed": "a seeded 20 of 2952 dHash flags",
+   "dhash": 5,
+   "cosine": null
+  },
+  {
+   "a": "candle/normal/0012",
+   "b": "candle/normal/0479",
+   "verdict": "different",
+   "note": "bottom row sits at a different height, wick shapes and lighting differ",
+   "why_reviewed": "a seeded 20 of 2952 dHash flags",
+   "dhash": 4,
+   "cosine": null
+  },
+  {
+   "a": "candle/anomaly/027",
+   "b": "candle/anomaly/076",
+   "verdict": "different",
+   "note": "left: chip on top-right rim; right: debris on bottom-left candle",
+   "why_reviewed": "a seeded 20 of 2952 dHash flags",
+   "dhash": 3,
+   "cosine": null
+  },
+  {
+   "a": "candle/normal/0893",
+   "b": "candle/normal/0902",
+   "verdict": "different",
+   "note": "right has background lint and specks that left lacks",
+   "why_reviewed": "a seeded 20 of 2952 dHash flags",
+   "dhash": 6,
+   "cosine": null
+  },
+  {
+   "a": "candle/normal/0013",
+   "b": "candle/normal/0328",
+   "verdict": "different",
+   "note": "lighting, wick shapes and rim marks differ",
+   "why_reviewed": "a seeded 20 of 2952 dHash flags",
+   "dhash": 3,
+   "cosine": null
+  },
+  {
+   "a": "candle/normal/0790",
+   "b": "candle/normal/0939",
+   "verdict": "different",
+   "note": "wick-hole rings and curvature differ, bottom-left position shifted",
+   "why_reviewed": "a seeded 20 of 2952 dHash flags",
+   "dhash": 6,
+   "cosine": null
+  },
+  {
+   "a": "candle/normal/0391",
+   "b": "candle/normal/0458",
+   "verdict": "different",
+   "note": "wax drip and chipped rim on bottom-right only in left",
+   "why_reviewed": "a seeded 20 of 2952 dHash flags",
+   "dhash": 5,
+   "cosine": null
+  },
+  {
+   "a": "candle/anomaly/002",
+   "b": "candle/normal/0273",
+   "verdict": "different",
+   "note": "gouge near bottom-left wick only in left; wick shapes differ",
+   "why_reviewed": "a seeded 20 of 2952 dHash flags",
+   "dhash": 6,
+   "cosine": null
+  },
+  {
+   "a": "candle/normal/0321",
+   "b": "candle/normal/0340",
+   "verdict": "different",
+   "note": "left has speck near bottom-right and white specks on top-right rim",
+   "why_reviewed": "a seeded 20 of 2952 dHash flags",
+   "dhash": 0,
+   "cosine": null
+  },
+  {
+   "a": "candle/normal/0004",
+   "b": "candle/normal/0309",
+   "verdict": "different",
+   "note": "lighting, wick shapes and rim chips differ",
+   "why_reviewed": "a seeded 20 of 2952 dHash flags",
+   "dhash": 2,
+   "cosine": null
+  },
+  {
+   "a": "candle/normal/0849",
+   "b": "candle/normal/0867",
+   "verdict": "different",
+   "note": "top-left wick tilted only in right; background specks differ",
+   "why_reviewed": "a seeded 20 of 2952 dHash flags",
+   "dhash": 6,
+   "cosine": null
+  },
+  {
+   "a": "candle/normal/0328",
+   "b": "candle/normal/0476",
+   "verdict": "different",
+   "note": "right top-right wick ring and rim chips differ from left",
+   "why_reviewed": "a seeded 20 of 2952 dHash flags",
+   "dhash": 3,
+   "cosine": null
+  },
+  {
+   "a": "candle/normal/0719",
+   "b": "candle/normal/0871",
+   "verdict": "different",
+   "note": "speck between top candles only in right; rim chip on top-left in left",
+   "why_reviewed": "a seeded 20 of 2952 dHash flags",
+   "dhash": 6,
+   "cosine": null
+  },
+  {
+   "a": "candle/normal/0309",
+   "b": "candle/normal/0348",
+   "verdict": "different",
+   "note": "chip and specks on top-right only in left; speck near bottom-right in right",
+   "why_reviewed": "a seeded 20 of 2952 dHash flags",
+   "dhash": 3,
+   "cosine": null
+  },
+  {
+   "a": "candle/normal/0509",
+   "b": "candle/normal/0519",
+   "verdict": "different",
+   "note": "rim chips and wick shapes differ, especially top-right and bottom-left",
+   "why_reviewed": "a seeded 20 of 2952 dHash flags",
+   "dhash": 6,
+   "cosine": null
+  },
+  {
+   "a": "candle/anomaly/003",
+   "b": "candle/anomaly/074",
+   "verdict": "different",
+   "note": "left: crater at top-left wick; right: debris scattered on top-left",
+   "why_reviewed": "a seeded 20 of 2952 dHash flags",
+   "dhash": 5,
+   "cosine": null
+  },
+  {
+   "a": "capsules/normal/177",
+   "b": "capsules/normal/190",
+   "verdict": "different",
+   "note": "capsule layout entirely different",
+   "why_reviewed": "flagged by the dHash",
+   "dhash": 6,
+   "cosine": null
+  },
+  {
+   "a": "capsules/normal/177",
+   "b": "capsules/normal/268",
+   "verdict": "different",
+   "note": "capsule layout entirely different",
+   "why_reviewed": "flagged by the dHash",
+   "dhash": 6,
+   "cosine": null
+  },
+  {
+   "a": "capsules/normal/190",
+   "b": "capsules/normal/268",
+   "verdict": "different",
+   "note": "capsule layout entirely different",
+   "why_reviewed": "flagged by the dHash",
+   "dhash": 6,
+   "cosine": null
+  },
+  {
+   "a": "capsules/normal/459",
+   "b": "capsules/normal/460",
+   "verdict": "different",
+   "note": "layout nearly identical, but leftmost capsule is horizontal in left, diagonal in right",
+   "why_reviewed": "flagged by the dHash",
+   "dhash": 4,
+   "cosine": null
+  },
+  {
+   "a": "cashew/anomaly/031",
+   "b": "cashew/normal/356",
+   "verdict": "different",
+   "note": "black spot only on left nut; outlines differ",
+   "why_reviewed": "flagged by the dHash",
+   "dhash": 6,
+   "cosine": null
+  },
+  {
+   "a": "cashew/normal/239",
+   "b": "cashew/normal/389",
+   "verdict": "different",
+   "note": "nut outlines differ: lobe sizes and pointed left tip",
+   "why_reviewed": "flagged by the dHash",
+   "dhash": 5,
+   "cosine": null
+  },
+  {
+   "a": "pcb1/anomaly/076",
+   "b": "pcb1/normal/0628",
+   "verdict": "different",
+   "note": "residue on Vcc pad only in left",
+   "why_reviewed": "a seeded 20 of 2948 dHash flags",
+   "dhash": 5,
+   "cosine": null
+  },
+  {
+   "a": "pcb1/anomaly/053",
+   "b": "pcb1/normal/0628",
+   "verdict": "different",
+   "note": "dented receiver mesh only in left",
+   "why_reviewed": "a seeded 20 of 2948 dHash flags",
+   "dhash": 6,
+   "cosine": null
+  },
+  {
+   "a": "pcb1/normal/0628",
+   "b": "pcb1/normal/0785",
+   "verdict": "different",
+   "note": "receiver mesh shading differs; board shifted while background speck stays put",
+   "why_reviewed": "a seeded 20 of 2948 dHash flags",
+   "dhash": 4,
+   "cosine": null
+  },
+  {
+   "a": "pcb1/normal/0669",
+   "b": "pcb1/normal/0760",
+   "verdict": "different",
+   "note": "receiver mesh shading differs; fibres near pins and board corners differ",
+   "why_reviewed": "a seeded 20 of 2948 dHash flags",
+   "dhash": 5,
+   "cosine": null
+  },
+  {
+   "a": "pcb1/anomaly/069",
+   "b": "pcb1/normal/0736",
+   "verdict": "different",
+   "note": "damage beside crystal only in left",
+   "why_reviewed": "a seeded 20 of 2948 dHash flags",
+   "dhash": 6,
+   "cosine": null
+  },
+  {
+   "a": "pcb1/normal/0640",
+   "b": "pcb1/normal/0773",
+   "verdict": "different",
+   "note": "both transducers shaded differently, edge fibres larger in right, pin tilt differs",
+   "why_reviewed": "a seeded 20 of 2948 dHash flags",
+   "dhash": 6,
+   "cosine": null
+  },
+  {
+   "a": "pcb1/anomaly/065",
+   "b": "pcb1/normal/0634",
+   "verdict": "different",
+   "note": "bent pin with blob only in left",
+   "why_reviewed": "a seeded 20 of 2948 dHash flags",
+   "dhash": 6,
+   "cosine": null
+  },
+  {
+   "a": "pcb1/normal/0775",
+   "b": "pcb1/normal/0820",
+   "verdict": "different",
+   "note": "board shifted, white edge fibres only in right, receiver shading differs",
+   "why_reviewed": "a seeded 20 of 2948 dHash flags",
+   "dhash": 5,
+   "cosine": null
+  },
+  {
+   "a": "pcb1/anomaly/048",
+   "b": "pcb1/normal/0659",
+   "verdict": "different",
+   "note": "left has only three pins, right has four",
+   "why_reviewed": "a seeded 20 of 2948 dHash flags",
+   "dhash": 6,
+   "cosine": null
+  },
+  {
+   "a": "pcb1/anomaly/019",
+   "b": "pcb1/normal/0680",
+   "verdict": "different",
+   "note": "solder blob on Vcc pad only in left",
+   "why_reviewed": "a seeded 20 of 2948 dHash flags",
+   "dhash": 6,
+   "cosine": null
+  },
+  {
+   "a": "pcb1/normal/0269",
+   "b": "pcb1/normal/0380",
+   "verdict": "different",
+   "note": "Vcc pin bent only in right; board shifted",
+   "why_reviewed": "a seeded 20 of 2948 dHash flags",
+   "dhash": 6,
+   "cosine": null
+  },
+  {
+   "a": "pcb1/normal/0806",
+   "b": "pcb1/normal/0819",
+   "verdict": "different",
+   "note": "board shifted about 13 px; background lint only in right",
+   "why_reviewed": "a seeded 20 of 2948 dHash flags",
+   "dhash": 6,
+   "cosine": null
+  },
+  {
+   "a": "pcb1/anomaly/081",
+   "b": "pcb1/normal/0755",
+   "verdict": "different",
+   "note": "crystal scratched only in left",
+   "why_reviewed": "a seeded 20 of 2948 dHash flags",
+   "dhash": 5,
+   "cosine": null
+  },
+  {
+   "a": "pcb1/normal/0286",
+   "b": "pcb1/normal/0912",
+   "verdict": "different",
+   "note": "board shifted, transducer mesh shading differs",
+   "why_reviewed": "a seeded 20 of 2948 dHash flags",
+   "dhash": 5,
+   "cosine": null
+  },
+  {
+   "a": "pcb1/normal/0736",
+   "b": "pcb1/normal/0820",
+   "verdict": "different",
+   "note": "board shifted in both axes; edge fibres differ",
+   "why_reviewed": "a seeded 20 of 2948 dHash flags",
+   "dhash": 6,
+   "cosine": null
+  },
+  {
+   "a": "pcb1/normal/0805",
+   "b": "pcb1/normal/0829",
+   "verdict": "different",
+   "note": "board shifted vertically; fibres on top and right edges only in right",
+   "why_reviewed": "a seeded 20 of 2948 dHash flags",
+   "dhash": 4,
+   "cosine": null
+  },
+  {
+   "a": "pcb1/anomaly/069",
+   "b": "pcb1/normal/0696",
+   "verdict": "different",
+   "note": "damage beside crystal only in left",
+   "why_reviewed": "a seeded 20 of 2948 dHash flags",
+   "dhash": 4,
+   "cosine": null
+  },
+  {
+   "a": "pcb1/normal/0621",
+   "b": "pcb1/normal/0697",
+   "verdict": "different",
+   "note": "receiver mesh differs, board shifted vertically, top-edge fibres differ",
+   "why_reviewed": "a seeded 20 of 2948 dHash flags",
+   "dhash": 6,
+   "cosine": null
+  },
+  {
+   "a": "pcb1/anomaly/025",
+   "b": "pcb1/anomaly/065",
+   "verdict": "different",
+   "note": "left: damaged Vcc pad; right: bent pins with blob",
+   "why_reviewed": "a seeded 20 of 2948 dHash flags",
+   "dhash": 4,
+   "cosine": null
+  },
+  {
+   "a": "pcb1/normal/0727",
+   "b": "pcb1/normal/0766",
+   "verdict": "different",
+   "note": "white line under label and top-edge fluff only in right",
+   "why_reviewed": "a seeded 20 of 2948 dHash flags",
+   "dhash": 5,
+   "cosine": null
+  }
+ ],
+ "review": "An AI reviewer that did not build this, given the 50 sheets without their numbers, looked at each picture pair and wrote one line each on 28 December 2026."
 }
