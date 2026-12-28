@@ -9,7 +9,12 @@ import cv2
 import numpy as np
 from numpy.typing import NDArray
 
-from kickout_lane_jobs.dataset.background import cloth, pins_up
+from kickout_lane_jobs.dataset.background import (
+    cloth,
+    cloth_apart,
+    part_colour,
+    pins_up,
+)
 from kickout_lane_jobs.dataset.boxes import SETTINGS, find_defects, find_parts
 from kickout_lane_jobs.dataset.duplicates import (
     COSINE_WATCH,
@@ -70,6 +75,8 @@ class Record:
     defects: list[dict[str, Any]] = field(default_factory=list)
     flags: list[str] = field(default_factory=list)
     background: dict[str, Any] | None = None
+    second: dict[str, Any] | None = None
+    part_colour: list[int] | None = None
     pins: list[int] | None = None
 
 
@@ -123,6 +130,11 @@ def read_record(root: Path, entry: Entry, kind: str, official: str) -> Record:
         record.pins = [above, below]
     if entry.label == "anomaly":
         read_mask(root, record, labels, (height, width))
+    boxes = [part["box"] for part in record.parts]
+    record.second = cloth_apart(half, boxes)
+    record.part_colour = part_colour(
+        half, boxes, [defect["box"] for defect in record.defects]
+    )
     return record
 
 
@@ -299,6 +311,8 @@ def assemble(
                 "defects": record.defects,
                 "flags": record.flags,
                 "background": record.background,
+                "background_second": record.second,
+                "part_colour": record.part_colour,
                 "pins": record.pins,
                 "turned": None
                 if record.pins is None
@@ -312,8 +326,10 @@ def assemble(
         "official_split": {key: sources["split"][key] for key in ("url", "sha256")},
         "seed": SEED,
         "quota": QUOTA,
-        "draw": "each held-out anomalous picture takes, in the seed's order, the "
-        "unused normal picture whose cloth is most alike, turned the same way",
+        "draw": "calibration and test take turns, each in the seed's order: each "
+        "held-out anomalous picture takes the unused normal group whose cloth is "
+        "most alike by the five numbers of background, turned the same way",
+        "without_partner": placement.without_partner,
         "duplicates": {
             "dhash_limit": DHASH_LIMIT,
             "cosine_limit": cosine_limit,

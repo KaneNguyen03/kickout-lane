@@ -5,6 +5,7 @@ import os
 import sys
 import urllib.request
 from collections import Counter
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -18,7 +19,13 @@ from kickout_lane_jobs.dataset.archive import (
     stream_pictures,
     verified,
 )
-from kickout_lane_jobs.dataset.background import PROBE_SEED, cloth, probe
+from kickout_lane_jobs.dataset.background import (
+    PROBE_SEED,
+    TooFewError,
+    cloth,
+    fold_keys,
+    probe,
+)
 from kickout_lane_jobs.dataset.duplicates import (
     COSINE_LIMIT,
     DETAIL_FLOOR,
@@ -152,7 +159,7 @@ def detail() -> int:
     return 0
 
 
-def numbers_of(image: dict[str, Any]) -> list[float]:
+def matched(image: dict[str, Any]) -> list[int]:
     cloth_numbers = image["background"]
     found = [
         *cloth_numbers["median"],
@@ -161,30 +168,72 @@ def numbers_of(image: dict[str, Any]) -> list[float]:
     ]
     if image["turned"] is not None:
         found.append(int(image["turned"]))
-    return [float(value) for value in found]
+    return found
+
+
+def unmatched(image: dict[str, Any]) -> list[int]:
+    second = image["background_second"]
+    return [
+        *second["percentiles"],
+        *second["sides"],
+        second["corners"],
+        *second["gradients"],
+        second["noise"],
+        *second["lab"],
+    ]
+
+
+def own_colour(image: dict[str, Any]) -> list[int]:
+    if image["part_colour"] is None:
+        raise RefusedError(f"{image['id']} has no part to read its colour from")
+    return list(image["part_colour"])
+
+
+Numbers = Callable[[dict[str, Any]], list[int]]
+
+SETS: dict[str, Numbers] = {
+    "what was matched on": matched,
+    "cloth, not matched on": unmatched,
+    "the part's own colour": own_colour,
+    "cloth not matched on, and the part's own colour": lambda image: [
+        *unmatched(image),
+        *own_colour(image),
+    ],
+}
 
 
 def probe_row(
-    category: str, subset: str, chosen: list[dict[str, Any]], shuffle: bool = False
+    category: str,
+    subset: str,
+    chosen: list[dict[str, Any]],
+    values: Numbers = matched,
+    keys: dict[str, str] | None = None,
+    shuffle: bool = False,
 ) -> dict[str, Any]:
     labels = np.array([image["label"] == "anomaly" for image in chosen])
     names = [image["id"] for image in chosen]
     if shuffle:
         order = sorted(range(len(names)), key=lambda i: fold_key(names[i]))
         labels = labels[order]
-    numbers = np.array([numbers_of(image) for image in chosen])
-    return {
+    numbers = np.array([values(image) for image in chosen], dtype=np.float64)
+    row = {
         "category": category,
         "subset": subset,
         "normal": int((~labels).sum()),
         "anomalous": int(labels.sum()),
-        "auroc": round(probe(numbers, labels, names), 2),
     }
+    try:
+        found = probe(numbers, labels, [(keys or {}).get(name, name) for name in names])
+    except TooFewError as refusal:
+        return row | {"auroc": None, "refused": str(refusal)}
+    return row | {"auroc": round(found, 2)}
 
 
 def table_line(row: dict[str, Any]) -> str:
     counts = f"{row['normal']:5} {row['anomalous']:4}"
-    return f"{row['category']:11} {row['subset']:42} {counts} {row['auroc']:.2f}"
+    figure = "refused" if row["auroc"] is None else f"{row['auroc']:.2f}"
+    named = f"{row.get('set', '')[:24]:24} {row['subset']:38}"
+    return f"{row['category']:11} {named} {counts} {figure}"
 
 
 def fold_key(name: str) -> str:
@@ -202,42 +251,69 @@ def background() -> int:
         pairs += [(members[0], other) for other in members[1:]]
     items = [Item(image["id"], image["category"], image["label"]) for image in images]
     old = place(items, pairs).split
+    keys = fold_keys(images)
     rows = []
     for category in sorted({image["category"] for image in images}):
         mine = [image for image in images if image["category"] == category]
-        rows += [
-            probe_row(category, "every picture", mine),
-            probe_row(
-                category,
-                "held out, the old draw",
+        subsets = [
+            ("every picture, before any draw", mine, False),
+            (
+                "the old draw, held out",
                 [i for i in mine if old[i["id"]] != "fit"],
+                False,
             ),
-            probe_row(
-                category,
-                "held out, the new draw",
+            (
+                "the old draw, calibration",
+                [i for i in mine if old[i["id"]] == "calibration"],
+                False,
+            ),
+            ("the old draw, test", [i for i in mine if old[i["id"]] == "test"], False),
+            ("the turns, held out", [i for i in mine if i["split"] != "fit"], False),
+            (
+                "the turns, calibration",
+                [i for i in mine if i["split"] == "calibration"],
+                False,
+            ),
+            ("the turns, test", [i for i in mine if i["split"] == "test"], False),
+            ("VisA's test split", [i for i in mine if i["official"] == "test"], False),
+            (
+                "the turns, held out, labels shuffled",
                 [i for i in mine if i["split"] != "fit"],
+                True,
             ),
-            probe_row(
-                category,
-                "test split, the new draw",
+            (
+                "the turns, calibration, labels shuffled",
+                [i for i in mine if i["split"] == "calibration"],
+                True,
+            ),
+            (
+                "the turns, test, labels shuffled",
                 [i for i in mine if i["split"] == "test"],
-            ),
-            probe_row(
-                category,
-                "VisA's test split",
-                [i for i in mine if i["official"] == "test"],
-            ),
-            probe_row(
-                category,
-                "held out, the new draw, labels shuffled",
-                [i for i in mine if i["split"] != "fit"],
-                shuffle=True,
+                True,
             ),
         ]
+        for name, values in SETS.items():
+            rows += [
+                {"set": name}
+                | probe_row(category, subset, chosen, values, keys, shuffle)
+                for subset, chosen, shuffle in subsets
+            ]
     report = {
-        "probe": "ridge on the cloth's median colour, spread and sharpness and their "
-        "squares (and, for PCB1, the board's turn), five folds by the seed "
-        f"{PROBE_SEED}, area under the ROC curve for anomalous against normal",
+        "probe": "ridge on each set of numbers and their squares, the two labels "
+        f"weighed alike, five folds by the seed {PROBE_SEED} that keep each "
+        "anomalous picture with its partner and its repeats, area under the ROC "
+        "curve for anomalous against normal",
+        "sets": {
+            "what was matched on": "the cloth's median blue, green and red, its "
+            "spread and its sharpness, and for PCB1 the board's turn: the numbers "
+            "the draw matched on",
+            "cloth, not matched on": "the cloth's 5th, 25th, 75th and 95th "
+            "percentiles of grey, the median of each side and of the corners, the "
+            "mean steps across and down, its noise against a 3 by 3 median, and "
+            "its median L, a and b",
+            "the part's own colour": "the median L, a and b inside the part boxes, "
+            "outside each defect box widened by 10 pixels",
+        },
         "rows": rows,
     }
     BACKGROUND.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")

@@ -1,6 +1,7 @@
 import hashlib
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
+from itertools import zip_longest
 
 SEED = "kickout-lane-split-1"
 QUOTA = 50
@@ -22,6 +23,7 @@ class Placement:
     groups: dict[str, int]
     overflow: list[str]
     partners: dict[str, str]
+    without_partner: list[str]
 
 
 def connected_groups(
@@ -75,6 +77,7 @@ def place(
     group_of: dict[str, int] = {}
     overflow: list[str] = []
     partner: dict[str, str] = {}
+    without: list[str] = []
     groups = connected_groups([item.id for item in items], pairs)
     for number, members in enumerate(groups):
         if len(members) > 1:
@@ -93,8 +96,16 @@ def place(
         placed = place_groups(anomalous, by_id, filled, split, overflow)
         if partners and normal:
             normal = draw_partners(placed, normal, by_id, filled, split, seed, partner)
+            without += [
+                name
+                for members in placed
+                for name in members
+                if by_id[name].label == "anomaly"
+                and split[name] in HELD_OUT
+                and name not in partner
+            ]
         place_groups(normal, by_id, filled, split, overflow)
-    return Placement(split, group_of, overflow, partner)
+    return Placement(split, group_of, overflow, partner, without)
 
 
 def draw_partners(
@@ -108,11 +119,20 @@ def draw_partners(
 ) -> list[list[str]]:
     left = list(normal)
     scale = scales([by_id[name] for members in normal for name in members])
-    for members in anomalous:
-        for name in members:
-            target = split[name]
-            if by_id[name].label != "anomaly" or target not in HELD_OUT:
+    queues = [
+        [
+            name
+            for members in anomalous
+            for name in members
+            if by_id[name].label == "anomaly" and split[name] == target
+        ]
+        for target in HELD_OUT
+    ]
+    for turn in zip_longest(*queues):
+        for name in turn:
+            if name is None:
                 continue
+            target = split[name]
             room = QUOTA - filled[target]["normal"]
             choices = [
                 group

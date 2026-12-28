@@ -1,6 +1,7 @@
 import hashlib
 from typing import Any
 
+import cv2
 import numpy as np
 from numpy.typing import NDArray
 
@@ -11,6 +12,7 @@ GAP = 0.03
 FEWEST = 2000
 BOARD = 40
 BAND = (8, 55)
+WIDEN = 10
 
 
 def frame_mask(
@@ -63,6 +65,66 @@ def cloth(half: Image, boxes: list[list[int]]) -> dict[str, Any]:
     }
 
 
+def within(mask: NDArray[np.bool_], fallback: NDArray[np.bool_]) -> NDArray[np.bool_]:
+    return mask if mask.any() else fallback
+
+
+def mean_step(values: NDArray[np.int64], kept: NDArray[np.bool_]) -> int:
+    return int(values[kept].sum() * 10 // max(1, int(kept.sum())))
+
+
+def cloth_apart(half: Image, boxes: list[list[int]]) -> dict[str, Any]:
+    height, width = half.shape[:2]
+    frame = frame_mask(height, width, boxes, 2)
+    edge = max(2, int(min(height, width) * FRAME))
+    grey = gray(half)
+    rows = np.arange(height)[:, None]
+    columns = np.arange(width)[None, :]
+    bands = [
+        np.broadcast_to(rows < edge, (height, width)),
+        np.broadcast_to(rows >= height - edge, (height, width)),
+        np.broadcast_to(columns < edge, (height, width)),
+        np.broadcast_to(columns >= width - edge, (height, width)),
+    ]
+    corners = bands[0] | bands[1]
+    corners = corners & (bands[2] | bands[3])
+    values = grey[frame]
+    across = frame[:, 1:] & frame[:, :-1]
+    down = frame[1:] & frame[:-1]
+    median = cv2.medianBlur(grey.astype(np.uint8), 3).astype(np.int64)
+    inner = frame.copy()
+    inner[0] = inner[-1] = False
+    inner[:, 0] = inner[:, -1] = False
+    lab = cv2.cvtColor(half, cv2.COLOR_BGR2LAB).astype(np.int64)
+    return {
+        "percentiles": [percentile(values, share) for share in (5, 25, 75, 95)],
+        "sides": [lower_median(grey[within(frame & band, band)]) for band in bands],
+        "corners": lower_median(grey[within(frame & corners, corners)]),
+        "gradients": [
+            mean_step(np.abs(np.diff(grey, axis=1)), across),
+            mean_step(np.abs(np.diff(grey, axis=0)), down),
+        ],
+        "noise": mean_step(np.abs(grey - median), inner),
+        "lab": [lower_median(lab[..., channel][frame]) for channel in range(3)],
+    }
+
+
+def part_colour(
+    half: Image, parts: list[list[int]], defects: list[list[int]]
+) -> list[int] | None:
+    mask = np.zeros(half.shape[:2], dtype=np.bool_)
+    for x, y, w, h in parts:
+        mask[y // 2 : -(-(y + h) // 2), x // 2 : -(-(x + w) // 2)] = True
+    for x, y, w, h in defects:
+        top, left = max(0, y - WIDEN), max(0, x - WIDEN)
+        bottom, right = y + h + WIDEN, x + w + WIDEN
+        mask[top // 2 : -(-bottom // 2), left // 2 : -(-right // 2)] = False
+    if not mask.any():
+        return None
+    lab = cv2.cvtColor(half, cv2.COLOR_BGR2LAB).astype(np.int64)
+    return [lower_median(lab[..., channel][mask]) for channel in range(3)]
+
+
 def pins_up(half: Image, box: list[int]) -> tuple[bool, int, int]:
     x, w = box[0] // 2, box[2] // 2
     columns = half[:, x + w * 3 // 10 : x + w * 7 // 10].astype(np.int64)
@@ -104,15 +166,51 @@ def auroc(scores: NDArray[np.float64], labels: NDArray[np.bool_]) -> float:
     )
 
 
+def fold_keys(images: list[dict[str, Any]]) -> dict[str, str]:
+    key = {image["id"]: image["id"] for image in images}
+
+    def root(name: str) -> str:
+        while key[name] != name:
+            name = key[name]
+        return name
+
+    joined = [
+        (image["id"], image["partner"]) for image in images if image.get("partner")
+    ]
+    by_group: dict[int, list[str]] = {}
+    for image in images:
+        if image.get("group") is not None:
+            by_group.setdefault(image["group"], []).append(image["id"])
+    joined += [
+        (members[0], other) for members in by_group.values() for other in members
+    ]
+    for first, second in joined:
+        if first in key and second in key:
+            a, b = sorted((root(first), root(second)))
+            key[b] = a
+    return {name: root(name) for name in key}
+
+
 def fold_of(name: str) -> int:
     digest = hashlib.sha256(f"{PROBE_SEED}:{name}".encode()).hexdigest()
     return int(digest[:8], 16) % FOLDS
 
 
+class TooFewError(ValueError):
+    pass
+
+
 def probe(
-    numbers: NDArray[np.float64], labels: NDArray[np.bool_], names: list[str]
+    numbers: NDArray[np.float64], labels: NDArray[np.bool_], keys: list[str]
 ) -> float:
-    folds = np.array([fold_of(name) for name in names])
+    folds = np.array([fold_of(key) for key in keys])
+    for fold in range(FOLDS):
+        train = folds != fold
+        if not (~train).any() or labels[train].all() or not labels[train].any():
+            raise TooFewError(
+                f"{int((~labels).sum())} normal and {int(labels.sum())} anomalous "
+                f"pictures are too few for {FOLDS} folds"
+            )
     scores = np.zeros(len(labels), dtype=np.float64)
     for fold in range(FOLDS):
         train = folds != fold

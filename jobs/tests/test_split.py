@@ -151,3 +151,37 @@ def test_the_scale_runs_from_the_10th_to_the_90th_percentile() -> None:
     far = Item("x/normal/far", "x", "normal", (10_000, 7))
 
     assert scales([*spread, far]) == [80, 1]
+
+
+def kernel(name: str, label: str, value: int) -> Item:
+    return Item(f"cashew/{label}/{name}", "cashew", label, (value, 5))
+
+
+sessions = (
+    [kernel(f"{n:03d}", "anomaly", 90) for n in range(100)]
+    + [kernel(f"s{n:02d}", "normal", 90) for n in range(38)]
+    + [kernel(f"o{n:03d}", "normal", 40 + n % 7) for n in range(400)]
+)
+
+
+def test_calibration_and_test_take_turns_and_share_a_rare_session() -> None:
+    placement = place(sessions, [], partners=True)
+    rare = Counter(placement.split[f"cashew/normal/s{n:02d}"] for n in range(38))
+
+    assert rare == {"test": 19, "calibration": 19}
+    assert placement.without_partner == []
+
+
+def test_names_the_anomaly_left_without_a_partner() -> None:
+    pairs = [("cashew/normal/s00", "cashew/normal/s01")]
+    placement = place(sessions, pairs, partners=True)
+    held = Counter(
+        (name.split("/")[1], where)
+        for name, where in placement.split.items()
+        if where != "fit"
+    )
+
+    assert len(placement.without_partner) == 1
+    assert placement.without_partner[0] not in placement.partners
+    assert held[("normal", "test")] == held[("normal", "calibration")] == 50
+    assert len(placement.partners) == 99
