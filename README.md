@@ -27,4 +27,4 @@ npm run dataset
 
 ## Licence
 
-MIT; see [LICENSE](LICENSE).
+The code is MIT; see [LICENSE](LICENSE). The pictures and masks in `data/pack/` are adapted from the VisA dataset and stay under CC BY 4.0; see [data/pack/NOTICE.md](data/pack/NOTICE.md).

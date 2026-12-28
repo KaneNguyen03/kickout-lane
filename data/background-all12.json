@@ -1,0 +1,179 @@
+{
+ "run": "https://github.com/KaneNguyen03/kickout-lane/actions/runs/52301979924",
+ "archive": {
+  "url": "https://amazon-visual-anomaly.s3.us-west-2.amazonaws.com/VisA_20220922.tar",
+  "size": 1929840640,
+  "sha256": "2eb8690c803ab37de0324772964100169ec8ba1fa3f7e94291c9ca673f40f362"
+ },
+ "frame": "the picture's border, 6 per cent of its shorter side, with no part taken out",
+ "rows": [
+  {
+   "category": "candle",
+   "subset": "every picture",
+   "normal": 1000,
+   "anomalous": 100,
+   "auroc": 0.91
+  },
+  {
+   "category": "candle",
+   "subset": "labels shuffled",
+   "normal": 1000,
+   "anomalous": 100,
+   "auroc": 0.48
+  },
+  {
+   "category": "capsules",
+   "subset": "every picture",
+   "normal": 602,
+   "anomalous": 100,
+   "auroc": 0.72
+  },
+  {
+   "category": "capsules",
+   "subset": "labels shuffled",
+   "normal": 602,
+   "anomalous": 100,
+   "auroc": 0.48
+  },
+  {
+   "category": "cashew",
+   "subset": "every picture",
+   "normal": 500,
+   "anomalous": 100,
+   "auroc": 0.96
+  },
+  {
+   "category": "cashew",
+   "subset": "labels shuffled",
+   "normal": 500,
+   "anomalous": 100,
+   "auroc": 0.51
+  },
+  {
+   "category": "chewinggum",
+   "subset": "every picture",
+   "normal": 503,
+   "anomalous": 100,
+   "auroc": 0.71
+  },
+  {
+   "category": "chewinggum",
+   "subset": "labels shuffled",
+   "normal": 503,
+   "anomalous": 100,
+   "auroc": 0.49
+  },
+  {
+   "category": "fryum",
+   "subset": "every picture",
+   "normal": 500,
+   "anomalous": 100,
+   "auroc": 0.95
+  },
+  {
+   "category": "fryum",
+   "subset": "labels shuffled",
+   "normal": 500,
+   "anomalous": 100,
+   "auroc": 0.45
+  },
+  {
+   "category": "macaroni1",
+   "subset": "every picture",
+   "normal": 1000,
+   "anomalous": 100,
+   "auroc": 0.92
+  },
+  {
+   "category": "macaroni1",
+   "subset": "labels shuffled",
+   "normal": 1000,
+   "anomalous": 100,
+   "auroc": 0.53
+  },
+  {
+   "category": "macaroni2",
+   "subset": "every picture",
+   "normal": 1000,
+   "anomalous": 100,
+   "auroc": 0.67
+  },
+  {
+   "category": "macaroni2",
+   "subset": "labels shuffled",
+   "normal": 1000,
+   "anomalous": 100,
+   "auroc": 0.56
+  },
+  {
+   "category": "pcb1",
+   "subset": "every picture",
+   "normal": 1004,
+   "anomalous": 100,
+   "auroc": 0.86
+  },
+  {
+   "category": "pcb1",
+   "subset": "labels shuffled",
+   "normal": 1004,
+   "anomalous": 100,
+   "auroc": 0.46
+  },
+  {
+   "category": "pcb2",
+   "subset": "every picture",
+   "normal": 1001,
+   "anomalous": 100,
+   "auroc": 0.9
+  },
+  {
+   "category": "pcb2",
+   "subset": "labels shuffled",
+   "normal": 1001,
+   "anomalous": 100,
+   "auroc": 0.57
+  },
+  {
+   "category": "pcb3",
+   "subset": "every picture",
+   "normal": 1006,
+   "anomalous": 100,
+   "auroc": 0.82
+  },
+  {
+   "category": "pcb3",
+   "subset": "labels shuffled",
+   "normal": 1006,
+   "anomalous": 100,
+   "auroc": 0.51
+  },
+  {
+   "category": "pcb4",
+   "subset": "every picture",
+   "normal": 1005,
+   "anomalous": 100,
+   "auroc": 0.82
+  },
+  {
+   "category": "pcb4",
+   "subset": "labels shuffled",
+   "normal": 1005,
+   "anomalous": 100,
+   "auroc": 0.47
+  },
+  {
+   "category": "pipe_fryum",
+   "subset": "every picture",
+   "normal": 500,
+   "anomalous": 100,
+   "auroc": 0.95
+  },
+  {
+   "category": "pipe_fryum",
+   "subset": "labels shuffled",
+   "normal": 500,
+   "anomalous": 100,
+   "auroc": 0.48
+  }
+ ]
+}

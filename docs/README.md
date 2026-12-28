@@ -9,6 +9,6 @@ Every document in this repository is listed here. Add a row when you add a docum
 | [qa/](qa/README.md)          | Test logs, one per entry.                                                                                                                                                       |
 | [../AGENTS.md](../AGENTS.md) | The layout, what may import what, the commands and the rules every pull request follows.                                                                                        |
 | [../README.md](../README.md) | What the project is, its status and how to run the checks.                                                                                                                      |
-| [../LICENSE](../LICENSE)     | The MIT licence of the code.                                                                                                                                                    |
+| [../LICENSE](../LICENSE)     | The MIT licence of the code. The pictures and masks in `data/pack/` are VisA's, under CC BY 4.0, with their notice in [../data/pack/NOTICE.md](../data/pack/NOTICE.md).         |
 
 `plan.md` is left out of Prettier (`.prettierignore`) so that it stays as Kane approved it.
