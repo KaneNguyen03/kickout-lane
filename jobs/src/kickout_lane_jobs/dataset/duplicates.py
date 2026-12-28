@@ -25,6 +25,18 @@ def dhash_pairs(
     return pairs
 
 
+def centred(
+    categories: Sequence[str], vectors: NDArray[np.float32]
+) -> NDArray[np.float32]:
+    result = np.zeros_like(vectors, dtype=np.float64)
+    for category in sorted(set(categories)):
+        members = [index for index, name in enumerate(categories) if name == category]
+        block = vectors[members].astype(np.float64)
+        block = block - block.mean(axis=0)
+        result[members] = block / np.linalg.norm(block, axis=1, keepdims=True)
+    return result.astype(np.float32)
+
+
 def cosine_pairs(
     ids: Sequence[str],
     categories: Sequence[str],

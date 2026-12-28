@@ -7,7 +7,9 @@ import numpy as np
 import timm
 import torch
 from kickout_lane_jobs.dataset.duplicates import (
+    COSINE_LIMIT,
     COSINE_WATCH,
+    centred,
     cosine_pairs,
     cosine_spread,
 )
@@ -17,6 +19,8 @@ from numpy.typing import NDArray
 from safetensors.torch import load_file
 
 MODEL = "mobilenetv3_small_100"
+REVISION = "76b303ec28c466e9df37f4745dfb7aef20ab87ae"
+WEIGHTS_SHA256 = "46d2c063b18125884c48937afa4c49e18128869e52e8db96df48bf0a4d7ff697"
 SIDE = 224
 MEAN = np.array([0.485, 0.456, 0.406], dtype=np.float32)
 STD = np.array([0.229, 0.224, 0.225], dtype=np.float32)
@@ -60,24 +64,39 @@ def main(arguments: list[str]) -> int:
     vectors = np.concatenate(rows)
     ids = [entry.id for entry in entries]
     names = [entry.category for entry in entries]
-    pairs = cosine_pairs(ids, names, vectors, COSINE_WATCH)
+    raw = cosine_pairs(ids, names, vectors, COSINE_LIMIT)
+    centre = centred(names, vectors)
+    pairs = cosine_pairs(ids, names, centre, COSINE_WATCH)
     report = {
-        "model": MODEL,
-        "input": f"the whole picture resized to {SIDE} by {SIDE}, ImageNet mean, std",
-        "features": int(vectors.shape[1]),
-        "images": len(ids),
+        "backbone": {
+            "model": f"{MODEL}.lamb_in1k",
+            "revision": REVISION,
+            "weights_sha256": WEIGHTS_SHA256,
+            "input": f"the whole picture at {SIDE} by {SIDE}, ImageNet mean and std",
+            "features": int(vectors.shape[1]),
+            "images": len(ids),
+        },
+        "measure": "cosine of the features centred on their category's mean",
+        "limit": COSINE_LIMIT,
         "floor": COSINE_WATCH,
-        "spread": cosine_spread(names, vectors),
+        "raw": {
+            "spread": cosine_spread(names, vectors),
+            "at_or_above_limit": {
+                category: sum(first.startswith(f"{category}/") for first, _, _ in raw)
+                for category in sorted(set(names))
+            },
+        },
+        "spread": cosine_spread(names, centre),
         "pairs": [
-            {"a": first, "b": second, "cosine": round(value, 4)}
+            {"a": first, "b": second, "cosine": round(value, 4), "verdict": None}
             for first, second, value in pairs
         ],
     }
     output.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
     np.save(output.with_suffix(".npy"), vectors)
     output.with_suffix(".ids.json").write_text(json.dumps(ids) + "\n", encoding="utf-8")
-    print(json.dumps({key: report[key] for key in ("images", "features", "spread")}))
-    print(f"pairs at or above {COSINE_WATCH}: {len(pairs)}")
+    print(json.dumps({key: report[key] for key in ("raw", "spread")}))
+    print(f"centred pairs at or above {COSINE_WATCH}: {len(pairs)}")
     return 0
 
 
