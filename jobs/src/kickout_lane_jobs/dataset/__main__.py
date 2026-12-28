@@ -114,9 +114,13 @@ def detail() -> int:
         if picture is None:
             raise RefusedError(f"{entry.id} cannot be decoded")
         vectors.append(detail_vector(picture))
-    ids = [entry.id for entry in entries]
-    categories = [entry.category for entry in entries]
-    pairs = cosine_pairs(ids, categories, centred(categories, np.stack(vectors)), 0.5)
+    pairs = []
+    for category in pin.categories:
+        mine = [i for i, entry in enumerate(entries) if entry.category == category]
+        ids = [entries[i].id for i in mine]
+        names = [category] * len(mine)
+        block = centred(names, np.stack([vectors[i] for i in mine]))
+        pairs += cosine_pairs(ids, names, block, 0.5)
     DETAIL.parent.mkdir(parents=True, exist_ok=True)
     DETAIL.write_text(
         json.dumps(

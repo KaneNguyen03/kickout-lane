@@ -66,3 +66,68 @@ def test_joins_pairs_into_groups() -> None:
         ["a", "b", "c"],
         ["d"],
     ]
+
+
+def board(name: str, label: str, value: int, turned: bool) -> Item:
+    return Item(f"pcb1/{label}/{name}", "pcb1", label, (value, 10, 10), turned)
+
+
+boards = (
+    [board(f"{n:03d}", "anomaly", 100 + n, False) for n in range(100)]
+    + [board(f"a{n:03d}", "normal", 101 + n, False) for n in range(100)]
+    + [board(f"b{n:03d}", "normal", 100 + n, True) for n in range(100)]
+    + [board(f"c{n:03d}", "normal", 0, False) for n in range(300)]
+)
+board_label = {item.id: item.label for item in boards}
+
+
+def test_draws_the_closest_unused_normal_as_each_anomaly_s_partner() -> None:
+    placement = place(boards, [], partners=True)
+    held = [name for name, where in placement.split.items() if where != "fit"]
+    counts = Counter((board_label[name], placement.split[name]) for name in held)
+
+    assert counts == {
+        ("anomaly", "test"): 50,
+        ("anomaly", "calibration"): 50,
+        ("normal", "test"): 50,
+        ("normal", "calibration"): 50,
+    }
+    assert {name.split("/")[2][0] for name in held if "normal" in name} == {"a"}
+    value = {item.id: item.features[0] for item in boards}
+    gaps = [abs(value[a] - value[p]) for a, p in placement.partners.items()]
+    assert len(gaps) == 100 and sum(gaps) / len(gaps) < 3
+    for anomaly, partner in placement.partners.items():
+        assert partner.split("/")[2][0] == "a"
+        assert placement.split[anomaly] == placement.split[partner]
+
+
+def test_partners_are_turned_the_same_way() -> None:
+    turned = [
+        board(name.split("/")[2], label, value, True)
+        if label == "anomaly"
+        else Item(name, "pcb1", label, (value, 10, 10), item_turned)
+        for name, label, value, item_turned in (
+            (item.id, item.label, item.features[0], item.turned) for item in boards
+        )
+    ]
+    placement = place(turned, [], partners=True)
+    held = {name for name, where in placement.split.items() if where != "fit"}
+
+    assert {name.split("/")[2][0] for name in held if "normal" in name} == {"b"}
+
+
+def test_a_partner_brings_its_duplicate_group_and_the_quota_holds() -> None:
+    pairs = [("pcb1/normal/a000", "pcb1/normal/c000")]
+    placement = place(boards, pairs, partners=True)
+    held = Counter(
+        (board_label[name], where)
+        for name, where in placement.split.items()
+        if where != "fit"
+    )
+
+    assert placement.split["pcb1/normal/a000"] == placement.split["pcb1/normal/c000"]
+    assert held[("normal", "test")] == held[("normal", "calibration")] == 50
+
+
+def test_the_old_draw_ignores_the_numbers() -> None:
+    assert place(boards, []).split != place(boards, [], partners=True).split
