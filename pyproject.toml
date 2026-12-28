@@ -3,6 +3,7 @@ required-version = ">=0.13.13,<0.14"
 
 [tool.uv.workspace]
 members = ["jobs"]
+exclude = ["jobs/backbone"]
 
 [dependency-groups]
 dev = [
@@ -20,9 +21,13 @@ select = ["E", "F", "W", "I", "B", "UP", "PGH", "RUF"]
 [tool.mypy]
 python_version = "3.12"
 strict = true
-files = ["jobs/src", "jobs/tests", "tools"]
-mypy_path = ["jobs/src", "tools"]
+files = ["jobs/src", "jobs/tests", "jobs/backbone/src", "tools"]
+mypy_path = ["jobs/src", "jobs/backbone/src", "tools"]
 explicit_package_bases = true
+
+[[tool.mypy.overrides]]
+module = ["torch", "torch.*", "timm", "timm.*", "safetensors", "safetensors.*"]
+ignore_missing_imports = true
 
 [tool.pytest]
 testpaths = ["jobs", "tools"]
