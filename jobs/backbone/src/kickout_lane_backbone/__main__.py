@@ -74,6 +74,8 @@ def main(arguments: list[str]) -> int:
         ],
     }
     output.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
+    np.save(output.with_suffix(".npy"), vectors)
+    output.with_suffix(".ids.json").write_text(json.dumps(ids) + "\n", encoding="utf-8")
     print(json.dumps({key: report[key] for key in ("images", "features", "spread")}))
     print(f"pairs at or above {COSINE_WATCH}: {len(pairs)}")
     return 0
