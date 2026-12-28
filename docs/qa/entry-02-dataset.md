@@ -124,6 +124,18 @@ Limits, named instead of tested:
 
 The independent review (https://github.com/KaneNguyen03/kickout-lane/pull/2#pullrequestreview-6530123631) failed this entry on three blockers and four points to fix, with notes. Each point was reproduced before it was fixed, and each point with code was shown red, then green. Round 2 supersedes round 1's split, near duplicates, pack and manifest hash above; those lines stay as they were run. Round 1 said "No pair spans splits now". That was wrong: PCB1 normal 0042 and 0043 sat in calibration and in the fit.
 
+### The gates, green
+
+On commit `40e6352`, each command under `nice -n 10`, one after the other; the next commit changes only this log.
+
+| Command                          | Exit    | Result                                                                                        |
+| -------------------------------- | ------- | --------------------------------------------------------------------------------------------- |
+| `npm run lint`                   | 0       | 55 s; both ESLint passes, Prettier, Ruff check and format, the twin and the media gate pass   |
+| `npm run typecheck`              | 0       | 22 s; `tsc -b`; `ruff check --select ANN`; mypy `Success: no issues found in 30 source files` |
+| `npm test`, three times in a row | 0, 0, 0 | 66 s, 48 s and 61 s; each ends `Tests 189 passed (189)` (Vitest) and `319 passed` (pytest)    |
+| `npm run evals`                  | 0       | the same four lines, no digit                                                                 |
+| `npm run build`                  | 0       | `dist/index.html 0.32 kB`, `dist/assets/index-….js 218.63 kB`                                 |
+
 ### Reproduced first
 
 - **B1, the background.** The probe on the seed's old draw gives, on the held-out pictures (100 normal and 100 anomalous per category), AUROC 0.90 for candles, 0.71 for capsules, 0.96 for cashew and 0.94 for PCB1. The board's turn, read on all 1,104 PCB1 pictures: 790 normal boards pins up and 214 pins down, all 214 numbered 610 to 832; 96 anomalous boards pins down and 4 up (082, 083, 084, 086). Both agree with the review.
