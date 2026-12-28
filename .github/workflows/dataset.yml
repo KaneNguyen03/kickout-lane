@@ -1,0 +1,130 @@
+name: dataset
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: What to run
+        required: true
+        type: choice
+        options: [lock, duplicates, manifest, detail, all12]
+
+permissions: {}
+
+concurrency:
+  group: dataset
+  cancel-in-progress: false
+
+env:
+  UV_LOCKED: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      task: ${{ steps.task.outputs.task }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - id: task
+        env:
+          REQUESTED: ${{ inputs.task }}
+        run: |
+          task="$REQUESTED"
+          case "$task" in lock|duplicates|manifest|detail|all12) ;; *) echo "unknown task $task"; exit 1 ;; esac
+          echo "task=$task" >> "$GITHUB_OUTPUT"
+
+  lock:
+    needs: plan
+    if: needs.plan.outputs.task == 'lock'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.13.13"
+          enable-cache: false
+      - run: env -u UV_LOCKED uv lock --project jobs/backbone
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: backbone-lock
+          path: jobs/backbone/uv.lock
+          retention-days: 7
+
+  data:
+    needs: plan
+    if: needs.plan.outputs.task != 'lock'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    env:
+      PYTHONPATH: jobs/src:jobs/backbone/src
+      TASK: ${{ needs.plan.outputs.task }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.13.13"
+          enable-cache: false
+      - run: uv sync
+      - id: visa
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: data/extracted/visa
+          key: visa-2eb8690c803ab37de0324772964100169ec8ba1fa3f7e94291c9ca673f40f362
+      - if: steps.visa.outputs.cache-hit != 'true'
+        run: uv run python -m kickout_lane_jobs.dataset fetch
+      - if: steps.visa.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: data/extracted/visa
+          key: visa-2eb8690c803ab37de0324772964100169ec8ba1fa3f7e94291c9ca673f40f362
+      - if: env.TASK == 'duplicates'
+        run: |
+          weights="$RUNNER_TEMP/model.safetensors"
+          curl -sSfL -o "$weights" https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k/resolve/76b303ec28c466e9df37f4745dfb7aef20ab87ae/model.safetensors
+          echo "46d2c063b18125884c48937afa4c49e18128869e52e8db96df48bf0a4d7ff697  $weights" | sha256sum -c
+          uv sync --project jobs/backbone
+          mkdir -p out
+          uv run --project jobs/backbone python -m kickout_lane_backbone data/extracted/visa "$weights" data/sources.json out/cosine.json
+      - if: env.TASK == 'manifest'
+        run: |
+          mkdir -p out
+          uv run python -m kickout_lane_jobs.dataset build
+          cp data/manifest.json out/manifest-x86.json
+          sha256sum data/manifest.json | tee out/manifest-x86.sha256
+          uv run python -m kickout_lane_jobs.dataset background
+          cp data/background.json out/background-x86.json
+          uv run python -m kickout_lane_jobs.dataset pack
+          cp data/pack/pack.json out/pack-x86.json
+          cp tools/allowed_media.json out/allowed-x86.json
+      - if: env.TASK == 'all12'
+        run: |
+          mkdir -p out
+          uv run python -m kickout_lane_jobs.dataset background-all
+          cp data/background-all12.json out/background-all12.json
+      - if: env.TASK == 'detail'
+        run: |
+          mkdir -p out
+          uv run python -m kickout_lane_jobs.dataset detail
+          cp data/extracted/detail.json out/detail.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: dataset-${{ env.TASK }}
+          path: out/
+          retention-days: 7
+      - if: env.TASK == 'manifest'
+        run: git diff --exit-code --stat -- data/manifest.json data/background.json data/pack tools/allowed_media.json

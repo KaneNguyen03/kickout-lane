@@ -1,0 +1,3602 @@
+[
+  {
+    "path": "data/pack/candle/anomaly-000.jpg",
+    "sha256": "299493f76cf9cc17c145394ab053d20d9f950833bcb5a40c71c53ee170409ca0",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-000.png",
+    "sha256": "44d083b035187795afa25fffdb6ea9faff040e997fec5bb496e686368dd56a9a",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-002.jpg",
+    "sha256": "9effdd161a0c229d12bc9a32a80456c2061103ed8b73beb343befd18c3ceef76",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-002.png",
+    "sha256": "0d677a7b8d540c2e8f1071bf86b34e77819459d2f9c34cea617171bc2c055b38",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-004.jpg",
+    "sha256": "4bd14a45dc69449c2057ab262abdb4513ba4786d893f2cd004b93f793691c7fd",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-004.png",
+    "sha256": "736f721c672627e5f913a27d7dc1c756ada2aaa2ae714ea2b3608da262a86aad",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-005.jpg",
+    "sha256": "a547c837c9944296b8feae65aef9528cd077141855079d5cd643f00871630059",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-005.png",
+    "sha256": "e0670f8009e912e8bf832194e24ceb48a51db964c9ab5c0ebbedc7faecf3d5fb",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-009.jpg",
+    "sha256": "0bf0473ab55cee9c2f3de5a335566ee47abd77c94ac1b4c8a347a748cd6035a6",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-009.png",
+    "sha256": "fb20785a2cb0c5ca2a24208a95b426cff1d4f8b66e3a37114bb1b129917ec4f7",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-010.jpg",
+    "sha256": "52e193de21bddd474dd04890af07f7857b216aa93a4677a961e7992341115eb0",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-010.png",
+    "sha256": "b46ab33181be77a1df57031d27900f8df04f3da145fa3f822687ca8eb2d38514",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-011.jpg",
+    "sha256": "7cbbe2eda54e1fb149b68bf157f24a7da5ffae1f37ca05277d717b64effbeb11",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-011.png",
+    "sha256": "425908828b967f6a7bbc6b2d9a0eb557fe23ac160b2e0efc86db3f0566f8f635",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-012.jpg",
+    "sha256": "393e63a28611dbe7394f00c5241fb0987c8dfe6ed6ef160621b0afe2a1a8ae04",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-012.png",
+    "sha256": "29b071af526a75bc8af8a76ec706d08612696992a17f21cff29c1b1d979a8cf9",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-014.jpg",
+    "sha256": "46ba3efe864ba7b0d6ec036e43baa11ab53836fb7b60e152fdaee9194e616ded",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-014.png",
+    "sha256": "7423c9d087451f74965c0807c015842ac14d51fb707bce60c85dd88d716a74f4",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-020.jpg",
+    "sha256": "d1fc1b573e93f074c680d18b23ae2bf1c1d1a4d6ff77e36023fa1c1c6b22ad13",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-020.png",
+    "sha256": "536c7ad47d845c1d3d4c8791135bdb517b4208fd67624fe809ec3da27c9edc59",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-022.jpg",
+    "sha256": "cdc5a6dfabb979576621ce9bec9f4096a56df851cd52496ce1ad6116949a0aba",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-022.png",
+    "sha256": "4f149ad9b2da1803c484515a285470e4511dd0f80b548d0646ac640a73f3beef",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-027.jpg",
+    "sha256": "e6a4146c7eea6ff17715199d5df3e070b7d5eb873c94b6eac4e2d1576ce6fa76",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-027.png",
+    "sha256": "65a1bd993c66fa0720adaeb99813f656c65e64a03408aa664c16595ad9d0a5bb",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-028.jpg",
+    "sha256": "6a0f70055713c9e6abbe9e90a0c225fddefcc02adfac4f02245d9a66b4d8ae97",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-028.png",
+    "sha256": "f70bb803b95526e0e0fb8240b0b1e3acc3a02eb562ecc7d5a0a0f5c4e126e8d2",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-031.jpg",
+    "sha256": "edd2ecad83baff4a4a4210d104655d1eb43acd5a22b5b614acbc8b15dbfa330a",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-031.png",
+    "sha256": "1a926199b704c58965498dd4a79b94392b1aa644688432ea66450f585e9ddea0",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-032.jpg",
+    "sha256": "0a213c3bae823e6be06161864e5ea5c0dc91b9ae43af4e05e136fcabe1483b46",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-032.png",
+    "sha256": "990d9ae15476e9763dd34c284960c731541436758177fc6942aa0bae4459bc57",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-033.jpg",
+    "sha256": "84babe833ea2bf7c45701b197726590a1713ccc9fa52ba180c90c17b6dedc42a",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-033.png",
+    "sha256": "2074ad1702b1bf60e86265563c85c057164d4baf20f8aaa87814bd04d811c946",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-036.jpg",
+    "sha256": "3077f2392d20f2e7d776ae5da7bed889a2d57faa01e9b654ba06ad437c7bf1bb",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-036.png",
+    "sha256": "979efca810f13f7fc1592ed5d66eacd2a8e066ce31875248dd5e302bc0f43aaf",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-037.jpg",
+    "sha256": "897ca7b5257e8a01d9ea52b2bf05e7495893384a0075f181c490e066be05ac1e",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-037.png",
+    "sha256": "66ce92a2066570f1e7d6e401cb466d63909f7a2049aed4c8a0b4b82507f3c29d",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-038.jpg",
+    "sha256": "07b4f31950270155fed6b7299427342fd3bbcfb0008ca1aad0b008787d4bde48",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-038.png",
+    "sha256": "000d2ed4ca31b0dd700df8d591ba9645674360dc6c0acad31353e7ef8fc16c4a",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-039.jpg",
+    "sha256": "08274e1ef883d360902e346e33cd05649a3d27c8ecbc1921750c700cb44aebee",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-039.png",
+    "sha256": "a117973982d524cf914f6b399382f8a3861f1c708e1b34c8737cd4479acb8337",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-040.jpg",
+    "sha256": "04a576f366a6bdb0eae552a13da6e17359dc770391ba67fc3a2fe71308f13f4b",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-040.png",
+    "sha256": "6fc01387ec0564c75a84692862e600c6d1597ac4c10e5c7b2bf16cbb19c9e774",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-042.jpg",
+    "sha256": "02632783e8fb38f386858e02a1333aec425a82ff5d1c5a01bcc834434d0ab246",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-042.png",
+    "sha256": "d4b978a728a8d59f96d855e475072a2d59e9b5f2cc79e40373344d302a8c76d2",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-043.jpg",
+    "sha256": "7aca470bfa4a51625ec4177e5c5cb412ab0c8876e68afc5e261a2e85c40d5795",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-043.png",
+    "sha256": "bdd7df3707dcec3d657bc02bbe165fcce596015ba2ce96d121d0e45469313dda",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-044.jpg",
+    "sha256": "a03528e512ae0d23674bfb6344e86d045b4df979d36f89fcb93fd0e5a5a2d798",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-044.png",
+    "sha256": "801e5adea85ff75d4385f98ab90228a55bfe7b4c8ac6f9bf0c5a04fd6ed340f5",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-046.jpg",
+    "sha256": "5d278001682028b9d8d561fa4e63804c3b0b0d0ad0fdba8643cc6e00fec0bc43",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-046.png",
+    "sha256": "96627491d638a69899df8a3aaf60e0cafdb4c556c8d3868b3ddba60bd2ed398c",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-048.jpg",
+    "sha256": "fce0e81f0e02c456984b4e222db8738f5c8f5cbcb77e0b5fa0fad2eac42ca398",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-048.png",
+    "sha256": "0aa89a7576ea46946122467bfc063813139e1dacc9db00fe5ef1f18087d91215",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-049.jpg",
+    "sha256": "20ea7daa044f4ede27176aeaca60198e5452422c7763bba97383ee0f8981d189",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-049.png",
+    "sha256": "87a47199b57899f85dbf7610184cc495d49be75a588cdf5bb9fa7fe582652c99",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-050.jpg",
+    "sha256": "6fc670f13fc02cb66054dc86dadfe4f46bbffd8b0dcf88dde60ee5a785607046",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-050.png",
+    "sha256": "475a968d11bab42cbea8413606f739876b6632f74767c557af1ec8e29e5863f2",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-054.jpg",
+    "sha256": "14b185289d63b86fc7c18e8878c1f1ff049158fc1e808f5d0f02de138068c533",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-054.png",
+    "sha256": "4e6d8f98fe20c929932fc8a2c3d313161d609f4bee6fb1234a08e1d715c34a41",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-055.jpg",
+    "sha256": "e3d0bc29f82df4aaa014e9ea36556b5c28b37c1f2da25dad29d7c1d591a7b65a",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-055.png",
+    "sha256": "c292141e10e7e4195ca1d0b227e9bf19f2e64f9b2c5f43ad9a884d158c0b853e",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-057.jpg",
+    "sha256": "5f14d7f375be2d8b4d7b3fd1f2622d6129100eb9bc5bf8aa139e7dbc36ae16ef",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-057.png",
+    "sha256": "618583b4fd273b33f095ff21df646e34b95492839ab40802e9ac4e9c840ff1fb",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-059.jpg",
+    "sha256": "deb59481bc0f978eaf3a86f2c1bb5a9311645d1933c8bf723a72d03fe1f6afa4",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-059.png",
+    "sha256": "8244e3fe5615c26fe2175d8f7b1e3cf133b530e76953afb8b2b9b91ee251e4f2",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-062.jpg",
+    "sha256": "d776b019834e5e2db390887a4436a66c2ecb1745e9acb875270745eb2bfda926",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-062.png",
+    "sha256": "e9699bf1e5b461c289e7271655be2818e3bb9368d1c6e4857fab915e2592f1ff",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-064.jpg",
+    "sha256": "dd29e1fd22f4f7e6fa35425d5614929661cee2eae0a5c3cb9c66c0a062242ffa",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-064.png",
+    "sha256": "e22f26c26e161d8beb1135c1c16b5ac0a27fc1ed9992619f3569d8a6be89644d",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-065.jpg",
+    "sha256": "88e71b2d04b3247265967e371d6d592ed37c29d0205a5fc2ce8979c1302014e0",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-065.png",
+    "sha256": "2a6134f0f1db892db6a7bcdbbd0c3e58bffad5e0a830d4c33d6bbc5e44332f13",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-067.jpg",
+    "sha256": "5e4a447996cceeee29915854513934cafa58fb192baf95c0260cc68e03a1f80b",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-067.png",
+    "sha256": "29a3cd96b1162efdfaf524d77a553d59c3fc75c1b9849e22e3f1a196463323f3",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-068.jpg",
+    "sha256": "fee578b169b1aef46daf892599c4ac6d35f0e108020d47618724e534c147b912",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-068.png",
+    "sha256": "935f9b55198104ff52666d0bdd4e6fbe7b60e23043f76f05aac73a604709f227",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-069.jpg",
+    "sha256": "19754a8e4a0b2a936a4a23217a9239eedd0d9fc6d6ccb2683fc23736242fc7dd",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-069.png",
+    "sha256": "46a8e1884873f197883cb041918fc3a4bbd108feecd50bb05aac265cac721df0",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-072.jpg",
+    "sha256": "1f2de1f2127ffceaf0ab8be5066d32c9165535f6ad709521898732416a57dd32",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-072.png",
+    "sha256": "342a721608dfe87850e116187b7eacd01a437b334a481468f3fa55dff3c12780",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-074.jpg",
+    "sha256": "bb31db0bfd2dd1d9efd64e16a1878461fd690b3aba36ace71ed60cae6e2f1824",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-074.png",
+    "sha256": "2e6b579900b4b3cbeb9b48eeee2628b6dfa8f90a9c388bce397de2f1cb857faf",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-076.jpg",
+    "sha256": "3eb4dbf3f76442615d5b38936fcaf8aafd6a123f8b2be847c47ce4dac24ffcf9",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-076.png",
+    "sha256": "c0335f02d520b5b3fcdd6a21bb4fa80963bafb63aaa85be4f41cb05a2f20909b",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-077.jpg",
+    "sha256": "5d1289c60b344e0c92038e1c2cdd2d91a4ead7f772055891da8615859afc3c23",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-077.png",
+    "sha256": "56783b4da39a49b9400745e361768a0684d7eafe358fa7737434a03d1833b11b",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-079.jpg",
+    "sha256": "004839c280f0cda1a89cd60f1a509696ea22466a1ad06d49edf0437a1467cac9",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-079.png",
+    "sha256": "50682655493fdb9df3605342f61421726c5db962e8936a0ac258167672cbc58d",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-081.jpg",
+    "sha256": "e452c269907ef3cc97da4173b03dfec2cbc0ba3d92da6e3c453b410285eafe79",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-081.png",
+    "sha256": "d33e3cd3119727a1eb306cffd6ccf1b44648aefdfb3f9c236f396358de2fc0ec",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-089.jpg",
+    "sha256": "b2c8fccd1551bbf9673bddb6b397899f0358836c70f5019b173910ee69d7db70",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-089.png",
+    "sha256": "13363ab380e0b1b639f30accf90e838bf2ec8f53181903bed552973185cde691",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-093.jpg",
+    "sha256": "af6536ae48e8296a4e196c84ca082a2ee90a33ceacfa7617889aadfb9eed6957",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-093.png",
+    "sha256": "871399762fef70e9ac4cf7c95265dfe083194fb7dab0f172271e6556cd0f2f14",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-094.jpg",
+    "sha256": "d2dff13e519a2041ba6313fb781bafa4c91ba6bf8803fd1e77ed0e55c2e3b6db",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-094.png",
+    "sha256": "063ca4eb634390c8acc580942aa352ee687c351f06e8c37b4e0728f269aa2489",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-095.jpg",
+    "sha256": "78303b5b19f1bfe403676065e7da4389bd5ca71b57bdba7302b58243c5ad2c4c",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-095.png",
+    "sha256": "94c5605428b4b1103bb7a6319837bcdbba8157a87c11237b89b452bc469102fb",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-097.jpg",
+    "sha256": "e2a11dbe62cbe11f137c196373fc99c151733c68ed5f34fa97058f43b0d36610",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-097.png",
+    "sha256": "666eccfdb9e5404913a5e2f93fb98ea489c9e698d4267f276e51c40ca6ba8863",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-098.jpg",
+    "sha256": "5b9a5d0c3d724b7ac187c3ed2601f1f084b6401dd60eac66d77ebb2717a5d27a",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/anomaly-098.png",
+    "sha256": "7cd25af9ee1db5a795ca1d2192464ab3b7130e449c923a4478c0a943a6f7365e",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0029.jpg",
+    "sha256": "55d20c5188f1c89d1e29d9deb85a0060ada06530a19426f7937a00101758b174",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0061.jpg",
+    "sha256": "17ca5e7cd582f15ef897c6856f26f9d4122fb1d10d3f3f011d8fa8f1d1695f36",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0065.jpg",
+    "sha256": "bc7a3ed4a4f3b2ab9fd7e129949c5c7d95c36c17c14e5215e0af82043e78e745",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0074.jpg",
+    "sha256": "74b4137c4fcf893709836ec7b340ca33ada11f6d32a6a2244995d1efc86e8a61",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0128.jpg",
+    "sha256": "e79ec6d5b435ba8175d6c8de56934bda7870b622100e6f68e52b95ff02884cfd",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0134.jpg",
+    "sha256": "a7f4a8f95f42ba1b9bfe51040fdac16c70317a2dc60915fa8e164b0e8f1a3208",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0143.jpg",
+    "sha256": "934ee7d7ba0e548843c0afd2ba1bb9b9cbc2053f040f301cc262b42a13b06d86",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0163.jpg",
+    "sha256": "af32dedb83510c7f82cc1293a8560ba4ea67421cc7648f6775a9074ce4ff0d23",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0214.jpg",
+    "sha256": "3b7a741f7636683bd9d49770b77f47cd1a9917fe4b961e66b85038f100661a50",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0236.jpg",
+    "sha256": "b73715ef99ae7c1c7f9a279ab921b3c2a31dc1d9bebd0ff7705bd405a3468927",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0270.jpg",
+    "sha256": "cd5d2c0672d1cd077b2b79da52ed2605d17a8130a37943ef71fb9c72b30e9c85",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0278.jpg",
+    "sha256": "f5849125eec7d673b393079f418e7e90fc67fa8799fd72525cda9ff11d31ae9f",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0307.jpg",
+    "sha256": "934311bc9e60fb6b3ca9b66b0ee6a1dfda8448545ff85fe9b471ff445b4bd25e",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0308.jpg",
+    "sha256": "24499c9e1f70303ac310eea6e1b744705b32137d8d4819dde6456198e7edf5f0",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0321.jpg",
+    "sha256": "9ac2612552d5a2812efa50dd7f393473cb546bc5aed36f07e23156623be6c085",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0375.jpg",
+    "sha256": "bf469bed8426b44bdf4fdaa3b68320e9a6eb963e4c8613a50cad5fe50ba0471e",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0383.jpg",
+    "sha256": "93270200962debfc308348945cdc9c3418c9c080b7a0b08781da3b11487f59f6",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0420.jpg",
+    "sha256": "7756a403cc1c88dbda4cadd1dd37ff0d5cba62edc6a6aed698eafa59a64b8a10",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0430.jpg",
+    "sha256": "0ffb6e27565fe7e472535d71908a10d478a0b34281677b675f3938df523c1506",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0432.jpg",
+    "sha256": "8245ea04fb0d39fe57b739c1208f8ef780cae07792826c0b166a93be77c6c9d0",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0458.jpg",
+    "sha256": "4052bfca58b8702b88ba7c55c8b2d5f4dcf2882f60a390ba1510d3b4dcfbc993",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0469.jpg",
+    "sha256": "7df494f6d6e1916ae0ae6088a9badaf9704daa60a19126a6a8af07e845b5fb49",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0470.jpg",
+    "sha256": "7723d506daeaac28999d1cee4fab5133c5e65b84d57026ebbde984ffa3d9ea29",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0482.jpg",
+    "sha256": "b6b68178fe05bca2555e8502d2af6980f32de87a9b0007090dce8c0dcde7733e",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0483.jpg",
+    "sha256": "ea2d6b6226caae191d15cf72ee95fd04842350cb12c381a4a455e375bea57b97",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0488.jpg",
+    "sha256": "f36f2504d0f76f7c1d8a8fc74c8bb2d2f1685f442176dd93f65ec70e59595da0",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0558.jpg",
+    "sha256": "bde09103e9f695617bb8d51d2bbbe460a59452b21cfdd87738a3bddd6e88192f",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0569.jpg",
+    "sha256": "d77a16c31d00f188ce10d6f34e3a0b7bba53240de4d9a33eede66e043206e52f",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0572.jpg",
+    "sha256": "49e19a136b6df3fc035516f1c95445439065c0ef317fb3392d96e710cd90b6fa",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0588.jpg",
+    "sha256": "bef596bbde7d426573b68ab7229461f72d74ca957a5d2e650c73e6a812ffcc6b",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0598.jpg",
+    "sha256": "058b06e10da007bdd5daacdd0027bbd21f5d64fc07ab19c512af23adbc46776b",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0611.jpg",
+    "sha256": "2e97ba538c86d827d44d8b3070a3c5cebd263a0cd9f91a26647b64fc10d60df1",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0612.jpg",
+    "sha256": "c145d692dc3d6fbdc55d10e96d45d46aee0e6c4d8d9c8d16e50ddbaefbf41252",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0616.jpg",
+    "sha256": "0a3b2c1a5fb5302006313f41b1415634c1859d867db4cd8ab021cc22be0fbf3a",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0732.jpg",
+    "sha256": "c10aad177400b92d9ae73429f622ac4ec443c2b5b85e80e86dc8a0a6954a1b71",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0738.jpg",
+    "sha256": "ef0e7b219b0c4cb2e6dd29a670933354d7234136a39b51a764b838d09b86ebb1",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0758.jpg",
+    "sha256": "d4fefeaa346d95f87815b3a5555449e55dd261d87351bf9aeda290422643f255",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0806.jpg",
+    "sha256": "17627a8cc596f2546c94fa86ceefcef649059ab604b20e69a5bdf85a4cddcb5f",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0844.jpg",
+    "sha256": "e3d8a2618a7058a148c76483ed8a4e93eb46118b1dba2eddb14a264bf784e0b7",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0882.jpg",
+    "sha256": "229d5ce71f4634e109421a9db29e09845379cd126b003bcdefdda03a203b9992",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0903.jpg",
+    "sha256": "3f53507f3ea29ae9f8fb50038697d8b1d408aefaacfd1c237a1e2b970030560a",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0908.jpg",
+    "sha256": "eb24ebd4da79ed00a86c73f72bd5fd39cea4845984ff29f06fb15010a2d7755c",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0913.jpg",
+    "sha256": "609530d50448d07b68ce52f57d40cd7618ad88f9a22548f55bedda0d96062cb7",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0931.jpg",
+    "sha256": "280848555e354633daa9b65a335d451f1fe6fdb7730b261737f4f74fc375261e",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0932.jpg",
+    "sha256": "f90bc5c08ae1cb8ce848091e0533d7be464c9407608ece6bd2f964445663bd53",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0937.jpg",
+    "sha256": "a6589572116681fc8f9698ae6453fbb09ab4bf9fb762ed52ec845503a31509bb",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0938.jpg",
+    "sha256": "81326f3463607b85f366402514cb5a6eee38fea1de641cc5527ba5ead8499706",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0942.jpg",
+    "sha256": "ded47c7f229847299384e0da8750bb286567b1eb5ac6686288b85bdafbf0c441",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0944.jpg",
+    "sha256": "eb52fd9bc19ec81c49e6af4d86f51a4a3bec2f4d8c0487b705f698238320efe5",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/candle/normal-0964.jpg",
+    "sha256": "cdd525faf4549a747974ec06b9c423288d57444383f8a0d11929de5b5737a286",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-005.jpg",
+    "sha256": "9bed961192353b99662ccebf658803a742716caf158e511cdefca7fd93c0b82c",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-005.png",
+    "sha256": "0a1b77a99d35c00248b4ff10873e259bf423bb8c56ec1b812c2f852b8b45b176",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-009.jpg",
+    "sha256": "7f2882415a12325b764cace94832e01bb66f754500bfa1e972d1550c79da051f",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-009.png",
+    "sha256": "ece186fc9e44abce225080aaa95b74ddc4a5eb28b57e6dc2e6c083faeb738499",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-011.jpg",
+    "sha256": "1de224e29f3c87a77a7f829429117cfd782311fb452bf0bdebac4cd1ed0aaf95",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-011.png",
+    "sha256": "144ec02f4fcf322a99bda461478901c36c5ebe37ad6799e55607e8bd4cf5210e",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-012.jpg",
+    "sha256": "53d55deb81ce109cb300b1e070718598198ac50d9c693d2c35c0b9cf22556fd2",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-012.png",
+    "sha256": "4701475208be9bde7cabcf261770df5b82de052504f0a1a5c89948ab3b723d18",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-014.jpg",
+    "sha256": "37f6677e5f8ae27daebad6abac624802df591727b6699ee5f696ee11bc04e06f",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-014.png",
+    "sha256": "c6a3a03da165bd4a4335c2a0fdb6e48abc2c02fca38190adc48b461f1ea3dbee",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-015.jpg",
+    "sha256": "83409a748ab2dddaacb2bea88b94521613566c53b4d0dc7f401c8367cf7903d3",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-015.png",
+    "sha256": "7ef549975707a4460165f34b8dce9bfe5cd4fe345ebd9dba6ba82ccde412c8f3",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-017.jpg",
+    "sha256": "85f6b98b13de65f163d370c1d6cfe6b6d910d6fa232751863ca817ca795ded8f",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-017.png",
+    "sha256": "6e20a705ef693409b599a680096973f0a3f0b59b16b95331718dce8dc83f9947",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-019.jpg",
+    "sha256": "059f451f10799d9a098ad36347ecd373eba554fc4a095c2991969f7d5940290d",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-019.png",
+    "sha256": "d91e83c5b492ba08f4248467ed1484031bcc765e238e4b835b0c8f7f995f266b",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-020.jpg",
+    "sha256": "f3b26752a61ed0e42edc71fde38fee2dee1bd09b440a4ea46dfa5b622dcde093",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-020.png",
+    "sha256": "45867df9d964d9f385b3cbdc40784769e983016f71ece07c1627d96eabfd9f95",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-022.jpg",
+    "sha256": "a071fd04f41779c98c277e5955d6e05bd76fa69f9048fa0482b64df612b4a80b",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-022.png",
+    "sha256": "6a98381eba28edc010d4692b7ff01bdd63404189dad36d7a82611bb4e736f0ee",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-024.jpg",
+    "sha256": "2d8f3d258f7b627984fa6a1172644132990f781d440616500c420a88598133cf",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-024.png",
+    "sha256": "e1965795bbd649d7f4f45a8cf86565f0093000bd5e6454aa1e0e67f1b03419bd",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-025.jpg",
+    "sha256": "a9e8963f5e6078decfbddc190b123ce5490c68d0e24589df3871c065614dfe5b",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-025.png",
+    "sha256": "6bcfaeee837c41a929da0122928bd14454cea1f368a6c46eb03f04d226eca9c7",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-026.jpg",
+    "sha256": "0023052bb74096cc7ba9c6c18de19f86ec5f3eaf824d56b6b41bae85d4ddaf54",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-026.png",
+    "sha256": "c29950a1d25747dfea10b0e58769f80149fac302a29ab465201f74bd298f4900",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-028.jpg",
+    "sha256": "28553aa00b598773504e9f7f33faa79de99112d437e9e0046c367f442365deda",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-028.png",
+    "sha256": "3f66b1e050a1d55275d94ddfc60b547fb6abcb37af32ed84deec3a4353a74303",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-030.jpg",
+    "sha256": "5f60eef0219fd2a76c0b2c9b4186292e6a0d1b622c5ba97ec122ae003e8779aa",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-030.png",
+    "sha256": "674de8410ba6f4b92793281f415171530ebbc06752a9e9354c12244da4375d96",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-031.jpg",
+    "sha256": "39e4fdb730d88580810835c199a8001605fed2f9ded1b9d81c77ef9ea280af4b",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-031.png",
+    "sha256": "3b988c9acd083be41abe865eac1c214862cd9999bcb0497fabefb70bc424d79f",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-032.jpg",
+    "sha256": "f2443535d5e26a5f3cdee9df01e0efa607c75bbba87ea62f1315ec80a067074c",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-032.png",
+    "sha256": "6667ad28821a68fe2df31016ed5079dcb25f923cec8229591bc58492e8ac474c",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-036.jpg",
+    "sha256": "f34d6df8215fbdd0ddaeb6e660eacb5eefacc012afd416b4c8b37ea582fa5240",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-036.png",
+    "sha256": "eda28b1ca6aa41f5949e5293706ecbc59e117bfb74965fd258bca625814bdd2a",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-037.jpg",
+    "sha256": "543d2f779b193514ab468d1f8f235fd1544fca3b86cae0f96595ba9b588b7e28",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-037.png",
+    "sha256": "5eca59cc45975317b0d2d08b26a56cf550494c067986b509156f104e00d25233",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-038.jpg",
+    "sha256": "9d02b8016f6d7b79736ac9e27e692c9d3b684fa878a0500729d22b076bf7917a",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-038.png",
+    "sha256": "c9fa17dba3c641ced52cb9f20ef79ff325490f50dc2a4beb5f0177313e858ea8",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-045.jpg",
+    "sha256": "706c543134e2f8c5612ce9e7b2f482b95ebdbd88187ee27243e4b516edaa4c4e",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-045.png",
+    "sha256": "5c6472f98bee096934074b55910d88b36b2221af68551558524af61027ad8011",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-047.jpg",
+    "sha256": "88ddb68523f3546834bf8da1b9dd51192f871f8e3c58fee4ea7e11d51411cfd4",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-047.png",
+    "sha256": "06297d95ef28e948576d8978e1c0af9f0176eb2e49c9d61b37c99111a8406ce2",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-049.jpg",
+    "sha256": "b6fe194c900731b987a22faddd917cf6347fa1ea0d150845460a9ee34d5baee6",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-049.png",
+    "sha256": "4e0f659da09049c74f28620dd9852d13585a42c6796dfb9db021d0393bc39a4b",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-051.jpg",
+    "sha256": "4fbe5a500704becad2ff471a56c715abae5142ded5aee9947462fdaad107865a",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-051.png",
+    "sha256": "6b3be08d42418a928a586bf112893327f295a65a96a502cbb50d6b2f59fa1a30",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-052.jpg",
+    "sha256": "66eef7ab6021b01fd0ab5b5253fbceb56f4816043e6c4f3bc690f91abecfe9d8",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-052.png",
+    "sha256": "26e242eb367428f056cba5df44b59c781aa7af7feada888f67f30ab16984c3b1",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-054.jpg",
+    "sha256": "f88dd071916aed5ff945d77f3347beeb4e09076f01e5fc58bba17c5c42d0a27d",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-054.png",
+    "sha256": "760909e70bfdf068ca8412189f2d8d436f8aad5db060118cb0a113cf9bf4d735",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-055.jpg",
+    "sha256": "d1439a097ba9a0a392bf515f7ef40437c6ac2ebadd4a442861f42705358a6761",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-055.png",
+    "sha256": "326502341d7fa6143b137094367be3569eafe555a74bce65c1db840f0430ab8a",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-057.jpg",
+    "sha256": "0923550f51799c4bd962a93879fe755f41f3a542498ac3c413136c14f4c0d8ca",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-057.png",
+    "sha256": "3abb9184fa44a466e1ae18e3d1ecf922f5240a0001fd5446c5aefaf9c1e354b2",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-058.jpg",
+    "sha256": "bcb39bcc84cf648eb34bdeff78aa845dcaebbb1a6f02a3c93fe1deebffcccd66",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-058.png",
+    "sha256": "3d1614093032bd13e8162beaa7b3df29bc040b1562b80521a93f8213083c5f00",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-059.jpg",
+    "sha256": "6f5aef1963a5a711bcdfd8b2ceb1f5d538929dcaff385859ccc1f7c14d3ceb10",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-059.png",
+    "sha256": "c1b6f074d9057e36e22930bf885aa465c49a03fad19ff4d16d0413f88812fc5d",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-060.jpg",
+    "sha256": "e2b1166ab09f3b3ffbdddf087a1007261a3a89f0d83d9ee21763dd9f7079e74f",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-060.png",
+    "sha256": "28ce534cc9415f1c4b52bf80280d11f91ebaea531761cf98988c1a00136b34da",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-062.jpg",
+    "sha256": "90d0bcd8115bb79694686f66715b2b1aa749244e4a3711f9a3b200ff7a9e9f7e",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-062.png",
+    "sha256": "c3c7085769813d1864029de22084d4dc38bab92232c5ea679add4affc00c0875",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-065.jpg",
+    "sha256": "0371c7953d97e7998dce31b44b6fbc6f8870c20e98c01a44c36e428f333b7b21",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-065.png",
+    "sha256": "30db309641821261eacf12ba21aabb63d0ba42fb4fb7223a2ce104b279a5d87b",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-067.jpg",
+    "sha256": "42ad83657478d33e05c3fc9bc9b874f4c82b5a761893cc39cf9b2c51d83f2454",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-067.png",
+    "sha256": "61a5d44649d5edc95acd256c1e264bde134e95ba3e29a975c5158f67a8cca91b",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-068.jpg",
+    "sha256": "fc5d3ec53d1da9effe59eb36f54b23752e80506a5bd9d0020e4e4f2b64628ba6",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-068.png",
+    "sha256": "edde85cf0a5df524bbf213e92c42356e39166ee08853fb2e90d36b93f8c4eaf1",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-069.jpg",
+    "sha256": "af4e86850190d8c601da5d83b91b18f4156bcd33f882260863b72dc92899f64a",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-069.png",
+    "sha256": "fc0cea6f964879c70a34474388feb5665098fae88b5f61dd38891149734a8da8",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-074.jpg",
+    "sha256": "928e8c8ab71e70d7ad015e35b14f94cf253b7368899523e1c16ad8807f42e9c9",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-074.png",
+    "sha256": "996e5413227f4cadfe225bdbb7c08b3effdd2bb658a7dfb0e959d3ce3b7e05f5",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-075.jpg",
+    "sha256": "9dfcf26a50cbb2feb9f022952410bad6e84cf6477fa43092a732cba58410a40d",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-075.png",
+    "sha256": "1180824c63b042cd0d2f3fa684030b7cb288f75151a11c80627baaca90040229",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-079.jpg",
+    "sha256": "4c83d420a870e255f5aaa61736ebfd65b6812f63dcb938bbb37dd655ea8d05f7",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-079.png",
+    "sha256": "442e6ab50734baeb9828de4524748e3e0691d7ef9b04e27558262ae30be6e92d",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-081.jpg",
+    "sha256": "2a100bc3199a11d216ec9252d7dce9952f3cfd19c7e2725205276cc212c14e56",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-081.png",
+    "sha256": "aab849ed06617c29e301bd83d8c8e074774a9254a0a66d906a264b202dc3a81b",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-086.jpg",
+    "sha256": "9325c29d41ea7b79b48f564155d263cefc0cb3cb5fee908a534a94e5377fd9e6",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-086.png",
+    "sha256": "83cf44f3d7a1b6338b1d42dabec9fe8de243e1498de61345456653cc285b2277",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-087.jpg",
+    "sha256": "98649861c1991a4c70e7f1b315c84d0c435a959cad55a1c79993dc47f3c10cfc",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-087.png",
+    "sha256": "fee4e87957cf712c55b72829714f43092655ce599a23934e3ceac3fa1df5efa7",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-088.jpg",
+    "sha256": "cf7e1c0e426dc5dfb9fb7074e78a2d0946c581bef84cfebe63791f926b238436",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-088.png",
+    "sha256": "a52b3dd27151dca3e4935266e8d9a830097a1eede49f3d6419064cca72a390a2",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-089.jpg",
+    "sha256": "13740f6f795a4e29c15935c24085a14368f02d650b04649b54c66fb1584fe2c0",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-089.png",
+    "sha256": "1ca3f8834b1f0af4b131f0ca0e32478e522650b22fe8ebf3d946a541794a16e1",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-090.jpg",
+    "sha256": "ff4ba61ec5000d1730f2740839d679aa48c16e2adb830e2575ef8565bf64eba2",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-090.png",
+    "sha256": "be31fe6f1bc7f52dab9cce1773d7aace334bc9dbdfc1174f624c4bc289922822",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-092.jpg",
+    "sha256": "6019f3e1c56280715ed3dc24707da60f6588ac1469fb80c6c0fd751de382169f",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-092.png",
+    "sha256": "7a40c48da2670bdf85c36ac9ebfe4bea8b9329d81a2a0dc388c940174a53a919",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-093.jpg",
+    "sha256": "f7105d7845992a58a9f8525d2d5fb76a4ceafadefac0fa9711b4eee63c600568",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-093.png",
+    "sha256": "95820e1eae1680c255b6fc04f8e29fe7edb99ac6912ad83164a2452f14770c1f",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-095.jpg",
+    "sha256": "978d35e663d8f3e94913c07b8b52d1f56859d44a466c72911456d0ffc8046b80",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-095.png",
+    "sha256": "a436e3eb26edaa2f3ba9934257f74a6ac0969ed0a0d800bb2399cc2983776036",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-098.jpg",
+    "sha256": "3c88764b9dd652131ee8d08214044bd8c396cfec0e297280a190f05bb9b1e56d",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-098.png",
+    "sha256": "a1220823c9b643b1b62ee63f55ca87215bc13db285afa688cb789671a06f3b7a",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-099.jpg",
+    "sha256": "b4911adee9084f3c032a9455dd15b689323ee4e254c673f587be8664e80d45d4",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/anomaly-099.png",
+    "sha256": "714b825b9e32645f6964bc1d5e868b7e190039c7313fb23866a1f358c78b7b54",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-022.jpg",
+    "sha256": "259d17fa1be489a9bbc1b84d5cef4c2ef80b242cf7a715afb870591ddad3c6b1",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-030.jpg",
+    "sha256": "bf8ddf964c053b04b259f574439d28aaa2dbd25eec1a3f93b498bfbcc960d14d",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-045.jpg",
+    "sha256": "4373ad4d53a15a5d6afa0b541f3470c09ad4526ea392e3dc66a27d90a692d4d9",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-062.jpg",
+    "sha256": "5349575200be7d3b7bb477a8f38988b746be6821abb2696476e9fa44f6538c8c",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-071.jpg",
+    "sha256": "bb70f95d684b90a8314fe9f0fc330459af4fb1c12de441b9cbdd92073cdfb00f",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-078.jpg",
+    "sha256": "aca1f0647992335144642e14273aa4c35b006a702d8f8f94527da14b86f5496b",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-090.jpg",
+    "sha256": "936114972e80cedd3dff2e4def7aa7beef7c52af643cba7e6833184c51e80c03",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-114.jpg",
+    "sha256": "b55a5bf12118dcf9687034859075766d9c42b5c3fe46872b32ffc2d97c211a41",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-123.jpg",
+    "sha256": "76bfa3afad43694021fbd6bdc5beb10a24d5904bc2b110c110ffedbcd48dc122",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-137.jpg",
+    "sha256": "30435466f9e2964a7b85753ebccd5f5d9db02748b5e85b141478e6d7d09a6a3a",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-139.jpg",
+    "sha256": "40f23c209759a26056f0f96fcd0cfe27c6917fd5064612d5b612957f34c1ef51",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-142.jpg",
+    "sha256": "53537ebbb76423072ce28778a89354c527e2343c82fff536f12fc4f3a25c0eb7",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-160.jpg",
+    "sha256": "e919d7c7789bce311c4c813b0043f892c655933a0741ff218686c973308ed8b7",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-185.jpg",
+    "sha256": "812979dcc350e8a6b85b7d86805765f176cbd3649dba3580da311dc158ef3dca",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-233.jpg",
+    "sha256": "8879c483024e6e27dc456d53dc693b93e9b3bb95107023c6f3b6e11fef6a7cb9",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-251.jpg",
+    "sha256": "4ea3e86b6e6108c5273fb0082ba9aac56ed62537dcb7d4cf85ed5b8d77cdcaa7",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-253.jpg",
+    "sha256": "d2697a9897e42ef402d6e8fce8f6b5cd896f24e56caff7d0da4e30cc0d6df7df",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-256.jpg",
+    "sha256": "a8784083b6201946b5689749fdd4f55387c5c5a945d865029d04584deee496e4",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-260.jpg",
+    "sha256": "07bcd2512a366694663f7f3313760a22b12ceb6aff4429580d50df02197705ba",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-261.jpg",
+    "sha256": "b1c1ea613ea06231dc772361ca0d354321cdbac5a45200121de3b7b4d109a0b2",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-265.jpg",
+    "sha256": "8fadf51392d4357c752675c495b46db4c8018a7e597967e36ba1d90ad816ab83",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-268.jpg",
+    "sha256": "a4745c22496430783093c4394d241f21c7fb64f25bf479f7137ab657dbb24529",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-272.jpg",
+    "sha256": "5a2695aa3dc13ccd8b6d49988d529124607186b6542713b16c9d969329010249",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-276.jpg",
+    "sha256": "cfeb9c01a82eb40f57f534c30910d5b985427765cff9a6d9aea11b5474c7e186",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-300.jpg",
+    "sha256": "f0cf23f21dcaf881af641c51441bb1c026ef4fe46d04529f072c2b21d56e86ea",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-305.jpg",
+    "sha256": "6b05503904275a58b366744f3fb5cc961543135cac5740b9b20351ef78ee3816",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-311.jpg",
+    "sha256": "06a47467fa55350e8a0195ddcb01fa422463d5ec32ad66040f177133d0658561",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-320.jpg",
+    "sha256": "0b776f67d5c4db9c5663d9c73d7f6ec34e949ddc2a200c114c05365c7e5bcb48",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-330.jpg",
+    "sha256": "bc47a6e7a7807d835ca33fdbaf578a2ea7ac3c16c2490717d0896a3283f7bd14",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-371.jpg",
+    "sha256": "e34afe289dd5063adaa5d439773a6ac8640d7085a7776f4c6259615afb677739",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-382.jpg",
+    "sha256": "72dc2a3b13b0d59eac383c72b295e19cbed19e3ecefac4f43d2656520f352b04",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-389.jpg",
+    "sha256": "a67c3a3b1fc45d0ba863710351d700f39288b0d040d3a4e3003ba81a51dd94f5",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-435.jpg",
+    "sha256": "f07aaab297e7a37e0c8b3440292214c91ae7ed6ad80b3b14dc3b398073f276ba",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-436.jpg",
+    "sha256": "6f41873b62735962596df5194a306ecdad0403ea4a5587b542a17fd4f89acfef",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-445.jpg",
+    "sha256": "0eaa6a8759b2ee5b51329c0c35c7e388bc1503410d689e40a4c4c5773b4d6da8",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-450.jpg",
+    "sha256": "55df87a29c4e772d9f08bd229a2bc1ced37796cb01e0df736003018ae0290f97",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-451.jpg",
+    "sha256": "cf8a7151b50ed64ec5e0172c4cbb75b31073b98626b9460f4fb64faeb0770c6d",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-456.jpg",
+    "sha256": "a102594a1e6def0b7c4fe2ef19edb9edcf565b456d1ed94d6af29653e4d1f22f",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-465.jpg",
+    "sha256": "6cdc641dc9ede3563dd60a435640198f3fa4e08adba24f41ff785ab886f028e9",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-467.jpg",
+    "sha256": "427d1e647226026ecf8a4d6ef0b670b53b45c81fafb4a9de281856b3e0474e84",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-468.jpg",
+    "sha256": "0baf345034d27698d28885461a8cfdc889ca943598b52784d4362e26d75b965b",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-478.jpg",
+    "sha256": "ad6f9b01d2752d716a5a9b8c4fc32c3a01108083936ea22926d960d53ace46d8",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-487.jpg",
+    "sha256": "363ba41c38120272f62a29f3bedb932bd25848a10306f1f54441de32f7f04aa5",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-538.jpg",
+    "sha256": "9f870effe5a87e3cfdda84e93c8e125989dea9a1c55297a4589ca4c527e18190",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-552.jpg",
+    "sha256": "fa86d095a2741278fd9d4168cb28eddbe3cd66669233dbe9138b7fad9fbd3c41",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-554.jpg",
+    "sha256": "2802d87944e00f3533cb472040f625ec341a1d5707dda2d8883da8156c4c3dd1",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-560.jpg",
+    "sha256": "62ab0fe5de9cc05c0f34862c021bc5fc8c902b607673652def233cbfce18caad",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-561.jpg",
+    "sha256": "0059d7403d49777d1e439aaeb7758300776839a4bf2d870a29e61fd5d00ba879",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-568.jpg",
+    "sha256": "59378273f574b24abd99964605f74fac4f2462fc2011ce06e9e86f2116f27674",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/capsules/normal-569.jpg",
+    "sha256": "606af641a794f1bf569eec2157a86230fa11264a2fe9bf51db9b6d0b5bda5e79",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-002.jpg",
+    "sha256": "878f88072ff00536e26ef9418f147a1d2afe79ccb4b62fe453d5665a13e5bf1c",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-002.png",
+    "sha256": "930f1397410eab1da87c7ca661a18f28fae238ed2a515a2cc5b470e7a1131b7c",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-008.jpg",
+    "sha256": "f2a2a521e07856ef15e1a3ccfb35a2987f702bcd043050361fbeebc82c612fef",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-008.png",
+    "sha256": "068d6df067cf225e7abfab54431585608f943ccadb81ff54edb46d78d759fad5",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-009.jpg",
+    "sha256": "cb79549c32273288e1f4af5c18882cce0816f1273aa0ab326f4e1ec634395111",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-009.png",
+    "sha256": "2390ad604f67b0f5a38817c5260995de25f9d851742466c024179bce35b9bb76",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-010.jpg",
+    "sha256": "72a3c4b1b5a3f72f584412f20f99c0bf8e9d128c218e0a992065c0bcf028b675",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-010.png",
+    "sha256": "2e55bc582c736f20536ef6b92e31665f971ccfb181f1d502f50b0ec08e723092",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-012.jpg",
+    "sha256": "e23125c050018862471bd01f7f4e8ba494176f5986634e572debbba8a050b3af",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-012.png",
+    "sha256": "b6c279ec646c0f24d7a632a82803f362139aadec2c6d8ad7a8d8c0840d067ff2",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-014.jpg",
+    "sha256": "3d423b9e51bd7e6ae22a85bdb921145cb6f3358e115c9ffa4a9d9be71d16079c",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-014.png",
+    "sha256": "9e642dfcb8ee69ea74fd39c43ef5c813c16a331b91341c8cf2ee4d8410d39547",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-015.jpg",
+    "sha256": "97eb4894ad20227993ecc9cdb1d5177df93875cfdf7e46fd5f63545e8be6845b",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-015.png",
+    "sha256": "57f8b68f8267693813e785ecc5c3b9dd613d3d4ff78586cc3b7db8f151263e96",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-016.jpg",
+    "sha256": "720462e9a2aaebd6c1d4dd960c18e247f95cc9b4cf4810a6a83305e8c78f6b57",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-016.png",
+    "sha256": "4d3dc6ba8e606df555d1d218c7b47edd5c37f2fc230bc80c248deb6c13fe396c",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-019.jpg",
+    "sha256": "5a23d3d8f677e08692df9bd1d9f0a6ed3751309cfb4611ffa4ff3f49e69e3aee",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-019.png",
+    "sha256": "e3b509f63042386b740f0ad7c580d02fee14f734e3698d25eb9bef93530c578c",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-020.jpg",
+    "sha256": "236ad323fb8b51575f7e3ca4e3c4e3c0bdb0be84ac7134ba695508ba180641eb",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-020.png",
+    "sha256": "022433a1ab5a7b847e32b13f038cf231a7b6d505cd0590ff876ce83fed39280e",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-021.jpg",
+    "sha256": "6c0bb755eb825168ab5c48442e0405b87526b356dcb7696267e1e851832c3d42",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-021.png",
+    "sha256": "ae882123a7c717cd12d2aba70e8a2c38827af8469f472b225d1f9c9f16e11007",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-024.jpg",
+    "sha256": "5e311281243d577e59903f7f8df1e7b1b29315550b13106651a2b1537c1f69ea",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-024.png",
+    "sha256": "85c06113aca78b3ce604978bb2d5083f97d8782c95ebbe9ba60a2f303e78fee4",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-025.jpg",
+    "sha256": "61781e6dbcc3a5d3fd9b3eaa093e070fcac440b2f073209f4d9ae68b78e31722",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-025.png",
+    "sha256": "d47038a541d41b59944db0455724053e34a9c793f8de371238d3a84a341e8b4d",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-026.jpg",
+    "sha256": "d815915f506550a8a12dd532b57837e316bbbbf35a18fd3ab67d0b3ab87a7945",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-026.png",
+    "sha256": "ed6913f7a40dbd48a57d61bfc8d9c1a1b2be4e4a601b2d266c3f9d2c8a1cf51c",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-027.jpg",
+    "sha256": "75c26c23a7c988675ffc1c4f7a079c6780600ee29d0345cfd527737026a1a8e8",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-027.png",
+    "sha256": "e46dbd191fd37d4993b59a14629f3d7922706a71f573c057b95c7fb448fc9c40",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-030.jpg",
+    "sha256": "1d7187584ba7d036a944d564ba7c2023487cd9d6833d369e43fbf16abb6f3443",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-030.png",
+    "sha256": "e39683951540d1b2d39c714e0b68789400de39a6e8beb02ffdcd08b8f67037ed",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-031.jpg",
+    "sha256": "2b71fa9504faefc6a83861517a998c74b439f0030fdbf7516c8049b9b909cafa",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-031.png",
+    "sha256": "f59222a69247f24b8a869c9483de1864ed1646f036d3877cb4719ed587832414",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-032.jpg",
+    "sha256": "f68b2499da3b52f55b1471f8d1759d7639668c737a60049a8998f4a217285658",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-032.png",
+    "sha256": "e8530b90bf420d611b45f95a3f0b58d117992d27a1013bde54619a552f518d94",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-034.jpg",
+    "sha256": "e52ab8087300631757f99787d8762b467da3cd7796462a40a17fe3294dac8594",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-034.png",
+    "sha256": "a453e0545d7453b51819bb3ef3c5fdddc952f1b504385f98e22ec0eee38c9115",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-035.jpg",
+    "sha256": "2e034a9690e30bf6067f48761bea4b406f02a2372ec0d7a029ace75f7d15ed87",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-035.png",
+    "sha256": "0bfd2d3085994cabca5fe3f04b180a7102a90be60a31fa58ed4dfc38b59a8fab",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-036.jpg",
+    "sha256": "6c65680c04d9e946de9e820abaffe910b9f89be3a1f872549d5c4c5e1c8a18ab",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-036.png",
+    "sha256": "300a5fb3c070a06cfb7273ce2f2f4e6922fde490e66c05163ecb83e2a0e4f2ad",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-038.jpg",
+    "sha256": "d23a3a83c6a9fac703c78e5d15d2e9ba0d1327842cca6915a12486cd402d9cc6",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-038.png",
+    "sha256": "304b5b46f5536b8d4d427454c28fd728eb5bec5e39d4a0b29f53b0957cd0c734",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-039.jpg",
+    "sha256": "992a8d22720d5fa06093ecbee73666610223f47974514df575bec724c0be6cb9",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-039.png",
+    "sha256": "cb545a5032ccbf2f33be3bd92b96c33fc82f76cc8c855c13d30a92eb0f14077c",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-041.jpg",
+    "sha256": "189c23f426769018ebaa89e8b7b73e1a9290daa213aeb305ba3b990f6281b493",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-041.png",
+    "sha256": "640a0245bf172361c5b26d61e7c9317bd496ccf77d62594af5bea44a0006ee7a",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-044.jpg",
+    "sha256": "c303cfb760f4e73e2bdb2fa76a349d53af2ff2722177960b135483d0cb9b3d1a",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-044.png",
+    "sha256": "a4119734c4b0c6ea0ce55cc671623a39f1faf9b5052b2a8b6b0ee0c09785ed07",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-046.jpg",
+    "sha256": "87f4b513b464f683aef00240eba3515fd0f00eb48a433948ed5e6bfafd6328e2",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-046.png",
+    "sha256": "4146dcdd9f125032cf8ef8de70d765272a7d84548556d26cd4f04f2f91a1a887",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-049.jpg",
+    "sha256": "f6ab507de74dd6291ae0426eb26346e707645a8b4083bed35acba57525daaa7f",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-049.png",
+    "sha256": "c12ef23b3818bfed54e2fe4530637bff2bb9b170d9ec8b5f3704363373306556",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-050.jpg",
+    "sha256": "3eff14304f130862c74189e6d6049063d7916c1fe1d58aed236cde2fda9af47b",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-050.png",
+    "sha256": "a0f6256b8097727f8831de02b934fc7ea0ec109b2683ba91919afd025cacd7c2",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-051.jpg",
+    "sha256": "6e7bd728de18643531923acd153d706954e95d4ccbf3bfbe2ab27af8731113b6",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-051.png",
+    "sha256": "635c1809987dc6f65c8b1ca38b305141bbe4c9db9b27b0c075388f8bf4eb69df",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-053.jpg",
+    "sha256": "cf1c2bfe601e6e3b90c4cf09e71d3a80c643c46b9ddf8eebfad654d224673f81",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-053.png",
+    "sha256": "0ea2c5d5dc2220331c6edcc0790177ef6120baa65dab9a6b2eab31cc1bb24171",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-055.jpg",
+    "sha256": "88b954e606aa979b3b49c8ba7d1057dd413dcaf424ec29fdd95fb050d650295f",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-055.png",
+    "sha256": "20391d010ad23f00ba84f7cf77c258118a492b73dd7363f4bc8d305c15686f76",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-057.jpg",
+    "sha256": "40dc6d75c272311c38c3fb83c14da6723153ca6b545e171b7c4e9946d98cf57a",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-057.png",
+    "sha256": "ed9aaa1f3482455c6c0454bebb371aec435e843fb20734d0de61107b6c5eff65",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-058.jpg",
+    "sha256": "bc73b0b314daec2d9470a53da0aa6a9d80653bbbd96aeed87d3073e0503873ba",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-058.png",
+    "sha256": "cdd6c08f75f628c03ef76b874ffdd4f441216c282f54bdd63a31c0a9e1a2d4c0",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-060.jpg",
+    "sha256": "35d760ded46823d76b993eba13b3841b508efca3c7c845571e181e0db71e198d",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-060.png",
+    "sha256": "4649e30a4904d1f8b46995e15fe133056fade193aedad0fd35eb4c04fd465950",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-061.jpg",
+    "sha256": "5a2618b552135156ae44bb2481d08aabc52c2bbd3af8ca653671a02095c78131",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-061.png",
+    "sha256": "0c826e8b1d97c84f6c07c930833c37f2f0d85eac9cb74dbcfbb316f12718f42e",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-062.jpg",
+    "sha256": "a9023584ccfe03fdfb8747bf6f285a69d38fe6d3f7adf0418bc933b34e2e748e",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-062.png",
+    "sha256": "050c77b8864138319af3015a884e5dc7ff34c56965eb35235ae328e48bb82ab5",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-063.jpg",
+    "sha256": "2c5c6155fd689635555dc1d6f64d6ca0c69197fb728f5de0ec30f3b82a92136b",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-063.png",
+    "sha256": "5bc02ecff8b43249bd9c6f4f36ffc59c0fea93ac9b47894b528f9f2a6a3e1e83",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-068.jpg",
+    "sha256": "2a33021ec043ad9051dec1cd2ffbcd1244c2e6a51f250b9a0ba8b6237b88ba30",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-068.png",
+    "sha256": "1e99c80f34c0a3886eab98457aa702c0dd77a2f796c2eafa5736de511f9ece71",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-072.jpg",
+    "sha256": "b667a9efe153a91740cd52234d7dbb12dfe87918040a3680f8291ab21f25f8f4",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-072.png",
+    "sha256": "e99c6e9abaaaab4381183de99d8ffbf425aecc6a4ad54a047f4121329df0f09f",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-083.jpg",
+    "sha256": "0bfa8dffcf334d9358bce3db89c8b61d05bb75183a3315c0e59cf0c12c7505ec",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-083.png",
+    "sha256": "bb1f1cbe5833711a98e40282063115297b486f48c355c31d82213c9dc3c4cc5e",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-085.jpg",
+    "sha256": "51c934ade6514c309d8e359c8fbdbf408c0d9f64d324ed684549db0cbb55bbe6",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-085.png",
+    "sha256": "de276e7098c42186b5faae2164a076005ec150f5a69c307b1eea519995a7e3de",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-088.jpg",
+    "sha256": "12dc401449c9c392bdbfcec935dbc9b7ddadd2784edb75d714f8ff164db70383",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-088.png",
+    "sha256": "d8ed48b0a65b366f3b7dffdef24faeb00c4ce29e1770edb32feae73423d0ec3b",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-090.jpg",
+    "sha256": "9eedbd2143aaa258d3904b680280d9e4c58db6439ea0ca9a83c3d5bfe0642f0a",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-090.png",
+    "sha256": "2e03295960a815a4714e4b068afbd4957c653bea73070a873263feca8cd61521",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-091.jpg",
+    "sha256": "a9fac59fc778e2aa9e43872e82fa910899ffcbf989ee9968372d9f42a539c1b3",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-091.png",
+    "sha256": "1503e171f91f3727d88c9d71528e58c9a1c719ba8378d5e7960a9ba9c59221b2",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-092.jpg",
+    "sha256": "ea84580f6a59d42a1a25fb34a686e29b688e7a88e1de392cb42f8e1c40040833",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-092.png",
+    "sha256": "90d56a78043cf97d56a326b7793b691b82422b9406591418cab16e7d0feed155",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-093.jpg",
+    "sha256": "1d395d331de7860ef38a46b25db316815116e9130c22fe041907eea06aa252e4",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-093.png",
+    "sha256": "5ab4101cde965c8a6d03d5e6b35be015b147ec987a2bb1b2c74aec6d6f82a550",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-094.jpg",
+    "sha256": "6a9b6bff6cfa1bb5dcc1a2fd6914e33500d9d8bf1b5b3d86b1413e9c901b3a64",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-094.png",
+    "sha256": "ffba02e917687d0bc66a8e9454cdfcf49f0e5591c50f89d642466669328f37c6",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-096.jpg",
+    "sha256": "5711a247a07312d872994c4c686821eb4e325c95a7a35311b191ecee13f5caf0",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-096.png",
+    "sha256": "2a0905780e2c6c671bba1b063525def525c4feac2abcdfdb814399787bb602c8",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-097.jpg",
+    "sha256": "77cf1be54e6f81f4b351bb082069a2252cd1117d4531f514a38f316beb3a79eb",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-097.png",
+    "sha256": "e7ce7523cc6046b1a967109dcbca4a421b2cf804078754a131f8bb5d0e992fbc",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-098.jpg",
+    "sha256": "1abdd54f86dc7bb5a511c70a46ae153e9874129c94fad560d4d21f13cebd5471",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/anomaly-098.png",
+    "sha256": "0a9e6005a1658c91562397f2eddcbb182e6b528c44edf2faa0bc62d6ac93aee3",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-016.jpg",
+    "sha256": "e5ce2ab09797972de76cb12bb6f5b11c4ae408299efc3b3cbeef263cfff2f084",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-019.jpg",
+    "sha256": "54b07c8e253604d6ecb2a41420619bee44ceacdd9482777bf23f2e3d296c18a6",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-031.jpg",
+    "sha256": "16c3c0e136d158656a5ebdb09dc058594e54d8b9378cb05b39934419d0e3b034",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-038.jpg",
+    "sha256": "1da814a5c33e755ca2bbf6ffbf18797145f4ba28b5f99273fade3b6e8c3f75b4",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-040.jpg",
+    "sha256": "44f2768ce83de5f6766f362d997582e79cf650b2cfb5d8ae46601dadabc038ca",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-042.jpg",
+    "sha256": "ac2da0d0cb6fbdb0695821d2a82cb3b387793a6c98d088185073fe237c651eae",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-060.jpg",
+    "sha256": "9120d8574f4ab670a89a2c48ce75584f30c0390ec7c6acc3e32d2ede43f16961",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-070.jpg",
+    "sha256": "cc161dd53dd3356dae9e696fed6446f5dee5e21cf2a64fc941dca10ff8f0955f",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-074.jpg",
+    "sha256": "a2bf70cfcf13fb3e9fb98de629ec5b02c86369f7aba627c78fb6de0c14ae52bc",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-088.jpg",
+    "sha256": "f2648617ab49c2c945c2dba009da193dc9c6be86a1cea7ab746b6a673a41ba45",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-156.jpg",
+    "sha256": "d55d9f54d514d3d1698f0140fa72007187562877a9b2a0b03bda4d8729fa82cc",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-162.jpg",
+    "sha256": "9a957b65468f4f96e47fd9ca72684ec2e4cea9797005baa9908b184bb33530f7",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-206.jpg",
+    "sha256": "6b988f88c335ed8237fd0edaa339e5e149bf66cd9e3261de462ee9acb9c32113",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-212.jpg",
+    "sha256": "73fb3048ba8cbe0e6acb8a1664d253a149568cdeff61a57defc755036e8af039",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-215.jpg",
+    "sha256": "0fd0423acf6523ae5a0103326ec473234ca93904a2b558d6edde76bab4095ef4",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-230.jpg",
+    "sha256": "bc0175d36116927f7ee34b6d3e2aa07f1aff5992c1d3d8431f663132b08e85de",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-239.jpg",
+    "sha256": "2f39def106539d3b1e0d8367a6865fe9321490a3b1670e145a95fa8d47b7cf4a",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-241.jpg",
+    "sha256": "2fec1c3998635072a4b79e74288156f53c59a2e832b55f177f762bd7ef603fb1",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-245.jpg",
+    "sha256": "63cb6142d4c9581bf61d57556fd5b230918c6177c9c5c4e4e8547a89642d0f72",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-258.jpg",
+    "sha256": "d9f8737008740c2a4b3c4eb6cab1e57aa443d811bab551ee554012dbf08c2c2e",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-264.jpg",
+    "sha256": "d31ea108717dcb5e482d0e653f0df3e73db3cc75ee6095f045c8824a89283003",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-267.jpg",
+    "sha256": "aab6f55b91da1bb311ba1194d0fb5e086fe61f929fbd056d8b7235e76ef049c1",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-287.jpg",
+    "sha256": "324d35b8fc6c0877a12ceb4ec3c38f8a3d2f2ed34ccf13808e641681609c6433",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-298.jpg",
+    "sha256": "55ce907299a223ed62acb3e929342a470b2b94884af89adbd50212d634bb740e",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-300.jpg",
+    "sha256": "19e6a18771cb79c5733e57c435349f71b0c3bb31d686d34c2ef5100f6aabf3cc",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-392.jpg",
+    "sha256": "2a289b88101a4b742794ddb054e842abed8ae6b5e4e575a124099ed8d8e55923",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-394.jpg",
+    "sha256": "6e821729799ffd3f26da59924c0245a8976f074e836053f0dceb0b17f1e575d2",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-430.jpg",
+    "sha256": "bf2525d4ac150840a7c0cd86f78d67ad8e0ed0c8aa155a1a9e1e1d828787037d",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-433.jpg",
+    "sha256": "000b09f5cadf19855ca4ed2eff891806ec8a48161caaec374a870a2cac09cf31",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-443.jpg",
+    "sha256": "6d8a0705f46fc00d06a9735548083eec4f835652059320a590c963f90c31611f",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-460.jpg",
+    "sha256": "73035542f1202543e14427208c78166350e6a5b2043f638fcaef10028cc9c4ef",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-462.jpg",
+    "sha256": "4413cc78b6e6825f587d8bb5e10af09b3e4203fa42ba636dfefbb54968eb73d4",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-467.jpg",
+    "sha256": "c28f24f4882e6184f1f815db3592a01904b50a9c9933a71ffe9e52edddbb22e0",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-471.jpg",
+    "sha256": "197778fc1664ab343524558616a1e6781bbd9a8d5bf3ca06c77f1d0f49da3364",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-473.jpg",
+    "sha256": "4f1ed853e9e15955c61b2741e0169133af92bf388ad83776037f66a52141f636",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-474.jpg",
+    "sha256": "97a60786074f3ee0939fffc6f2ef93e706119fbbf6db67747b0a9e646241c0e3",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-477.jpg",
+    "sha256": "4eaae4dd18725489cf73632b46b64884ba2b5a1d68a328741979ef1e8c9db4a9",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-479.jpg",
+    "sha256": "cd7c2e1d2fd402fa5ce58d2abd147393b2e54685b9974e94d5c72b1faf80ff86",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-480.jpg",
+    "sha256": "16e0b60a09c0d405be9123f3828c76b6e55a78ea94fbd3a339150d87e9d5d576",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-482.jpg",
+    "sha256": "ca0b508548c9fca4d93b9562c0933342b5c5e095b03ebeeadad1d0102c82b70b",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-483.jpg",
+    "sha256": "32e157c597f87d31ffa1530033c5fdbd8ab2440c30c3e8dcb8f2e9c3277b3ebc",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-486.jpg",
+    "sha256": "8136286eec7a782e2ae17336a6350c2f1bb24197048032cd57e0d094b50a36a9",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-487.jpg",
+    "sha256": "8bb6ef8f863fab76daa1e31509a26030b0b0c1aa97174f2e1b14a4adfcd4a838",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-488.jpg",
+    "sha256": "cc5469b4e31ce3e4ab4dba7277fa9dcd32360a367e087207eca4762f5f7ca630",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-489.jpg",
+    "sha256": "39434680400eea64e43fb8308c25bdbf9450982cd8ac81c09285ac8ae2ec754e",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-491.jpg",
+    "sha256": "26f6030d08d018fec910278da69c0f304579b02c8652551b92eb1237b7894e41",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-494.jpg",
+    "sha256": "dc05f13a1a95105ecb0bd3550700ecd35fe265a1b5d4723e35c3244276ff47dd",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-495.jpg",
+    "sha256": "c57a1a4aeb1d798c0318c029250781771dd8e72f217fc319c68b723f3cbafd6b",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-496.jpg",
+    "sha256": "f3a7b59a7d19ef12edc8ae2a8d2514c5f36d5906d43854724c6423148a23c8fe",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/cashew/normal-497.jpg",
+    "sha256": "78198c138cfb3bab51345ab0cae75440c823886593b63e5e63fd14050297986f",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-005.jpg",
+    "sha256": "e0a37d9701b4ce6fe327fbd9fc86172555741534d0e627273e6629eaa436fb0d",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-005.png",
+    "sha256": "3cc4f74d2edab14343948529c15663bf7e3b045e1f153cdb4528c4227965b49d",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-006.jpg",
+    "sha256": "8ef179f1e8f99e6dde65c1c59fb395625a45469d68a477262dcdb412aa23f8ad",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-006.png",
+    "sha256": "8a5e483c180a28b87a37be6ed046d90961ecd9ca2ff41a9908b2629867c8e5d4",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-011.jpg",
+    "sha256": "1bed3596218cd503a985a6bd9f5baf747dcd4e82358a86062f51e9a83d471b80",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-011.png",
+    "sha256": "540ec71b2667a7885a9fc565b4e9c47b1dc34fe58babbbc077d3d0ed107b253f",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-013.jpg",
+    "sha256": "deb0bdc0cecb6636a58ce2fbff5b98b658aea5cc2dae502df33b07206b83f093",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-013.png",
+    "sha256": "171fec1fbfe6e0d179f87ebb3bcbbdf98064e7055bfe5fc3385b1faaee328370",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-014.jpg",
+    "sha256": "91aabef4b2461587d322e34ffd0bb555aa6094e53476d14b92527e1cc283980f",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-014.png",
+    "sha256": "07be93ca9581e7ea1a66470b291e5382958496d5f7600d99bd211c99e4f20cff",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-016.jpg",
+    "sha256": "24ad9f38a8c57b5fd732477b843d8d2555b0e5bf7f3f15f86ec1df15002bb739",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-016.png",
+    "sha256": "c6fd7ca72c7579da747d417c71f0ccc88f8c356c2605f708b1c1c070c83a5547",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-020.jpg",
+    "sha256": "af1305901425fa9a3f3d656c33daf7560f0f803b24e2ed4e01709be34ee58b04",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-020.png",
+    "sha256": "bd0be397710122e8f702f35aadd0e043bc2053048fef5d5823a8c3289322fe6c",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-022.jpg",
+    "sha256": "4287f0f631e64ad0e0ee2bd216685e0e0ceebc8c1bddcf7a79262b1b1e265f8a",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-022.png",
+    "sha256": "9f73a13975f0a5ab62171a0a55880b651e76cfff6144f62493087fe4be3370e0",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-023.jpg",
+    "sha256": "8f3c23328bfd1d652352e061265d07b0f10c5bf83facb7fba20c7348de058f70",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-023.png",
+    "sha256": "702a7dde72a44b07be3258866ce59d9ebb36ca63b890326af36238f458bc3db9",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-024.jpg",
+    "sha256": "54e758935f17aff25c9a8f16bf43229e3207d3b9b8682de286cbd5074fb4ef4e",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-024.png",
+    "sha256": "3dd3dd8139a6d203232d1adf5f21bcecbb909e652add07f5224430bddc672e2d",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-025.jpg",
+    "sha256": "791e52d001a0a73ddd7e7c845cb2aef94c04e07478e36a235a35b6b7df2717e2",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-025.png",
+    "sha256": "7b0d935cccb443def656311696bd408327fa458922ee5a33eeb112cd7dcc779d",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-026.jpg",
+    "sha256": "cf29385f9a4d949ef0eced8fd7e801975df213fbd603b597d6adf1412a286dca",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-026.png",
+    "sha256": "8dfef2a163a11d95199db72489ae6e3c20979e32d6969eec9297286435470d5e",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-027.jpg",
+    "sha256": "106f413f05da9decff5ec09d8e89768a96d1c8d3b83c3bb3de28b6bd9c7c0b0e",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-027.png",
+    "sha256": "a569dc7a7b797d75f88f542ef35370b33ec3a71eab6e9fdfd48e42b09a75c8f7",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-028.jpg",
+    "sha256": "167bcc2fbc42b25e64ba45dc87084b47b95b4b89982e973e5478a1651d17f8b5",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-028.png",
+    "sha256": "27d80d7fe1338b47a623a0f43b76c15ffcb7a826b4f6b476073459b1c396a745",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-029.jpg",
+    "sha256": "39013f29c09cef60a2b26c87c58b4e46c51b43d909eaa6726fedfc4b6e90143b",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-029.png",
+    "sha256": "6540caff09e4e7ef03c0407140f182f66e98b9168f177ed07058fb61f2e6edbd",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-030.jpg",
+    "sha256": "345ab0201e19467ec85c301c840f48421d64e7abfea41a6df299e934edc602a0",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-030.png",
+    "sha256": "f0f342126ea45a33bc19aee1b864413d836ebc539df89e305ec7aa0ef5c60ded",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-032.jpg",
+    "sha256": "f0dbde2a8bd7c598e775675c3bd463ae4eddca4467851d58078b0c6ab92f91dc",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-032.png",
+    "sha256": "330a5ed1cc13874336c00ad8813383d2f47d246d6eb845eb9237f7cfef8341bb",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-033.jpg",
+    "sha256": "42f4f1f5a221df13e9eb214bbf193dac255590db82065b152e84a9940f62d303",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-033.png",
+    "sha256": "e6bb0e22a9a4e109c39d03d8df8fafd9d1f681796136ddbd0a7aecda3572d2bd",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-034.jpg",
+    "sha256": "a7a2f43bffa7a3993c00ba8409f4f3cde39b28ba0ce5577e715a3036de0f8790",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-034.png",
+    "sha256": "dd902daf61db727b2e4585ae813b425f2ee076b570ed6d8968c0674ceb2b4a10",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-038.jpg",
+    "sha256": "73acc3c13ca5264378ae45412def6c768b0d197de4736e7f7903329b5318f792",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-038.png",
+    "sha256": "c68fff92f544516fee7981efe4d180ef842537216e9e79f99dbc7635b232733b",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-041.jpg",
+    "sha256": "411c39d70e92bb27184e24c93df462de9f2f895e8434cf91fbba7b1d3d2da694",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-041.png",
+    "sha256": "ce43c3ed1a8a26f2e8fef3d73e7ce4e78e71a11965549e77723d75a6477c640b",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-046.jpg",
+    "sha256": "59ca5950cbccea22fdf99a6e24b6fa642570e11123c44a044ec889b924798029",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-046.png",
+    "sha256": "e75acdc5c413c27decbc30d7fed510e0f676c798d0fb52df72c1d8df62465491",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-047.jpg",
+    "sha256": "533c6666e5ca70db7609f4fe04e2fb792431bc7bb0d7a50e9d17f92a22725676",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-047.png",
+    "sha256": "b38c6ce024a749fddf5cf53cf6dc1bfd9522b6521363e1eee6e8267a6dcfef61",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-049.jpg",
+    "sha256": "ea9f36d0ea54c69d1e1c0ebc8d706f51ee7d3b67cea22abf9f58184c87614e32",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-049.png",
+    "sha256": "593de8ef4017b6fa3d13e9b95db29ed69614dd5b361aa8ccb232939a525ee31e",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-051.jpg",
+    "sha256": "19599798b7d77f1a4d0359d4ac61a50250d238d50af8a89768db549e87f8f5fe",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-051.png",
+    "sha256": "b4a5d4c9b07f578967f98845322075228552a8e7fe6c8b72f96059bff084775e",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-052.jpg",
+    "sha256": "5f7ebbf8a5b182430d78c5bef2d44ce28d931fd2b898136acdd69f020c755b59",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-052.png",
+    "sha256": "66c0c81a3ba8658e0eb8cae95a1065034fcf924ed026437bf94068a60f0a86c0",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-054.jpg",
+    "sha256": "bab37b8ce5d27578c47f64d3387420889a757a08eb0d69976a7f2f2f38faf074",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-054.png",
+    "sha256": "bd8bbd8f664a4857cd42e355d2e48ec38123b5ee680faf2c0c6c3ff21bce1280",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-057.jpg",
+    "sha256": "0c552c61df054482fe3e9651790d11a5c350c033e298bbc60eb1a507f80852f6",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-057.png",
+    "sha256": "7c78dfadb9fcee8ef8cc1e108a0a2b2954062ad432b15c91796c860b360252f4",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-058.jpg",
+    "sha256": "a901bd02100accad5556337f186202c13606eea02b812e29b1ba4e52d321ea59",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-058.png",
+    "sha256": "33b6d648a2c46ca19a6badfe9ed82cd482a3a586d641594c09dd673227eb7182",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-059.jpg",
+    "sha256": "d1869438a7452094d2e82972fc666be2bf933dda797a3a223f52287f155e0519",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-059.png",
+    "sha256": "bbd4b221239f98507f9fb89c2430721888dd45fea55c3cf255a2a054680ea063",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-061.jpg",
+    "sha256": "d4ca3a93fcd83d5833b16fb8e65baa6b508129371426b5283a67efd1274d1914",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-061.png",
+    "sha256": "e5e3fd1012b47ea52daccc3937913e3ab3e8afbc5c4ed18e857cea54be7d09a3",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-065.jpg",
+    "sha256": "4fa2b5b06cb4bea2868b1bdac727d04aa44907bd79a78921f206f40f2a48f691",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-065.png",
+    "sha256": "7fb4a48bd6f2df68001b6bbd330a6710b52d758b383dacfecfe8606472be6cb4",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-067.jpg",
+    "sha256": "106fef18656968ffdbd1804eef36fd0bc7e95db5c438500ccc146502c289abb2",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-067.png",
+    "sha256": "2ca14a60af89466029d016ec076a138154665f1a54ff441a74c4dd52253c5eea",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-068.jpg",
+    "sha256": "38afabe14df30471becc831be403841a439dab352faa98ed18d3b40ea07cc8a5",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-068.png",
+    "sha256": "a192695350429b8961715fcd0e3e8dabaaf70657d71512a1c21fe612f96c6cd6",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-069.jpg",
+    "sha256": "1b2e63a53016e090b58c9b111d811a2217a7c3d6e9883153e276378897daca75",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-069.png",
+    "sha256": "5e8b5c6d9206bcaea78c61ea576e27cc1b30bf9d0e80eb2da1b344597b63597b",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-071.jpg",
+    "sha256": "5cff7199c97eca203b037cc2d38fd339d09c603ddafb397685ee5a5961f2ca91",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-071.png",
+    "sha256": "f1053f6ab2ab44852339f12f3396fab55ab8abad7301c237a8b228030a4eea9c",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-072.jpg",
+    "sha256": "3516521d8bfc8ffb01841dad5960a94ad89e262d3ba805af71b3de89f32ae11c",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-072.png",
+    "sha256": "79863c23e6dec8b96530b21a3e754658bb9f4fbc6822091f3498402a2573c68f",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-073.jpg",
+    "sha256": "b9bad208fd53bf1fe55c8efb4e7dd1d277413d5e24cf84d164768c5e838507fd",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-073.png",
+    "sha256": "881f7be6dc8b625d641357113676a8ce6f1cfdfd614e94f05ab3e929d2b131ba",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-076.jpg",
+    "sha256": "1937c833f547d0d9aa44d04b5f055905e143676e242b8d9323926482c095369b",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-076.png",
+    "sha256": "533b2f42caf5ccc148453be5a1c5d663fb71ea0d5ef71c2b5e0d0ed1e7fa86f3",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-077.jpg",
+    "sha256": "06b439adaa6fbbada5f4ece30d4284d1ff71c552a5c9bf701c9f6d3ddb78c18a",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-077.png",
+    "sha256": "f5e1e0a9febd4b521802f0e1c6ebae1ee651a2a8ded75799ec3b51b866713147",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-081.jpg",
+    "sha256": "19bb751a31397d72929b475872a7d4a62bd994a0b80b937b499a1fe1541f39d9",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-081.png",
+    "sha256": "d01b3312f003bbf935b93ef7d11756d23f8ddc39e619d0688915c80f2be99bc3",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-083.jpg",
+    "sha256": "63ea1a3335e01859a208d5c6b6977f3f1671372c8bb02b767cf27ea10e3aa1d2",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-083.png",
+    "sha256": "966dd1535379768f3396f8f5001d0fb21f3e2fa88f34977ed5cda27d6099d7bf",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-084.jpg",
+    "sha256": "f26b1371962a5fb08cb499956eefa70148339dea9750de974e6a6e23ff9714ce",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-084.png",
+    "sha256": "5eadb8ae60f59b05645d72ac8cfdce57b252170311d5954c39321e531aeaaf04",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-086.jpg",
+    "sha256": "e7afdaabc7566aa5c5782547ee45839b630a252e987486ccf521eccd5b0a86dd",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-086.png",
+    "sha256": "09ddc5a96436ae91ef1e896ba9068706813e4388b5e0fa7bce4adda305e22ae2",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-088.jpg",
+    "sha256": "0558e28e91d334ea2a0e0daca6e090ee6cf47e2ba290889ce5bb90db90d3a2ef",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-088.png",
+    "sha256": "f1d33d128811307ec5d2b57bf238afae6b0601500523b8e3ba9104c6853a5fb1",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-091.jpg",
+    "sha256": "22e45ad708039f09218d6da28649fd4dde524011ec458887726ad3d22e88a2aa",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-091.png",
+    "sha256": "6ce18d84a768c1d08822c95ed9aa0476b4cad92bf3295b22e34551433b9e025c",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-092.jpg",
+    "sha256": "5e4e4a17ee761f0005a83a0b386b25523956675639d702d9855d2c3ce57ce4f0",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-092.png",
+    "sha256": "085df86f65e583db820b9ad0057163144e0b9f06951f2328912838e23a249e8e",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-095.jpg",
+    "sha256": "e3124b04a884b6e15c7a0916aa21384883ccaefdcc127ac236c7415cdedf09e0",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-095.png",
+    "sha256": "48689cb34ccd9e72d422f26649fcd9ccda414c8654b2180e93618937f4d7869b",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-097.jpg",
+    "sha256": "24637b2a634a86652ef8970d7e5894c1dcda813b102809d7ba12304386e124b5",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-097.png",
+    "sha256": "14eadad8ed482b2095e8311d77b19ba5e1b2f74c77ea2fceb73f7f0b93b07a63",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-099.jpg",
+    "sha256": "2056fc1fcc6daff74687dc15c5e59dbf2869c6aacf11dc0a2ac53205139536d0",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/anomaly-099.png",
+    "sha256": "da14f576a6508e08470a8530c7a0dffc7ff10e7ccf2750c5f0574d20b4be4808",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0362.jpg",
+    "sha256": "b7c7d2425f7034696315accde74eb880b070d06d776655689e4bacd701eeb390",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0563.jpg",
+    "sha256": "3e84d0d66ca4f5d6f2074ddb676c1acb978c8b330017020688967065cab95fdf",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0615.jpg",
+    "sha256": "a800b153917366801934a164fbcf9f0f3439a834bd58bc6e68a7f3695de03a1c",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0619.jpg",
+    "sha256": "45f37bd6cb998281850240ea03dda4066ac67d87c131c3f555ecd5de47b1b6c2",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0629.jpg",
+    "sha256": "16b6b0dee06ac6635d3f8468aff0cc9aa7fd7437e2fe1375d9dc79e8d0388803",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0632.jpg",
+    "sha256": "b2e3b4a868c3f142d1ca6139273af84bbacbba77593c9528b5300eeaa1e0f80e",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0635.jpg",
+    "sha256": "ede8ed703ee5f8eb03d42308eb6e459390d45f9aec5aee97034a3e56d8561295",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0636.jpg",
+    "sha256": "ae8c2457636f9371c031da0dc66a8bc9ac1bdd6f46bcbca7e5e10b1e36091022",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0649.jpg",
+    "sha256": "021459c907fef0421f161246119560785c42b7767503475ed3bf5de900f1079d",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0650.jpg",
+    "sha256": "16fe24f7a2184d480ac843b23f071880d5a4a536e9c7515686092aa3956a4e36",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0651.jpg",
+    "sha256": "8d21dbaef0a37476f3866ef7b95ecf0b6da271f4cb1630013a9fe0a756790985",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0653.jpg",
+    "sha256": "7bd24b16dd90621e924b072c3d00e36157f3f9862c44bf911d601a12b795b8e8",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0655.jpg",
+    "sha256": "941829f1a3a67a7b180e9f66aaf5946e3bd982636e68583c2e7a6dfe33c1f722",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0657.jpg",
+    "sha256": "7f1f0dee094974df0b18fef10f8967d43c3ba92aa31158866f3e972d922f70fe",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0669.jpg",
+    "sha256": "e24c597fc9c383e3f1cc0a01df35fba012d3de64fb1917fc95ba1cb725c1faa4",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0670.jpg",
+    "sha256": "b8ec69bd20364c97a2ab9aca02e702d2f34dc6f14fa69d627b6347227ecb1a34",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0679.jpg",
+    "sha256": "89342e7285b2cd1f5d1abb6823b21736991c69db7226d42314e29c91d2fbfba3",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0681.jpg",
+    "sha256": "50eaae3dbd65203b468345fc2191cb788723d94c6c7cdb45bbdaf51306646115",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0682.jpg",
+    "sha256": "23da24ad93b96f048dc4fc16bcb7bf2f37ad513a815658666a1b16e3c0f5bfce",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0685.jpg",
+    "sha256": "2e9f71e3f6886f9a28ba761fae70bf6c9c4ee397bdf1bd8ad898f52e0dcdbd9d",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0690.jpg",
+    "sha256": "071770719c2b00c9b9003f8edc23386e213f79e3adfdd7b7ded0fb7886ffdfd1",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0691.jpg",
+    "sha256": "5e1acbd89580b2dba7ba3e682ae6ea14e1cdc2c3bc746351093daf13022ab068",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0699.jpg",
+    "sha256": "2fee9456d8482b36600eaab4078360c07f0b31bbf16fc33c4bbe138f5b5f80a6",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0708.jpg",
+    "sha256": "e86b4f9048475aa47dd0734c63f34eb1af3c5003aea05bd5dbd925e697fd4c37",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0714.jpg",
+    "sha256": "ba8530363238dc6a484f15d7de858f11c85ec1d1708cd7288a13795865009a85",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0723.jpg",
+    "sha256": "eca1403ad502c829c9f87aaebdd17ad4021b8ea9a5ee881246de755fe92bdf33",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0724.jpg",
+    "sha256": "01e9fa270456b88a014d890e880126558fbf37add35f450121aabaee7971cd89",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0725.jpg",
+    "sha256": "09a52a009e6a32250501093010556a09c6227b05a1ff2d516dbdc7e52e34c7ce",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0727.jpg",
+    "sha256": "b9169868df409db816ec38b53f3ec2bdaacd5715432a2368a69c7b5ae6732913",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0730.jpg",
+    "sha256": "dce0f8de2196a36acc0cf011f8ca8161fa8ef02089eb3eab59fc87deec937b5f",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0734.jpg",
+    "sha256": "822e2f942b8d093f817093fe52d78ed59edffab660d7ddf46d890df6fcd49b44",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0744.jpg",
+    "sha256": "b230342bcdacb50636775d421188970a5b6ac2641376c4ff01d75e50e7208c08",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0766.jpg",
+    "sha256": "b3b658cee1087643bcf35699248d34623be2cd209da68b57262e1531c78e2f6b",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0769.jpg",
+    "sha256": "62cd9fa1262373555892d713be33cf07f3c51a4ed92eb8e920cf7bb66348a4c1",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0770.jpg",
+    "sha256": "39f69f32f927e8f79ca5aeb714c1720acdf8417c2f8efd24fbb4e440ea5d0e45",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0771.jpg",
+    "sha256": "ead33d9c1e7543778e3c167c3dd6a854316f5b6b28d01dd0875139334731f0ad",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0772.jpg",
+    "sha256": "87dd9e51e93ad2f3639c5a5a3ab729f691c5bb965716ede630ea0ea99ed05ef2",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0778.jpg",
+    "sha256": "4a88dbe8462bc3b9aa945ec4fd18a47b5d20beca85f47adfd1a4939145eb2c76",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0784.jpg",
+    "sha256": "ebd787adcad2e15d805c4b425b689a8bc41683519b83666d0d21318d39428599",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0785.jpg",
+    "sha256": "98fc2180bfe57ebff14f6e16b7ce1d81ca5a5ff347959ec78115fdf1f18aa37c",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0787.jpg",
+    "sha256": "8ce0ceb2205174d98b5364d68b2b6fe383d8ac68d58ae6c800b8a7f5c5684cc6",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0791.jpg",
+    "sha256": "819ef44a7fdb6bda839a2c6ca830075fd2caade4fb3bfbeb09f4929ac4918b8f",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0793.jpg",
+    "sha256": "f2714cd1bc4f30afe6ffe93edcd91d0c74cefb823cf4a5f7010378b13adb137a",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0812.jpg",
+    "sha256": "d972d1a19132059957f6c297974bee7cceb5710a78b09f8723cedb86ab90b855",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0816.jpg",
+    "sha256": "e57714b919cbbdef68b3676ad3166085b9ba79f2c221fdc8342c3733afc6be49",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0817.jpg",
+    "sha256": "9bf812cbd6df81f5159a0cdc1a1c2e4204469272cf5ec1cfd95c86c061ed0d1a",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0826.jpg",
+    "sha256": "0d921529f2ade0cc87a5d70e61b6cead68994e5ebc2df7a5c608a9bc1c6655c5",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0828.jpg",
+    "sha256": "c3c006385c55836f3840eaa775950c9ea0854ffa778b984d815fbbc735396d4d",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0832.jpg",
+    "sha256": "4a3583a7ee7360c6552652ae57f97dae3054256163efd2211330fb2259507864",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "data/pack/pcb1/normal-0836.jpg",
+    "sha256": "cef15c081565507683c1929f0c00f9412f83e9a453140604cd8e5b6d3d9196d5",
+    "source": "VisA",
+    "licence": "CC-BY-4.0"
+  }
+]

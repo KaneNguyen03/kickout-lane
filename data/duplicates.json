@@ -1,0 +1,2899 @@
+{
+  "backbone": {
+    "model": "mobilenetv3_small_100.lamb_in1k",
+    "revision": "76b303ec28c466e9df37f4745dfb7aef20ab87ae",
+    "weights_sha256": "46d2c063b18125884c48937afa4c49e18128869e52e8db96df48bf0a4d7ff697",
+    "input": "the whole picture at 224 by 224, ImageNet mean and std",
+    "features": 1024,
+    "images": 3506
+  },
+  "measure": "cosine of the features centred on their category's mean",
+  "limit": 0.97,
+  "floor": 0.95,
+  "raw": {
+    "spread": {
+      "candle": {
+        "min": 0.7793,
+        "median": 0.9683,
+        "p99": 0.9911,
+        "p999": 0.9937,
+        "max": 0.9995
+      },
+      "capsules": {
+        "min": 0.6566,
+        "median": 0.9089,
+        "p99": 0.9559,
+        "p999": 0.9645,
+        "max": 0.9911
+      },
+      "cashew": {
+        "min": 0.6797,
+        "median": 0.9556,
+        "p99": 0.9807,
+        "p999": 0.9848,
+        "max": 0.9897
+      },
+      "pcb1": {
+        "min": 0.48,
+        "median": 0.9267,
+        "p99": 0.9715,
+        "p999": 0.9779,
+        "max": 0.9981
+      }
+    },
+    "at_or_above_limit": {
+      "candle": 280675,
+      "capsules": 39,
+      "cashew": 27172,
+      "pcb1": 9037
+    }
+  },
+  "spread": {
+    "candle": {
+      "min": -0.9045,
+      "median": -0.008,
+      "p99": 0.8057,
+      "p999": 0.8798,
+      "max": 0.9856
+    },
+    "capsules": {
+      "min": -0.653,
+      "median": -0.0066,
+      "p99": 0.4857,
+      "p999": 0.6153,
+      "max": 0.8984
+    },
+    "cashew": {
+      "min": -0.7049,
+      "median": -0.0053,
+      "p99": 0.515,
+      "p999": 0.6509,
+      "max": 0.8389
+    },
+    "pcb1": {
+      "min": -0.7466,
+      "median": -0.0081,
+      "p99": 0.666,
+      "p999": 0.7636,
+      "max": 0.9764
+    }
+  },
+  "pairs": [
+    {
+      "a": "candle/anomaly/015",
+      "b": "candle/anomaly/016",
+      "cosine": 0.9717,
+      "verdict": null
+    },
+    {
+      "a": "candle/normal/0129",
+      "b": "candle/normal/0130",
+      "cosine": 0.9686,
+      "verdict": null
+    },
+    {
+      "a": "candle/normal/0469",
+      "b": "candle/normal/0470",
+      "cosine": 0.9856,
+      "verdict": null
+    },
+    {
+      "a": "pcb1/normal/0187",
+      "b": "pcb1/normal/0188",
+      "cosine": 0.9764,
+      "verdict": null
+    }
+  ],
+  "run": "dataset workflow run 52254434852 on x86, commit 6e532a9",
+  "detail": {
+    "measure": "grey, 200 pixels wide, minus its own Gaussian blur of sigma 3, minus its category's mean, then the cosine of what is left",
+    "floor": 0.8,
+    "run": "dataset workflow run 52300526367 on x86, commit cdf5767",
+    "next_below_the_floor": 0.799,
+    "pairs": [
+      {
+        "a": "candle/anomaly/015",
+        "b": "candle/anomaly/016",
+        "detail": 0.999
+      },
+      {
+        "a": "candle/normal/0129",
+        "b": "candle/normal/0130",
+        "detail": 0.999
+      },
+      {
+        "a": "candle/normal/0469",
+        "b": "candle/normal/0470",
+        "detail": 0.997
+      },
+      {
+        "a": "pcb1/normal/0187",
+        "b": "pcb1/normal/0188",
+        "detail": 0.996
+      },
+      {
+        "a": "pcb1/normal/0042",
+        "b": "pcb1/normal/0043",
+        "detail": 0.987
+      },
+      {
+        "a": "candle/normal/0171",
+        "b": "candle/normal/0172",
+        "detail": 0.968
+      },
+      {
+        "a": "capsules/normal/459",
+        "b": "capsules/normal/460",
+        "detail": 0.95
+      },
+      {
+        "a": "candle/normal/0928",
+        "b": "candle/normal/0929",
+        "detail": 0.908
+      },
+      {
+        "a": "candle/normal/0000",
+        "b": "candle/normal/0476",
+        "detail": 0.906
+      },
+      {
+        "a": "candle/normal/0308",
+        "b": "candle/normal/0313",
+        "detail": 0.884
+      },
+      {
+        "a": "candle/normal/0329",
+        "b": "candle/normal/0333",
+        "detail": 0.872
+      },
+      {
+        "a": "candle/normal/0048",
+        "b": "candle/normal/0105",
+        "detail": 0.868
+      },
+      {
+        "a": "candle/normal/0334",
+        "b": "candle/normal/0476",
+        "detail": 0.867
+      },
+      {
+        "a": "candle/normal/0259",
+        "b": "candle/normal/0967",
+        "detail": 0.859
+      },
+      {
+        "a": "candle/normal/0322",
+        "b": "candle/normal/0517",
+        "detail": 0.852
+      },
+      {
+        "a": "candle/normal/0332",
+        "b": "candle/normal/0517",
+        "detail": 0.849
+      },
+      {
+        "a": "candle/normal/0480",
+        "b": "candle/normal/0899",
+        "detail": 0.849
+      },
+      {
+        "a": "candle/normal/0152",
+        "b": "candle/normal/0297",
+        "detail": 0.846
+      },
+      {
+        "a": "candle/normal/0459",
+        "b": "candle/normal/0742",
+        "detail": 0.845
+      },
+      {
+        "a": "candle/normal/0325",
+        "b": "candle/normal/0517",
+        "detail": 0.844
+      },
+      {
+        "a": "candle/anomaly/048",
+        "b": "candle/anomaly/051",
+        "detail": 0.842
+      },
+      {
+        "a": "candle/normal/0337",
+        "b": "candle/normal/0341",
+        "detail": 0.842
+      },
+      {
+        "a": "candle/normal/0335",
+        "b": "candle/normal/0475",
+        "detail": 0.841
+      },
+      {
+        "a": "candle/normal/0006",
+        "b": "candle/normal/0007",
+        "detail": 0.84
+      },
+      {
+        "a": "candle/normal/0315",
+        "b": "candle/normal/0494",
+        "detail": 0.84
+      },
+      {
+        "a": "candle/normal/0331",
+        "b": "candle/normal/0336",
+        "detail": 0.84
+      },
+      {
+        "a": "candle/normal/0902",
+        "b": "candle/normal/0913",
+        "detail": 0.84
+      },
+      {
+        "a": "candle/normal/0538",
+        "b": "candle/normal/0735",
+        "detail": 0.839
+      },
+      {
+        "a": "candle/normal/0345",
+        "b": "candle/normal/0475",
+        "detail": 0.838
+      },
+      {
+        "a": "candle/normal/0603",
+        "b": "candle/normal/0633",
+        "detail": 0.838
+      },
+      {
+        "a": "candle/normal/0273",
+        "b": "candle/normal/0861",
+        "detail": 0.836
+      },
+      {
+        "a": "pcb1/normal/0668",
+        "b": "pcb1/normal/0750",
+        "detail": 0.836
+      },
+      {
+        "a": "candle/normal/0000",
+        "b": "candle/normal/0334",
+        "detail": 0.834
+      },
+      {
+        "a": "candle/normal/0332",
+        "b": "candle/normal/0333",
+        "detail": 0.834
+      },
+      {
+        "a": "candle/normal/0380",
+        "b": "candle/normal/0691",
+        "detail": 0.833
+      },
+      {
+        "a": "candle/normal/0419",
+        "b": "candle/normal/0496",
+        "detail": 0.833
+      },
+      {
+        "a": "candle/normal/0325",
+        "b": "candle/normal/0478",
+        "detail": 0.832
+      },
+      {
+        "a": "candle/normal/0498",
+        "b": "candle/normal/0520",
+        "detail": 0.832
+      },
+      {
+        "a": "candle/normal/0324",
+        "b": "candle/normal/0493",
+        "detail": 0.831
+      },
+      {
+        "a": "candle/normal/0341",
+        "b": "candle/normal/0492",
+        "detail": 0.83
+      },
+      {
+        "a": "candle/normal/0000",
+        "b": "candle/normal/0010",
+        "detail": 0.829
+      },
+      {
+        "a": "pcb1/normal/0312",
+        "b": "pcb1/normal/0448",
+        "detail": 0.829
+      },
+      {
+        "a": "candle/normal/0238",
+        "b": "candle/normal/0355",
+        "detail": 0.828
+      },
+      {
+        "a": "candle/normal/0931",
+        "b": "candle/normal/0939",
+        "detail": 0.828
+      },
+      {
+        "a": "pcb1/normal/0673",
+        "b": "pcb1/normal/0740",
+        "detail": 0.828
+      },
+      {
+        "a": "candle/normal/0344",
+        "b": "candle/normal/0346",
+        "detail": 0.827
+      },
+      {
+        "a": "candle/normal/0479",
+        "b": "candle/normal/0554",
+        "detail": 0.827
+      },
+      {
+        "a": "candle/normal/0571",
+        "b": "candle/normal/0627",
+        "detail": 0.827
+      },
+      {
+        "a": "candle/normal/0008",
+        "b": "candle/normal/0476",
+        "detail": 0.825
+      },
+      {
+        "a": "candle/normal/0484",
+        "b": "candle/normal/0499",
+        "detail": 0.825
+      },
+      {
+        "a": "candle/normal/0508",
+        "b": "candle/normal/0519",
+        "detail": 0.825
+      },
+      {
+        "a": "pcb1/normal/0399",
+        "b": "pcb1/normal/0568",
+        "detail": 0.825
+      },
+      {
+        "a": "candle/normal/0568",
+        "b": "candle/normal/0892",
+        "detail": 0.822
+      },
+      {
+        "a": "candle/normal/0010",
+        "b": "candle/normal/0476",
+        "detail": 0.821
+      },
+      {
+        "a": "candle/normal/0329",
+        "b": "candle/normal/0349",
+        "detail": 0.821
+      },
+      {
+        "a": "candle/normal/0333",
+        "b": "candle/normal/0338",
+        "detail": 0.821
+      },
+      {
+        "a": "candle/normal/0338",
+        "b": "candle/normal/0475",
+        "detail": 0.82
+      },
+      {
+        "a": "candle/normal/0495",
+        "b": "candle/normal/0513",
+        "detail": 0.82
+      },
+      {
+        "a": "candle/normal/0498",
+        "b": "candle/normal/0517",
+        "detail": 0.819
+      },
+      {
+        "a": "candle/normal/0564",
+        "b": "candle/normal/0768",
+        "detail": 0.819
+      },
+      {
+        "a": "pcb1/normal/0639",
+        "b": "pcb1/normal/0663",
+        "detail": 0.819
+      },
+      {
+        "a": "pcb1/normal/0700",
+        "b": "pcb1/normal/0764",
+        "detail": 0.818
+      },
+      {
+        "a": "candle/normal/0007",
+        "b": "candle/normal/0016",
+        "detail": 0.817
+      },
+      {
+        "a": "candle/normal/0439",
+        "b": "candle/normal/0946",
+        "detail": 0.816
+      },
+      {
+        "a": "candle/normal/0484",
+        "b": "candle/normal/0505",
+        "detail": 0.816
+      },
+      {
+        "a": "candle/normal/0498",
+        "b": "candle/normal/0516",
+        "detail": 0.816
+      },
+      {
+        "a": "candle/normal/0327",
+        "b": "candle/normal/0475",
+        "detail": 0.814
+      },
+      {
+        "a": "pcb1/normal/0630",
+        "b": "pcb1/normal/0717",
+        "detail": 0.814
+      },
+      {
+        "a": "candle/normal/0065",
+        "b": "candle/normal/0855",
+        "detail": 0.813
+      },
+      {
+        "a": "candle/normal/0320",
+        "b": "candle/normal/0504",
+        "detail": 0.813
+      },
+      {
+        "a": "candle/normal/0347",
+        "b": "candle/normal/0492",
+        "detail": 0.813
+      },
+      {
+        "a": "candle/normal/0073",
+        "b": "candle/normal/0687",
+        "detail": 0.812
+      },
+      {
+        "a": "candle/normal/0349",
+        "b": "candle/normal/0498",
+        "detail": 0.812
+      },
+      {
+        "a": "candle/normal/0425",
+        "b": "candle/normal/0531",
+        "detail": 0.812
+      },
+      {
+        "a": "candle/normal/0599",
+        "b": "candle/normal/0929",
+        "detail": 0.812
+      },
+      {
+        "a": "candle/anomaly/015",
+        "b": "candle/normal/0933",
+        "detail": 0.811
+      },
+      {
+        "a": "candle/normal/0329",
+        "b": "candle/normal/0336",
+        "detail": 0.811
+      },
+      {
+        "a": "candle/normal/0427",
+        "b": "candle/normal/0902",
+        "detail": 0.811
+      },
+      {
+        "a": "candle/normal/0287",
+        "b": "candle/normal/0897",
+        "detail": 0.81
+      },
+      {
+        "a": "candle/normal/0317",
+        "b": "candle/normal/0331",
+        "detail": 0.81
+      },
+      {
+        "a": "candle/normal/0490",
+        "b": "candle/normal/0518",
+        "detail": 0.81
+      },
+      {
+        "a": "candle/normal/0660",
+        "b": "candle/normal/0667",
+        "detail": 0.81
+      },
+      {
+        "a": "pcb1/normal/0457",
+        "b": "pcb1/normal/0538",
+        "detail": 0.81
+      },
+      {
+        "a": "pcb1/normal/0686",
+        "b": "pcb1/normal/0700",
+        "detail": 0.81
+      },
+      {
+        "a": "pcb1/normal/0693",
+        "b": "pcb1/normal/0700",
+        "detail": 0.81
+      },
+      {
+        "a": "candle/normal/0322",
+        "b": "candle/normal/0332",
+        "detail": 0.809
+      },
+      {
+        "a": "pcb1/normal/0162",
+        "b": "pcb1/normal/0588",
+        "detail": 0.809
+      },
+      {
+        "a": "candle/anomaly/016",
+        "b": "candle/normal/0933",
+        "detail": 0.808
+      },
+      {
+        "a": "candle/normal/0192",
+        "b": "candle/normal/0207",
+        "detail": 0.808
+      },
+      {
+        "a": "candle/normal/0517",
+        "b": "candle/normal/0520",
+        "detail": 0.808
+      },
+      {
+        "a": "candle/normal/0397",
+        "b": "candle/normal/0975",
+        "detail": 0.807
+      },
+      {
+        "a": "candle/normal/0661",
+        "b": "candle/normal/0775",
+        "detail": 0.807
+      },
+      {
+        "a": "pcb1/normal/0613",
+        "b": "pcb1/normal/0663",
+        "detail": 0.807
+      },
+      {
+        "a": "candle/normal/0328",
+        "b": "candle/normal/0341",
+        "detail": 0.806
+      },
+      {
+        "a": "candle/normal/0332",
+        "b": "candle/normal/0338",
+        "detail": 0.806
+      },
+      {
+        "a": "candle/normal/0338",
+        "b": "candle/normal/0492",
+        "detail": 0.806
+      },
+      {
+        "a": "pcb1/anomaly/078",
+        "b": "pcb1/normal/0779",
+        "detail": 0.806
+      },
+      {
+        "a": "candle/normal/0092",
+        "b": "candle/normal/0603",
+        "detail": 0.805
+      },
+      {
+        "a": "candle/normal/0309",
+        "b": "candle/normal/0493",
+        "detail": 0.805
+      },
+      {
+        "a": "pcb1/normal/0250",
+        "b": "pcb1/normal/0252",
+        "detail": 0.805
+      },
+      {
+        "a": "candle/normal/0311",
+        "b": "candle/normal/0517",
+        "detail": 0.804
+      },
+      {
+        "a": "pcb1/normal/0658",
+        "b": "pcb1/normal/0727",
+        "detail": 0.804
+      },
+      {
+        "a": "pcb1/normal/0696",
+        "b": "pcb1/normal/0703",
+        "detail": 0.804
+      },
+      {
+        "a": "candle/anomaly/017",
+        "b": "candle/normal/0913",
+        "detail": 0.803
+      },
+      {
+        "a": "candle/normal/0152",
+        "b": "candle/normal/0363",
+        "detail": 0.803
+      },
+      {
+        "a": "candle/normal/0306",
+        "b": "candle/normal/0419",
+        "detail": 0.802
+      },
+      {
+        "a": "candle/normal/0343",
+        "b": "candle/normal/0347",
+        "detail": 0.802
+      },
+      {
+        "a": "candle/normal/0505",
+        "b": "candle/normal/0509",
+        "detail": 0.802
+      },
+      {
+        "a": "candle/normal/0311",
+        "b": "candle/normal/0322",
+        "detail": 0.801
+      },
+      {
+        "a": "pcb1/anomaly/020",
+        "b": "pcb1/normal/0780",
+        "detail": 0.8
+      },
+      {
+        "a": "pcb1/normal/0740",
+        "b": "pcb1/normal/0791",
+        "detail": 0.8
+      }
+    ]
+  },
+  "verdicts": [
+    {
+      "a": "candle/anomaly/002",
+      "b": "candle/normal/0273",
+      "verdict": "different",
+      "note": "gouge near bottom-left wick only in left; wick shapes differ",
+      "why_reviewed": "a seeded 20 of 2952 dHash flags",
+      "dhash": 6,
+      "cosine": null
+    },
+    {
+      "a": "candle/anomaly/003",
+      "b": "candle/anomaly/074",
+      "verdict": "different",
+      "note": "left: crater at top-left wick; right: debris scattered on top-left",
+      "why_reviewed": "a seeded 20 of 2952 dHash flags",
+      "dhash": 5,
+      "cosine": null
+    },
+    {
+      "a": "candle/anomaly/015",
+      "b": "candle/anomaly/016",
+      "verdict": "same",
+      "note": "identical chip on top-left rim, same wick shapes, specks and candle positions",
+      "why_reviewed": "flagged by the cosine",
+      "dhash": 0,
+      "cosine": 0.9717,
+      "detail": 0.999,
+      "readings": [
+        {
+          "reader": "review of PR 2, first blind reading",
+          "verdict": "same",
+          "why": "The dented rim and stained patch (top-left), the pale scratch above the wick (bottom-left) and the fine hair and specks (bottom-right) all match in place."
+        },
+        {
+          "reader": "review of PR 2, second blind reading",
+          "verdict": "same",
+          "why": "The pitted patch and dented rim of the top-left candle, the scratch above the bottom-left wick and the thin mark beside the bottom-right wick all match."
+        }
+      ]
+    },
+    {
+      "a": "candle/anomaly/015",
+      "b": "candle/normal/0933",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.811,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "A's top-left candle has chips and white specks at upper right; B's clean; B has cloth speck at top"
+        }
+      ]
+    },
+    {
+      "a": "candle/anomaly/016",
+      "b": "candle/normal/0933",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.808,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "A's top-left candle chipped with white specks, bottom-right scratched; B clean; B has cloth speck"
+        }
+      ]
+    },
+    {
+      "a": "candle/anomaly/017",
+      "b": "candle/normal/0913",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.803,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "Top-right candle has a dark speck in A only; A's bottom-left rim is chipped, B's smooth; top-right wick slants differently"
+        }
+      ]
+    },
+    {
+      "a": "candle/anomaly/027",
+      "b": "candle/anomaly/076",
+      "verdict": "different",
+      "note": "left: chip on top-right rim; right: debris on bottom-left candle",
+      "why_reviewed": "a seeded 20 of 2952 dHash flags",
+      "dhash": 3,
+      "cosine": null
+    },
+    {
+      "a": "candle/anomaly/048",
+      "b": "candle/anomaly/051",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.842,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "A has red specks on bottom-right candle; B's red speck sits on top-right candle instead"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0000",
+      "b": "candle/normal/0010",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.829,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "B's bottom-right wick slants sharply, A's straight; B has notch on bottom-left rim"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0000",
+      "b": "candle/normal/0334",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.834,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "Wax colour differs; B has notch on bottom-left rim; cloth specks differ"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0000",
+      "b": "candle/normal/0476",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.906,
+      "readings": [
+        {
+          "reader": "review of PR 2, first blind reading",
+          "verdict": "different",
+          "why": "Right has a dark, frayed tip on the top-right wick and crumbs at its lower rim; the left has neither, and the holes differ."
+        },
+        {
+          "reader": "review of PR 2, second blind reading",
+          "verdict": "different",
+          "why": "The top-left wick slants with a clean end on the left and is straight with a frayed end on the right, and the rim gaps sit elsewhere."
+        },
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "Wax colour differs; B has nub at top-right candle's bottom; A has cloth speck at right"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0004",
+      "b": "candle/normal/0309",
+      "verdict": "different",
+      "note": "lighting, wick shapes and rim chips differ",
+      "why_reviewed": "a seeded 20 of 2952 dHash flags",
+      "dhash": 2,
+      "cosine": null
+    },
+    {
+      "a": "candle/normal/0006",
+      "b": "candle/normal/0007",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.84,
+      "readings": [
+        {
+          "reader": "review of PR 2, first blind reading",
+          "verdict": "different",
+          "why": "Wick holes, wick leans and rim gaps do not match between the two sets of candles."
+        },
+        {
+          "reader": "review of PR 2, second blind reading",
+          "verdict": "different",
+          "why": "The top-right rim gap and the crumb between the bottom candles are on the left only, and the wick holes and the bottom-left wick lean differ."
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0007",
+      "b": "candle/normal/0016",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.817,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "B's top-left rim doubled at lower left; A has dark mark on cloth lower left"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0008",
+      "b": "candle/normal/0476",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.825,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "Wax colour differs (yellow vs pale); B has nub at top-right candle's bottom"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0010",
+      "b": "candle/normal/0476",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.821,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "Wax colour differs; A's bottom-right wick slanted, B's straight; B has top-right bottom nub"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0012",
+      "b": "candle/normal/0479",
+      "verdict": "different",
+      "note": "bottom row sits at a different height, wick shapes and lighting differ",
+      "why_reviewed": "a seeded 20 of 2952 dHash flags",
+      "dhash": 4,
+      "cosine": null
+    },
+    {
+      "a": "candle/normal/0013",
+      "b": "candle/normal/0328",
+      "verdict": "different",
+      "note": "lighting, wick shapes and rim marks differ",
+      "why_reviewed": "a seeded 20 of 2952 dHash flags",
+      "dhash": 3,
+      "cosine": null
+    },
+    {
+      "a": "candle/normal/0048",
+      "b": "candle/normal/0105",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.868,
+      "readings": [
+        {
+          "reader": "review of PR 2, first blind reading",
+          "verdict": "different",
+          "why": "The wick-hole shapes differ, and the dark dot on the left's bottom-right candle is missing on the right."
+        },
+        {
+          "reader": "review of PR 2, second blind reading",
+          "verdict": "different",
+          "why": "The bottom-left wick hole is wide open on the right only, the bottom-right wicks lean differently, and the cloth smear is on the left only."
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0065",
+      "b": "candle/normal/0855",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.813,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "B has dark hook speck on cloth between right candles; A none"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0073",
+      "b": "candle/normal/0687",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.812,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "Wax colour differs; wax speck on bottom-right rim in different spot; A has dark speck on top-right left edge"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0083",
+      "b": "candle/normal/0724",
+      "verdict": "different",
+      "note": "bottom-right wick-hole shape differs; line on top-right only in right",
+      "why_reviewed": "a seeded 20 of 2952 dHash flags",
+      "dhash": 5,
+      "cosine": null
+    },
+    {
+      "a": "candle/normal/0092",
+      "b": "candle/normal/0603",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.805,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "Wax colour differs; A's top-left wick hole large and dark, B's barely visible"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0129",
+      "b": "candle/normal/0130",
+      "verdict": "same",
+      "note": "same lint mark on background at top, wick shapes and rim notch match",
+      "why_reviewed": "just under the cosine limit",
+      "dhash": null,
+      "cosine": 0.9686,
+      "detail": 0.999,
+      "readings": [
+        {
+          "reader": "review of PR 2, first blind reading",
+          "verdict": "same",
+          "why": "The pale smear on the cloth by the top-right candle, the two cloth specks, the wick holes and the rim dents all repeat in place."
+        },
+        {
+          "reader": "review of PR 2, second blind reading",
+          "verdict": "same",
+          "why": "All four wicks and wick-hole gaps match, as do the nick on the top-right candle, the scratches on the lower-left candle and two specks on the cloth between the rows."
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0152",
+      "b": "candle/normal/0297",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.846,
+      "readings": [
+        {
+          "reader": "review of PR 2, first blind reading",
+          "verdict": "different",
+          "why": "The wide wick hole (bottom-left) and scratch (top-left) on the left and the bent cup rim (bottom-left) on the right have no match."
+        },
+        {
+          "reader": "review of PR 2, second blind reading",
+          "verdict": "different",
+          "why": "The bottom-left candle has a wide wick hole on the left but a rim gap at upper left on the right, and the top-left scratch is on the left only."
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0152",
+      "b": "candle/normal/0363",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.803,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "B has wax lumps on bottom-right candle's top and left edges; A none"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0171",
+      "b": "candle/normal/0172",
+      "verdict": "same",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.968,
+      "readings": [
+        {
+          "reader": "review of PR 2, first blind reading",
+          "verdict": "same",
+          "why": "All four wick holes, the bent cup rim at the lower left of the top-left candle and the speck on the cloth at the right match in place."
+        },
+        {
+          "reader": "review of PR 2, second blind reading",
+          "verdict": "same",
+          "why": "The top-left rim gap at lower left, all four wick holes and tilts, and the cloth speck right of the top-right candle match in place."
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0192",
+      "b": "candle/normal/0207",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.808,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "A's bottom-left wick has white blob, bottom-right has nub on right edge, cloth speck; B none"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0238",
+      "b": "candle/normal/0355",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.828,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "Top-left wick slants left in A, curves in B; B has speck at bottom-right candle's top"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0259",
+      "b": "candle/normal/0967",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.859,
+      "readings": [
+        {
+          "reader": "review of PR 2, first blind reading",
+          "verdict": "different",
+          "why": "The wide open wick hole on the left's top-right candle has no match on the right; wick leans and rim chips differ."
+        },
+        {
+          "reader": "review of PR 2, second blind reading",
+          "verdict": "different",
+          "why": "The wide open top-right wick hole is on the left only, the speckled top-right wick is on the right only, and the bottom wicks lean differently."
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0273",
+      "b": "candle/normal/0861",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.836,
+      "readings": [
+        {
+          "reader": "review of PR 2, first blind reading",
+          "verdict": "different",
+          "why": "Wick holes and leans differ on all four candles, and the cup-rim gap under the left's top-left candle is missing on the right."
+        },
+        {
+          "reader": "review of PR 2, second blind reading",
+          "verdict": "different",
+          "why": "The rim gap at the bottom of the top-left candle is on the left only, the wick holes and leans differ, and the pale crumb on the cloth is on the right only."
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0287",
+      "b": "candle/normal/0897",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.81,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "Wax colour differs; cloth specks at different places"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0306",
+      "b": "candle/normal/0419",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.802,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "A has white specks on top-right and bottom-right rims; B has dark speck by top-right wick"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0308",
+      "b": "candle/normal/0313",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.884,
+      "readings": [
+        {
+          "reader": "review of PR 2, first blind reading",
+          "verdict": "different",
+          "why": "The bottom-left wick hole is wide and open on the left but narrow on the right, and the crumbs around the rims differ."
+        },
+        {
+          "reader": "review of PR 2, second blind reading",
+          "verdict": "different",
+          "why": "The wide gap at the left's lower-left wick hole and the crumbs around the right's lower candles do not recur, and wick bends differ."
+        },
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "A's bottom-left wick hole large and dark; specks on bottom-right candle sit in different places"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0309",
+      "b": "candle/normal/0335",
+      "verdict": "different",
+      "note": "right has specks below top-left and bottom-right; left has rim chip on top-right",
+      "why_reviewed": "a seeded 20 of 2952 dHash flags",
+      "dhash": 2,
+      "cosine": null
+    },
+    {
+      "a": "candle/normal/0309",
+      "b": "candle/normal/0348",
+      "verdict": "different",
+      "note": "chip and specks on top-right only in left; speck near bottom-right in right",
+      "why_reviewed": "a seeded 20 of 2952 dHash flags",
+      "dhash": 3,
+      "cosine": null
+    },
+    {
+      "a": "candle/normal/0309",
+      "b": "candle/normal/0493",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.805,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "A has white specks and nub on top-right candle's bottom; B has cloth speck right of top-right"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0311",
+      "b": "candle/normal/0322",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.801,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "A has dark smudge on cloth at left; B has specks by top-right and bottom-right candles"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0311",
+      "b": "candle/normal/0517",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.804,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "Dark cloth marks differ in shape and place; A's top-left cup offset, B's not"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0315",
+      "b": "candle/normal/0494",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.84,
+      "readings": [
+        {
+          "reader": "review of PR 2, first blind reading",
+          "verdict": "different",
+          "why": "Wick holes, wick lean and rim gaps differ on all four candles, for example the bent bottom-left wick only on the right."
+        },
+        {
+          "reader": "review of PR 2, second blind reading",
+          "verdict": "different",
+          "why": "The lower-left wick is straight on the left and bent on the right, and the rim bulge at the top of the left's top-right candle is absent on the right."
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0317",
+      "b": "candle/normal/0331",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.81,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "B has cloth speck above top-right candle; A has nubs on top-right left edge and bottom-left right edge"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0320",
+      "b": "candle/normal/0504",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.813,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "B's top-left wick hook-shaped and dark, A's plain; B has white speck on bottom-right rim"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0321",
+      "b": "candle/normal/0340",
+      "verdict": "different",
+      "note": "left has speck near bottom-right and white specks on top-right rim",
+      "why_reviewed": "a seeded 20 of 2952 dHash flags",
+      "dhash": 0,
+      "cosine": null
+    },
+    {
+      "a": "candle/normal/0322",
+      "b": "candle/normal/0332",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.809,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "A has white specks on top-right candle's left edge and on cloth; B has none there"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0322",
+      "b": "candle/normal/0517",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.852,
+      "readings": [
+        {
+          "reader": "review of PR 2, first blind reading",
+          "verdict": "different",
+          "why": "Wax blobs and lumpy rims on the left are missing on the right, and the wick leans and holes differ."
+        },
+        {
+          "reader": "review of PR 2, second blind reading",
+          "verdict": "different",
+          "why": "The top-left wick leans left on the left only, the wick holes differ, and the black curl on the cloth is on the right only."
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0324",
+      "b": "candle/normal/0493",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.831,
+      "readings": [
+        {
+          "reader": "review of PR 2, first blind reading",
+          "verdict": "different",
+          "why": "The dark speck on the left's bottom-left candle is missing on the right, the pale nicks by the wick are only on the right, and wick bends differ."
+        },
+        {
+          "reader": "review of PR 2, second blind reading",
+          "verdict": "different",
+          "why": "The scratches beside the bottom-left wick are on the right only, the crumb at the bottom-right rim is on the left only, and the top-right wicks differ."
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0325",
+      "b": "candle/normal/0478",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.832,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "B has light streak on cloth at top right; A's top-right wick has a blob"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0325",
+      "b": "candle/normal/0517",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.844,
+      "readings": [
+        {
+          "reader": "review of PR 2, first blind reading",
+          "verdict": "different",
+          "why": "Wick holes and rim gaps do not match, and the wax blobs on the left's right-hand candles are missing on the right."
+        },
+        {
+          "reader": "review of PR 2, second blind reading",
+          "verdict": "different",
+          "why": "The bottom-left wick is straight on the left but curved on the right, the wick holes differ, and the black curl is on the right only."
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0327",
+      "b": "candle/normal/0475",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.814,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "A's top-left wick has white blob, white speck under bottom-left; B has cloth speck by bottom-right"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0328",
+      "b": "candle/normal/0341",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.806,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "B has cloth speck at top right; A has notch on top-left left edge, B a doubled rim"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0328",
+      "b": "candle/normal/0476",
+      "verdict": "different",
+      "note": "right top-right wick ring and rim chips differ from left",
+      "why_reviewed": "a seeded 20 of 2952 dHash flags",
+      "dhash": 3,
+      "cosine": null
+    },
+    {
+      "a": "candle/normal/0329",
+      "b": "candle/normal/0333",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.872,
+      "readings": [
+        {
+          "reader": "review of PR 2, first blind reading",
+          "verdict": "different",
+          "why": "The top-left wick is straight on the left and leans left on the right, and only the right has a notched rim on the bottom-right candle."
+        },
+        {
+          "reader": "review of PR 2, second blind reading",
+          "verdict": "different",
+          "why": "The top-left wick is straight on the left and slanted on the right, and the right's chipped lower-right rim has no match."
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0329",
+      "b": "candle/normal/0336",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.811,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "B's top-left and bottom-right cups show double rims, offset; A's rims clean"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0329",
+      "b": "candle/normal/0349",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.821,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "B's top-left wick has white blob, speck above bottom-left, rough top-right edge; A clean"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0331",
+      "b": "candle/normal/0336",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.84,
+      "readings": [
+        {
+          "reader": "review of PR 2, first blind reading",
+          "verdict": "different",
+          "why": "The rim gaps sit at different places on all four candles, and the bottom-right wick is straight on the left and slanted on the right."
+        },
+        {
+          "reader": "review of PR 2, second blind reading",
+          "verdict": "different",
+          "why": "Rim gaps sit on other sides of the candles, and the lower-right wick is straight on the left and slanted on the right."
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0332",
+      "b": "candle/normal/0333",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.834,
+      "readings": [
+        {
+          "reader": "review of PR 2, first blind reading",
+          "verdict": "different",
+          "why": "The top-left wick is straight on the left and leans left with a hooked tip on the right, and the rim notches sit in different places."
+        },
+        {
+          "reader": "review of PR 2, second blind reading",
+          "verdict": "different",
+          "why": "The top-left wick is straight on the left and slanted on the right, and the chips on the two lower-right rims differ in shape and place."
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0332",
+      "b": "candle/normal/0338",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.806,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "B has nub on top-right right edge and notch on bottom-left rim; A none"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0332",
+      "b": "candle/normal/0517",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.849,
+      "readings": [
+        {
+          "reader": "review of PR 2, first blind reading",
+          "verdict": "different",
+          "why": "The rim nicks on the left's top-left and bottom-right candles have no match on the right, and the wick bends differ."
+        },
+        {
+          "reader": "review of PR 2, second blind reading",
+          "verdict": "different",
+          "why": "The bent bottom-right wick and dented rim are on the left only, and the curved bottom-left wick and black curl on the cloth are on the right only."
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0333",
+      "b": "candle/normal/0338",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.821,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "A's top-left wick slants left, B's straight; B has nub on top-right right edge; cloth specks differ"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0334",
+      "b": "candle/normal/0476",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.867,
+      "readings": [
+        {
+          "reader": "review of PR 2, first blind reading",
+          "verdict": "different",
+          "why": "By pixel comparison, not a mark named by eye: wick detail matches only 0.57-0.69, inside the range of known different candles."
+        },
+        {
+          "reader": "review of PR 2, second blind reading",
+          "verdict": "different",
+          "why": "The frayed wick ends and open wick holes of the right's top candles have no match, and the crumb beside the left's lower-left wick is missing on the right."
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0335",
+      "b": "candle/normal/0475",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.841,
+      "readings": [
+        {
+          "reader": "review of PR 2, first blind reading",
+          "verdict": "different",
+          "why": "The bottom-left wick has almost no visible hole on the left but an open hole on the right, and the crumb at the top-left rim is only on the left."
+        },
+        {
+          "reader": "review of PR 2, second blind reading",
+          "verdict": "different",
+          "why": "The top-right wick is straight on the left and curved on the right, wick-hole gaps differ on all four, and the left's scratch and white fleck on the lower-left candle are missing on the right."
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0337",
+      "b": "candle/normal/0341",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.842,
+      "readings": [
+        {
+          "reader": "review of PR 2, first blind reading",
+          "verdict": "different",
+          "why": "The cup-rim gap sits on the bottom-left candle on the left but on the top-left candle on the right; wick holes and wax blobs differ."
+        },
+        {
+          "reader": "review of PR 2, second blind reading",
+          "verdict": "different",
+          "why": "The rim gap is on the bottom-left candle in one picture and on the top-left candle in the other, and the wick shapes differ."
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0338",
+      "b": "candle/normal/0475",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.82,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "A has nub on top-right right edge and cloth speck at bottom; B speck by bottom-right"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0338",
+      "b": "candle/normal/0492",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.806,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "A has wax lump on top-right candle's right edge; B has white speck below top-right wick instead"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0341",
+      "b": "candle/normal/0492",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.83,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "B has white speck below top-right wick; A none; A has cloth speck at top right"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0343",
+      "b": "candle/normal/0347",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.802,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "A's top-right wick hooks, bottom-right wick has dark dots; B's straight and clean; cloth marks differ"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0344",
+      "b": "candle/normal/0346",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.827,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "A has dark hook speck on cloth under top-left candle; B none; B has nub on top-left edge"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0345",
+      "b": "candle/normal/0475",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.838,
+      "readings": [
+        {
+          "reader": "review of PR 2, first blind reading",
+          "verdict": "different",
+          "why": "Wick holes, wick bends and rim gaps differ on all four candles."
+        },
+        {
+          "reader": "review of PR 2, second blind reading",
+          "verdict": "different",
+          "why": "The top-right wick is straight on the left but bent on the right, and the dented bottom-left rim and the cloth crumb are on the left only."
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0347",
+      "b": "candle/normal/0492",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.813,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "B has white wax speck below top-right wick; A's top-left cup sits off-centre on left, B's does not"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0349",
+      "b": "candle/normal/0498",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.812,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "A has wax chip on top-right rim, speck above bottom-left, lumps on bottom-right edge; B has none"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0380",
+      "b": "candle/normal/0691",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.833,
+      "readings": [
+        {
+          "reader": "review of PR 2, first blind reading",
+          "verdict": "different",
+          "why": "The kinked wick (top-right) and the dark speck (bottom-left) on the left have no match on the right; wick holes and leans differ."
+        },
+        {
+          "reader": "review of PR 2, second blind reading",
+          "verdict": "different",
+          "why": "The top-right wick is short and kinked on the left but long and leaning on the right, and the fluff on the cloth is on the left only."
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0391",
+      "b": "candle/normal/0458",
+      "verdict": "different",
+      "note": "wax drip and chipped rim on bottom-right only in left",
+      "why_reviewed": "a seeded 20 of 2952 dHash flags",
+      "dhash": 5,
+      "cosine": null
+    },
+    {
+      "a": "candle/normal/0397",
+      "b": "candle/normal/0975",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.807,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "Cloth specks in different places; top-left wick hooked in B, not in A"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0419",
+      "b": "candle/normal/0496",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.833,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "A has dark speck below top-right wick; B has white speck at top-right left edge"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0425",
+      "b": "candle/normal/0531",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.812,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "Wax colour differs; A's top-left rim rough; cloth specks in different places"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0427",
+      "b": "candle/normal/0902",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.811,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "A's bottom-right candle has many white surface spots, B's clean; B has streak on cloth at top"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0439",
+      "b": "candle/normal/0946",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.816,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "Cloth specks in different places; bottom-left wick hooks in B, straight in A"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0459",
+      "b": "candle/normal/0742",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.845,
+      "readings": [
+        {
+          "reader": "review of PR 2, first blind reading",
+          "verdict": "different",
+          "why": "The dark-tipped wick and specks on the left's top-right candle are missing on the right; wick leans and rims differ."
+        },
+        {
+          "reader": "review of PR 2, second blind reading",
+          "verdict": "different",
+          "why": "The dark-tipped top-right wick is on the left only, the white marks at the foot of the bottom-right candle are on the right only, and the wicks lean differently."
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0469",
+      "b": "candle/normal/0470",
+      "verdict": "same",
+      "note": "wicks, speck on top-left candle, positions and shadows all match",
+      "why_reviewed": "flagged by the cosine",
+      "dhash": 2,
+      "cosine": 0.9856,
+      "detail": 0.997,
+      "readings": [
+        {
+          "reader": "review of PR 2, first blind reading",
+          "verdict": "same",
+          "why": "The bent, dark-based wick (top-left), the split wick (bottom-left), the rim gaps and the specks on the cloth all match in place."
+        },
+        {
+          "reader": "review of PR 2, second blind reading",
+          "verdict": "same",
+          "why": "The bent, dark-based top-left wick, the flared bottom-left wick and the cloth specks around the top-right candle and at the left edge all match in place."
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0479",
+      "b": "candle/normal/0554",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.827,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "Wax colour differs strongly; B's bottom-right wick short with dark tip, A's normal"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0480",
+      "b": "candle/normal/0899",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.849,
+      "readings": [
+        {
+          "reader": "review of PR 2, first blind reading",
+          "verdict": "different",
+          "why": "Wick holes, wick leans and rim bumps differ on all four candles."
+        },
+        {
+          "reader": "review of PR 2, second blind reading",
+          "verdict": "different",
+          "why": "The bottom-right wick leans left on the left but is straight on the right, the top-left wick has a white tip on the right only, and the rim gaps differ."
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0484",
+      "b": "candle/normal/0499",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.825,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "A's top-right left-edge nub missing in B; B's top-left has rough left edge and dark bottom mark"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0484",
+      "b": "candle/normal/0505",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.816,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "A has nub on top-right candle's left edge, B none; bottom-right wick shapes differ"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0490",
+      "b": "candle/normal/0518",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.81,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "Top-right wick hole oval in A, round in B; B has dark marks by bottom-left wick"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0495",
+      "b": "candle/normal/0513",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.82,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "A's top-left wick bent, B's straight; B has pink spot on top-right candle"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0498",
+      "b": "candle/normal/0516",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.816,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "B has nubs on right edges of top-left and top-right candles; A none"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0498",
+      "b": "candle/normal/0517",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.819,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "B has dark hook speck on cloth at left; A none"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0498",
+      "b": "candle/normal/0520",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.832,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "B's top-left rim doubled, top-right wick hooked; A has notch on bottom-right rim"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0505",
+      "b": "candle/normal/0509",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.802,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "A's bottom-right wick has dark specks, cloth specks at left; B clean"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0508",
+      "b": "candle/normal/0519",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.825,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "A has cloth speck between top candles; B has chip on top-right candle's left edge"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0509",
+      "b": "candle/normal/0519",
+      "verdict": "different",
+      "note": "rim chips and wick shapes differ, especially top-right and bottom-left",
+      "why_reviewed": "a seeded 20 of 2952 dHash flags",
+      "dhash": 6,
+      "cosine": null
+    },
+    {
+      "a": "candle/normal/0517",
+      "b": "candle/normal/0520",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.808,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "A has dark hook speck on cloth at left; B none"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0533",
+      "b": "candle/normal/0871",
+      "verdict": "different",
+      "note": "background specks in different places, top-right wick tilt differs, lighting differs",
+      "why_reviewed": "a seeded 20 of 2952 dHash flags",
+      "dhash": 6,
+      "cosine": null
+    },
+    {
+      "a": "candle/normal/0538",
+      "b": "candle/normal/0735",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.839,
+      "readings": [
+        {
+          "reader": "review of PR 2, first blind reading",
+          "verdict": "different",
+          "why": "The black speck near the left's top-left rim is missing on the right; wick holes, wick leans and the rim nick differ."
+        },
+        {
+          "reader": "review of PR 2, second blind reading",
+          "verdict": "different",
+          "why": "The dark speck at the right edge of the top-left candle is on the left only, its wick leans on the right only, and the bottom-left rim nick is on the right only."
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0564",
+      "b": "candle/normal/0650",
+      "verdict": "different",
+      "note": "dark curl on background only in right; specks and lighting differ",
+      "why_reviewed": "a seeded 20 of 2952 dHash flags",
+      "dhash": 6,
+      "cosine": null
+    },
+    {
+      "a": "candle/normal/0564",
+      "b": "candle/normal/0768",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.819,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "A has white speck on cloth by bottom-left candle; B has dark dot on top-right candle, A none"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0568",
+      "b": "candle/normal/0892",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.822,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "A has grey spot on bottom-left candle and cloth speck; dark cloth marks in different places"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0571",
+      "b": "candle/normal/0627",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.827,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "Wax colour differs; A has dark speck at top-right candle's top, B a yellow speck elsewhere"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0599",
+      "b": "candle/normal/0929",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.812,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "B has dark hook speck on cloth, A none; A's top-right wick has white blob, B's normal"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0603",
+      "b": "candle/normal/0633",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.838,
+      "readings": [
+        {
+          "reader": "review of PR 2, first blind reading",
+          "verdict": "different",
+          "why": "By pixel comparison, not a mark named by eye: wick detail matches only 0.42-0.81, inside the range of known different candles."
+        },
+        {
+          "reader": "review of PR 2, second blind reading",
+          "verdict": "different",
+          "why": "The lower-left wick is straight on the left and slanted on the right, and the wick-hole gaps differ on all four candles."
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0603",
+      "b": "candle/normal/0780",
+      "verdict": "different",
+      "note": "wick visibility and shapes differ, positions shifted, lighting differs",
+      "why_reviewed": "a seeded 20 of 2952 dHash flags",
+      "dhash": 5,
+      "cosine": null
+    },
+    {
+      "a": "candle/normal/0660",
+      "b": "candle/normal/0667",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.81,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "A has dark speck on top-left candle; B has cloth speck lower right and white speck on bottom-left"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0661",
+      "b": "candle/normal/0775",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.807,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "B's wax looks matte and grainy, A's smooth; top-right wick hooks in B, straight in A"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0719",
+      "b": "candle/normal/0871",
+      "verdict": "different",
+      "note": "speck between top candles only in right; rim chip on top-left in left",
+      "why_reviewed": "a seeded 20 of 2952 dHash flags",
+      "dhash": 6,
+      "cosine": null
+    },
+    {
+      "a": "candle/normal/0790",
+      "b": "candle/normal/0939",
+      "verdict": "different",
+      "note": "wick-hole rings and curvature differ, bottom-left position shifted",
+      "why_reviewed": "a seeded 20 of 2952 dHash flags",
+      "dhash": 6,
+      "cosine": null
+    },
+    {
+      "a": "candle/normal/0849",
+      "b": "candle/normal/0867",
+      "verdict": "different",
+      "note": "top-left wick tilted only in right; background specks differ",
+      "why_reviewed": "a seeded 20 of 2952 dHash flags",
+      "dhash": 6,
+      "cosine": null
+    },
+    {
+      "a": "candle/normal/0893",
+      "b": "candle/normal/0902",
+      "verdict": "different",
+      "note": "right has background lint and specks that left lacks",
+      "why_reviewed": "a seeded 20 of 2952 dHash flags",
+      "dhash": 6,
+      "cosine": null
+    },
+    {
+      "a": "candle/normal/0902",
+      "b": "candle/normal/0913",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.84,
+      "readings": [
+        {
+          "reader": "review of PR 2, first blind reading",
+          "verdict": "different",
+          "why": "Wick holes, wick tips and rim gaps do not match on the four candles; the smear and crumbs on the cloth are only on the left."
+        },
+        {
+          "reader": "review of PR 2, second blind reading",
+          "verdict": "different",
+          "why": "The top-right and bottom-right wick shapes differ, and the cloth smear and wax crumbs are on the left only."
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0928",
+      "b": "candle/normal/0929",
+      "verdict": "same",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.908,
+      "readings": [
+        {
+          "reader": "review of PR 2, first blind reading",
+          "verdict": "same",
+          "why": "The black curl on the cloth, the hair and split on the bottom-left wick, the crumb on its rim and the cloth specks all repeat in place."
+        },
+        {
+          "reader": "review of PR 2, second blind reading",
+          "verdict": "same",
+          "why": "The black hook-shaped thread, the crumb on the lower-left candle's rim, its cracked wick and the loose specks all sit in the same places."
+        },
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "same",
+          "why": "Same dark hook-shaped speck on cloth between candles, same white specks by bottom-left candle, same wick shapes and gaps"
+        }
+      ]
+    },
+    {
+      "a": "candle/normal/0931",
+      "b": "candle/normal/0939",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.828,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "Top-left wick round in A, hooked in B; A has dark mark below top-right wick"
+        }
+      ]
+    },
+    {
+      "a": "capsules/normal/177",
+      "b": "capsules/normal/190",
+      "verdict": "different",
+      "note": "capsule layout entirely different",
+      "why_reviewed": "flagged by the dHash",
+      "dhash": 6,
+      "cosine": null
+    },
+    {
+      "a": "capsules/normal/177",
+      "b": "capsules/normal/268",
+      "verdict": "different",
+      "note": "capsule layout entirely different",
+      "why_reviewed": "flagged by the dHash",
+      "dhash": 6,
+      "cosine": null
+    },
+    {
+      "a": "capsules/normal/190",
+      "b": "capsules/normal/268",
+      "verdict": "different",
+      "note": "capsule layout entirely different",
+      "why_reviewed": "flagged by the dHash",
+      "dhash": 6,
+      "cosine": null
+    },
+    {
+      "a": "capsules/normal/459",
+      "b": "capsules/normal/460",
+      "verdict": "same",
+      "note": "layout nearly identical, but leftmost capsule is horizontal in left, diagonal in right",
+      "why_reviewed": "flagged by the dHash",
+      "dhash": 4,
+      "cosine": null,
+      "detail": 0.95,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "same",
+          "why": "Nineteen capsules lie identically; far-left middle capsule moved: lying flat in A, turned about 45° in B"
+        }
+      ],
+      "ruling": "The plan's coordinator ruled this one scene on 28 December 2026: one capsule was laid anew and the other nineteen lie where they lay. Entry 2's second blind reader read it the same; its first blind reader read it different."
+    },
+    {
+      "a": "cashew/anomaly/031",
+      "b": "cashew/normal/356",
+      "verdict": "different",
+      "note": "black spot only on left nut; outlines differ",
+      "why_reviewed": "flagged by the dHash",
+      "dhash": 6,
+      "cosine": null
+    },
+    {
+      "a": "cashew/normal/239",
+      "b": "cashew/normal/389",
+      "verdict": "different",
+      "note": "nut outlines differ: lobe sizes and pointed left tip",
+      "why_reviewed": "flagged by the dHash",
+      "dhash": 5,
+      "cosine": null
+    },
+    {
+      "a": "pcb1/anomaly/019",
+      "b": "pcb1/normal/0680",
+      "verdict": "different",
+      "note": "solder blob on Vcc pad only in left",
+      "why_reviewed": "a seeded 20 of 2948 dHash flags",
+      "dhash": 6,
+      "cosine": null
+    },
+    {
+      "a": "pcb1/anomaly/020",
+      "b": "pcb1/normal/0780",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.8,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "A has whitish residue on Vcc and Trig pads and pins; B's pins clean"
+        }
+      ]
+    },
+    {
+      "a": "pcb1/anomaly/025",
+      "b": "pcb1/anomaly/065",
+      "verdict": "different",
+      "note": "left: damaged Vcc pad; right: bent pins with blob",
+      "why_reviewed": "a seeded 20 of 2948 dHash flags",
+      "dhash": 4,
+      "cosine": null
+    },
+    {
+      "a": "pcb1/anomaly/048",
+      "b": "pcb1/normal/0659",
+      "verdict": "different",
+      "note": "left has only three pins, right has four",
+      "why_reviewed": "a seeded 20 of 2948 dHash flags",
+      "dhash": 6,
+      "cosine": null
+    },
+    {
+      "a": "pcb1/anomaly/053",
+      "b": "pcb1/normal/0628",
+      "verdict": "different",
+      "note": "dented receiver mesh only in left",
+      "why_reviewed": "a seeded 20 of 2948 dHash flags",
+      "dhash": 6,
+      "cosine": null
+    },
+    {
+      "a": "pcb1/anomaly/065",
+      "b": "pcb1/normal/0634",
+      "verdict": "different",
+      "note": "bent pin with blob only in left",
+      "why_reviewed": "a seeded 20 of 2948 dHash flags",
+      "dhash": 6,
+      "cosine": null
+    },
+    {
+      "a": "pcb1/anomaly/069",
+      "b": "pcb1/normal/0696",
+      "verdict": "different",
+      "note": "damage beside crystal only in left",
+      "why_reviewed": "a seeded 20 of 2948 dHash flags",
+      "dhash": 4,
+      "cosine": null
+    },
+    {
+      "a": "pcb1/anomaly/069",
+      "b": "pcb1/normal/0736",
+      "verdict": "different",
+      "note": "damage beside crystal only in left",
+      "why_reviewed": "a seeded 20 of 2948 dHash flags",
+      "dhash": 6,
+      "cosine": null
+    },
+    {
+      "a": "pcb1/anomaly/076",
+      "b": "pcb1/normal/0628",
+      "verdict": "different",
+      "note": "residue on Vcc pad only in left",
+      "why_reviewed": "a seeded 20 of 2948 dHash flags",
+      "dhash": 5,
+      "cosine": null
+    },
+    {
+      "a": "pcb1/anomaly/078",
+      "b": "pcb1/normal/0779",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.806,
+      "readings": [
+        {
+          "reader": "review of PR 2, first blind reading",
+          "verdict": "different",
+          "why": "Left board has a scorched mark on the top of the T rim that the right board lacks, and the mesh angles differ."
+        },
+        {
+          "reader": "review of PR 2, second blind reading",
+          "verdict": "different",
+          "why": "The burnt nick on top of the left's T can has no match on the right, and the mesh angles differ."
+        }
+      ]
+    },
+    {
+      "a": "pcb1/anomaly/081",
+      "b": "pcb1/normal/0755",
+      "verdict": "different",
+      "note": "crystal scratched only in left",
+      "why_reviewed": "a seeded 20 of 2948 dHash flags",
+      "dhash": 5,
+      "cosine": null
+    },
+    {
+      "a": "pcb1/normal/0042",
+      "b": "pcb1/normal/0043",
+      "verdict": "same",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.987,
+      "readings": [
+        {
+          "reader": "review of PR 2, first blind reading",
+          "verdict": "same",
+          "why": "The burr above the R corner, both mesh angles, the V mark in the R can and the thread below the board all match in place."
+        },
+        {
+          "reader": "review of PR 2, second blind reading",
+          "verdict": "same",
+          "why": "The burr at the R corner, the mesh angles in both cans, the fleck by the vias and the threads on the cloth at upper right all match in place."
+        },
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "unsure",
+          "why": "Board, pins, mesh shine and cloth folds align closely; resolution too low to compare solder joints, specks or fine pin bends"
+        }
+      ]
+    },
+    {
+      "a": "pcb1/normal/0162",
+      "b": "pcb1/normal/0588",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.809,
+      "readings": [
+        {
+          "reader": "review of PR 2, first blind reading",
+          "verdict": "different",
+          "why": "Left board has a brown spot by the Trig joint, right board has a white bit at the foot of the Gnd pin, and the mesh angles differ."
+        },
+        {
+          "reader": "review of PR 2, second blind reading",
+          "verdict": "different",
+          "why": "Right has a solder blob on the Gnd pin and burrs at both upper corners; left has brown residue by Trig and marks on the crystal can."
+        }
+      ]
+    },
+    {
+      "a": "pcb1/normal/0187",
+      "b": "pcb1/normal/0188",
+      "verdict": "same",
+      "note": "board position, pin bends, edge fluff and background texture match",
+      "why_reviewed": "flagged by the cosine",
+      "dhash": 2,
+      "cosine": 0.9764,
+      "detail": 0.996,
+      "readings": [
+        {
+          "reader": "review of PR 2, first blind reading",
+          "verdict": "same",
+          "why": "The scratches on the crystal can, the curl of thread and the bent pins match in place."
+        },
+        {
+          "reader": "review of PR 2, second blind reading",
+          "verdict": "same",
+          "why": "The bent Vcc pin, the scuffs on the crystal can, the edge fibres and the thread on the cloth at bottom left all match."
+        }
+      ]
+    },
+    {
+      "a": "pcb1/normal/0250",
+      "b": "pcb1/normal/0252",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.805,
+      "readings": [
+        {
+          "reader": "review of PR 2, first blind reading",
+          "verdict": "different",
+          "why": "The mesh is diagonal in R and square in T on the left, and the other way round on the right."
+        },
+        {
+          "reader": "review of PR 2, second blind reading",
+          "verdict": "different",
+          "why": "The R mesh is diagonal on the left and square on the right, and the edge burrs sit at other corners."
+        }
+      ]
+    },
+    {
+      "a": "pcb1/normal/0269",
+      "b": "pcb1/normal/0380",
+      "verdict": "different",
+      "note": "Vcc pin bent only in right; board shifted",
+      "why_reviewed": "a seeded 20 of 2948 dHash flags",
+      "dhash": 6,
+      "cosine": null
+    },
+    {
+      "a": "pcb1/normal/0286",
+      "b": "pcb1/normal/0912",
+      "verdict": "different",
+      "note": "board shifted, transducer mesh shading differs",
+      "why_reviewed": "a seeded 20 of 2948 dHash flags",
+      "dhash": 5,
+      "cosine": null
+    },
+    {
+      "a": "pcb1/normal/0312",
+      "b": "pcb1/normal/0448",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.829,
+      "readings": [
+        {
+          "reader": "review of PR 2, first blind reading",
+          "verdict": "different",
+          "why": "The mesh is turned to different angles in both sensors, and the residue around the Trig and Vcc joints differs."
+        },
+        {
+          "reader": "review of PR 2, second blind reading",
+          "verdict": "different",
+          "why": "The R mesh is tilted on the left and square on the right, and white flecks around the Trig and Vcc joints are on the right only."
+        }
+      ]
+    },
+    {
+      "a": "pcb1/normal/0399",
+      "b": "pcb1/normal/0568",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.825,
+      "readings": [
+        {
+          "reader": "review of PR 2, first blind reading",
+          "verdict": "different",
+          "why": "Mesh angles in both cans differ, and the burr at the right board's lower-left corner is missing on the left."
+        },
+        {
+          "reader": "review of PR 2, second blind reading",
+          "verdict": "different",
+          "why": "The mesh angle in the R can and the burrs on the board edge do not match."
+        }
+      ]
+    },
+    {
+      "a": "pcb1/normal/0457",
+      "b": "pcb1/normal/0538",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.81,
+      "readings": [
+        {
+          "reader": "review of PR 2, first blind reading",
+          "verdict": "different",
+          "why": "The T mesh is diagonal on the left and near-square on the right, and the burr at the R corner is only on the right."
+        },
+        {
+          "reader": "review of PR 2, second blind reading",
+          "verdict": "different",
+          "why": "The burr at the R corner is on the right only, and the T can mesh is diagonal on the left but nearly square on the right."
+        }
+      ]
+    },
+    {
+      "a": "pcb1/normal/0613",
+      "b": "pcb1/normal/0663",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.807,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "Board and cloth align, but B has a white dot near board's right edge and the T mesh shine differs under the same cloth light"
+        }
+      ]
+    },
+    {
+      "a": "pcb1/normal/0621",
+      "b": "pcb1/normal/0697",
+      "verdict": "different",
+      "note": "receiver mesh differs, board shifted vertically, top-edge fibres differ",
+      "why_reviewed": "a seeded 20 of 2948 dHash flags",
+      "dhash": 6,
+      "cosine": null
+    },
+    {
+      "a": "pcb1/normal/0628",
+      "b": "pcb1/normal/0785",
+      "verdict": "different",
+      "note": "receiver mesh shading differs; board shifted while background speck stays put",
+      "why_reviewed": "a seeded 20 of 2948 dHash flags",
+      "dhash": 4,
+      "cosine": null
+    },
+    {
+      "a": "pcb1/normal/0630",
+      "b": "pcb1/normal/0717",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.814,
+      "readings": [
+        {
+          "reader": "review of PR 2, first blind reading",
+          "verdict": "different",
+          "why": "Mesh angles in both cans differ (T square on the left and tilted on the right, R diagonal on the left), and so do the flux marks by Vcc."
+        },
+        {
+          "reader": "review of PR 2, second blind reading",
+          "verdict": "different",
+          "why": "The T mesh is square on the left but tilted on the right, the R mesh is diagonal on the left only, and the edge burrs differ."
+        }
+      ]
+    },
+    {
+      "a": "pcb1/normal/0639",
+      "b": "pcb1/normal/0663",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.819,
+      "readings": [
+        {
+          "reader": "review of PR 2, first blind reading",
+          "verdict": "different",
+          "why": "The T mesh is near-square on the left and diagonal on the right, and the burrs on the left board's left edge are missing on the right."
+        },
+        {
+          "reader": "review of PR 2, second blind reading",
+          "verdict": "different",
+          "why": "The T mesh is near square on the left but diagonal on the right, the left-edge burrs are on the left only, and the hair by Trig is on the right only."
+        }
+      ]
+    },
+    {
+      "a": "pcb1/normal/0640",
+      "b": "pcb1/normal/0773",
+      "verdict": "different",
+      "note": "both transducers shaded differently, edge fibres larger in right, pin tilt differs",
+      "why_reviewed": "a seeded 20 of 2948 dHash flags",
+      "dhash": 6,
+      "cosine": null
+    },
+    {
+      "a": "pcb1/normal/0658",
+      "b": "pcb1/normal/0727",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.804,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "A has white fibres at board's bottom edge and smudge by Vcc pad; B none"
+        }
+      ]
+    },
+    {
+      "a": "pcb1/normal/0668",
+      "b": "pcb1/normal/0750",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.836,
+      "readings": [
+        {
+          "reader": "review of PR 2, first blind reading",
+          "verdict": "different",
+          "why": "The mesh pattern in the sensors differs, and the Gnd joint has messy residue on the right but is clean on the left."
+        },
+        {
+          "reader": "review of PR 2, second blind reading",
+          "verdict": "different",
+          "why": "Left has flux scratches by Vcc and yellowish joints; right has a messier Gnd joint, a speck under the SR04 text and another mesh angle."
+        }
+      ]
+    },
+    {
+      "a": "pcb1/normal/0669",
+      "b": "pcb1/normal/0760",
+      "verdict": "different",
+      "note": "receiver mesh shading differs; fibres near pins and board corners differ",
+      "why_reviewed": "a seeded 20 of 2948 dHash flags",
+      "dhash": 5,
+      "cosine": null
+    },
+    {
+      "a": "pcb1/normal/0673",
+      "b": "pcb1/normal/0740",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.828,
+      "readings": [
+        {
+          "reader": "review of PR 2, first blind reading",
+          "verdict": "different",
+          "why": "The solder blob at the Gnd pin does not match, and the mesh angles in the cans differ."
+        },
+        {
+          "reader": "review of PR 2, second blind reading",
+          "verdict": "different",
+          "why": "The T mesh is tilted on the left but square on the right, the flux residue by Vcc is on the right only, and the top-edge fibre is on the left only."
+        }
+      ]
+    },
+    {
+      "a": "pcb1/normal/0686",
+      "b": "pcb1/normal/0700",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.81,
+      "readings": [
+        {
+          "reader": "review of PR 2, first blind reading",
+          "verdict": "different",
+          "why": "The Gnd pin sits closer to its neighbour on the left board, and only the right board has a white speck beside Gnd and a bent Vcc pin tip."
+        },
+        {
+          "reader": "review of PR 2, second blind reading",
+          "verdict": "different",
+          "why": "Only the right has a longer Vcc pin tip and white flecks by Vcc and Gnd, and the mesh angle in T differs."
+        }
+      ]
+    },
+    {
+      "a": "pcb1/normal/0693",
+      "b": "pcb1/normal/0700",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.81,
+      "readings": [
+        {
+          "reader": "review of PR 2, first blind reading",
+          "verdict": "different",
+          "why": "The T mesh angle differs, the fibres along the top edge are only on the left, and the longer Vcc pin and flux flecks are only on the right."
+        },
+        {
+          "reader": "review of PR 2, second blind reading",
+          "verdict": "different",
+          "why": "The longer Vcc pin and the white fleck right of Gnd are on the right only, the top-edge fibres are on the left only, and the T mesh angle differs."
+        }
+      ]
+    },
+    {
+      "a": "pcb1/normal/0696",
+      "b": "pcb1/normal/0703",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.804,
+      "readings": [
+        {
+          "reader": "review of PR 2, first blind reading",
+          "verdict": "different",
+          "why": "The T mesh is close to square on the left and diagonal on the right, and only the right board has white flecks left of Vcc."
+        },
+        {
+          "reader": "review of PR 2, second blind reading",
+          "verdict": "different",
+          "why": "Mesh is square on the left and diagonal on the right, and only the right has a white burr at the lower-right hole and a white dot by Vcc."
+        }
+      ]
+    },
+    {
+      "a": "pcb1/normal/0700",
+      "b": "pcb1/normal/0764",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.818,
+      "readings": [
+        {
+          "reader": "review of PR 2, first blind reading",
+          "verdict": "different",
+          "why": "The T mesh angle differs, the longer Vcc pin and flux flecks are only on the left, and the white dot above Echo is only on the right."
+        },
+        {
+          "reader": "review of PR 2, second blind reading",
+          "verdict": "different",
+          "why": "The longer Vcc pin and the white fleck right of Gnd are on the left only, and the white dot above Echo is on the right only."
+        }
+      ]
+    },
+    {
+      "a": "pcb1/normal/0727",
+      "b": "pcb1/normal/0766",
+      "verdict": "different",
+      "note": "white line under label and top-edge fluff only in right",
+      "why_reviewed": "a seeded 20 of 2948 dHash flags",
+      "dhash": 5,
+      "cosine": null
+    },
+    {
+      "a": "pcb1/normal/0736",
+      "b": "pcb1/normal/0820",
+      "verdict": "different",
+      "note": "board shifted in both axes; edge fibres differ",
+      "why_reviewed": "a seeded 20 of 2948 dHash flags",
+      "dhash": 6,
+      "cosine": null
+    },
+    {
+      "a": "pcb1/normal/0740",
+      "b": "pcb1/normal/0791",
+      "verdict": "different",
+      "why_reviewed": "flagged by the fine-detail measure",
+      "detail": 0.8,
+      "readings": [
+        {
+          "reader": "entry 2, second blind reader",
+          "verdict": "different",
+          "why": "A has dark smudge by Vcc pad, B none; B shows white edges at board sides"
+        }
+      ]
+    },
+    {
+      "a": "pcb1/normal/0775",
+      "b": "pcb1/normal/0820",
+      "verdict": "different",
+      "note": "board shifted, white edge fibres only in right, receiver shading differs",
+      "why_reviewed": "a seeded 20 of 2948 dHash flags",
+      "dhash": 5,
+      "cosine": null
+    },
+    {
+      "a": "pcb1/normal/0805",
+      "b": "pcb1/normal/0829",
+      "verdict": "different",
+      "note": "board shifted vertically; fibres on top and right edges only in right",
+      "why_reviewed": "a seeded 20 of 2948 dHash flags",
+      "dhash": 4,
+      "cosine": null
+    },
+    {
+      "a": "pcb1/normal/0806",
+      "b": "pcb1/normal/0819",
+      "verdict": "different",
+      "note": "board shifted about 13 px; background lint only in right",
+      "why_reviewed": "a seeded 20 of 2948 dHash flags",
+      "dhash": 6,
+      "cosine": null
+    }
+  ],
+  "review": "Four readers looked at pairs without their numbers. Entry 2's first blind reader, an AI reviewer that did not build this, wrote the note on each of the 50 pairs the backbone flagged, on 28 December 2026; 5 of the fine-detail pairs are among them. The independent review of PR 2 read 130 pairs twice blind, each reading made without the other; 46 of the fine-detail pairs are among them, 4 of the first reader's included. Entry 2's second blind reader, a fresh AI agent, read the 64 fine-detail pairs that nobody had read, with 5 pairs already read mixed in as controls. Every fine-detail pair has at least one reading; capsules 459 and 460 is the only pair whose readers disagree, and its ruling says how it was settled."
+}
