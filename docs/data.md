@@ -132,7 +132,7 @@ A dHash flag of candles or PCB1 that was not sampled stays where the seed put it
 | pairs at 0.80 or more     |      90 |        1 |      0 |   20 |
 | of them read as one scene |       5 |        1 |      0 |    2 |
 
-The next pair below 0.80 stands at 0.799. Every one of the 111 pairs from 0.80 up has a verdict in `data/duplicates.json`, with each reading and who made it:
+The next pair below 0.80 stands at 0.799. Below the floor nobody looked: 413 pairs lie from 0.75 to 0.80, 218 of candles, 194 of PCB1 and 1 of cashew (task `detail` again, run 52349852606; the re-review's own code counted 215 candle pairs there), and none was read. Every one of the 111 pairs from 0.80 up has a verdict in `data/duplicates.json`, with each reading and who made it:
 
 - The independent review of this entry read 130 pairs twice, blind, each reading without the other; 46 of the 111 are among them.
 - Entry 2's first blind reader, an AI reviewer that did not build this, had read the backbone's 50 pairs; 5 of the 111 are among them, 4 of them also in the review's.
@@ -241,7 +241,7 @@ Every category has it, from 0.67 to 0.96, so changing categories is no way out, 
 
 ## What it cannot show
 
-- Whether one physical item was photographed for two pictures beyond the pairs the readers saw: for candles and PCB1 the dHash flags were sampled, every fine-detail pair from 0.80 up was read, and nobody looked below it.
+- Whether one physical item was photographed for two pictures beyond the pairs the readers saw: for candles and PCB1 the dHash flags were sampled, every fine-detail pair from 0.80 up was read, and none of the 413 pairs from 0.75 to 0.80 was.
 - Whether the part's own colour, read outside the defect boxes widened by 10 pixels, still carries some of the defect: a stain or a burn can spread past its mask. The second set of the cloth alone, which holds no part, gives 0.76, 0.65, 0.85 and 0.78 on the test split.
 - How much of the background the draw could still remove: the tray's place in candle pictures and the light on the part were neither recorded nor balanced. The premise above does not rest on it.
 - Whether each anomalous picture's defect is visible to a camera: the masks say where VisA's annotators put it, and 48 of the 100 overlays set a mask against its picture.
