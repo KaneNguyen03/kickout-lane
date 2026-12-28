@@ -12,6 +12,7 @@ from kickout_lane_jobs.dataset.images import (
     hamming,
     jpeg_header,
 )
+from numpy.typing import NDArray
 from scenes import FOUR, HEIGHT, WIDTH, jpeg, mask_of, scene
 
 ANY = Settings(expected=None, smallest=0.003)
@@ -68,9 +69,29 @@ def test_merges_specks_of_one_defect_and_keeps_distant_ones_apart() -> None:
     assert len(apart) == 2
 
 
+def between_class(values: NDArray[np.uint8], level: int) -> float:
+    low, high = values[values <= level], values[values > level]
+    if len(low) == 0 or len(high) == 0:
+        return 0.0
+    return float(len(low) * len(high) * (low.mean() - high.mean()) ** 2)
+
+
 def test_finds_the_threshold_between_two_levels() -> None:
     values = np.array([10] * 50 + [200] * 50, dtype=np.uint8)
     assert 10 <= otsu(values) < 200
+
+
+def test_otsu_picks_the_level_that_best_parts_two_classes() -> None:
+    rng = np.random.default_rng(5)
+    values = (
+        np.concatenate([rng.normal(60, 12, 4000), rng.normal(150, 20, 2500)])
+        .clip(0, 255)
+        .astype(np.uint8)
+    )
+    levels = range(int(values.min()), int(values.max()))
+    best = max(levels, key=lambda level: between_class(values, level))
+
+    assert otsu(values) == best
 
 
 def test_reads_size_and_orientation_from_the_header() -> None:

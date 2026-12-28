@@ -8,21 +8,7 @@ import numpy as np
 from kickout_lane_jobs.dataset.images import decode
 
 SIDE = 1024
-MARGIN = 0.06
-QUALITY = 85
-
-
-def crop_box(parts: list[dict[str, Any]], width: int, height: int) -> list[int]:
-    if not parts:
-        return [0, 0, width, height]
-    left = min(part["box"][0] for part in parts)
-    top = min(part["box"][1] for part in parts)
-    right = max(part["box"][0] + part["box"][2] for part in parts)
-    bottom = max(part["box"][1] + part["box"][3] for part in parts)
-    margin = int(MARGIN * max(right - left, bottom - top))
-    left, top = max(0, left - margin), max(0, top - margin)
-    right, bottom = min(width, right + margin), min(height, bottom + margin)
-    return [left, top, right - left, bottom - top]
+QUALITY = 75
 
 
 def target_size(width: int, height: int) -> tuple[int, int]:
@@ -34,26 +20,21 @@ def target_size(width: int, height: int) -> tuple[int, int]:
     ) // longest
 
 
-def moved(box: list[int], crop: list[int], size: tuple[int, int]) -> list[int]:
+def scaled(box: list[int], source: tuple[int, int], size: tuple[int, int]) -> list[int]:
     x, y, w, h = box
-    scale_x, scale_y = (size[0], crop[2]), (size[1], crop[3])
-    left = max(0, x - crop[0]) * scale_x[0] // scale_x[1]
-    top = max(0, y - crop[1]) * scale_y[0] // scale_y[1]
-    right = min(crop[2], x + w - crop[0]) * scale_x[0] // scale_x[1]
-    bottom = min(crop[3], y + h - crop[1]) * scale_y[0] // scale_y[1]
-    return [left, top, max(0, right - left), max(0, bottom - top)]
+    left, top = x * size[0] // source[0], y * size[1] // source[1]
+    right = -(-(x + w) * size[0] // source[0])
+    bottom = -(-(y + h) * size[1] // source[1])
+    return [left, top, right - left, bottom - top]
 
 
 def pack_image(root: Path, image: dict[str, Any], folder: Path) -> dict[str, Any]:
     picture = decode((root / image["image"]).read_bytes())
     if picture is None:
         raise ValueError(f"{image['id']} cannot be decoded")
-    crop = crop_box(image["parts"], image["width"], image["height"])
-    x, y, w, h = crop
-    size = target_size(w, h)
-    small = cv2.resize(
-        picture[y : y + h, x : x + w], size, interpolation=cv2.INTER_LINEAR_EXACT
-    )
+    source = (image["width"], image["height"])
+    size = target_size(*source)
+    small = cv2.resize(picture, size, interpolation=cv2.INTER_LINEAR_EXACT)
     stem = f"{image['category']}/{image['label']}-{Path(image['image']).stem}"
     ok, encoded = cv2.imencode(
         ".jpg",
@@ -72,15 +53,15 @@ def pack_image(root: Path, image: dict[str, Any], folder: Path) -> dict[str, Any
         "label": image["label"],
         "kinds": image["kinds"],
         "source_sha256": image["sha256"],
-        "crop": crop,
         "size": list(size),
         "file": f"{stem}.jpg",
         "sha256": hashlib.sha256(data).hexdigest(),
         "parts": [
-            {**part, "box": moved(part["box"], crop, size)} for part in image["parts"]
+            {**part, "box": scaled(part["box"], source, size)}
+            for part in image["parts"]
         ],
         "defects": [
-            {**defect, "box": moved(defect["box"], crop, size)}
+            {**defect, "box": scaled(defect["box"], source, size)}
             for defect in image["defects"]
         ],
         "mask": None,
@@ -90,7 +71,7 @@ def pack_image(root: Path, image: dict[str, Any], folder: Path) -> dict[str, Any
         mask = decode((root / image["mask"]).read_bytes(), cv2.IMREAD_UNCHANGED)
         if mask is None:
             raise ValueError(f"{image['id']} has an unreadable mask")
-        binary = np.where(mask[y : y + h, x : x + w] > 0, 255, 0).astype(np.uint8)
+        binary = np.where(mask > 0, 255, 0).astype(np.uint8)
         small_mask = cv2.resize(binary, size, interpolation=cv2.INTER_NEAREST_EXACT)
         ok, encoded_mask = cv2.imencode(
             ".png", small_mask, [cv2.IMWRITE_PNG_COMPRESSION, 9]
