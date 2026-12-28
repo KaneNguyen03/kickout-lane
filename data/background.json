@@ -1,35 +1,69 @@
 {
- "probe": "ridge on the cloth's median colour, spread and sharpness and their squares (and, for PCB1, the board's turn), five folds by the seed kickout-lane-probe-1, area under the ROC curve for anomalous against normal",
+ "probe": "ridge on each set of numbers and their squares, the two labels weighed alike, five folds by the seed kickout-lane-probe-1 that keep each anomalous picture with its partner and its repeats, area under the ROC curve for anomalous against normal; with labels shuffled, the median and the 5th and 95th percentiles over 50 shuffles",
+ "sets": {
+  "what was matched on": "the cloth's median blue, green and red, its spread and its sharpness, and for PCB1 the board's turn: the numbers the draw matched on",
+  "cloth, not matched on": "the cloth's 5th, 25th, 75th and 95th percentiles of grey, the median of each side and of the corners, the mean steps across and down, its noise against a 3 by 3 median, and its median L, a and b",
+  "the part's own colour": "the median L, a and b inside the part boxes, outside each defect box widened by 10 pixels; a picture whose widened defect boxes cover its whole part is left out, and each row names it"
+ },
  "rows": [
   {
+   "set": "what was matched on",
    "category": "candle",
-   "subset": "every picture",
+   "subset": "every picture, before any draw",
    "normal": 1000,
    "anomalous": 100,
    "auroc": 0.9
   },
   {
+   "set": "what was matched on",
    "category": "candle",
-   "subset": "held out, the old draw",
+   "subset": "the old draw, held out",
    "normal": 100,
    "anomalous": 100,
-   "auroc": 0.9
+   "auroc": 0.91
   },
   {
+   "set": "what was matched on",
    "category": "candle",
-   "subset": "held out, the new draw",
-   "normal": 100,
-   "anomalous": 100,
-   "auroc": 0.59
-  },
-  {
-   "category": "candle",
-   "subset": "test split, the new draw",
+   "subset": "the old draw, calibration",
    "normal": 50,
    "anomalous": 50,
-   "auroc": 0.45
+   "auroc": 0.86
   },
   {
+   "set": "what was matched on",
+   "category": "candle",
+   "subset": "the old draw, test",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.93
+  },
+  {
+   "set": "what was matched on",
+   "category": "candle",
+   "subset": "the turns, held out",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.65
+  },
+  {
+   "set": "what was matched on",
+   "category": "candle",
+   "subset": "the turns, calibration",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.65
+  },
+  {
+   "set": "what was matched on",
+   "category": "candle",
+   "subset": "the turns, test",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.57
+  },
+  {
+   "set": "what was matched on",
    "category": "candle",
    "subset": "VisA's test split",
    "normal": 100,
@@ -37,137 +71,1728 @@
    "auroc": 0.89
   },
   {
+   "set": "what was matched on",
    "category": "candle",
-   "subset": "held out, the new draw, labels shuffled",
+   "subset": "the turns, held out, labels shuffled 50 times",
    "normal": 100,
    "anomalous": 100,
-   "auroc": 0.47
+   "auroc": 0.5,
+   "shuffles": 50,
+   "range": [
+    0.42,
+    0.58
+   ]
   },
   {
+   "set": "what was matched on",
+   "category": "candle",
+   "subset": "the turns, calibration, labels shuffled 50 times",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.52,
+   "shuffles": 50,
+   "range": [
+    0.36,
+    0.62
+   ]
+  },
+  {
+   "set": "what was matched on",
+   "category": "candle",
+   "subset": "the turns, test, labels shuffled 50 times",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.5,
+   "shuffles": 50,
+   "range": [
+    0.35,
+    0.63
+   ]
+  },
+  {
+   "set": "cloth, not matched on",
+   "category": "candle",
+   "subset": "every picture, before any draw",
+   "normal": 1000,
+   "anomalous": 100,
+   "auroc": 0.92
+  },
+  {
+   "set": "cloth, not matched on",
+   "category": "candle",
+   "subset": "the old draw, held out",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.87
+  },
+  {
+   "set": "cloth, not matched on",
+   "category": "candle",
+   "subset": "the old draw, calibration",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.79
+  },
+  {
+   "set": "cloth, not matched on",
+   "category": "candle",
+   "subset": "the old draw, test",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.91
+  },
+  {
+   "set": "cloth, not matched on",
+   "category": "candle",
+   "subset": "the turns, held out",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.79
+  },
+  {
+   "set": "cloth, not matched on",
+   "category": "candle",
+   "subset": "the turns, calibration",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.6
+  },
+  {
+   "set": "cloth, not matched on",
+   "category": "candle",
+   "subset": "the turns, test",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.76
+  },
+  {
+   "set": "cloth, not matched on",
+   "category": "candle",
+   "subset": "VisA's test split",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.89
+  },
+  {
+   "set": "cloth, not matched on",
+   "category": "candle",
+   "subset": "the turns, held out, labels shuffled 50 times",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.51,
+   "shuffles": 50,
+   "range": [
+    0.4,
+    0.6
+   ]
+  },
+  {
+   "set": "cloth, not matched on",
+   "category": "candle",
+   "subset": "the turns, calibration, labels shuffled 50 times",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.52,
+   "shuffles": 50,
+   "range": [
+    0.38,
+    0.61
+   ]
+  },
+  {
+   "set": "cloth, not matched on",
+   "category": "candle",
+   "subset": "the turns, test, labels shuffled 50 times",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.49,
+   "shuffles": 50,
+   "range": [
+    0.4,
+    0.66
+   ]
+  },
+  {
+   "set": "the part's own colour",
+   "category": "candle",
+   "subset": "every picture, before any draw",
+   "normal": 1000,
+   "anomalous": 100,
+   "auroc": 0.84
+  },
+  {
+   "set": "the part's own colour",
+   "category": "candle",
+   "subset": "the old draw, held out",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.85
+  },
+  {
+   "set": "the part's own colour",
+   "category": "candle",
+   "subset": "the old draw, calibration",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.8
+  },
+  {
+   "set": "the part's own colour",
+   "category": "candle",
+   "subset": "the old draw, test",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.89
+  },
+  {
+   "set": "the part's own colour",
+   "category": "candle",
+   "subset": "the turns, held out",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.74
+  },
+  {
+   "set": "the part's own colour",
+   "category": "candle",
+   "subset": "the turns, calibration",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.69
+  },
+  {
+   "set": "the part's own colour",
+   "category": "candle",
+   "subset": "the turns, test",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.72
+  },
+  {
+   "set": "the part's own colour",
+   "category": "candle",
+   "subset": "VisA's test split",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.86
+  },
+  {
+   "set": "the part's own colour",
+   "category": "candle",
+   "subset": "the turns, held out, labels shuffled 50 times",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.5,
+   "shuffles": 50,
+   "range": [
+    0.41,
+    0.6
+   ]
+  },
+  {
+   "set": "the part's own colour",
+   "category": "candle",
+   "subset": "the turns, calibration, labels shuffled 50 times",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.5,
+   "shuffles": 50,
+   "range": [
+    0.38,
+    0.59
+   ]
+  },
+  {
+   "set": "the part's own colour",
+   "category": "candle",
+   "subset": "the turns, test, labels shuffled 50 times",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.48,
+   "shuffles": 50,
+   "range": [
+    0.32,
+    0.61
+   ]
+  },
+  {
+   "set": "cloth not matched on, and the part's own colour",
+   "category": "candle",
+   "subset": "every picture, before any draw",
+   "normal": 1000,
+   "anomalous": 100,
+   "auroc": 0.97
+  },
+  {
+   "set": "cloth not matched on, and the part's own colour",
+   "category": "candle",
+   "subset": "the old draw, held out",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.96
+  },
+  {
+   "set": "cloth not matched on, and the part's own colour",
+   "category": "candle",
+   "subset": "the old draw, calibration",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.87
+  },
+  {
+   "set": "cloth not matched on, and the part's own colour",
+   "category": "candle",
+   "subset": "the old draw, test",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.98
+  },
+  {
+   "set": "cloth not matched on, and the part's own colour",
+   "category": "candle",
+   "subset": "the turns, held out",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.88
+  },
+  {
+   "set": "cloth not matched on, and the part's own colour",
+   "category": "candle",
+   "subset": "the turns, calibration",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.71
+  },
+  {
+   "set": "cloth not matched on, and the part's own colour",
+   "category": "candle",
+   "subset": "the turns, test",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.86
+  },
+  {
+   "set": "cloth not matched on, and the part's own colour",
+   "category": "candle",
+   "subset": "VisA's test split",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.95
+  },
+  {
+   "set": "cloth not matched on, and the part's own colour",
+   "category": "candle",
+   "subset": "the turns, held out, labels shuffled 50 times",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.5,
+   "shuffles": 50,
+   "range": [
+    0.4,
+    0.61
+   ]
+  },
+  {
+   "set": "cloth not matched on, and the part's own colour",
+   "category": "candle",
+   "subset": "the turns, calibration, labels shuffled 50 times",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.52,
+   "shuffles": 50,
+   "range": [
+    0.39,
+    0.63
+   ]
+  },
+  {
+   "set": "cloth not matched on, and the part's own colour",
+   "category": "candle",
+   "subset": "the turns, test, labels shuffled 50 times",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.48,
+   "shuffles": 50,
+   "range": [
+    0.38,
+    0.65
+   ]
+  },
+  {
+   "set": "what was matched on",
    "category": "capsules",
-   "subset": "every picture",
+   "subset": "every picture, before any draw",
    "normal": 602,
    "anomalous": 100,
    "auroc": 0.73
   },
   {
+   "set": "what was matched on",
    "category": "capsules",
-   "subset": "held out, the old draw",
+   "subset": "the old draw, held out",
    "normal": 100,
    "anomalous": 100,
-   "auroc": 0.71
+   "auroc": 0.72
   },
   {
+   "set": "what was matched on",
    "category": "capsules",
-   "subset": "held out, the new draw",
-   "normal": 100,
-   "anomalous": 100,
-   "auroc": 0.45
-  },
-  {
-   "category": "capsules",
-   "subset": "test split, the new draw",
+   "subset": "the old draw, calibration",
    "normal": 50,
    "anomalous": 50,
-   "auroc": 0.39
+   "auroc": 0.79
   },
   {
+   "set": "what was matched on",
+   "category": "capsules",
+   "subset": "the old draw, test",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.65
+  },
+  {
+   "set": "what was matched on",
+   "category": "capsules",
+   "subset": "the turns, held out",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.55
+  },
+  {
+   "set": "what was matched on",
+   "category": "capsules",
+   "subset": "the turns, calibration",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.59
+  },
+  {
+   "set": "what was matched on",
+   "category": "capsules",
+   "subset": "the turns, test",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.48
+  },
+  {
+   "set": "what was matched on",
    "category": "capsules",
    "subset": "VisA's test split",
    "normal": 60,
    "anomalous": 100,
+   "auroc": 0.76
+  },
+  {
+   "set": "what was matched on",
+   "category": "capsules",
+   "subset": "the turns, held out, labels shuffled 50 times",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.49,
+   "shuffles": 50,
+   "range": [
+    0.39,
+    0.57
+   ]
+  },
+  {
+   "set": "what was matched on",
+   "category": "capsules",
+   "subset": "the turns, calibration, labels shuffled 50 times",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.49,
+   "shuffles": 50,
+   "range": [
+    0.36,
+    0.6
+   ]
+  },
+  {
+   "set": "what was matched on",
+   "category": "capsules",
+   "subset": "the turns, test, labels shuffled 50 times",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.49,
+   "shuffles": 50,
+   "range": [
+    0.39,
+    0.58
+   ]
+  },
+  {
+   "set": "cloth, not matched on",
+   "category": "capsules",
+   "subset": "every picture, before any draw",
+   "normal": 602,
+   "anomalous": 100,
+   "auroc": 0.83
+  },
+  {
+   "set": "cloth, not matched on",
+   "category": "capsules",
+   "subset": "the old draw, held out",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.82
+  },
+  {
+   "set": "cloth, not matched on",
+   "category": "capsules",
+   "subset": "the old draw, calibration",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.86
+  },
+  {
+   "set": "cloth, not matched on",
+   "category": "capsules",
+   "subset": "the old draw, test",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.74
+  },
+  {
+   "set": "cloth, not matched on",
+   "category": "capsules",
+   "subset": "the turns, held out",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.79
+  },
+  {
+   "set": "cloth, not matched on",
+   "category": "capsules",
+   "subset": "the turns, calibration",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.82
+  },
+  {
+   "set": "cloth, not matched on",
+   "category": "capsules",
+   "subset": "the turns, test",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.65
+  },
+  {
+   "set": "cloth, not matched on",
+   "category": "capsules",
+   "subset": "VisA's test split",
+   "normal": 60,
+   "anomalous": 100,
+   "auroc": 0.79
+  },
+  {
+   "set": "cloth, not matched on",
+   "category": "capsules",
+   "subset": "the turns, held out, labels shuffled 50 times",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.5,
+   "shuffles": 50,
+   "range": [
+    0.38,
+    0.56
+   ]
+  },
+  {
+   "set": "cloth, not matched on",
+   "category": "capsules",
+   "subset": "the turns, calibration, labels shuffled 50 times",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.5,
+   "shuffles": 50,
+   "range": [
+    0.37,
+    0.61
+   ]
+  },
+  {
+   "set": "cloth, not matched on",
+   "category": "capsules",
+   "subset": "the turns, test, labels shuffled 50 times",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.48,
+   "shuffles": 50,
+   "range": [
+    0.37,
+    0.61
+   ]
+  },
+  {
+   "set": "the part's own colour",
+   "category": "capsules",
+   "subset": "every picture, before any draw",
+   "normal": 602,
+   "anomalous": 100,
+   "auroc": 0.71
+  },
+  {
+   "set": "the part's own colour",
+   "category": "capsules",
+   "subset": "the old draw, held out",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.67
+  },
+  {
+   "set": "the part's own colour",
+   "category": "capsules",
+   "subset": "the old draw, calibration",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.66
+  },
+  {
+   "set": "the part's own colour",
+   "category": "capsules",
+   "subset": "the old draw, test",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.62
+  },
+  {
+   "set": "the part's own colour",
+   "category": "capsules",
+   "subset": "the turns, held out",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.65
+  },
+  {
+   "set": "the part's own colour",
+   "category": "capsules",
+   "subset": "the turns, calibration",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.63
+  },
+  {
+   "set": "the part's own colour",
+   "category": "capsules",
+   "subset": "the turns, test",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.65
+  },
+  {
+   "set": "the part's own colour",
+   "category": "capsules",
+   "subset": "VisA's test split",
+   "normal": 60,
+   "anomalous": 100,
+   "auroc": 0.7
+  },
+  {
+   "set": "the part's own colour",
+   "category": "capsules",
+   "subset": "the turns, held out, labels shuffled 50 times",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.49,
+   "shuffles": 50,
+   "range": [
+    0.4,
+    0.58
+   ]
+  },
+  {
+   "set": "the part's own colour",
+   "category": "capsules",
+   "subset": "the turns, calibration, labels shuffled 50 times",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.48,
+   "shuffles": 50,
+   "range": [
+    0.33,
+    0.61
+   ]
+  },
+  {
+   "set": "the part's own colour",
+   "category": "capsules",
+   "subset": "the turns, test, labels shuffled 50 times",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.47,
+   "shuffles": 50,
+   "range": [
+    0.33,
+    0.56
+   ]
+  },
+  {
+   "set": "cloth not matched on, and the part's own colour",
+   "category": "capsules",
+   "subset": "every picture, before any draw",
+   "normal": 602,
+   "anomalous": 100,
+   "auroc": 0.87
+  },
+  {
+   "set": "cloth not matched on, and the part's own colour",
+   "category": "capsules",
+   "subset": "the old draw, held out",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.85
+  },
+  {
+   "set": "cloth not matched on, and the part's own colour",
+   "category": "capsules",
+   "subset": "the old draw, calibration",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.86
+  },
+  {
+   "set": "cloth not matched on, and the part's own colour",
+   "category": "capsules",
+   "subset": "the old draw, test",
+   "normal": 50,
+   "anomalous": 50,
    "auroc": 0.75
   },
   {
+   "set": "cloth not matched on, and the part's own colour",
    "category": "capsules",
-   "subset": "held out, the new draw, labels shuffled",
+   "subset": "the turns, held out",
    "normal": 100,
    "anomalous": 100,
-   "auroc": 0.47
+   "auroc": 0.86
   },
   {
+   "set": "cloth not matched on, and the part's own colour",
+   "category": "capsules",
+   "subset": "the turns, calibration",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.83
+  },
+  {
+   "set": "cloth not matched on, and the part's own colour",
+   "category": "capsules",
+   "subset": "the turns, test",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.79
+  },
+  {
+   "set": "cloth not matched on, and the part's own colour",
+   "category": "capsules",
+   "subset": "VisA's test split",
+   "normal": 60,
+   "anomalous": 100,
+   "auroc": 0.83
+  },
+  {
+   "set": "cloth not matched on, and the part's own colour",
+   "category": "capsules",
+   "subset": "the turns, held out, labels shuffled 50 times",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.49,
+   "shuffles": 50,
+   "range": [
+    0.4,
+    0.57
+   ]
+  },
+  {
+   "set": "cloth not matched on, and the part's own colour",
+   "category": "capsules",
+   "subset": "the turns, calibration, labels shuffled 50 times",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.5,
+   "shuffles": 50,
+   "range": [
+    0.4,
+    0.62
+   ]
+  },
+  {
+   "set": "cloth not matched on, and the part's own colour",
+   "category": "capsules",
+   "subset": "the turns, test, labels shuffled 50 times",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.48,
+   "shuffles": 50,
+   "range": [
+    0.39,
+    0.59
+   ]
+  },
+  {
+   "set": "what was matched on",
    "category": "cashew",
-   "subset": "every picture",
+   "subset": "every picture, before any draw",
    "normal": 500,
    "anomalous": 100,
    "auroc": 0.97
   },
   {
+   "set": "what was matched on",
    "category": "cashew",
-   "subset": "held out, the old draw",
+   "subset": "the old draw, held out",
    "normal": 100,
    "anomalous": 100,
    "auroc": 0.96
   },
   {
+   "set": "what was matched on",
    "category": "cashew",
-   "subset": "held out, the new draw",
-   "normal": 100,
-   "anomalous": 100,
-   "auroc": 0.83
-  },
-  {
-   "category": "cashew",
-   "subset": "test split, the new draw",
+   "subset": "the old draw, calibration",
    "normal": 50,
    "anomalous": 50,
-   "auroc": 0.58
+   "auroc": 0.97
   },
   {
+   "set": "what was matched on",
+   "category": "cashew",
+   "subset": "the old draw, test",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.93
+  },
+  {
+   "set": "what was matched on",
+   "category": "cashew",
+   "subset": "the turns, held out",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.84
+  },
+  {
+   "set": "what was matched on",
+   "category": "cashew",
+   "subset": "the turns, calibration",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.81
+  },
+  {
+   "set": "what was matched on",
+   "category": "cashew",
+   "subset": "the turns, test",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.82
+  },
+  {
+   "set": "what was matched on",
    "category": "cashew",
    "subset": "VisA's test split",
    "normal": 50,
    "anomalous": 100,
-   "auroc": 0.96
+   "auroc": 0.97
   },
   {
+   "set": "what was matched on",
    "category": "cashew",
-   "subset": "held out, the new draw, labels shuffled",
+   "subset": "the turns, held out, labels shuffled 50 times",
    "normal": 100,
    "anomalous": 100,
-   "auroc": 0.48
+   "auroc": 0.49,
+   "shuffles": 50,
+   "range": [
+    0.43,
+    0.59
+   ]
   },
   {
-   "category": "pcb1",
-   "subset": "every picture",
-   "normal": 1004,
+   "set": "what was matched on",
+   "category": "cashew",
+   "subset": "the turns, calibration, labels shuffled 50 times",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.51,
+   "shuffles": 50,
+   "range": [
+    0.37,
+    0.61
+   ]
+  },
+  {
+   "set": "what was matched on",
+   "category": "cashew",
+   "subset": "the turns, test, labels shuffled 50 times",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.48,
+   "shuffles": 50,
+   "range": [
+    0.38,
+    0.6
+   ]
+  },
+  {
+   "set": "cloth, not matched on",
+   "category": "cashew",
+   "subset": "every picture, before any draw",
+   "normal": 500,
    "anomalous": 100,
-   "auroc": 0.95
+   "auroc": 0.97
   },
   {
-   "category": "pcb1",
-   "subset": "held out, the old draw",
+   "set": "cloth, not matched on",
+   "category": "cashew",
+   "subset": "the old draw, held out",
    "normal": 100,
    "anomalous": 100,
    "auroc": 0.94
   },
   {
+   "set": "cloth, not matched on",
+   "category": "cashew",
+   "subset": "the old draw, calibration",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.96
+  },
+  {
+   "set": "cloth, not matched on",
+   "category": "cashew",
+   "subset": "the old draw, test",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.91
+  },
+  {
+   "set": "cloth, not matched on",
+   "category": "cashew",
+   "subset": "the turns, held out",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.87
+  },
+  {
+   "set": "cloth, not matched on",
+   "category": "cashew",
+   "subset": "the turns, calibration",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.85
+  },
+  {
+   "set": "cloth, not matched on",
+   "category": "cashew",
+   "subset": "the turns, test",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.85
+  },
+  {
+   "set": "cloth, not matched on",
+   "category": "cashew",
+   "subset": "VisA's test split",
+   "normal": 50,
+   "anomalous": 100,
+   "auroc": 0.96
+  },
+  {
+   "set": "cloth, not matched on",
+   "category": "cashew",
+   "subset": "the turns, held out, labels shuffled 50 times",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.5,
+   "shuffles": 50,
+   "range": [
+    0.4,
+    0.6
+   ]
+  },
+  {
+   "set": "cloth, not matched on",
+   "category": "cashew",
+   "subset": "the turns, calibration, labels shuffled 50 times",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.49,
+   "shuffles": 50,
+   "range": [
+    0.38,
+    0.63
+   ]
+  },
+  {
+   "set": "cloth, not matched on",
+   "category": "cashew",
+   "subset": "the turns, test, labels shuffled 50 times",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.49,
+   "shuffles": 50,
+   "range": [
+    0.32,
+    0.63
+   ]
+  },
+  {
+   "set": "the part's own colour",
+   "category": "cashew",
+   "subset": "every picture, before any draw",
+   "normal": 500,
+   "anomalous": 94,
+   "left_out": [
+    "cashew/anomaly/094",
+    "cashew/anomaly/095",
+    "cashew/anomaly/096",
+    "cashew/anomaly/097",
+    "cashew/anomaly/098",
+    "cashew/anomaly/099"
+   ],
+   "auroc": 0.94
+  },
+  {
+   "set": "the part's own colour",
+   "category": "cashew",
+   "subset": "the old draw, held out",
+   "normal": 100,
+   "anomalous": 94,
+   "left_out": [
+    "cashew/anomaly/094",
+    "cashew/anomaly/095",
+    "cashew/anomaly/096",
+    "cashew/anomaly/097",
+    "cashew/anomaly/098",
+    "cashew/anomaly/099"
+   ],
+   "auroc": 0.92
+  },
+  {
+   "set": "the part's own colour",
+   "category": "cashew",
+   "subset": "the old draw, calibration",
+   "normal": 50,
+   "anomalous": 48,
+   "left_out": [
+    "cashew/anomaly/095",
+    "cashew/anomaly/099"
+   ],
+   "auroc": 0.93
+  },
+  {
+   "set": "the part's own colour",
+   "category": "cashew",
+   "subset": "the old draw, test",
+   "normal": 50,
+   "anomalous": 46,
+   "left_out": [
+    "cashew/anomaly/094",
+    "cashew/anomaly/096",
+    "cashew/anomaly/097",
+    "cashew/anomaly/098"
+   ],
+   "auroc": 0.9
+  },
+  {
+   "set": "the part's own colour",
+   "category": "cashew",
+   "subset": "the turns, held out",
+   "normal": 100,
+   "anomalous": 94,
+   "left_out": [
+    "cashew/anomaly/094",
+    "cashew/anomaly/095",
+    "cashew/anomaly/096",
+    "cashew/anomaly/097",
+    "cashew/anomaly/098",
+    "cashew/anomaly/099"
+   ],
+   "auroc": 0.78
+  },
+  {
+   "set": "the part's own colour",
+   "category": "cashew",
+   "subset": "the turns, calibration",
+   "normal": 50,
+   "anomalous": 48,
+   "left_out": [
+    "cashew/anomaly/095",
+    "cashew/anomaly/099"
+   ],
+   "auroc": 0.79
+  },
+  {
+   "set": "the part's own colour",
+   "category": "cashew",
+   "subset": "the turns, test",
+   "normal": 50,
+   "anomalous": 46,
+   "left_out": [
+    "cashew/anomaly/094",
+    "cashew/anomaly/096",
+    "cashew/anomaly/097",
+    "cashew/anomaly/098"
+   ],
+   "auroc": 0.75
+  },
+  {
+   "set": "the part's own colour",
+   "category": "cashew",
+   "subset": "VisA's test split",
+   "normal": 50,
+   "anomalous": 94,
+   "left_out": [
+    "cashew/anomaly/094",
+    "cashew/anomaly/095",
+    "cashew/anomaly/096",
+    "cashew/anomaly/097",
+    "cashew/anomaly/098",
+    "cashew/anomaly/099"
+   ],
+   "auroc": 0.94
+  },
+  {
+   "set": "the part's own colour",
+   "category": "cashew",
+   "subset": "the turns, held out, labels shuffled 50 times",
+   "normal": 100,
+   "anomalous": 94,
+   "left_out": [
+    "cashew/anomaly/094",
+    "cashew/anomaly/095",
+    "cashew/anomaly/096",
+    "cashew/anomaly/097",
+    "cashew/anomaly/098",
+    "cashew/anomaly/099"
+   ],
+   "auroc": 0.47,
+   "shuffles": 50,
+   "range": [
+    0.39,
+    0.57
+   ]
+  },
+  {
+   "set": "the part's own colour",
+   "category": "cashew",
+   "subset": "the turns, calibration, labels shuffled 50 times",
+   "normal": 50,
+   "anomalous": 48,
+   "left_out": [
+    "cashew/anomaly/095",
+    "cashew/anomaly/099"
+   ],
+   "auroc": 0.48,
+   "shuffles": 50,
+   "range": [
+    0.4,
+    0.59
+   ]
+  },
+  {
+   "set": "the part's own colour",
+   "category": "cashew",
+   "subset": "the turns, test, labels shuffled 50 times",
+   "normal": 50,
+   "anomalous": 46,
+   "left_out": [
+    "cashew/anomaly/094",
+    "cashew/anomaly/096",
+    "cashew/anomaly/097",
+    "cashew/anomaly/098"
+   ],
+   "auroc": 0.51,
+   "shuffles": 50,
+   "range": [
+    0.42,
+    0.62
+   ]
+  },
+  {
+   "set": "cloth not matched on, and the part's own colour",
+   "category": "cashew",
+   "subset": "every picture, before any draw",
+   "normal": 500,
+   "anomalous": 94,
+   "left_out": [
+    "cashew/anomaly/094",
+    "cashew/anomaly/095",
+    "cashew/anomaly/096",
+    "cashew/anomaly/097",
+    "cashew/anomaly/098",
+    "cashew/anomaly/099"
+   ],
+   "auroc": 0.97
+  },
+  {
+   "set": "cloth not matched on, and the part's own colour",
+   "category": "cashew",
+   "subset": "the old draw, held out",
+   "normal": 100,
+   "anomalous": 94,
+   "left_out": [
+    "cashew/anomaly/094",
+    "cashew/anomaly/095",
+    "cashew/anomaly/096",
+    "cashew/anomaly/097",
+    "cashew/anomaly/098",
+    "cashew/anomaly/099"
+   ],
+   "auroc": 0.94
+  },
+  {
+   "set": "cloth not matched on, and the part's own colour",
+   "category": "cashew",
+   "subset": "the old draw, calibration",
+   "normal": 50,
+   "anomalous": 48,
+   "left_out": [
+    "cashew/anomaly/095",
+    "cashew/anomaly/099"
+   ],
+   "auroc": 0.96
+  },
+  {
+   "set": "cloth not matched on, and the part's own colour",
+   "category": "cashew",
+   "subset": "the old draw, test",
+   "normal": 50,
+   "anomalous": 46,
+   "left_out": [
+    "cashew/anomaly/094",
+    "cashew/anomaly/096",
+    "cashew/anomaly/097",
+    "cashew/anomaly/098"
+   ],
+   "auroc": 0.92
+  },
+  {
+   "set": "cloth not matched on, and the part's own colour",
+   "category": "cashew",
+   "subset": "the turns, held out",
+   "normal": 100,
+   "anomalous": 94,
+   "left_out": [
+    "cashew/anomaly/094",
+    "cashew/anomaly/095",
+    "cashew/anomaly/096",
+    "cashew/anomaly/097",
+    "cashew/anomaly/098",
+    "cashew/anomaly/099"
+   ],
+   "auroc": 0.85
+  },
+  {
+   "set": "cloth not matched on, and the part's own colour",
+   "category": "cashew",
+   "subset": "the turns, calibration",
+   "normal": 50,
+   "anomalous": 48,
+   "left_out": [
+    "cashew/anomaly/095",
+    "cashew/anomaly/099"
+   ],
+   "auroc": 0.85
+  },
+  {
+   "set": "cloth not matched on, and the part's own colour",
+   "category": "cashew",
+   "subset": "the turns, test",
+   "normal": 50,
+   "anomalous": 46,
+   "left_out": [
+    "cashew/anomaly/094",
+    "cashew/anomaly/096",
+    "cashew/anomaly/097",
+    "cashew/anomaly/098"
+   ],
+   "auroc": 0.83
+  },
+  {
+   "set": "cloth not matched on, and the part's own colour",
+   "category": "cashew",
+   "subset": "VisA's test split",
+   "normal": 50,
+   "anomalous": 94,
+   "left_out": [
+    "cashew/anomaly/094",
+    "cashew/anomaly/095",
+    "cashew/anomaly/096",
+    "cashew/anomaly/097",
+    "cashew/anomaly/098",
+    "cashew/anomaly/099"
+   ],
+   "auroc": 0.95
+  },
+  {
+   "set": "cloth not matched on, and the part's own colour",
+   "category": "cashew",
+   "subset": "the turns, held out, labels shuffled 50 times",
+   "normal": 100,
+   "anomalous": 94,
+   "left_out": [
+    "cashew/anomaly/094",
+    "cashew/anomaly/095",
+    "cashew/anomaly/096",
+    "cashew/anomaly/097",
+    "cashew/anomaly/098",
+    "cashew/anomaly/099"
+   ],
+   "auroc": 0.5,
+   "shuffles": 50,
+   "range": [
+    0.43,
+    0.6
+   ]
+  },
+  {
+   "set": "cloth not matched on, and the part's own colour",
+   "category": "cashew",
+   "subset": "the turns, calibration, labels shuffled 50 times",
+   "normal": 50,
+   "anomalous": 48,
+   "left_out": [
+    "cashew/anomaly/095",
+    "cashew/anomaly/099"
+   ],
+   "auroc": 0.5,
+   "shuffles": 50,
+   "range": [
+    0.35,
+    0.59
+   ]
+  },
+  {
+   "set": "cloth not matched on, and the part's own colour",
+   "category": "cashew",
+   "subset": "the turns, test, labels shuffled 50 times",
+   "normal": 50,
+   "anomalous": 46,
+   "left_out": [
+    "cashew/anomaly/094",
+    "cashew/anomaly/096",
+    "cashew/anomaly/097",
+    "cashew/anomaly/098"
+   ],
+   "auroc": 0.5,
+   "shuffles": 50,
+   "range": [
+    0.37,
+    0.64
+   ]
+  },
+  {
+   "set": "what was matched on",
    "category": "pcb1",
-   "subset": "held out, the new draw",
+   "subset": "every picture, before any draw",
+   "normal": 1004,
+   "anomalous": 100,
+   "auroc": 0.95
+  },
+  {
+   "set": "what was matched on",
+   "category": "pcb1",
+   "subset": "the old draw, held out",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.94
+  },
+  {
+   "set": "what was matched on",
+   "category": "pcb1",
+   "subset": "the old draw, calibration",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.95
+  },
+  {
+   "set": "what was matched on",
+   "category": "pcb1",
+   "subset": "the old draw, test",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.94
+  },
+  {
+   "set": "what was matched on",
+   "category": "pcb1",
+   "subset": "the turns, held out",
    "normal": 100,
    "anomalous": 100,
    "auroc": 0.76
   },
   {
+   "set": "what was matched on",
    "category": "pcb1",
-   "subset": "test split, the new draw",
+   "subset": "the turns, calibration",
    "normal": 50,
    "anomalous": 50,
-   "auroc": 0.61
+   "auroc": 0.72
   },
   {
+   "set": "what was matched on",
+   "category": "pcb1",
+   "subset": "the turns, test",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.77
+  },
+  {
+   "set": "what was matched on",
    "category": "pcb1",
    "subset": "VisA's test split",
    "normal": 100,
    "anomalous": 100,
+   "auroc": 0.94
+  },
+  {
+   "set": "what was matched on",
+   "category": "pcb1",
+   "subset": "the turns, held out, labels shuffled 50 times",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.48,
+   "shuffles": 50,
+   "range": [
+    0.39,
+    0.59
+   ]
+  },
+  {
+   "set": "what was matched on",
+   "category": "pcb1",
+   "subset": "the turns, calibration, labels shuffled 50 times",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.47,
+   "shuffles": 50,
+   "range": [
+    0.37,
+    0.59
+   ]
+  },
+  {
+   "set": "what was matched on",
+   "category": "pcb1",
+   "subset": "the turns, test, labels shuffled 50 times",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.49,
+   "shuffles": 50,
+   "range": [
+    0.34,
+    0.6
+   ]
+  },
+  {
+   "set": "cloth, not matched on",
+   "category": "pcb1",
+   "subset": "every picture, before any draw",
+   "normal": 1004,
+   "anomalous": 100,
+   "auroc": 0.97
+  },
+  {
+   "set": "cloth, not matched on",
+   "category": "pcb1",
+   "subset": "the old draw, held out",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.96
+  },
+  {
+   "set": "cloth, not matched on",
+   "category": "pcb1",
+   "subset": "the old draw, calibration",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.96
+  },
+  {
+   "set": "cloth, not matched on",
+   "category": "pcb1",
+   "subset": "the old draw, test",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.94
+  },
+  {
+   "set": "cloth, not matched on",
+   "category": "pcb1",
+   "subset": "the turns, held out",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.87
+  },
+  {
+   "set": "cloth, not matched on",
+   "category": "pcb1",
+   "subset": "the turns, calibration",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.89
+  },
+  {
+   "set": "cloth, not matched on",
+   "category": "pcb1",
+   "subset": "the turns, test",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.78
+  },
+  {
+   "set": "cloth, not matched on",
+   "category": "pcb1",
+   "subset": "VisA's test split",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.95
+  },
+  {
+   "set": "cloth, not matched on",
+   "category": "pcb1",
+   "subset": "the turns, held out, labels shuffled 50 times",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.49,
+   "shuffles": 50,
+   "range": [
+    0.43,
+    0.57
+   ]
+  },
+  {
+   "set": "cloth, not matched on",
+   "category": "pcb1",
+   "subset": "the turns, calibration, labels shuffled 50 times",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.49,
+   "shuffles": 50,
+   "range": [
+    0.37,
+    0.6
+   ]
+  },
+  {
+   "set": "cloth, not matched on",
+   "category": "pcb1",
+   "subset": "the turns, test, labels shuffled 50 times",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.5,
+   "shuffles": 50,
+   "range": [
+    0.35,
+    0.62
+   ]
+  },
+  {
+   "set": "the part's own colour",
+   "category": "pcb1",
+   "subset": "every picture, before any draw",
+   "normal": 1004,
+   "anomalous": 100,
+   "auroc": 0.61
+  },
+  {
+   "set": "the part's own colour",
+   "category": "pcb1",
+   "subset": "the old draw, held out",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.64
+  },
+  {
+   "set": "the part's own colour",
+   "category": "pcb1",
+   "subset": "the old draw, calibration",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.65
+  },
+  {
+   "set": "the part's own colour",
+   "category": "pcb1",
+   "subset": "the old draw, test",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.67
+  },
+  {
+   "set": "the part's own colour",
+   "category": "pcb1",
+   "subset": "the turns, held out",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.61
+  },
+  {
+   "set": "the part's own colour",
+   "category": "pcb1",
+   "subset": "the turns, calibration",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.54
+  },
+  {
+   "set": "the part's own colour",
+   "category": "pcb1",
+   "subset": "the turns, test",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.59
+  },
+  {
+   "set": "the part's own colour",
+   "category": "pcb1",
+   "subset": "VisA's test split",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.59
+  },
+  {
+   "set": "the part's own colour",
+   "category": "pcb1",
+   "subset": "the turns, held out, labels shuffled 50 times",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.5,
+   "shuffles": 50,
+   "range": [
+    0.43,
+    0.55
+   ]
+  },
+  {
+   "set": "the part's own colour",
+   "category": "pcb1",
+   "subset": "the turns, calibration, labels shuffled 50 times",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.46,
+   "shuffles": 50,
+   "range": [
+    0.33,
+    0.6
+   ]
+  },
+  {
+   "set": "the part's own colour",
+   "category": "pcb1",
+   "subset": "the turns, test, labels shuffled 50 times",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.46,
+   "shuffles": 50,
+   "range": [
+    0.33,
+    0.58
+   ]
+  },
+  {
+   "set": "cloth not matched on, and the part's own colour",
+   "category": "pcb1",
+   "subset": "every picture, before any draw",
+   "normal": 1004,
+   "anomalous": 100,
+   "auroc": 0.97
+  },
+  {
+   "set": "cloth not matched on, and the part's own colour",
+   "category": "pcb1",
+   "subset": "the old draw, held out",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.96
+  },
+  {
+   "set": "cloth not matched on, and the part's own colour",
+   "category": "pcb1",
+   "subset": "the old draw, calibration",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.95
+  },
+  {
+   "set": "cloth not matched on, and the part's own colour",
+   "category": "pcb1",
+   "subset": "the old draw, test",
+   "normal": 50,
+   "anomalous": 50,
    "auroc": 0.93
   },
   {
+   "set": "cloth not matched on, and the part's own colour",
    "category": "pcb1",
-   "subset": "held out, the new draw, labels shuffled",
+   "subset": "the turns, held out",
    "normal": 100,
    "anomalous": 100,
-   "auroc": 0.46
+   "auroc": 0.84
+  },
+  {
+   "set": "cloth not matched on, and the part's own colour",
+   "category": "pcb1",
+   "subset": "the turns, calibration",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.86
+  },
+  {
+   "set": "cloth not matched on, and the part's own colour",
+   "category": "pcb1",
+   "subset": "the turns, test",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.72
+  },
+  {
+   "set": "cloth not matched on, and the part's own colour",
+   "category": "pcb1",
+   "subset": "VisA's test split",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.94
+  },
+  {
+   "set": "cloth not matched on, and the part's own colour",
+   "category": "pcb1",
+   "subset": "the turns, held out, labels shuffled 50 times",
+   "normal": 100,
+   "anomalous": 100,
+   "auroc": 0.49,
+   "shuffles": 50,
+   "range": [
+    0.42,
+    0.55
+   ]
+  },
+  {
+   "set": "cloth not matched on, and the part's own colour",
+   "category": "pcb1",
+   "subset": "the turns, calibration, labels shuffled 50 times",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.49,
+   "shuffles": 50,
+   "range": [
+    0.31,
+    0.58
+   ]
+  },
+  {
+   "set": "cloth not matched on, and the part's own colour",
+   "category": "pcb1",
+   "subset": "the turns, test, labels shuffled 50 times",
+   "normal": 50,
+   "anomalous": 50,
+   "auroc": 0.48,
+   "shuffles": 50,
+   "range": [
+    0.34,
+    0.63
+   ]
   }
  ]
 }
