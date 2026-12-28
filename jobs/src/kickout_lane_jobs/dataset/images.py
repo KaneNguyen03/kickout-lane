@@ -88,10 +88,17 @@ def block_means(
     return means
 
 
-def dhash(image: Image) -> int:
-    means = block_means(gray(image), 8, 9)
+def blocks(image: Image) -> NDArray[np.int64]:
+    return block_means(gray(image), 8, 9)
+
+
+def dhash_of(means: NDArray[np.int64]) -> int:
     bits = (means[:, :-1] > means[:, 1:]).flatten()
     return int("".join("1" if bit else "0" for bit in bits), 2)
+
+
+def dhash(image: Image) -> int:
+    return dhash_of(blocks(image))
 
 
 def hamming(first: int, second: int) -> int:

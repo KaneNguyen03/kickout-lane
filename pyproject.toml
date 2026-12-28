@@ -22,7 +22,7 @@ select = ["E", "F", "W", "I", "B", "UP", "PGH", "RUF"]
 python_version = "3.12"
 strict = true
 files = ["jobs/src", "jobs/tests", "jobs/backbone/src", "tools"]
-mypy_path = ["jobs/src", "jobs/backbone/src", "tools"]
+mypy_path = ["jobs/src", "jobs/tests", "jobs/backbone/src", "tools"]
 explicit_package_bases = true
 
 [[tool.mypy.overrides]]
@@ -32,4 +32,4 @@ ignore_missing_imports = true
 [tool.pytest]
 testpaths = ["jobs", "tools"]
 addopts = ["--import-mode=importlib", "--strict-markers", "--strict-config"]
-pythonpath = ["jobs/src", "tools"]
+pythonpath = ["jobs/src", "jobs/tests", "tools"]

@@ -1,12 +1,33 @@
 import argparse
+import hashlib
 import json
 import sys
+import urllib.request
+from collections import Counter
 from pathlib import Path
+from typing import Any
 
-from kickout_lane_jobs.dataset.archive import RefusedError, fetch, load_pin
+from kickout_lane_jobs.dataset.archive import (
+    USER_AGENT,
+    RefusedError,
+    fetch,
+    load_pin,
+    verified,
+)
+from kickout_lane_jobs.dataset.duplicates import COSINE_LIMIT
+from kickout_lane_jobs.dataset.inventory import annotations, list_images, official_split
+from kickout_lane_jobs.dataset.manifest import assemble, read_record, serialise
+from kickout_lane_jobs.dataset.overlays import write_overlays, write_pairs
+from kickout_lane_jobs.dataset.pack import pack_image
 
 SOURCES = Path("data/sources.json")
 EXTRACTED = Path("data/extracted/visa")
+SPLIT_FILE = Path("data/fetched/1cls.csv")
+DUPLICATES = Path("data/duplicates.json")
+MANIFEST = Path("data/manifest.json")
+REVIEW = Path("data/extracted/review")
+PACK = Path("data/pack")
+ALLOWED = Path("tools/allowed_media.json")
 
 
 def record_pin(sha256: str) -> None:
@@ -15,13 +36,113 @@ def record_pin(sha256: str) -> None:
     SOURCES.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
 
 
+def split_text(source: dict[str, Any]) -> str:
+    if not SPLIT_FILE.is_file():
+        request = urllib.request.Request(
+            source["url"], headers={"User-Agent": USER_AGENT}
+        )
+        with urllib.request.urlopen(request, timeout=120) as response:
+            data = response.read(source["size"] + 1)
+        SPLIT_FILE.parent.mkdir(parents=True, exist_ok=True)
+        SPLIT_FILE.write_bytes(data)
+    data = SPLIT_FILE.read_bytes()
+    if (
+        len(data) != source["size"]
+        or hashlib.sha256(data).hexdigest() != source["sha256"]
+    ):
+        SPLIT_FILE.unlink()
+        raise RefusedError("1cls.csv does not match its pin")
+    return data.decode("utf-8")
+
+
+def build() -> int:
+    sources = json.loads(SOURCES.read_text(encoding="utf-8"))
+    pin = load_pin(SOURCES)
+    if not verified(pin, EXTRACTED):
+        fetch(pin, EXTRACTED)
+    entries = list_images(EXTRACTED, pin.categories)
+    kinds, disagreements = annotations(entries, EXTRACTED)
+    official, missing = official_split(entries, split_text(sources["split"]))
+    for line in disagreements + missing:
+        print(f"disagreement: {line}")
+    duplicates = json.loads(DUPLICATES.read_text(encoding="utf-8"))
+    records = [
+        read_record(EXTRACTED, entry, kinds[entry.id], official[entry.id])
+        for entry in entries
+    ]
+    verdicts = {
+        (entry["a"], entry["b"]): entry["verdict"] for entry in duplicates["verdicts"]
+    }
+    manifest = assemble(records, sources, duplicates["pairs"], COSINE_LIMIT, verdicts)
+    text = serialise(manifest)
+    MANIFEST.write_text(text, encoding="utf-8")
+    flags = Counter(flag for image in manifest["images"] for flag in image["flags"])
+    print(json.dumps(manifest["counts"], indent=1))
+    print(json.dumps(dict(sorted(flags.items())), indent=1))
+    print(f"{MANIFEST} sha256 {hashlib.sha256(text.encode()).hexdigest()}")
+    return 0
+
+
+def manifest_images() -> list[dict[str, Any]]:
+    images: list[dict[str, Any]] = json.loads(MANIFEST.read_text(encoding="utf-8"))[
+        "images"
+    ]
+    return images
+
+
+def review() -> int:
+    images = manifest_images()
+    for name, image in write_overlays(images, EXTRACTED, REVIEW / "overlays"):
+        print(name, image)
+    flagged = json.loads(MANIFEST.read_text(encoding="utf-8"))["duplicates"]["flagged"]
+    for name in write_pairs(images, flagged, EXTRACTED, REVIEW / "pairs"):
+        print(name)
+    return 0
+
+
+def pack() -> int:
+    images = [image for image in manifest_images() if image["split"] == "test"]
+    items = [pack_image(EXTRACTED, image, PACK) for image in images]
+    lines = ",\n".join(json.dumps(item, sort_keys=True) for item in items)
+    (PACK / "pack.json").write_text(f"[\n{lines}\n]\n", encoding="utf-8")
+    files = [
+        (file, digest)
+        for item in items
+        for file, digest in (
+            (item["file"], item["sha256"]),
+            (item["mask"], item["mask_sha256"]),
+        )
+        if file is not None
+    ]
+    allowed = [
+        {"path": f"{PACK}/{file}", "sha256": digest, "source": "VisA"}
+        | {"licence": "CC-BY-4.0"}
+        for file, digest in files
+    ]
+    ALLOWED.write_text(json.dumps(allowed, indent=2) + "\n", encoding="utf-8")
+    size = sum((PACK / file).stat().st_size for file, _ in files)
+    print(f"{len(items)} images, {len(files)} files, {size} bytes")
+    return 0
+
+
 def main(arguments: list[str]) -> int:
     parser = argparse.ArgumentParser(prog="dataset")
-    parser.add_argument("command", choices=["fetch"])
+    parser.add_argument(
+        "command",
+        nargs="?",
+        default="build",
+        choices=["fetch", "build", "review", "pack"],
+    )
     parser.add_argument("--record-pin", action="store_true")
     options = parser.parse_args(arguments)
-    pin = load_pin(SOURCES)
     try:
+        if options.command == "build":
+            return build()
+        if options.command == "review":
+            return review()
+        if options.command == "pack":
+            return pack()
+        pin = load_pin(SOURCES)
         fetched = fetch(pin, EXTRACTED, record=options.record_pin)
     except RefusedError as error:
         print(f"refused: {error}")

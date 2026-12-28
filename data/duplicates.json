@@ -1,0 +1,109 @@
+{
+ "backbone": {
+  "model": "mobilenetv3_small_100.lamb_in1k",
+  "revision": "76b303ec28c466e9df37f4745dfb7aef20ab87ae",
+  "weights_sha256": "46d2c063b18125884c48937afa4c49e18128869e52e8db96df48bf0a4d7ff697",
+  "input": "the whole picture at 224 by 224, ImageNet mean and std",
+  "features": 1024,
+  "images": 3506
+ },
+ "measure": "cosine of the features centred on their category's mean",
+ "limit": 0.97,
+ "floor": 0.95,
+ "raw": {
+  "spread": {
+   "candle": {
+    "min": 0.7793,
+    "median": 0.9683,
+    "p99": 0.9911,
+    "p999": 0.9937,
+    "max": 0.9995
+   },
+   "capsules": {
+    "min": 0.6566,
+    "median": 0.9089,
+    "p99": 0.9559,
+    "p999": 0.9645,
+    "max": 0.9911
+   },
+   "cashew": {
+    "min": 0.6797,
+    "median": 0.9556,
+    "p99": 0.9807,
+    "p999": 0.9848,
+    "max": 0.9897
+   },
+   "pcb1": {
+    "min": 0.48,
+    "median": 0.9267,
+    "p99": 0.9715,
+    "p999": 0.9779,
+    "max": 0.9981
+   }
+  },
+  "at_or_above_limit": {
+   "candle": 280675,
+   "capsules": 39,
+   "cashew": 27172,
+   "pcb1": 9037
+  }
+ },
+ "spread": {
+  "candle": {
+   "min": -0.9045,
+   "median": -0.008,
+   "p99": 0.8057,
+   "p999": 0.8798,
+   "max": 0.9856
+  },
+  "capsules": {
+   "min": -0.653,
+   "median": -0.0066,
+   "p99": 0.4857,
+   "p999": 0.6153,
+   "max": 0.8984
+  },
+  "cashew": {
+   "min": -0.7049,
+   "median": -0.0053,
+   "p99": 0.515,
+   "p999": 0.6509,
+   "max": 0.8389
+  },
+  "pcb1": {
+   "min": -0.7466,
+   "median": -0.0081,
+   "p99": 0.666,
+   "p999": 0.7636,
+   "max": 0.9764
+  }
+ },
+ "pairs": [
+  {
+   "a": "candle/anomaly/015",
+   "b": "candle/anomaly/016",
+   "cosine": 0.9717,
+   "verdict": null
+  },
+  {
+   "a": "candle/normal/0129",
+   "b": "candle/normal/0130",
+   "cosine": 0.9686,
+   "verdict": null
+  },
+  {
+   "a": "candle/normal/0469",
+   "b": "candle/normal/0470",
+   "cosine": 0.9856,
+   "verdict": null
+  },
+  {
+   "a": "pcb1/normal/0187",
+   "b": "pcb1/normal/0188",
+   "cosine": 0.9764,
+   "verdict": null
+  }
+ ],
+ "run": "dataset workflow run 52254434852 on x86, commit 6e532a9",
+ "verdicts": []
+}
