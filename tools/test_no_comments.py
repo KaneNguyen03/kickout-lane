@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 import pytest
-from no_comments import documentation_hosts, find_forbidden, main
+from no_comments import MESSAGE, documentation_hosts, find_forbidden, main
 
 repository = Path(__file__).resolve().parents[1]
 narration = "# add one to the total\ntotal = 1\n"
@@ -21,6 +21,7 @@ def run(*command: str, stdin: str | None = None) -> subprocess.CompletedProcess[
         input=stdin,
         capture_output=True,
         text=True,
+        errors="surrogateescape",
         timeout=120,
     )
 
@@ -638,6 +639,25 @@ def test_checks_stubs_markup_and_refuses_notebooks_in_the_repository(
     assert main([]) == 1
     reported = {line.split(":")[0] for line in capsys.readouterr().out.splitlines()}
     assert reported == {"stub.pyi", "page.html", "style.css", "notes.ipynb"}
+
+
+def test_names_a_file_name_that_is_not_utf8_and_reads_the_rest(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    subprocess.run(["git", "init", "--quiet", str(tmp_path)], check=True, timeout=60)
+    with open(bytes(tmp_path) + b"/job-\xff.py", "wb") as file:
+        file.write(b"total = 1  # narration\n")
+    (tmp_path / "clean.py").write_text("total = 1\n", encoding="utf-8")
+    monkeypatch.chdir(tmp_path)
+
+    assert main([]) == 1
+    assert capsys.readouterr().out.splitlines() == [
+        "job-\\udcff.py:1:1: This file name is not UTF-8, so no check can name it; "
+        "rename it in UTF-8.",
+        "job-\\udcff.py:1:12: " + MESSAGE,
+    ]
 
 
 def git_files(*arguments: str) -> list[str]:

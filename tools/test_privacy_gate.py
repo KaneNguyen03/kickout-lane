@@ -1,0 +1,270 @@
+import base64
+import gzip
+import hashlib
+import io
+import json
+import pickle
+import subprocess
+import sys
+import tarfile
+import zipfile
+from pathlib import Path
+
+import pytest
+from privacy_gate import findings, kind_of
+
+repository = Path(__file__).resolve().parents[1]
+png = b"\x89PNG\r\n\x1a\n" + b"\x00" * 32
+jpeg = b"\xff\xd8\xff\xe0" + b"\x00" * 32
+pdf = b"%PDF-1.7\n%\xe2\xe3\xcf\xd3\n"
+
+
+def plant(root: Path, name: str, data: bytes) -> Path:
+    path = root / name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(data)
+    return Path(name)
+
+
+def sign_off(root: Path, name: str, data: bytes) -> None:
+    digest = hashlib.sha256(data).hexdigest()
+    plant(
+        root,
+        "docs/qa/privacy-signoff.md",
+        f"| File | SHA-256 |\n| --- | --- |\n| `{name}` | {digest} |\n".encode(),
+    )
+
+
+mp4 = b"\x00\x00\x00\x18ftypisom\x00\x00\x02\x00isomiso2" + bytes(16)
+webm = b"\x1a\x45\xdf\xa3" + bytes(28)
+y4m = b"YUV4MPEG2 W640 H480 F30:1 Ip A1:1 C420jpeg\n"
+avi = b"RIFF\x00\x00\x00\x00AVI LIST" + bytes(16)
+planted = {
+    "a PNG image": ("data/frame.png", png),
+    "a PNG image renamed to .txt": ("docs/frame.txt", png),
+    "a JPEG image under another suffix": ("docs/notes.md", jpeg),
+    "a PDF": ("data/clips.pdf", pdf),
+    "a PDF without its suffix": ("data/clips", pdf),
+    "an SVG": ("site/public/frame.svg", b"<svg></svg>"),
+    "a WebP image": ("data/frame.webp", b"RIFF\x00\x00\x00\x00WEBPVP8 "),
+    "a phone clip": ("data/g0/clip-1.mp4", mp4),
+    "a phone clip renamed to .bin": ("data/g0/clip-1.bin", mp4),
+    "a QuickTime clip": ("data/g0/clip-2.mov", b"\x00\x00\x00\x08wide" + bytes(24)),
+    "a WebM clip under another suffix": ("site/public/demo.dat", webm),
+    "a fake camera file for Chrome": ("evals/camera/cashews.y4m", y4m),
+    "a fake camera file without its suffix": ("evals/camera/cashews", y4m),
+    "an AVI clip": ("data/clip.avi", avi),
+    "a camera raw photograph": ("data/desk.dng", b"II*\x00" + bytes(12)),
+}
+
+
+@pytest.mark.parametrize(("name", "data"), planted.values(), ids=planted.keys())
+def test_refuses_a_file_outside_the_signed_off_list(
+    tmp_path: Path, name: str, data: bytes
+) -> None:
+    assert len(findings([plant(tmp_path, name, data)], tmp_path)) == 1
+
+
+def zipped(name: str, data: bytes) -> bytes:
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w") as archive:
+        archive.writestr(name, data)
+    return buffer.getvalue()
+
+
+def tarred(name: str, data: bytes) -> bytes:
+    buffer = io.BytesIO()
+    with tarfile.open(fileobj=buffer, mode="w:gz") as archive:
+        member = tarfile.TarInfo(name)
+        member.size = len(data)
+        archive.addfile(member, io.BytesIO(data))
+    return buffer.getvalue()
+
+
+embedded = "data:image/png;base64," + base64.b64encode(png).decode()
+embedded_video = "data:video/mp4;base64," + base64.b64encode(mp4).decode()
+bare_base64 = base64.b64encode(png + bytes(40)).decode()
+bmp = b"BM" + bytes(12) + (40).to_bytes(4, "little") + bytes(20)
+accidents = {
+    "a parquet file": ("data/frames.parquet", b"PAR1" + bytes(16) + b"PAR1"),
+    "a parquet file under another suffix": ("data/frames.bin", b"PAR1" + bytes(16)),
+    "a zip archive": ("data/frames.zip", zipped("frame.png", png)),
+    "a gzipped tar archive": ("data/frames.tar.gz", tarred("frame.png", png)),
+    "a gzip file": ("data/frames.gz", gzip.compress(png)),
+    "a NumPy array": ("data/frame.npy", b"\x93NUMPY\x01\x00" + bytes(16)),
+    "a pickle": ("data/frame.pkl", pickle.dumps({"pixels": [0, 1]})),
+    "an embedded image in Markdown": ("docs/notes.md", f"![r]({embedded})"),
+    "an embedded image in JSON": ("docs/qa/out.json", json.dumps({"image": embedded})),
+    "an embedded image in HTML": ("site/page.html", f'<img src="{embedded}">'),
+    "an SVG with an embedded image under XML": (
+        "data/page.xml",
+        f'<svg><image href="{embedded}"/></svg>',
+    ),
+    "a bare base64 image": ("docs/qa/out.json", json.dumps({"bytes": bare_base64})),
+    "an embedded clip in HTML": ("site/page.html", f'<video src="{embedded_video}">'),
+    "a bare base64 clip": (
+        "docs/qa/out.json",
+        json.dumps({"bytes": base64.b64encode(mp4 + bytes(40)).decode()}),
+    ),
+    "a BMP image under another suffix": ("data/page.dat", bmp),
+    "a Photoshop file under another suffix": (
+        "data/page.dat",
+        b"8BPS\x00\x01" + bytes(20),
+    ),
+    "a PNM image under another suffix": (
+        "data/page.dat",
+        b"P6\n640 480\n255\n" + bytes(8),
+    ),
+    "a PDF whose header follows a few bytes": ("data/clips", b"\x00\x00junk\n" + pdf),
+}
+
+
+@pytest.mark.parametrize(("name", "data"), accidents.values(), ids=accidents.keys())
+def test_refuses_the_forms_a_builder_makes_by_accident(
+    tmp_path: Path, name: str, data: bytes | str
+) -> None:
+    content = data.encode() if isinstance(data, str) else data
+    assert len(findings([plant(tmp_path, name, content)], tmp_path)) == 1
+
+
+ordinary = {
+    "a lockfile with base64 hashes": (
+        "package-lock.json",
+        json.dumps(
+            {"integrity": "sha512-" + base64.b64encode(bytes(range(64))).decode()}
+        ),
+    ),
+    "a document that names a PDF header inside a line": (
+        "docs/notes.md",
+        "A PDF starts with `%PDF-1.7` and an embed with `data:image/png;base64,`.\n",
+    ),
+    "a document whose first line starts with P and a digit": (
+        "docs/plan.md",
+        "P1 is the first priority.\n",
+    ),
+    "a document that starts with a QuickTime atom name": (
+        "docs/notes.md",
+        "The free tier holds it; the moov box is named here.\n",
+    ),
+    "a document that names YUV4MPEG2 inside a line": (
+        "docs/notes.md",
+        "Chrome reads a YUV4MPEG2 file as a fake camera.\n",
+    ),
+}
+
+
+@pytest.mark.parametrize(("name", "data"), ordinary.values(), ids=ordinary.keys())
+def test_passes_ordinary_files_that_look_close(
+    tmp_path: Path, name: str, data: str
+) -> None:
+    assert findings([plant(tmp_path, name, data.encode())], tmp_path) == []
+
+
+def test_refuses_a_submodule_it_cannot_read(tmp_path: Path) -> None:
+    def git(*command: str) -> None:
+        subprocess.run(["git", *command], cwd=tmp_path, check=True, capture_output=True)
+
+    git("init", "-q")
+    git("update-index", "--add", "--cacheinfo", f"160000,{'1' * 40},vendor/frames")
+    gated = subprocess.run(
+        [sys.executable, str(repository / "tools/privacy_gate.py")],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        timeout=120,
+    )
+    assert gated.returncode == 1
+    assert gated.stdout.startswith("vendor/frames: a submodule")
+
+
+def test_keeps_a_signed_off_file_with_its_hash(tmp_path: Path) -> None:
+    sign_off(tmp_path, "data/frame.png", png)
+    assert findings([plant(tmp_path, "data/frame.png", png)], tmp_path) == []
+
+
+def test_refuses_a_signed_off_file_whose_bytes_changed(tmp_path: Path) -> None:
+    sign_off(tmp_path, "data/frame.png", png)
+    assert len(findings([plant(tmp_path, "data/frame.png", png + b"x")], tmp_path)) == 1
+
+
+def test_refuses_a_signed_off_name_at_another_path(tmp_path: Path) -> None:
+    sign_off(tmp_path, "data/frame.png", png)
+    assert len(findings([plant(tmp_path, "data/other.png", png)], tmp_path)) == 1
+
+
+@pytest.mark.parametrize(
+    ("source", "licence", "kept"),
+    [
+        ("VisA", "CC-BY-4.0", True),
+        ("VisA", "MIT", False),
+        ("G0", "CC-BY-4.0", False),
+        ("visitor", "CC-BY-4.0", False),
+    ],
+)
+def test_allows_visa_files_by_name_hash_and_licence(
+    tmp_path: Path, source: str, licence: str, kept: bool
+) -> None:
+    entry = {
+        "path": "data/pack/capsules/000.jpg",
+        "sha256": hashlib.sha256(jpeg).hexdigest(),
+        "source": source,
+        "licence": licence,
+    }
+    plant(tmp_path, "tools/allowed_media.json", json.dumps([entry]).encode())
+    found = findings([plant(tmp_path, "data/pack/capsules/000.jpg", jpeg)], tmp_path)
+    assert (found == []) is kept
+
+
+@pytest.mark.parametrize(
+    ("name", "data"),
+    [
+        ("jobs/src/kickout_lane_jobs/dataset/split.py", b"total = 1\n"),
+        ("data/manifest.json", b'{"images": []}'),
+        ("README.md", b"# Kickout Lane\n"),
+    ],
+)
+def test_passes_code_docs_and_result_files(
+    tmp_path: Path, name: str, data: bytes
+) -> None:
+    assert kind_of(Path(name), data) is None
+
+
+def test_passes_the_repository_and_fails_on_a_plant(tmp_path: Path) -> None:
+    clean = subprocess.run(
+        [sys.executable, "tools/privacy_gate.py"],
+        cwd=repository,
+        capture_output=True,
+        text=True,
+        timeout=120,
+    )
+    assert (clean.returncode, clean.stdout) == (0, "")
+    plant(tmp_path, "frame.png", png)
+    planted_run = subprocess.run(
+        [sys.executable, str(repository / "tools/privacy_gate.py"), "frame.png"],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        timeout=120,
+    )
+    assert planted_run.returncode == 1
+    assert planted_run.stdout.startswith("frame.png: an image")
+
+
+def test_names_a_file_name_that_is_not_utf8(tmp_path: Path) -> None:
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True, timeout=60)
+    (tmp_path / "ok.md").write_bytes(b"# notes\n")
+    with open(bytes(tmp_path) + b"/frame-\xff.png", "wb") as file:
+        file.write(png)
+    gated = subprocess.run(
+        [sys.executable, str(repository / "tools/privacy_gate.py")],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        timeout=120,
+    )
+    assert gated.returncode == 1
+    assert "Traceback" not in gated.stderr
+    assert gated.stdout.splitlines()[0] == (
+        "frame-\\udcff.png: a file name that is not UTF-8, which this gate "
+        "cannot match against the lists"
+    )

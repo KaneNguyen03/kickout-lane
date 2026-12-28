@@ -1,5 +1,6 @@
 import ast
 import io
+import os
 import re
 import subprocess
 import sys
@@ -13,6 +14,9 @@ MESSAGE = (
 NOTEBOOK_MESSAGE = (
     "Notebooks are refused in this repository. AGENTS.md rule 2 lists the checked "
     "file types."
+)
+NAME_MESSAGE = (
+    "This file name is not UTF-8, so no check can name it; rename it in UTF-8."
 )
 UNREADABLE_MESSAGE = (
     "Cannot check this file: save it as UTF-8 without a byte order mark, "
@@ -265,18 +269,41 @@ def find_forbidden(source: str, filename: str) -> list[tuple[int, int]]:
     return sorted(strings + comments)
 
 
-def checked_files_in_repository() -> list[Path]:
+def files_in_repository() -> list[str]:
     listing = subprocess.run(
         ["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z"],
         check=True,
         capture_output=True,
-        text=True,
         timeout=60,
     ).stdout
+    return [os.fsdecode(name) for name in listing.split(b"\0") if name]
+
+
+def is_utf8(name: str) -> bool:
+    try:
+        name.encode("utf-8")
+    except UnicodeEncodeError:
+        return False
+    return True
+
+
+def printable(text: str) -> str:
+    return text.encode("utf-8", "backslashreplace").decode("utf-8")
+
+
+def checked_files_in_repository() -> list[Path]:
     return [
         Path(name)
-        for name in listing.split("\0")
+        for name in files_in_repository()
         if name.endswith(checked_suffixes) and Path(name).is_file()
+    ]
+
+
+def odd_names_in_repository() -> list[str]:
+    return [
+        f"{name}:1:1: {NAME_MESSAGE}"
+        for name in files_in_repository()
+        if not is_utf8(name)
     ]
 
 
@@ -291,10 +318,15 @@ def findings_for(path: Path) -> list[str]:
 
 
 def main(arguments: list[str]) -> int:
-    paths = [Path(argument) for argument in arguments] or checked_files_in_repository()
-    findings = [finding for path in paths for finding in findings_for(path)]
+    paths = [Path(argument) for argument in arguments]
+    odd_names = [] if arguments else odd_names_in_repository()
+    findings = odd_names + [
+        finding
+        for path in paths or checked_files_in_repository()
+        for finding in findings_for(path)
+    ]
     for finding in findings:
-        print(finding)
+        print(printable(finding))
     return 1 if findings else 0
 
 

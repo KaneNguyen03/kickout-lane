@@ -577,6 +577,19 @@ describe("the ESLint configuration", () => {
     expect(ignored).toEqual([]);
   });
 
+  it("finds no source file under another letter case of its suffix", () => {
+    const anyCase = /\.(?:js|mjs|cjs|jsx|ts|mts|cts|tsx)$/i;
+    expect(
+      execFileSync(
+        "git",
+        ["ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+        { encoding: "utf8" },
+      )
+        .split("\0")
+        .filter((file) => anyCase.test(file) && !sourceFile.test(file)),
+    ).toEqual([]);
+  });
+
   it("finds no tracked source file under a path that git ignores", () => {
     expect(
       gitSourceFiles("--cached", "--ignored", "--exclude-standard"),
