@@ -1,0 +1,694 @@
+@import url("mockups.css");
+
+:root {
+  --t: 0s;
+  --play: running;
+  --loop: 8s;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  background: var(--canvas);
+}
+
+.artboard {
+  position: relative;
+  width: 1280px;
+  height: 720px;
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+  background: var(--stage);
+}
+
+.artboard *,
+.artboard *::after {
+  animation-duration: var(--loop);
+  animation-delay: calc(var(--t) * -1);
+  animation-iteration-count: infinite;
+  animation-play-state: var(--play);
+  animation-timing-function: linear;
+}
+
+.belt {
+  position: absolute;
+  inset: 24px 344px 24px 0;
+  overflow: hidden;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--belt) 0 157px,
+    var(--belt-seam) 157px 160px
+  );
+}
+
+.travel {
+  position: absolute;
+  top: 70px;
+  left: 0;
+  width: 560px;
+  height: 509px;
+  animation-name: travel;
+}
+
+.travel img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.mark {
+  position: absolute;
+  border-radius: 2px;
+}
+
+.mark::before {
+  position: absolute;
+  inset: -3px;
+  border: 7px solid var(--mark-halo);
+  border-radius: 4px;
+  opacity: 0.8;
+  content: "";
+  -webkit-mask:
+    linear-gradient(#000 0 0) top left / 28% 28% no-repeat,
+    linear-gradient(#000 0 0) top right / 28% 28% no-repeat,
+    linear-gradient(#000 0 0) bottom left / 28% 28% no-repeat,
+    linear-gradient(#000 0 0) bottom right / 28% 28% no-repeat;
+}
+
+.mark::after {
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--mark-seen);
+  border-radius: 2px;
+  content: "";
+  -webkit-mask:
+    linear-gradient(#000 0 0) top left / 24% 24% no-repeat,
+    linear-gradient(#000 0 0) top right / 24% 24% no-repeat,
+    linear-gradient(#000 0 0) bottom left / 24% 24% no-repeat,
+    linear-gradient(#000 0 0) bottom right / 24% 24% no-repeat;
+}
+
+.mark.good::after {
+  animation-name: turn-pass;
+}
+
+.mark.bad::after {
+  animation-name: turn-fail;
+}
+
+.mark.late::after {
+  animation-name: turn-pass-late;
+}
+
+.tagline {
+  position: absolute;
+  top: -34px;
+  left: 0;
+  height: 28px;
+  white-space: nowrap;
+}
+
+.tagline span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px 0 8px;
+  border-radius: 14px;
+  box-shadow: 0 0 0 2px var(--mark-halo);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0;
+}
+
+.tagline .glyph {
+  width: 15px;
+  height: 15px;
+}
+
+.s-seen {
+  background: var(--tag-seen);
+  color: var(--on-tag-seen);
+}
+
+.s-pass {
+  background: var(--tag-pass);
+  color: var(--on-tag-pass);
+}
+
+.s-fail {
+  background: var(--tag-fail);
+  color: var(--on-tag-fail);
+}
+
+.v1 {
+  animation-name: v1;
+}
+
+.v2 {
+  animation-name: v2;
+}
+
+.v3 {
+  animation-name: v3;
+}
+
+.v4 {
+  animation-name: v4;
+}
+
+.vfail {
+  animation-name: vfail;
+}
+
+.vpass {
+  animation-name: vpass;
+}
+
+.vpass-late {
+  animation-name: vpass-late;
+}
+
+.defect {
+  position: absolute;
+  border: 3px dashed var(--mark-fail);
+  border-radius: 4px;
+  box-shadow: 0 0 0 3px var(--mark-halo);
+  opacity: 0;
+  animation-name: vfail;
+}
+
+.gauge-live {
+  position: absolute;
+  bottom: -40px;
+  left: 50%;
+  width: 150px;
+  height: 30px;
+  margin-left: -75px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--mark-halo) 85%, transparent);
+  animation-name: gauge-show;
+}
+
+.gauge-live .line {
+  position: absolute;
+  top: 14px;
+  right: 10px;
+  left: 10px;
+  height: 2px;
+  background: var(--on-stage-muted);
+}
+
+.gauge-live .line::before,
+.gauge-live .line::after {
+  position: absolute;
+  top: -6px;
+  width: 3px;
+  height: 14px;
+  content: "";
+}
+
+.gauge-live .line::before {
+  left: 0;
+  background: var(--mark-pass);
+}
+
+.gauge-live .line::after {
+  right: 0;
+  background: var(--mark-fail);
+}
+
+.gauge-live .dot {
+  position: absolute;
+  top: 8px;
+  left: 66px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--mark-halo);
+  border-radius: 50%;
+  background: var(--on-stage);
+  animation-name: evidence;
+}
+
+.exits-live {
+  position: absolute;
+  inset: 24px 24px 24px auto;
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: 296px;
+}
+
+.bin {
+  position: relative;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.bin.pass {
+  background: var(--pass-tint);
+}
+
+.bin.fail {
+  background: var(--fail-tint);
+}
+
+.bin.hold {
+  background: var(--hold-tint);
+}
+
+.bin .badge {
+  width: 30px;
+  height: 30px;
+}
+
+.bin b {
+  display: block;
+  font-size: 16px;
+  font-weight: var(--weight-semibold);
+}
+
+.bin small {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.counter {
+  position: relative;
+  width: 2.5ch;
+  height: 32px;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: var(--weight-medium);
+  line-height: 32px;
+  text-align: right;
+}
+
+.counter span {
+  position: absolute;
+  right: 0;
+}
+
+.counter .before {
+  animation-name: count-out;
+}
+
+.counter .after {
+  opacity: 0;
+  animation-name: count-in;
+}
+
+.counter.late .before {
+  animation-name: count-out-late;
+}
+
+.counter.late .after {
+  animation-name: count-in-late;
+}
+
+.flying {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 184px;
+  height: 184px;
+  background-size: 560px 509px;
+  transform-origin: 0 0;
+  border-radius: 6px;
+  background-repeat: no-repeat;
+  box-shadow: 0 0 0 2px var(--mark-halo);
+  opacity: 0;
+}
+
+.flying.kick {
+  animation-name: kick;
+  animation-timing-function: var(--ease-kick);
+}
+
+.flying.pass-a {
+  animation-name: to-pass-a;
+}
+
+.flying.pass-b {
+  animation-name: to-pass-b;
+}
+
+.hud {
+  position: absolute;
+  top: 34px;
+  left: 14px;
+  display: flex;
+  gap: 10px;
+}
+
+.hud span {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--mark-halo) 88%, transparent);
+  color: var(--on-stage-muted);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+
+.hud .example {
+  border: 1px dashed var(--on-stage-example);
+  color: var(--on-stage-example);
+}
+
+@keyframes travel {
+  0% {
+    transform: translateX(-600px);
+  }
+  100% {
+    transform: translateX(980px);
+  }
+}
+
+@keyframes v1 {
+  0%,
+  14% {
+    opacity: 0;
+  }
+  15%,
+  29% {
+    opacity: 1;
+  }
+  30%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes v2 {
+  0%,
+  29% {
+    opacity: 0;
+  }
+  30%,
+  39% {
+    opacity: 1;
+  }
+  40%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes v3 {
+  0%,
+  39% {
+    opacity: 0;
+  }
+  40%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes v4 {
+  0%,
+  49% {
+    opacity: 0;
+  }
+  50%,
+  56% {
+    opacity: 1;
+  }
+  57%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes vfail {
+  0%,
+  49% {
+    opacity: 0;
+  }
+  50%,
+  92% {
+    opacity: 1;
+  }
+  93%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes vpass {
+  0%,
+  49% {
+    opacity: 0;
+  }
+  50%,
+  92% {
+    opacity: 1;
+  }
+  93%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes vpass-late {
+  0%,
+  56% {
+    opacity: 0;
+  }
+  57%,
+  92% {
+    opacity: 1;
+  }
+  93%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes turn-pass {
+  0%,
+  49% {
+    border-color: var(--mark-seen);
+    border-style: dashed;
+  }
+  50%,
+  100% {
+    border-color: var(--mark-pass);
+    border-style: solid;
+  }
+}
+
+@keyframes turn-pass-late {
+  0%,
+  56% {
+    border-color: var(--mark-seen);
+    border-style: dashed;
+  }
+  57%,
+  100% {
+    border-color: var(--mark-pass);
+    border-style: solid;
+  }
+}
+
+@keyframes turn-fail {
+  0%,
+  49% {
+    border-color: var(--mark-seen);
+    border-style: dashed;
+  }
+  50%,
+  100% {
+    border-color: var(--mark-fail);
+    border-style: solid;
+  }
+}
+
+@keyframes gauge-show {
+  0%,
+  14% {
+    opacity: 0;
+  }
+  15%,
+  56% {
+    opacity: 1;
+  }
+  57%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes evidence {
+  0%,
+  15% {
+    transform: translateX(0);
+  }
+  29% {
+    transform: translateX(18px);
+  }
+  39% {
+    transform: translateX(34px);
+  }
+  50%,
+  100% {
+    transform: translateX(62px);
+  }
+}
+
+@keyframes count-out {
+  0%,
+  71% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  74%,
+  96% {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes count-in {
+  0%,
+  71% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  74%,
+  96% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes count-out-late {
+  0%,
+  79% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  82%,
+  96% {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes count-in-late {
+  0%,
+  79% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  82%,
+  96% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes kick {
+  0%,
+  62% {
+    opacity: 0;
+    transform: translate(var(--from-x), var(--from-y)) scale(1);
+  }
+  63% {
+    opacity: 1;
+    transform: translate(var(--from-x), var(--from-y)) scale(1);
+  }
+  72% {
+    opacity: 1;
+    transform: translate(var(--to-x), var(--to-y)) scale(0.3);
+  }
+  73%,
+  100% {
+    opacity: 0;
+    transform: translate(var(--to-x), var(--to-y)) scale(0.3);
+  }
+}
+
+@keyframes to-pass-a {
+  0%,
+  66% {
+    opacity: 0;
+    transform: translate(var(--from-x), var(--from-y)) scale(1);
+  }
+  67% {
+    opacity: 1;
+    transform: translate(var(--from-x), var(--from-y)) scale(1);
+  }
+  76% {
+    opacity: 1;
+    transform: translate(var(--to-x), var(--to-y)) scale(0.3);
+  }
+  77%,
+  100% {
+    opacity: 0;
+    transform: translate(var(--to-x), var(--to-y)) scale(0.3);
+  }
+}
+
+@keyframes to-pass-b {
+  0%,
+  70% {
+    opacity: 0;
+    transform: translate(var(--from-x), var(--from-y)) scale(1);
+  }
+  71% {
+    opacity: 1;
+    transform: translate(var(--from-x), var(--from-y)) scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(var(--to-x), var(--to-y)) scale(0.3);
+  }
+  81%,
+  100% {
+    opacity: 0;
+    transform: translate(var(--to-x), var(--to-y)) scale(0.3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t: 4.4s;
+    --play: paused;
+  }
+}
