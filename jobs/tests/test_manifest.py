@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+from typing import Any
 
 import pytest
 from kickout_lane_jobs.dataset import boxes
@@ -156,3 +157,23 @@ def test_writes_the_same_bytes_twice_as_valid_json(tmp_path: Path) -> None:
         "capsules/normal/001",
         "capsules/normal/002",
     ]
+
+
+def split_apart(manifest: dict[str, Any], duplicates: dict[str, Any]) -> list[str]:
+    split = {image["id"]: image["split"] for image in manifest["images"]}
+    return [
+        f"{entry['a']} in {split[entry['a']]}, {entry['b']} in {split[entry['b']]}"
+        for entry in duplicates["verdicts"]
+        if entry["verdict"] == "same" and split[entry["a"]] != split[entry["b"]]
+    ]
+
+
+def test_every_pair_read_as_one_scene_sits_in_one_split() -> None:
+    root = Path(__file__).resolve().parents[2] / "data"
+    manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+    duplicates = json.loads((root / "duplicates.json").read_text(encoding="utf-8"))
+    read = {(pair["a"], pair["b"]) for pair in duplicates["detail"]["pairs"]}
+    judged = {(entry["a"], entry["b"]) for entry in duplicates["verdicts"]}
+
+    assert sorted(read - judged) == []
+    assert split_apart(manifest, duplicates) == []
