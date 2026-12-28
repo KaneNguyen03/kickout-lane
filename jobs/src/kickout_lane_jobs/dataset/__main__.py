@@ -193,6 +193,8 @@ def both(image: dict[str, Any]) -> list[int] | None:
     return None if colour is None else [*unmatched(image), *colour]
 
 
+SHUFFLES = 50
+
 Numbers = Callable[[dict[str, Any]], list[int] | None]
 
 SETS: dict[str, Numbers] = {
@@ -209,16 +211,14 @@ def probe_row(
     chosen: list[dict[str, Any]],
     values: Numbers = matched,
     keys: dict[str, str] | None = None,
-    shuffle: bool = False,
+    shuffles: int = 0,
 ) -> dict[str, Any]:
     read = [(image, values(image)) for image in chosen]
     kept = [(image, found) for image, found in read if found is not None]
     labels = np.array([image["label"] == "anomaly" for image, _ in kept])
     names = [image["id"] for image, _ in kept]
-    if shuffle:
-        order = sorted(range(len(names)), key=lambda i: fold_key(names[i]))
-        labels = labels[order]
     numbers = np.array([found for _, found in kept], dtype=np.float64)
+    folds = [(keys or {}).get(name, name) for name in names]
     row: dict[str, Any] = {
         "category": category,
         "subset": subset,
@@ -227,11 +227,24 @@ def probe_row(
     }
     if len(kept) < len(read):
         row["left_out"] = sorted(image["id"] for image, found in read if found is None)
+    orders = [
+        sorted(range(len(names)), key=lambda i: fold_key(names[i], turn))
+        for turn in range(shuffles)
+    ]
     try:
-        found = probe(numbers, labels, [(keys or {}).get(name, name) for name in names])
+        found = [probe(numbers, labels[order], folds) for order in orders] or [
+            probe(numbers, labels, folds)
+        ]
     except TooFewError as refusal:
         return row | {"auroc": None, "refused": str(refusal)}
-    return row | {"auroc": round(found, 2)}
+    if shuffles > 1:
+        low, middle, high = np.percentile(found, [5, 50, 95])
+        return row | {
+            "auroc": round(float(middle), 2),
+            "shuffles": shuffles,
+            "range": [round(float(low), 2), round(float(high), 2)],
+        }
+    return row | {"auroc": round(found[0], 2)}
 
 
 def table_line(row: dict[str, Any]) -> str:
@@ -241,8 +254,9 @@ def table_line(row: dict[str, Any]) -> str:
     return f"{row['category']:11} {named} {counts} {figure}"
 
 
-def fold_key(name: str) -> str:
-    return hashlib.sha256(f"shuffle:{name}".encode()).hexdigest()
+def fold_key(name: str, turn: int = 0) -> str:
+    salt = "shuffle:" if turn == 0 else f"shuffle:{turn}:"
+    return hashlib.sha256(f"{salt}{name}".encode()).hexdigest()
 
 
 def background() -> int:
@@ -282,17 +296,17 @@ def background() -> int:
             ("the turns, test", [i for i in mine if i["split"] == "test"], False),
             ("VisA's test split", [i for i in mine if i["official"] == "test"], False),
             (
-                "the turns, held out, labels shuffled",
+                "the turns, held out, labels shuffled 50 times",
                 [i for i in mine if i["split"] != "fit"],
                 True,
             ),
             (
-                "the turns, calibration, labels shuffled",
+                "the turns, calibration, labels shuffled 50 times",
                 [i for i in mine if i["split"] == "calibration"],
                 True,
             ),
             (
-                "the turns, test, labels shuffled",
+                "the turns, test, labels shuffled 50 times",
                 [i for i in mine if i["split"] == "test"],
                 True,
             ),
@@ -300,14 +314,17 @@ def background() -> int:
         for name, values in SETS.items():
             rows += [
                 {"set": name}
-                | probe_row(category, subset, chosen, values, keys, shuffle)
+                | probe_row(
+                    category, subset, chosen, values, keys, SHUFFLES if shuffle else 0
+                )
                 for subset, chosen, shuffle in subsets
             ]
     report = {
         "probe": "ridge on each set of numbers and their squares, the two labels "
         f"weighed alike, five folds by the seed {PROBE_SEED} that keep each "
         "anomalous picture with its partner and its repeats, area under the ROC "
-        "curve for anomalous against normal",
+        "curve for anomalous against normal; with labels shuffled, the median "
+        f"and the 5th and 95th percentiles over {SHUFFLES} shuffles",
         "sets": {
             "what was matched on": "the cloth's median blue, green and red, its "
             "spread and its sharpness, and for PCB1 the board's turn: the numbers "
@@ -345,7 +362,7 @@ def background_all() -> int:
         mine = [row for row in rows if row["category"] == category]
         table += [
             probe_row(category, "every picture", mine),
-            probe_row(category, "labels shuffled", mine, shuffle=True),
+            probe_row(category, "labels shuffled", mine, shuffles=1),
         ]
     server = os.environ.get("GITHUB_SERVER_URL", "")
     repository = os.environ.get("GITHUB_REPOSITORY", "")

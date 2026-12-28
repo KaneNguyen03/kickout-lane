@@ -112,3 +112,9 @@ def test_the_probe_reads_each_set_and_split_and_names_what_it_leaves_out(
     assert all(isinstance(row["auroc"], float) for row in rows)
     assert held["left_out"] == ["cashew/anomaly/007"]
     assert held["anomalous"] == 49
+    for row in rows:
+        shuffled = row["subset"].endswith("shuffled 50 times")
+        assert ("range" in row) == shuffled
+        if shuffled:
+            assert row["shuffles"] == 50
+            assert row["range"][0] <= row["auroc"] <= row["range"][1]
