@@ -78,3 +78,9 @@ The allow list `tools/allowed_media.json` now takes this project's own pictures:
 - **The licence label.** A screenshot or the loop is listed as `MIT` for the drawing; the VisA photographs its `shows` names stay CC BY 4.0, with their notice.
 - **What the media gate does not read (entry 21).** A picture inside a font passes, because the gate never classes a font as a picture.
 - **Weight (whoever touches the loop next).** The loop is 3.7 MB for 8 s at 640 × 360; fewer frames or a palette would save most of it. Direction A's two screenshots stay in history.
+- **The loop's credit (whoever touches the loop next).** It is 13 px on the artboard, so 6.5 px at the loop's 640 px; 22 px would keep it at the 11 px floor.
+- **Every unit from tokens (entry 18).** The lengths test reads px, rem, em and ch only; let the site's own CSS check allow only tokens for every unit, and take the six raw line-heights of `mockups.css` from the leading tokens.
+- **Two phrases (entries 20 and 22).** "Will come later, under its own sentence" names a sentence the visitor has not met, and "gate" is the build's word: say both in the visitor's words.
+- **The background's figure in the noise table (entry 20).** It is an AUROC on the still photographs beside an error rate on moving sequences: name its measure and its pictures beside it, or give it in the error's own measure.
+- **The phone's latency panel (entry 22).** Its value column is 3.5 rem, so "2.1 / 3.4 ms" breaks over two lines; give it room again.
+- **Links in the media gate (entry 21).** The gate follows a symbolic link and git commits only its text; refuse mode `120000` in `git ls-files --stage`.

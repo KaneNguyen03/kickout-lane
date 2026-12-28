@@ -5,13 +5,14 @@ import os
 import re
 import subprocess
 import sys
+import xml.etree.ElementTree as ElementTree
 from pathlib import Path
 
 SIGNOFF = Path("docs/qa/privacy-signoff.md")
 ALLOWED = Path("tools/allowed_media.json")
 LICENCES = {"VisA": "CC-BY-4.0", "this project": "MIT"}
 OWN_FOLDERS = ("docs/design/", "site/public/")
-active_svg = re.compile(rb"<script|<image|<foreignObject|data:|\son[a-z]+\s*=", re.I)
+REFUSED_IN_SVG = frozenset({"script", "foreignObject", "image", "feImage"})
 
 image_suffixes = frozenset(
     {
@@ -193,6 +194,29 @@ def allowed_by_licence(root: Path) -> dict[str, str]:
     }
 
 
+def local_name(name: str) -> str:
+    return name.rsplit("}", 1)[-1]
+
+
+def active_svg(data: bytes) -> bool:
+    if not data.lstrip().startswith(b"<"):
+        return False
+    try:
+        tree = ElementTree.fromstring(data)
+    except ElementTree.ParseError:
+        return True
+    for element in tree.iter():
+        if local_name(str(element.tag)) in REFUSED_IN_SVG:
+            return True
+        for name, value in element.attrib.items():
+            attribute = local_name(name)
+            if attribute.lower().startswith("on"):
+                return True
+            if attribute == "href" and not value.startswith("#"):
+                return True
+    return False
+
+
 def own_paths(root: Path) -> set[str]:
     source = root / ALLOWED
     if not source.is_file():
@@ -222,7 +246,7 @@ def findings(paths: list[Path], root: Path) -> list[str]:
         if kind is None:
             continue
         listed = allowed.get(name) == hashlib.sha256(data).hexdigest()
-        if listed and not (name in own and active_svg.search(data)):
+        if listed and not (name in own and active_svg(data)):
             continue
         found.append(
             f"{printable(name)}: {kind} that is neither signed off in {SIGNOFF} "

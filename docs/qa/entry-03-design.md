@@ -142,3 +142,13 @@ The case that listed `this project` under `data/pack/` in the old licence test n
 - `docs/design/loop.png`.
 
 Direction A's `01` and `02` came out byte for byte the same.
+
+## Round 3: the closing review of #3, closed in the first commit of entry 4
+
+- **S4.** Both "Make it worse" panels and the worse page's bars carry the word "Example", and so do the phone's trays (beside the count) and the loading card. Screenshots `03` to `06`, `11`, `12`, `14`, `19` and `20` were rendered again.
+- **S6.**
+  - `tools/test_design_shots.py` now holds the list's pictures of ours equal to what `design_shots.py allow` writes. A 23rd entry listed by hand turned it red (`1 failed, 2 passed`).
+  - An SVG of ours is parsed as XML. Two of the three new cases were red on the old pattern (`2 failed, 68 passed`): the namespaced script and the data address behind an entity. The third, an `on…` attribute, the old pattern already caught.
+  - With the parse, all are green (`70 passed`). Rule 6 names a VisA picture changed by one byte, and a link, as left to the reader.
+- **S7.** Below 48 rem the scorecard's numbers wrap again, so the background's figure stands in view beside the error on a phone.
+- **N9 to N15** are one line each in `docs/design/README.md`, "What entries 18 to 22 must know". Plan entries 18 to 22 and the design row of `docs/README.md` now point there.

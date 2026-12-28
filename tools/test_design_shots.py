@@ -2,7 +2,7 @@ import json
 import re
 from pathlib import Path
 
-from design_shots import ALLOWED, LOOP, SHOTS, SHOTS_LIST, shown
+from design_shots import ALLOWED, LOOP, SHOTS, SHOTS_LIST, own_entries, shown
 
 repository = Path(__file__).resolve().parents[1]
 
@@ -27,3 +27,10 @@ def test_the_mockups_take_every_length_from_the_tokens() -> None:
     raw = re.compile(r"(?<![\w-])-?\d*\.?\d+(px|rem|em|ch)\b")
 
     assert [line.strip() for line in lines if raw.search(line)] == []
+
+
+def test_the_pictures_of_ours_on_the_list_are_exactly_those_allow_writes() -> None:
+    entries = json.loads((repository / ALLOWED).read_text(encoding="utf-8"))
+    listed = [e for e in entries if e["source"] == "this project"]
+
+    assert listed == own_entries(repository)

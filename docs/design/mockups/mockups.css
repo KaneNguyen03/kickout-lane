@@ -1128,6 +1128,10 @@ a {
   display: none;
 }
 
+.tray-ex {
+  display: none;
+}
+
 .mobile-only {
   display: none;
 }
@@ -1156,6 +1160,14 @@ a {
 
   .short {
     display: inline;
+  }
+
+  .tray-ex {
+    display: inline-flex;
+  }
+
+  .table td.num {
+    white-space: normal;
   }
 
   .intro {

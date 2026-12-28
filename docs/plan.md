@@ -306,11 +306,11 @@ Entries 9–18 and 20–22 need nothing from these clips and continue beside G0.
 **Phase E: the browser product**
 
 17. **Browser runtime.** Worker, `onnxruntime-web/wasm`, the `jspi` tier behind the probe, step-down, `_headers` and CSP. Verifiable: headless parity with Node on three clips; `crossOriginIsolated` true. Depends on: 16.
-18. **Replay inspector.** Mode banners, ledger, latency strip, sliders with live coverage, the synthetic sentence; screenshots to Kane. Verifiable: a browser test that the banner names the right mode. Depends on: 3, 17.
-19. **Live camera mode** (dropped if D3 says no). Pre-permission panel, stop rules, live subject from entry 8, "not a known part". Verifiable: CI drives it with a file as the camera; tracks stop on a hidden tab. Depends on: 8, 18.
-20. **Scorecard and How it works.** Generated from JSON; the synthetic sentence; coverage beside errors; the hand-made-defects note. Verifiable: page values equal the JSON. Depends on: 16, 18.
-21. **Privacy and safety hardening.** Network test, privacy page, `docs/safety.md`. Verifiable: zero requests to other origins in CI. Depends on: 18 (and 19 when it exists).
-22. **Design QA and accessibility.** Phone widths, keyboard use, contrast, reduced motion; Kane's feedback. Verifiable: audit log and final screenshots. Depends on: 20, 21.
+18. **Replay inspector.** Mode banners, ledger, latency strip, sliders with live coverage, the synthetic sentence; screenshots to Kane. Verifiable: a browser test that the banner names the right mode. Depends on: 3, 17. Reads its limits in `docs/design/README.md`, "What entries 18 to 22 must know".
+19. **Live camera mode** (dropped if D3 says no). Pre-permission panel, stop rules, live subject from entry 8, "not a known part". Verifiable: CI drives it with a file as the camera; tracks stop on a hidden tab. Depends on: 8, 18. Reads its limits in `docs/design/README.md`, "What entries 18 to 22 must know".
+20. **Scorecard and How it works.** Generated from JSON; the synthetic sentence; coverage beside errors; the hand-made-defects note. Verifiable: page values equal the JSON. Depends on: 16, 18. Reads its limits in `docs/design/README.md`, "What entries 18 to 22 must know".
+21. **Privacy and safety hardening.** Network test, privacy page, `docs/safety.md`. Verifiable: zero requests to other origins in CI. Depends on: 18 (and 19 when it exists). Reads its limits in `docs/design/README.md`, "What entries 18 to 22 must know".
+22. **Design QA and accessibility.** Phone widths, keyboard use, contrast, reduced motion; Kane's feedback. Verifiable: audit log and final screenshots. Depends on: 20, 21. Reads its limits in `docs/design/README.md`, "What entries 18 to 22 must know".
 
 **═══ Gate A. Kane, about 20 minutes: deploy credential and benchmark ═══**
 
