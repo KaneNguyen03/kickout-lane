@@ -5,5 +5,6 @@ Test logs, one per plan entry. Each entry adds `entry-NN-<name>.md` with the com
 - [entry-01-scaffold.md](entry-01-scaffold.md): plan entry 1, the scaffold and CI.
 - [entry-02-dataset.md](entry-02-dataset.md): plan entry 2, the dataset builder: the fetch, the gates, the attacks, the manifest on two platforms, the near-duplicate review and the test pack.
 - [entry-02-overlays.md](entry-02-overlays.md): plan entry 2, the 100 overlays, one line each.
+- [entry-03-design.md](entry-03-design.md): plan entry 3, the design: the closing review of entry 2, the gates, the new gates red on planted faults, what changed after looking, the three people, sizes, fonts, departures.
 
 `privacy-signoff.md` does not exist yet. Kane creates it before the first frame, clip or photograph that he or a visitor took is committed, listing each file he signs off by its path and SHA-256 (`AGENTS.md` rule 6).
