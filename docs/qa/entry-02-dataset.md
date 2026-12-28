@@ -229,6 +229,18 @@ Notes 2, 4, 5 and 7 are in `docs/data.md` under "What later entries must know", 
 
 The re-review (https://github.com/KaneNguyen03/kickout-lane/pull/2#pullrequestreview-6533462809) closed B2, B3 and S1 to S4 and kept B1 open, with two new points to fix (S5, S6) and ten notes. The coordinator's brief changed the premise: no draw makes VisA's image-level figures say that a defect was found, so the draw stays for what it does, and what may be claimed moves to comparisons that light cannot win (plan section 4, amendment of 28 December 2026). Round 3 supersedes the manifest, the probe's figures, the pack's normal pictures and the amendment of round 2.
 
+### The gates, green
+
+On commit `55e8e16`, each command under `nice -n 10`, one after the other; the next commit changes only this log.
+
+| Command                          | Exit    | Result                                                                                        |
+| -------------------------------- | ------- | --------------------------------------------------------------------------------------------- |
+| `npm run lint`                   | 0       | 36 s; both ESLint passes, Prettier, Ruff check and format, the twin and the media gate pass   |
+| `npm run typecheck`              | 0       | 21 s; `tsc -b`; `ruff check --select ANN`; mypy `Success: no issues found in 31 source files` |
+| `npm test`, three times in a row | 0, 0, 0 | 78 s, 132 s and 125 s; each ends `Tests 189 passed (189)` (Vitest) and `335 passed` (pytest)  |
+| `npm run evals`                  | 0       | the same four lines, no digit                                                                 |
+| `npm run build`                  | 0       | `dist/index.html 0.32 kB`, `dist/assets/index-….js 218.63 kB`                                 |
+
 ### Reproduced first
 
 - **B1.** Today's probe, on the five numbers the draw matched on, run on round 2's manifest (`fbc8fa7`) with folds that keep partners together: calibration 0.64, 0.60, **1.00** and 0.79, test 0.62, 0.49, 0.66 and 0.69 (candles, capsules, cashew, PCB1; 50 and 50 each). All 38 cashew normals of the anomalous session (462 on) sat in test.
