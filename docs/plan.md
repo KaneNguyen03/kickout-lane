@@ -105,20 +105,22 @@ camera or <video> replay ─▶ main thread: requestVideoFrameCallback ─▶ Im
 
 **Where the state lives.** The worker is the single writer of tracks, evidence, quality history and tier. The main thread holds the latest result and a ring of 300 frame traces for the latency strip. Nothing about the visitor is persisted.
 
-**Back-pressure.** The mailbox holds one frame; a newer frame replaces it, and the replaced frame is counted. The worker never queues. When the rolling p95 is over budget for 30 frames, it steps down: locator input 416 → 320 → 256, then the verifier every second frame per track, then one crop per frame. It steps up after 5 s under 60 % of budget. If the lowest step still misses, live mode stops and says why, and replay falls back to the recorded trace.
+**Back-pressure.** The mailbox holds one frame; a newer frame replaces it, and the replaced frame is counted. The worker never queues. When the rolling p95 is over budget for 30 frames, it steps down: locator input 416 → 320 → 256, then the verifier every second frame per track, then one crop per frame. S1 found that at 4× one crop a frame saves the most and a smaller locator input the least (`docs/spikes/s1.md`); entry 9 sets the order. It steps up after 5 s under 60 % of budget. If the lowest step still misses, live mode stops and says why, and replay falls back to the recorded trace.
 
 **Latency budget** (targets; S1 measures a proxy, entry 24 measures real devices)
 
-| Stage | Laptop, WASM 4 threads | Phone-class, WASM 1 thread |
+| Stage | Laptop, WASM, the runtime's threads | Phone-class, WASM 1 thread |
 |---|---|---|
 | Capture to worker | 3 ms | 6 ms |
 | Quality gate (160×120 luma: brightness, Laplacian variance, frame difference) | 2 ms | 4 ms |
 | Locator | 35 ms | 70 ms |
 | Tracker and state machine | 1 ms | 2 ms |
-| Verifier (≤2 crops of 224 px) | 25 ms | 50 ms |
+| Verifier (crops of 224 px: ≤2 on a laptop, 1 a frame on a phone) | 25 ms | 50 ms |
 | Render | 4 ms | 8 ms |
 | **Glass to box, p95** | **≤120 ms** | **≤220 ms** |
 | Processed frames per second | ≥15 | ≥8 |
+
+What S1 measured on its proxy, headless Chromium on eight GitHub runners with no detector in the loop (`docs/spikes/s1.md`): at 4× on one thread, locator at 416 px plus one crop took 44 to 86 ms p95, and plus two crops 77 to 132 ms, over 120 on three runners; one crop alone took 25 to 57 ms p95, so two crops miss the phone column's 50 ms. At 1× on the runtime's 2 threads, locator plus two crops took 17 to 28 ms p95. Each figure is a p95 of 200 frames per runner, every one of whose parts the locator found, on four still VisA test-pack photographs set in a 1280 × 720 frame; the runners have 2 cores with 2 threads each, and no device claim follows.
 
 **Decisions over several frames.**
 - **Usable frame:** passes the gate, shows the whole part, and the part is at least 64 px wide.
@@ -128,7 +130,7 @@ camera or <video> replay ─▶ main thread: requestVideoFrameCallback ─▶ Im
 - **HOLD:** the part leaves the view first, or 3 s pass. The verdict names the main reason: too dark, blurred, moving, too small, partly out of view, or not a known part.
 - **Sticky verdicts:** reversing one needs the opposite threshold, and the ledger shows "verdict revised".
 
-**A device that cannot run it.** On load, a probe checks WASM SIMD, threads, JSPI and WebGPU, times 20 frames of a bundled clip and picks a tier: A (WebGPU through `jspi`, if S1 and entry 24 keep it), B (WASM threads), C (WASM, 1 thread, 256 px, 8 fps) or D (too slow). Tier D gets the **Recorded trace**, labelled plainly.
+**A device that cannot run it.** On load, a probe checks WASM SIMD, threads, JSPI and WebGPU, times 20 frames of a bundled clip and picks a tier: A (WebGPU through `jspi`, if S1 and entry 24 keep it), B (WASM threads, as many as the runtime chooses), C (WASM, 1 thread, 416 px, one crop a frame, 8 fps; S1 measured it on its proxy) or D (too slow). Tier D gets the **Recorded trace**, labelled plainly.
 
 **No code comments.** Entry 1 copies `eslint-rules/no-comments.ts`, `eslint-rules/no-comments.test.ts` and `eslint.no-comments.config.js` from `countersign-desk`, with their tests (present there on 2026-12-25).
 
@@ -294,22 +296,22 @@ Entries 9–18 and 20–22 need nothing from these clips and continue beside G0.
 
 **Phase D: real-time core** (beside G0)
 
-9. **Frame scheduler.** Mailbox, worker protocol, stage clocks, and adapters for camera, `<video>` and the virtual clock. Verifiable: property tests show the queue never exceeds one, every replaced frame is counted and no stale result is drawn. Depends on: 7.
+9. **Frame scheduler.** Mailbox, worker protocol, stage clocks, and adapters for camera, `<video>` and the virtual clock. Verifiable: property tests show the queue never exceeds one, every replaced frame is counted and no stale result is drawn. Depends on: 7. Reads its limits in `docs/spikes/s1.md`, "What entries 9, 14, 15, 18 and 21 must know".
 10. **Quality gate.** Brightness, Laplacian variance and frame difference, calibrated on the calibration split; HOLD reasons. Verifiable: committed share ≤0.20 on severe conditions with oracle detections. Depends on: 9.
 11. **Tracker.** IoU matching, constant velocity, coasting. Verifiable: property tests; ID switches reported as a sanity check. Depends on: 9.
 12. **Evidence and state machine.** Distinct-view rule, ratio clipping, sticky verdicts. Verifiable: a test for each transition; with oracle scores, clean coverage ≥0.90. Depends on: 10, 11.
 13. **Verifier fit.** Pinned Python environment; timm features; per-category statistics; PCB1 boards turned one way before the fit; calibration on the held-out normal and anomalous sets; AUROC on both splits. On VisA an image-level figure cannot show that a defect was found (amendment of 28 December 2026, section 4): AUROC is reported for comparison with papers, beside the background's figure of the second set on the same pictures, and no gate rests on it. Verifiable: for candles and capsules, the defective parts against the good parts of the same photographs, and for all four, the heatmap's peak on the defect against chance (the defect's area over the area the heatmap covers, both as unions), each meeting the gate entry 7 set; AUROC on both splits reported beside the background's figure. Depends on: 2, 7.
-14. **Verifier export.** ONNX export, statistics file, size report; the export job runs when its files change and nightly. Verifiable: Node output matches Python within tolerance. Depends on: 13.
-15. **Locator v1.** The classical locator from the S1 prototype. Verifiable: sanity metrics on the synthetic suite; overlays on VisA stills checked by QA. Depends on: 4, 7.
+14. **Verifier export.** ONNX export, statistics file, size report; the export job runs when its files change and nightly. Verifiable: Node output matches Python within tolerance. Depends on: 13. Reads its limits in `docs/spikes/s1.md`, "What entries 9, 14, 15, 18 and 21 must know".
+15. **Locator v1.** The classical locator from the S1 prototype. Verifiable: sanity metrics on the synthetic suite; overlays on VisA stills checked by QA. Depends on: 4, 7. Reads its limits in `docs/spikes/s1.md`, "What entries 9, 14, 15, 18 and 21 must know".
 16. **End-to-end evaluation in Node.** Image-level figures with coverage; multi- vs single-frame and gate on vs off, labelled as under our noise model. On VisA an image-level figure, recall or false alarm, cannot show that a defect was found (amendment of 28 December 2026, section 4): it is reported beside the background's figure of the second set on the same pictures, and no gate rests on it; for cashew and PCB1 the scorecard says that only the heatmap's peak shows a defect found. Verifiable: the thresholds that remain gated and the gates entry 7 set on the same-photograph comparison and the heatmap's peak pass on the pull-request subset and in the nightly run. Depends on: 12, 14, 15.
 
 **Phase E: the browser product**
 
 17. **Browser runtime.** Worker, `onnxruntime-web/wasm`, the `jspi` tier behind the probe, step-down, `_headers` and CSP. Verifiable: headless parity with Node on three clips; `crossOriginIsolated` true. Depends on: 16.
-18. **Replay inspector.** Mode banners, ledger, latency strip, sliders with live coverage, the synthetic sentence; screenshots to Kane. Verifiable: a browser test that the banner names the right mode. Depends on: 3, 17. Reads its limits in `docs/design/README.md`, "What entries 18 to 22 must know".
+18. **Replay inspector.** Mode banners, ledger, latency strip, sliders with live coverage, the synthetic sentence; screenshots to Kane. Verifiable: a browser test that the banner names the right mode. Depends on: 3, 17. Reads its limits in `docs/design/README.md`, "What entries 18 to 22 must know". Reads its limits in `docs/spikes/s1.md`, "What entries 9, 14, 15, 18 and 21 must know".
 19. **Live camera mode** (dropped if D3 says no). Pre-permission panel, stop rules, live subject from entry 8, "not a known part". Verifiable: CI drives it with a file as the camera; tracks stop on a hidden tab. Depends on: 8, 18. Reads its limits in `docs/design/README.md`, "What entries 18 to 22 must know".
 20. **Scorecard and How it works.** Generated from JSON; the synthetic sentence; coverage beside errors; the hand-made-defects note. Verifiable: page values equal the JSON. Depends on: 16, 18. Reads its limits in `docs/design/README.md`, "What entries 18 to 22 must know".
-21. **Privacy and safety hardening.** Network test, privacy page, `docs/safety.md`. Verifiable: zero requests to other origins in CI. Depends on: 18 (and 19 when it exists). Reads its limits in `docs/design/README.md`, "What entries 18 to 22 must know".
+21. **Privacy and safety hardening.** Network test, privacy page, `docs/safety.md`. Verifiable: zero requests to other origins in CI. Depends on: 18 (and 19 when it exists). Reads its limits in `docs/design/README.md`, "What entries 18 to 22 must know". Reads its limits in `docs/spikes/s1.md`, "What entries 9, 14, 15, 18 and 21 must know".
 22. **Design QA and accessibility.** Phone widths, keyboard use, contrast, reduced motion; Kane's feedback. Verifiable: audit log and final screenshots. Depends on: 20, 21. Reads its limits in `docs/design/README.md`, "What entries 18 to 22 must know".
 
 **═══ Gate A. Kane, about 20 minutes: deploy credential and benchmark ═══**
