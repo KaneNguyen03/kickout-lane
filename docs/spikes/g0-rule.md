@@ -28,7 +28,7 @@ The phone is always at one height: where the dark field of the printed card just
 - **The frames that are looked at.** The span of a shot is cut into twelve equal parts and the frame in the middle of each is taken. The span is the clip without its first and last second. Shot 5 has two: seconds 1 to 4 (empty) and the last five without the last one (laid).
 - **The locator** is entry 2's (`find_parts` in `jobs/src/kickout_lane_jobs/dataset/boxes.py`): brighter or more coloured than the median of the picture's edge, Otsu's threshold, opening, closing, filled holes. The smallest part it may report is 0.2 % of the picture, which is an oval 64 px wide and 37 px high. A box that touches the picture's edge is left out, because a cut part is never judged.
 - **A place** is a box that comes back: boxes of the twelve frames that overlap by at least 0.3 are one place. The kit numbers the places and draws them.
-- **What a person or an agent adds.** For each place one word: which row its cashew lies in, or "nothing" when the box holds anything but exactly one cashew. Then each of two readers, who know neither the rows nor this page, gets the crops of the places in a shuffled order and says "whole" or "defective".
+- **What a person or an agent adds.** For each place one word: which row its cashew lies in, or "nothing" when the box holds no cashew, more than one, a piece of one, or one in a box more than twice as large as the cashew needs (the agreement of 0.5 that the evaluation asks of a box). Then each of two readers, who know neither the rows nor this page, gets the crops of the places in a shuffled order and says "whole" or "defective".
 
 | Figure     | What it is                                                                                                                                                                                    |
 | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -140,7 +140,7 @@ uv run --locked python -m kickout_lane_jobs.probe decide <that folder> <reading.
 ```
 
 - **`intake`** writes `page.html`, `figures.json`, the twelve overlays of each span and, in `crops/`, the crops for the readers. It never prints a file's name, because a phone writes the date into it, and it reads neither the place, the phone nor the date from the file, nor the sound.
-- **`reading.json`** is what the readers add. Under `rows`, one word for each numbered place: `whole`, `defective`, or `nothing` for a box that holds anything but exactly one cashew. Under `readers`, two lists of crop names with `whole` or `defective`. A place without a word counts as `nothing`.
+- **`reading.json`** is what the readers add. Under `rows`, one word for each numbered place: `whole`, `defective`, or `nothing` for a box that does not hold one cashew, as said above. Under `readers`, two lists of crop names with `whole` or `defective`. A place without a word counts as `nothing`.
 
 ```json
 {

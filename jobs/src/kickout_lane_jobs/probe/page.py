@@ -43,7 +43,7 @@ def table(rows: list[list[str]]) -> str:
     return "<table>" + "\n".join(lines) + "</table>"
 
 
-def shown(value: Any) -> str:
+def shown(value: object) -> str:
     if value is None:
         return "not checked"
     return " x ".join(map(str, value)) if isinstance(value, list) else str(value)

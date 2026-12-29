@@ -22,6 +22,7 @@ from clips import (
     with_colours,
     written,
 )
+from kickout_lane_jobs.dataset.images import Image
 from kickout_lane_jobs.probe import clip as clip_module
 from kickout_lane_jobs.probe import intake as intake_module
 from kickout_lane_jobs.probe.clip import (
@@ -53,7 +54,7 @@ def copy(plain: Path, tmp_path: Path) -> Path:
     return Path(shutil.copy(plain, folder / "one.mp4"))
 
 
-def upside(image: Any) -> bool:
+def upside(image: Image) -> bool:
     height, width = image.shape[:2]
     red = image[CELL // 2, width * 3 // 4]
     blue = image[height * 3 // 4, CELL // 2]

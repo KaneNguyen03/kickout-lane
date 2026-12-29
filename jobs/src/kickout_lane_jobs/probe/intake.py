@@ -32,7 +32,7 @@ SHOT = re.compile(r"(?:shot[-_ ]?)?([1-5])", re.IGNORECASE)
 TRIM = 1.0
 LEAST_SECONDS = {"1": 8, "2": 8, "3": 8, "4": 6, "5": 12}
 MARGIN = 0.15
-CROP_HEIGHT = 480
+CROP_SIDE = 640
 INK = (255, 255, 255)
 HALO = (0, 0, 0)
 
@@ -92,7 +92,8 @@ def crop_of(image: Image, box: Box) -> Image:
     x, y, w, h = box
     across, down = round(w * MARGIN), round(h * MARGIN)
     part = image[max(0, y - down) : y + h + down, max(0, x - across) : x + w + across]
-    size = (round(part.shape[1] * CROP_HEIGHT / part.shape[0]), CROP_HEIGHT)
+    scale = CROP_SIDE / max(part.shape[:2])
+    size = (round(part.shape[1] * scale), max(1, round(part.shape[0] * scale)))
     return cv2.resize(part, size, interpolation=cv2.INTER_CUBIC).astype(image.dtype)
 
 

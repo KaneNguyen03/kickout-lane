@@ -22,7 +22,7 @@ from kickout_lane_jobs.probe.places import SLOTS, boxes_on, chosen, linked
 GRAIN = np.zeros((960, 1520, 1), np.float32)
 
 
-def still(ground: Any) -> Image:
+def still(ground: sample.Canvas) -> Image:
     ready = np.clip(ground, 0, 255).astype(np.uint8)
     return sample.through(ready, GRAIN, 0.0, (0.0, 0.0, 1.0))
 
