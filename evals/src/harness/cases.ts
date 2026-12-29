@@ -755,6 +755,81 @@ export const cases: readonly Case[] = [
       },
     ],
   ),
+  one(
+    "31 a view seen by another track is not this one's",
+    "Track 2 holds A from frame 6 to 12. Track 3 appears on A in frame 9 alone and says FAIL: one view of its own of the three it needs. A is held.",
+    scene("s", spoiled),
+    9,
+    [
+      passB,
+      { ...passA, says: [[6, "HOLD", "blurred"]] },
+      { track: 3, at: A, from: 9, to: 9, says: [[9, "FAIL"]], score: 0.9 },
+    ],
+    { verdict: "HOLD", early: 1, doubles: 1 },
+  ),
+  one(
+    "32 a view taken beside the part is no view",
+    "Track 2 stands 60 px beside A in frames 6 and 7 (40 of 160 px, IoU 0.25) and on it from 8. Its FAIL since 9 rests on 8 and 9: two views of three.",
+    scene("s", spoiled),
+    9,
+    [
+      passB,
+      { track: 2, at: [80, 50, 100, 100], from: 6, to: 7, says: [[6, null]] },
+      {
+        ...failA,
+        from: 8,
+        says: [
+          [8, null],
+          [9, "FAIL"],
+        ],
+      },
+    ],
+    { early: 1, verdict: "HOLD" },
+  ),
+  one(
+    "33 an early word taken back is early all the same, and the last word counts",
+    "A says FAIL in frame 6 after one view, null in 7, FAIL since 8 after three. The last word counts: 8 - 6 + 1 = 3 frames.",
+    scene("s", spoiled),
+    8,
+    [
+      passB,
+      {
+        ...failA,
+        says: [
+          [6, "FAIL"],
+          [7, null],
+          [8, "FAIL"],
+        ],
+      },
+    ],
+    { verdict: "FAIL", time: 3, early: 1, revised: 1 },
+  ),
+  one(
+    "34 a speck on a box of touching capsules is on nothing",
+    "The single part covers 6,000 px, so a box on the touching one needs 1,500. One of 10 x 10 px lies wholly inside it and follows nothing.",
+    scene("s", {
+      parts: [
+        good([20, 50, 60, 100]),
+        { box: [120, 50, 200, 100], defective: false, touching: true },
+      ],
+      left: steps20,
+    }),
+    0,
+    [
+      {
+        track: 1,
+        at: [20, 50, 60, 100],
+        from: 0,
+        says: [
+          [0, null],
+          [3, "PASS"],
+        ],
+      },
+      { track: 2, at: [200, 90, 10, 10], from: 0, says: [[0, "FAIL"]] },
+    ],
+    { verdict: "FAIL", onAPart: false, onNothing: 1 },
+    steps20,
+  ),
 ];
 
 export const arithmetic = {

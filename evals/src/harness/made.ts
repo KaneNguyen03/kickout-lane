@@ -7,7 +7,7 @@ import type { HandedSequence, HandedTrack, HoldReason, Word } from "./types.ts";
 export type GateFamily =
   | "coverage, clean"
   | "committed, severe"
-  | "early verdicts"
+  | "early verdicts, severe drops"
   | "same photograph"
   | "peak on the defect";
 
@@ -355,7 +355,7 @@ export const made: readonly Made[] = [
   {
     name: "counts a frame twice across a gap",
     what: "knows the truth, and fills each dropped frame with the one before it",
-    failsAt: "early verdicts",
+    failsAt: "early verdicts, severe drops",
     looks: false,
     judge: (sight) =>
       well(

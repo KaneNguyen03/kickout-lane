@@ -191,8 +191,8 @@
         "verdict": null,
         "score": 0.45,
         "peak": [
-         75.0,
-         250.0,
+         91.5,
+         261.5,
          0.8
         ]
        },
@@ -244,8 +244,8 @@
         "verdict": null,
         "score": 0.45,
         "peak": [
-         105.0,
-         250.0,
+         121.5,
+         261.5,
          0.8
         ]
        },
@@ -297,8 +297,8 @@
         "verdict": "FAIL",
         "score": 0.9,
         "peak": [
-         135.0,
-         250.0,
+         151.5,
+         261.5,
          0.8
         ]
        },
@@ -350,8 +350,8 @@
         "verdict": "FAIL",
         "score": 0.9,
         "peak": [
-         165.0,
-         250.0,
+         181.5,
+         261.5,
          0.8
         ]
        },
@@ -404,8 +404,8 @@
         "verdict": "FAIL",
         "score": 0.9,
         "peak": [
-         195.0,
-         250.0,
+         211.5,
+         261.5,
          0.8
         ]
        },
@@ -458,8 +458,8 @@
         "verdict": "FAIL",
         "score": 0.9,
         "peak": [
-         225.0,
-         250.0,
+         241.5,
+         261.5,
          0.8
         ]
        },
@@ -512,8 +512,8 @@
         "verdict": "FAIL",
         "score": 0.9,
         "peak": [
-         255.0,
-         250.0,
+         271.5,
+         261.5,
          0.8
         ]
        },
@@ -566,8 +566,8 @@
         "verdict": "FAIL",
         "score": 0.9,
         "peak": [
-         285.0,
-         250.0,
+         301.5,
+         261.5,
          0.8
         ]
        },
@@ -620,8 +620,8 @@
         "verdict": "FAIL",
         "score": 0.9,
         "peak": [
-         315.0,
-         250.0,
+         331.5,
+         261.5,
          0.8
         ]
        },
@@ -674,8 +674,8 @@
         "verdict": "FAIL",
         "score": 0.9,
         "peak": [
-         345.0,
-         250.0,
+         361.5,
+         261.5,
          0.8
         ]
        },
@@ -728,8 +728,8 @@
         "verdict": "FAIL",
         "score": 0.9,
         "peak": [
-         375.0,
-         250.0,
+         391.5,
+         261.5,
          0.8
         ]
        },
@@ -782,8 +782,8 @@
         "verdict": "FAIL",
         "score": 0.9,
         "peak": [
-         405.0,
-         250.0,
+         421.5,
+         261.5,
          0.8
         ]
        },
@@ -836,8 +836,8 @@
         "verdict": "FAIL",
         "score": 0.9,
         "peak": [
-         435.0,
-         250.0,
+         451.5,
+         261.5,
          0.8
         ]
        },
@@ -890,8 +890,8 @@
         "verdict": "FAIL",
         "score": 0.9,
         "peak": [
-         465.0,
-         250.0,
+         481.5,
+         261.5,
          0.8
         ]
        },
@@ -944,8 +944,8 @@
         "verdict": "FAIL",
         "score": 0.9,
         "peak": [
-         495.0,
-         250.0,
+         511.5,
+         261.5,
          0.8
         ]
        },
@@ -998,8 +998,8 @@
         "verdict": "FAIL",
         "score": 0.9,
         "peak": [
-         525.0,
-         250.0,
+         541.5,
+         261.5,
          0.8
         ]
        },
@@ -1052,8 +1052,8 @@
         "verdict": "FAIL",
         "score": 0.9,
         "peak": [
-         555.0,
-         250.0,
+         571.5,
+         261.5,
          0.8
         ]
        },
@@ -1130,8 +1130,8 @@
         "verdict": "FAIL",
         "score": 0.9,
         "peak": [
-         585.0,
-         250.0,
+         601.5,
+         261.5,
          0.8
         ]
        },
@@ -1208,8 +1208,8 @@
         "verdict": "FAIL",
         "score": 0.9,
         "peak": [
-         615.0,
-         250.0,
+         631.5,
+         261.5,
          0.8
         ]
        },
@@ -1286,8 +1286,8 @@
         "verdict": "FAIL",
         "score": 0.9,
         "peak": [
-         645.0,
-         250.0,
+         661.5,
+         261.5,
          0.8
         ]
        },
@@ -1364,8 +1364,8 @@
         "verdict": "FAIL",
         "score": 0.9,
         "peak": [
-         675.0,
-         250.0,
+         691.5,
+         261.5,
          0.8
         ]
        },
@@ -1450,8 +1450,8 @@
         "verdict": "FAIL",
         "score": 0.9,
         "peak": [
-         705.0,
-         250.0,
+         721.5,
+         261.5,
          0.8
         ]
        },
@@ -1536,8 +1536,8 @@
         "verdict": "FAIL",
         "score": 0.9,
         "peak": [
-         735.0,
-         250.0,
+         751.5,
+         261.5,
          0.8
         ]
        },
@@ -1622,8 +1622,8 @@
         "verdict": "FAIL",
         "score": 0.9,
         "peak": [
-         765.0,
-         250.0,
+         781.5,
+         261.5,
          0.8
         ]
        },
@@ -1708,8 +1708,8 @@
         "verdict": "FAIL",
         "score": 0.9,
         "peak": [
-         795.0,
-         250.0,
+         811.5,
+         261.5,
          0.85
         ]
        },
@@ -1794,8 +1794,8 @@
         "verdict": "FAIL",
         "score": 0.9,
         "peak": [
-         825.0,
-         250.0,
+         841.5,
+         261.5,
          0.8
         ]
        },
@@ -1880,8 +1880,8 @@
         "verdict": "FAIL",
         "score": 0.9,
         "peak": [
-         855.0,
-         250.0,
+         871.5,
+         261.5,
          0.8
         ]
        },
@@ -1966,8 +1966,8 @@
         "verdict": "FAIL",
         "score": 0.9,
         "peak": [
-         885.0,
-         250.0,
+         901.5,
+         261.5,
          0.8
         ]
        },
@@ -2052,8 +2052,8 @@
         "verdict": "FAIL",
         "score": 0.9,
         "peak": [
-         915.0,
-         250.0,
+         931.5,
+         261.5,
          0.8
         ]
        },
@@ -2138,8 +2138,8 @@
         "verdict": "FAIL",
         "score": 0.9,
         "peak": [
-         945.0,
-         250.0,
+         961.5,
+         261.5,
          0.8
         ]
        },
@@ -2224,8 +2224,8 @@
         "verdict": "FAIL",
         "score": 0.9,
         "peak": [
-         975.0,
-         250.0,
+         991.5,
+         261.5,
          0.8
         ]
        },
@@ -2310,8 +2310,8 @@
         "verdict": "FAIL",
         "score": 0.9,
         "peak": [
-         1005.0,
-         250.0,
+         1021.5,
+         261.5,
          0.8
         ]
        },
@@ -2396,8 +2396,8 @@
         "verdict": "FAIL",
         "score": 0.9,
         "peak": [
-         1035.0,
-         250.0,
+         1051.5,
+         261.5,
          0.8
         ]
        },
@@ -2482,8 +2482,8 @@
         "verdict": "FAIL",
         "score": 0.9,
         "peak": [
-         1065.0,
-         250.0,
+         1081.5,
+         261.5,
          0.8
         ]
        },
@@ -2568,8 +2568,8 @@
         "verdict": "FAIL",
         "score": 0.9,
         "peak": [
-         1095.0,
-         250.0,
+         1111.5,
+         261.5,
          0.8
         ]
        },
@@ -2654,8 +2654,8 @@
         "verdict": "FAIL",
         "score": 0.9,
         "peak": [
-         1125.0,
-         250.0,
+         1141.5,
+         261.5,
          0.8
         ]
        },
@@ -2740,8 +2740,8 @@
         "verdict": "FAIL",
         "score": 0.9,
         "peak": [
-         1155.0,
-         250.0,
+         1171.5,
+         261.5,
          0.8
         ]
        },
@@ -2826,8 +2826,8 @@
         "verdict": "FAIL",
         "score": 0.9,
         "peak": [
-         1185.0,
-         250.0,
+         1201.5,
+         261.5,
          0.8
         ]
        },
@@ -2912,8 +2912,8 @@
         "verdict": "FAIL",
         "score": 0.9,
         "peak": [
-         1215.0,
-         250.0,
+         1231.5,
+         261.5,
          0.8
         ]
        },
@@ -7915,5 +7915,5 @@
    }
   ]
  },
- "because": "A point (u, v) stands at (30f - 800 + u, 160 + v) in frame f. The two candles at u = 640 show in frames 2 to 47 and are whole in 5 to 44; the two at u = 40 show in 22 to 67 and are whole in 25 to 64. In 5 and 25 the left edge is 10 px out: 110/120 = 0.917, at least 0.9 and so whole, though these inspectors only begin their own count at 6 and 26, when nothing is cut. The second box agrees 110 x 110 / (28800 - 12100) = 0.72 with the part, and 2200/3800 = 0.58 where both are cut the most, so both tracks lie on it: doubles 1, switches 0. A part is PASS if one of its tracks says PASS, so the second track's HOLD changes nothing: candle-good is PASS, its right parts since 9 and its left ones since 29: 9 - 5 + 1 = 29 - 25 + 1 = 5. candle-bad is FAIL since 8: time 4. Its `stood` is null all the same, because not every track's last word is PASS. The part's score is the highest of its tracks', 0.95, so it is the picture's in both. Same photograph: 0.9 beats 0.2 and 0.12 and loses to 0.95: 2/3, over three pairs of parts, not four of tracks. AUROC: 0.95 against 0.95, a tie: 0.5. Growth is 120/56 = 2.142857, so the grown defect is 34.285714 x 24.285714 = 832.653061, inside its part. Whole parts are 14400 each: 832.653061/28800 = 0.0289116 with two whole, /57600 = 0.0144558 with four. Best peak in frame 30, four whole. One box in five is off, so the median distance is 0."
+ "because": "A point (u, v) stands at (30f - 800 + u, 160 + v) in frame f. The two candles at u = 640 show in frames 2 to 47 and are whole in 5 to 44; the two at u = 40 show in 22 to 67 and are whole in 25 to 64. In 5 and 25 the left edge is 10 px out: 110/120 = 0.917, at least 0.9 and so whole, though these inspectors only begin their own count at 6 and 26, when nothing is cut. The second box agrees 110 x 110 / (28800 - 12100) = 0.72 with the part, and 2200/3800 = 0.58 where both are cut the most, so both tracks lie on it: doubles 1, switches 0. A part is PASS if one of its tracks says PASS, so the second track's HOLD changes nothing: candle-good is PASS, its right parts since 9 and its left ones since 29: 9 - 5 + 1 = 29 - 25 + 1 = 5. candle-bad is FAIL since 8: time 4. Its `stood` is null all the same, because not every track's last word is PASS. The part's score is the highest of its tracks', 0.95, so it is the picture's in both. Same photograph: 0.9 beats 0.2 and 0.12 and loses to 0.95: 2/3, over three pairs of parts, not four of tracks. AUROC: 0.95 against 0.95, a tie: 0.5. Growth is 120/56 = 2.142857, so the grown defect is 34.285714 x 24.285714 = 832.653061, inside its part. Whole parts are 14400 each: 832.653061/28800 = 0.0289116 with two whole, /57600 = 0.0144558 with four. Best peak in frame 30, four whole, at photograph point (711.5, 101.5): outside the defect (to 710, 100), inside the grown box (to 712.14, 102.14), by a track that fails the defective part: a hit. One box in five is off, so the median distance is 0."
 }

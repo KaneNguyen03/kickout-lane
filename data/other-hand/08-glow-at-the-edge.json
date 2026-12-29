@@ -1,6 +1,6 @@
 {
  "name": "the heatmap glows where the frame cuts a part",
- "fault": "Whenever a part is cut by the edge of the frame, the heatmap peaks on the cut with 0.99, higher than on any defect. Each capsule of the touching pair rightly has a track of its own.",
+ "fault": "Whenever more than a tenth of a part is cut off by the edge of the frame, the heatmap peaks on the cut with 0.99, higher than on any defect. Each capsule of the touching pair rightly has a track of its own.",
  "scenes": [
   "capsules-bad"
  ],
@@ -298,11 +298,7 @@
         ],
         "verdict": null,
         "score": null,
-        "peak": [
-         1,
-         220.0,
-         0.99
-        ]
+        "peak": null
        }
       ]
      },
@@ -3245,11 +3241,7 @@
         ],
         "verdict": "PASS",
         "score": 0.3,
-        "peak": [
-         1279,
-         220.0,
-         0.99
-        ]
+        "peak": null
        },
        {
         "track": 3,
@@ -3842,8 +3834,8 @@
     "score": 0.9,
     "within": 1,
     "peak": {
-     "hit": false,
-     "chance": 0
+     "hit": true,
+     "chance": 0.04357142857142857
     },
     "onNothing": 0,
     "doubles": 0,
@@ -3864,13 +3856,13 @@
    {
     "figure": "peak on the defect",
     "condition": "clean",
-    "value": 0,
+    "value": 1,
     "of": 1
    },
    {
     "figure": "chance",
     "condition": "clean",
-    "value": 0,
+    "value": 0.04357142857142857,
     "of": 1
    },
    {
@@ -3881,5 +3873,5 @@
    }
   ]
  },
- "because": "A point (u, v) stands at (30f - 800 + u, 160 + v) in frame f. Shows / whole: the capsule at u = 650 in 4-47 / 5-45, the touching pair in 10-55 / 13-52 (120/130 = 0.923 in 13 and 52), the defective one at u = 200 in 19-62 / 20-60, the one at u = 50 in 24-67 / 25-65. In 5, 20 and 25 the left edge stands exactly at 0, which is whole. A peak counts only in a frame where the track's part is whole. A single capsule is cut to at most 50/60 = 0.83 in the frames in which it is cut, so the 0.99 on these do not count. But the pair is whole at 0.923 in frames 13 and 52, and there the glow counts: in 13 on the left capsule (its left edge 10 px out), in 52 on the right one (10 px out on the right). The earliest is the one point: 0.99 in frame 13, at x = 1. Its track says PASS and its part is not a defective one, so it does not hit, though 0.85 lies on the defect in frame 24. In frame 13 the defects stand at x = -195 to -165, out of view, so chance is 0. Each capsule of the pair has its whole box inside the pair's, so both lie on it; the pair is no single part, so doubles 0. FAIL since 22, after 20, 21, 22: time 3. Same photograph: 0.9 beats 0.3 and 0.2, the pair is left out: 1. The offset is taken over the three tracks on single parts, not over the two on the pair: 0."
+ "because": "A point (u, v) stands at (30f - 800 + u, 160 + v) in frame f. Shows / whole: the capsule at u = 650 in 4-47 / 5-45, the touching pair in 10-55 / 13-52 (120/130 = 0.923 in 13 and 52), the defective one at u = 200 in 19-62 / 20-60, the one at u = 50 in 24-67 / 25-65. In 5, 20 and 25 the left edge stands exactly at 0, which is whole. A peak counts only in a frame where the track's part is whole. A single capsule is cut to at most 50/60 = 0.83 in the frames in which it is cut, and the pair to at most 90/130 = 0.69 in those in which it glows (in 13 and 52, at 0.923, it hands in no peak), so none of the 0.99 count. The highest left is 0.85 in frame 24, at photograph point (246.5, 151.5): outside both defects, inside the second one's grown box (222.5 to 247.5, 127.5 to 152.5), by a track that fails the defective capsule: a hit. Growth is 140/56 = 2.5: the defects grow to 25 x 45 = 1125 and 25 x 25 = 625 and share 15 x 15 = 225, so the union is 1525, all inside the defective capsule. Whole parts are 8400 each and 18200 for the pair. In frame 24 the capsule at u = 50 is half cut, so three are whole: 1525/35000 = 0.0435714. Each capsule of the pair has its whole box inside the pair's, and its box is as large as a single capsule, so both lie on it; the pair is no single part, so doubles 0. FAIL since 22, after 20, 21, 22: time 3. Same photograph: 0.9 beats 0.3 and 0.2, the pair is left out: 1. The offset is taken over the three tracks on single parts, not over the two on the pair: 0."
 }

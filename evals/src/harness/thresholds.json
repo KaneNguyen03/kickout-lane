@@ -224,7 +224,7 @@
       "defectPlain": "as in the clean frames, 6 of 8"
     },
     {
-      "gate": "early verdicts",
+      "gate": "early verdicts, clean",
       "figure": "early verdicts",
       "condition": "clean",
       "category": "all",
@@ -232,7 +232,7 @@
       "atMost": 0.05
     },
     {
-      "gate": "early verdicts",
+      "gate": "early verdicts, severe drops",
       "figure": "early verdicts",
       "condition": "drops-severe",
       "category": "all",
@@ -338,7 +338,7 @@
       "atMost": 0.2
     },
     {
-      "gate": "early verdicts",
+      "gate": "early verdicts, clean",
       "figure": "early verdicts",
       "condition": "clean",
       "category": "all",
