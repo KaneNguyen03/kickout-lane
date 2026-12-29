@@ -25,6 +25,7 @@ export type Entry = {
   readonly height: number;
   readonly parts: readonly Box[];
   readonly touching: readonly boolean[];
+  readonly defective: readonly boolean[];
   readonly defects: readonly Box[];
 };
 
@@ -36,7 +37,7 @@ type PackItem = {
   source_sha256: string;
   size: [number, number];
   parts: { box: [number, number, number, number]; touching: boolean }[];
-  defects: { box: [number, number, number, number] }[];
+  defects: { box: [number, number, number, number]; parts: number[] }[];
 };
 
 type ManifestImage = {
@@ -49,7 +50,7 @@ type ManifestImage = {
   width: number;
   height: number;
   parts: { box: [number, number, number, number]; touching: boolean }[];
-  defects: { box: [number, number, number, number] }[];
+  defects: { box: [number, number, number, number]; parts: number[] }[];
   partner?: string | null;
   group?: number | null;
 };
@@ -78,6 +79,12 @@ export const pairKeys = (images: readonly ManifestImage[]) => {
   }
   return pair;
 };
+
+const defectiveParts = ({
+  parts,
+  defects,
+}: Pick<PackItem, "parts" | "defects">) =>
+  parts.map((_, i) => defects.some((defect) => defect.parts.includes(i)));
 
 export const targetSize = (width: number, height: number): [number, number] => {
   const longest = Math.max(width, height);
@@ -120,6 +127,7 @@ export const testEntries = (
     height: item.size[1],
     parts: item.parts.map((part) => part.box),
     touching: item.parts.map((part) => part.touching),
+    defective: defectiveParts(item),
     defects: item.defects.map((defect) => defect.box),
   }));
 };
@@ -150,6 +158,7 @@ export const calibrationEntries = (
         height: size[1],
         parts: image.parts.map((part) => scaledBox(part.box, source, size)),
         touching: image.parts.map((part) => part.touching),
+        defective: defectiveParts(image),
         defects: image.defects.map((defect) =>
           scaledBox(defect.box, source, size),
         ),

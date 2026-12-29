@@ -739,8 +739,9 @@ describe("the truth stands where and when the pixels stand", () => {
         }
         const source = [image.width, image.height] as const;
         const size = targetSize(image.width, image.height);
-        const boxes = (list: typeof image.defects) =>
-          list.map(({ box }) => scale(box, source, size));
+        const boxes = (
+          list: readonly { box: (typeof image.defects)[number]["box"] }[],
+        ) => list.map(({ box }) => scale(box, source, size));
         return (
           JSON.stringify([size, boxes(image.parts), boxes(image.defects)]) ===
           JSON.stringify([[width, height], parts, defects])

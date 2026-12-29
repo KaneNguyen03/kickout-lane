@@ -1,0 +1,248 @@
+{
+  "format": 1,
+  "views": {
+    "FAIL": 3,
+    "PASS": 4
+  },
+  "gates": [
+    {
+      "gate": "coverage",
+      "figure": "coverage",
+      "condition": "clean",
+      "category": "all",
+      "atLeast": 0.9
+    },
+    {
+      "gate": "coverage",
+      "figure": "coverage",
+      "condition": "dim-mild",
+      "category": "all",
+      "atLeast": 0.75
+    },
+    {
+      "gate": "coverage",
+      "figure": "coverage",
+      "condition": "motion-mild",
+      "category": "all",
+      "atLeast": 0.75
+    },
+    {
+      "gate": "coverage",
+      "figure": "coverage",
+      "condition": "defocus-mild",
+      "category": "all",
+      "atLeast": 0.75
+    },
+    {
+      "gate": "coverage",
+      "figure": "coverage",
+      "condition": "noise-mild",
+      "category": "all",
+      "atLeast": 0.75
+    },
+    {
+      "gate": "coverage",
+      "figure": "coverage",
+      "condition": "jpeg-mild",
+      "category": "all",
+      "atLeast": 0.75
+    },
+    {
+      "gate": "coverage",
+      "figure": "coverage",
+      "condition": "glare-mild",
+      "category": "all",
+      "atLeast": 0.75
+    },
+    {
+      "gate": "coverage",
+      "figure": "coverage",
+      "condition": "drops-mild",
+      "category": "all",
+      "atLeast": 0.75
+    },
+    {
+      "gate": "coverage",
+      "figure": "coverage",
+      "condition": "shake-mild",
+      "category": "all",
+      "atLeast": 0.75
+    },
+    {
+      "gate": "coverage",
+      "figure": "coverage",
+      "condition": "dim-moderate",
+      "category": "all",
+      "atLeast": 0.5
+    },
+    {
+      "gate": "coverage",
+      "figure": "coverage",
+      "condition": "motion-moderate",
+      "category": "all",
+      "atLeast": 0.5
+    },
+    {
+      "gate": "coverage",
+      "figure": "coverage",
+      "condition": "defocus-moderate",
+      "category": "all",
+      "atLeast": 0.5
+    },
+    {
+      "gate": "coverage",
+      "figure": "coverage",
+      "condition": "noise-moderate",
+      "category": "all",
+      "atLeast": 0.5
+    },
+    {
+      "gate": "coverage",
+      "figure": "coverage",
+      "condition": "jpeg-moderate",
+      "category": "all",
+      "atLeast": 0.5
+    },
+    {
+      "gate": "coverage",
+      "figure": "coverage",
+      "condition": "glare-moderate",
+      "category": "all",
+      "atLeast": 0.5
+    },
+    {
+      "gate": "coverage",
+      "figure": "coverage",
+      "condition": "drops-moderate",
+      "category": "all",
+      "atLeast": 0.5
+    },
+    {
+      "gate": "coverage",
+      "figure": "coverage",
+      "condition": "shake-moderate",
+      "category": "all",
+      "atLeast": 0.5
+    },
+    {
+      "gate": "committed, severe",
+      "figure": "coverage",
+      "condition": "dim-severe",
+      "category": "all",
+      "atMost": 0.2,
+      "defectPlain": "0 of 8"
+    },
+    {
+      "gate": "committed, severe",
+      "figure": "coverage",
+      "condition": "motion-severe",
+      "category": "all",
+      "atMost": 0.2,
+      "defectPlain": "0 of 8"
+    },
+    {
+      "gate": "committed, severe",
+      "figure": "coverage",
+      "condition": "defocus-severe",
+      "category": "all",
+      "atMost": 0.2,
+      "defectPlain": "0 of 8"
+    },
+    {
+      "gate": "committed, severe",
+      "figure": "coverage",
+      "condition": "noise-severe",
+      "category": "all",
+      "atMost": 0.2,
+      "defectPlain": "9 of 16"
+    },
+    {
+      "gate": "committed, severe",
+      "figure": "coverage",
+      "condition": "jpeg-severe",
+      "category": "all",
+      "atMost": 0.2,
+      "defectPlain": "3 of 16"
+    },
+    {
+      "gate": "committed, severe",
+      "figure": "coverage",
+      "condition": "glare-severe",
+      "category": "all",
+      "atMost": 0.2,
+      "defectPlain": "0 of 8"
+    },
+    {
+      "gate": "committed, severe",
+      "figure": "coverage",
+      "condition": "shake-severe",
+      "category": "all",
+      "atMost": 0.2,
+      "defectPlain": "0 of 8"
+    },
+    {
+      "gate": "coverage, severe drops",
+      "figure": "coverage",
+      "condition": "drops-severe",
+      "category": "all",
+      "atLeast": 0.5,
+      "defectPlain": "as in the clean frames, 6 of 8"
+    },
+    {
+      "gate": "time to verdict",
+      "figure": "time p50",
+      "condition": "clean",
+      "category": "all",
+      "atMost": 15
+    },
+    {
+      "gate": "time to verdict",
+      "figure": "time p95",
+      "condition": "clean",
+      "category": "all",
+      "atMost": 45
+    },
+    {
+      "gate": "same photograph",
+      "figure": "same photograph",
+      "condition": "clean",
+      "category": "candle",
+      "lowEndAbove": 0.85
+    },
+    {
+      "gate": "same photograph",
+      "figure": "same photograph",
+      "condition": "clean",
+      "category": "capsules",
+      "lowEndAbove": 0.85
+    },
+    {
+      "gate": "peak on the defect",
+      "figure": "peak on the defect",
+      "condition": "clean",
+      "category": "candle",
+      "lowEndAbove": 0.3
+    },
+    {
+      "gate": "peak on the defect",
+      "figure": "peak on the defect",
+      "condition": "clean",
+      "category": "capsules",
+      "lowEndAbove": 0.3
+    },
+    {
+      "gate": "peak on the defect",
+      "figure": "peak on the defect",
+      "condition": "clean",
+      "category": "cashew",
+      "lowEndAbove": 0.3
+    },
+    {
+      "gate": "peak on the defect",
+      "figure": "peak on the defect",
+      "condition": "clean",
+      "category": "pcb1",
+      "lowEndAbove": 0.3
+    }
+  ]
+}

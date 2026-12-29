@@ -778,7 +778,7 @@ export const arithmetic = {
       hits: 180,
       of: 200,
       low: 0.8506,
-      high: 0.9344,
+      high: 0.9343,
       because: "the plan's 0.851 to 0.934 for recall 0.90",
     },
     {

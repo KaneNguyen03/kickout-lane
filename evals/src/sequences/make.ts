@@ -167,7 +167,10 @@ export const makeSequence = (
   entry: Entry,
   condition: Condition,
   photo: Rgb,
-  options: { readonly perFrame?: boolean } = {},
+  options: {
+    readonly perFrame?: boolean;
+    readonly onFrame?: (frame: Frame) => void;
+  } = {},
 ): SequenceRecord => {
   const start = now();
   const plan = planFor(entry, condition);
@@ -186,6 +189,7 @@ export const makeSequence = (
       continue;
     }
     delivered += 1;
+    options.onFrame?.(frame);
     digest.update(`${frame.index} ${frame.micros}\n`);
     digest.update(frame.image.data);
     addBorder(frame.image, sums);
