@@ -214,8 +214,9 @@ I did not count every figure of the page again. Of those I did, these were wrong
 | `414c671` | 164 s in one file                        |         167 s |
 | `b24a378` | 145 s in one file                        |         147 s |
 | `43e5642` | 51 s and 53 s in two files, side by side |          64 s |
+| `a5cd0eb` | 82 s and 89 s in two files, side by side |         109 s |
 
-Each ran on another runner. All 25 were red on these heads, as they should be: `data/sequences.json` still held the hashes of the first version.
+Each ran on another runner, and they differ by more than the split saves: 171 s of work on the last, 104 s on the one before. The limit set for the remake is 90 s, so it is met with nothing to spare. All 25 were red on the first three heads, as they should be, because `data/sequences.json` still held the hashes of the first version, and green on `a5cd0eb`.
 
 ### The third run
 

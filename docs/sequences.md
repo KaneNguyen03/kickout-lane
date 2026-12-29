@@ -311,7 +311,7 @@ The checks also hold the page's other pairs of place and moment (the table in "T
 
 **What still passes:** a truth wrong by less than a tenth of a pixel; a pack box that misses its part, which entry 2 judged by eye; and any change that all of these allow and that touches only photographs other than the one whose sequences CI remakes.
 
-**What CI remakes.** `hashes-even.test.ts` and `hashes-odd.test.ts` make the shortest test photograph's sequences, candle anomalous 057, under all 25 conditions and compare their hashes with `data/sequences.json`: 25 of 20,000. They hold every degradation, on one photograph. In one file they took 145 and 164 s on two of GitHub's runners; in two files, one for each of the two test workers, 51 and 53 s side by side on a third. On the slowest of the three the halves would take about 82 s.
+**What CI remakes.** `hashes-even.test.ts` and `hashes-odd.test.ts` make the shortest test photograph's sequences, candle anomalous 057, under all 25 conditions and compare their hashes with `data/sequences.json`: 25 of 20,000. They hold every degradation, on one photograph. In one file they took 145 and 164 s on two of GitHub's runners; in two files, one for each of the two test workers, 51 and 53 s side by side on a third and 82 and 89 s on a fourth. That is under the 90 s set for it, with nothing to spare: a slower runner will pass it, and no test fails for that. The clean sequence and the eight severe ones alone would take about a third of the time.
 
 ## What later entries must know
 
