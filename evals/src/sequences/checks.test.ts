@@ -24,6 +24,7 @@ import {
   settingsAt,
   shakeAt,
   streamOf,
+  swingAt,
   glare,
   type Box,
   type Condition,
@@ -877,6 +878,21 @@ describe("what the page says of the noise, the order, the bursts and the pairs",
       );
     expect(shapes(shape).every((n) => n === 1)).toBe(true);
     expect(shapes(sequenceSeed).every((n) => n === 1)).toBe(false);
+  });
+
+  it("26. a shutter open longer than a frame at the swing's peak", () => {
+    const peaks = plansFor("motion", "severe").map(({ plan }) => {
+      const swings = everyIndex(plan).map((t) => swingAt(plan.swing, t));
+      const share = plan.swingShare.exposure ?? 0;
+      return {
+        real: Math.max(
+          ...everyIndex(plan).map((t) => settingsAt(plan, t).exposure),
+        ),
+        unbounded: plan.base.exposure * (1 + share * Math.max(...swings)),
+      };
+    });
+    expect(peaks.every(({ real }) => real <= 1)).toBe(true);
+    expect(peaks.every(({ unbounded }) => unbounded <= 1)).toBe(false);
   });
 });
 

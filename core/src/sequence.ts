@@ -119,7 +119,7 @@ export const settingsAt = (plan: Plan, t: number): Settings => {
     plan.base[field] * (1 + (plan.swingShare[field] ?? 0) * sway);
   return {
     light: Math.min(1, vary("light")),
-    exposure: Math.max(0, vary("exposure")),
+    exposure: Math.min(1, Math.max(0, vary("exposure"))),
     defocus: Math.max(0, vary("defocus")),
     noise: Math.max(0, vary("noise")),
     quality: Math.min(100, Math.max(1, Math.round(vary("quality")))),
