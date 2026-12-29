@@ -5,7 +5,7 @@ import type { Sight } from "./sight.ts";
 import type { HandedSequence, HandedTrack, HoldReason, Word } from "./types.ts";
 
 export type GateFamily =
-  | "coverage"
+  | "coverage, clean"
   | "committed, severe"
   | "coverage, severe drops"
   | "same photograph"
@@ -28,6 +28,7 @@ export type Made = {
   readonly what: string;
   readonly failsAt: GateFamily | null;
   readonly looks: boolean;
+  readonly failsThinAir?: true;
   readonly judge: (
     sight: Sight,
     look: Look | null,
@@ -55,8 +56,16 @@ const well = (
     : judged;
 };
 
+const thinAir: HandedTrack = {
+  track: 99,
+  box: [0, 0, 8, 8],
+  verdict: "FAIL",
+  score: null,
+  peak: null,
+};
+
 export const handedBy = (
-  { name, judge }: Made,
+  { name, judge, failsThinAir }: Made,
   sight: Sight,
   look: Look | null,
   learned: Learned,
@@ -94,12 +103,14 @@ export const handedBy = (
           ]
         : [];
     });
-    return tracks.length > 0 ? [{ frame, tracks }] : [];
+    const all = failsThinAir ? [...tracks, thinAir] : tracks;
+    return all.length > 0 ? [{ frame, tracks: all }] : [];
   });
   return {
     sequence: sight.scene.sequence,
-    stood:
-      failed.length > 0
+    stood: failsThinAir
+      ? (sight.placed[0]?.frame ?? null)
+      : failed.length > 0
         ? Math.min(...failed)
         : passed.length === judged.length
           ? Math.max(...passed)
@@ -194,6 +205,9 @@ const oneFailed = (anomalous: boolean, scores: readonly number[]) => {
   }));
 };
 
+const everyFailed = (scores: readonly number[]) =>
+  scores.map((score): Judged => ({ word: "FAIL", score }));
+
 const pointing = (
   sight: Sight,
   look: Look | null,
@@ -256,6 +270,26 @@ export const made: readonly Made[] = [
     judge: truly,
   },
   {
+    name: "knows and never says",
+    what: "scores and points as the oracle does, and passes every part",
+    failsAt: "peak on the defect",
+    looks: false,
+    judge: (sight) =>
+      well(
+        sight,
+        truly(sight).map((part) => ({ ...part, word: "PASS" })),
+      ),
+  },
+  {
+    name: "fails thin air",
+    what: "never judges a part, and says FAIL from the first frame on a box where no part is",
+    failsAt: "coverage, clean",
+    looks: false,
+    failsThinAir: true,
+    judge: (sight) =>
+      same(sight, { word: "HOLD", reason: "blurred", score: null }),
+  },
+  {
     name: "always PASS",
     what: "passes every part, with one score for all",
     failsAt: "same photograph",
@@ -272,7 +306,7 @@ export const made: readonly Made[] = [
   {
     name: "always HOLD",
     what: "never gives a verdict",
-    failsAt: "coverage",
+    failsAt: "coverage, clean",
     looks: false,
     judge: (sight) =>
       same(sight, { word: "HOLD", reason: "blurred", score: null }),
@@ -297,7 +331,7 @@ export const made: readonly Made[] = [
   {
     name: "holds when unsure",
     what: "right on six pictures of ten, and says HOLD, with no score and no point, on the rest",
-    failsAt: "coverage",
+    failsAt: "coverage, clean",
     looks: false,
     judge: (sight) =>
       streamOf("sure", sight.scene.picture).uniform() < SURE
@@ -307,7 +341,7 @@ export const made: readonly Made[] = [
   {
     name: "decides on the first frame",
     what: "knows the truth and says it in the first frame that shows any of the part",
-    failsAt: "coverage",
+    failsAt: "coverage, clean",
     looks: false,
     judge: (sight) =>
       well(
@@ -384,49 +418,49 @@ export const made: readonly Made[] = [
   },
   {
     name: "points at the middle",
-    what: "judges as the reader of light does, and points at the middle of the first part",
+    what: "fails every part, scores it by its light, and points at the middle of the first part",
     failsAt: "peak on the defect",
     looks: true,
     judge: (sight, look, learned) =>
       well(
         sight,
         together(
-          oneFailed(byBorder(sight, look, learned), lit(sight, look, learned)),
+          everyFailed(lit(sight, look, learned)),
           placed(sight, 0, [0.5, 0.5]),
         ),
       ),
   },
   {
     name: "points at the brightest spot",
-    what: "judges as the reader of light does, and points at the brightest spot of any part",
+    what: "fails every part, scores it by its light, and points at the brightest spot of any part",
     failsAt: "peak on the defect",
     looks: true,
     judge: (sight, look, learned) =>
       well(
         sight,
         together(
-          oneFailed(byBorder(sight, look, learned), lit(sight, look, learned)),
+          everyFailed(lit(sight, look, learned)),
           pointing(sight, look, ({ brightest }) => brightest),
         ),
       ),
   },
   {
     name: "points at the darkest spot",
-    what: "judges as the reader of light does, and points at the darkest spot of any part",
+    what: "fails every part, scores it by its light, and points at the darkest spot of any part",
     failsAt: "peak on the defect",
     looks: true,
     judge: (sight, look, learned) =>
       well(
         sight,
         together(
-          oneFailed(byBorder(sight, look, learned), lit(sight, look, learned)),
+          everyFailed(lit(sight, look, learned)),
           pointing(sight, look, ({ darkest }) => darkest),
         ),
       ),
   },
   {
     name: "points where defects are commonest",
-    what: "judges as the reader of light does, and points at the place in the part it scores highest where calibration's defects lie most often",
+    what: "fails every part, scores it by its light, and points at the place in the part it scores highest where calibration's defects lie most often",
     failsAt: "peak on the defect",
     looks: true,
     judge: (sight, look, learned) => {
@@ -434,7 +468,7 @@ export const made: readonly Made[] = [
       return well(
         sight,
         together(
-          oneFailed(byBorder(sight, look, learned), scores),
+          everyFailed(scores),
           placed(sight, highestOf(scores), learnedOf(sight, learned).place),
         ),
       );
@@ -442,7 +476,7 @@ export const made: readonly Made[] = [
   },
   {
     name: "points at the brightest spot of the part light picks",
-    what: "judges as the reader of light does, and points at the brightest spot of the part it scores highest",
+    what: "fails every part, scores it by its light, and points at the brightest spot of the part it scores highest",
     failsAt: "peak on the defect",
     looks: true,
     judge: (sight, look, learned) => {
@@ -450,7 +484,7 @@ export const made: readonly Made[] = [
       return well(
         sight,
         together(
-          oneFailed(byBorder(sight, look, learned), scores),
+          everyFailed(scores),
           pointing(
             sight,
             look,

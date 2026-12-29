@@ -63,6 +63,7 @@ export type Reading = {
   readonly condition: string;
   readonly label: "normal" | "anomaly";
   readonly verdict: Word;
+  readonly onAPart: boolean;
   readonly reason: string | null;
   readonly time: number | null;
   readonly score: number | null;

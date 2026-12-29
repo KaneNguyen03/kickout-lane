@@ -37,6 +37,9 @@ const overlap = (a: Box, b: Box) =>
 
 const agreement = (track: Box, part: Box, touching: boolean) => {
   const shared = overlap(track, part);
+  if (shared <= 0) {
+    return 0;
+  }
   const over = touching ? areaOf(track) : areaOf(track) + areaOf(part) - shared;
   return over > 0 ? shared / over : 0;
 };
@@ -145,39 +148,44 @@ export const readerOf = (scene: Scene, views: Views = VIEWS) => {
     h + 2 * growth,
   ]);
 
+  const anyDefective = scene.parts.some(({ defective }) => defective);
+
   const follow = (
     entries: readonly { frame: number; track: HandedTrack }[],
   ): Followed => {
-    const lain = entries.map(({ frame, track }) => {
-      const box = cutToFrame(track.box);
-      const agreed = (frames.get(frame)?.parts ?? []).map((part, i) =>
-        agreement(box, part.box, scene.parts[i]?.touching ?? false),
-      );
-      const best = agreed.indexOf(Math.max(...agreed));
-      return (agreed[best] ?? 0) >= AGREES ? best : null;
+    const boxes = entries.map(({ track }) => cutToFrame(track.box));
+    const lain = entries.map(({ frame }, entry) => {
+      const box = boxes[entry] ?? [0, 0, 0, 0];
+      const parts = frames.get(frame)?.parts ?? [];
+      let best: number | null = null;
+      let most = 0;
+      for (let i = 0; i < parts.length; i += 1) {
+        const part = parts[i];
+        const agreed = part
+          ? agreement(box, part.box, scene.parts[i]?.touching ?? false)
+          : 0;
+        if (agreed >= AGREES && agreed > most) {
+          best = i;
+          most = agreed;
+        }
+      }
+      return best;
     });
     const votes = scene.parts.map(
       (_, part) => lain.filter((on) => on === part).length,
     );
     const most = Math.max(0, ...votes);
-    const part = most > 0 ? votes.indexOf(most) : null;
+    const part = 2 * most >= entries.length ? votes.indexOf(most) : null;
     const said = entries.map(({ track }) => track.verdict);
     const word = said[said.length - 1] ?? "HOLD";
     const start = said.findLastIndex((verdict) => verdict !== word) + 1;
     const since = entries[start]?.frame ?? 0;
-    const early =
-      part !== null &&
-      word !== "HOLD" &&
-      (wholeIn[part] ?? []).filter((frame) => frame <= since).length <
-        views[word];
     return {
       part,
-      word: early ? "HOLD" : word,
-      reason: early
-        ? "early verdict"
-        : (entries[entries.length - 1]?.track.reason ?? null),
+      word,
+      reason: entries[entries.length - 1]?.track.reason ?? null,
       since,
-      early,
+      early: false,
       revised: said.filter(
         (verdict, i) =>
           (verdict === "PASS" || verdict === "FAIL") &&
@@ -189,12 +197,13 @@ export const readerOf = (scene: Scene, views: Views = VIEWS) => {
         null,
       frames: new Set(entries.map(({ frame }) => frame)),
       last: entries[entries.length - 1]?.frame ?? 0,
-      offsets: entries.flatMap(({ frame, track }, i) => {
+      offsets: entries.flatMap(({ frame }, i) => {
         const truth = frames.get(frame)?.parts[part ?? -1]?.box;
-        if (!truth || lain[i] !== part) {
+        const box = boxes[i];
+        const single = !scene.parts[part ?? -1]?.touching;
+        if (!truth || !box || !single || lain[i] !== part) {
           return [];
         }
-        const box = cutToFrame(track.box);
         return [
           Math.hypot(
             box[0] + box[2] / 2 - truth[0] - truth[2] / 2,
@@ -205,19 +214,49 @@ export const readerOf = (scene: Scene, views: Views = VIEWS) => {
     };
   };
 
+  const inTime = (
+    track: Followed,
+    seenWhole: readonly (readonly number[])[],
+  ): Followed => {
+    const { part, word, since } = track;
+    const early =
+      part !== null &&
+      word !== "HOLD" &&
+      (seenWhole[part] ?? []).filter((frame) => frame <= since).length <
+        views[word];
+    return early
+      ? { ...track, early, word: "HOLD", reason: "early verdict" }
+      : track;
+  };
+
   const pointOf = (
     handed: HandedSequence,
-    partOf: ReadonlyMap<number, number | null>,
+    trackOf: ReadonlyMap<number, Followed>,
   ) => {
-    let best: { value: number; x: number; y: number; frame: number } | null =
-      null;
+    let best: {
+      value: number;
+      x: number;
+      y: number;
+      frame: number;
+      failsItsPart: boolean;
+    } | null = null;
     for (const { frame, tracks } of handed.frames) {
       for (const { track, peak } of tracks) {
-        const part = partOf.get(track) ?? null;
+        const by = trackOf.get(track);
+        const part = by?.part ?? null;
         const counted =
           part === null || frames.get(frame)?.parts[part]?.whole === true;
         if (peak && counted && (best === null || peak[2] > best.value)) {
-          best = { value: peak[2], x: peak[0], y: peak[1], frame };
+          best = {
+            value: peak[2],
+            x: peak[0],
+            y: peak[1],
+            frame,
+            failsItsPart:
+              part !== null &&
+              by?.word === "FAIL" &&
+              (scene.parts[part]?.defective === true || !anyDefective),
+          };
         }
       }
     }
@@ -226,12 +265,12 @@ export const readerOf = (scene: Scene, views: Views = VIEWS) => {
 
   const judged = (
     handed: HandedSequence,
-    partOf: ReadonlyMap<number, number | null>,
+    trackOf: ReadonlyMap<number, Followed>,
   ): Reading["peak"] => {
     if (scene.label === "normal") {
       return null;
     }
-    const point = pointOf(handed, partOf);
+    const point = pointOf(handed, trackOf);
     const at = point ? frames.get(point.frame) : undefined;
     const targets = grown.filter((_, i) => at?.defects[i] ?? true);
     const covered = scene.parts.flatMap(({ box }, i) =>
@@ -246,9 +285,11 @@ export const readerOf = (scene: Scene, views: Views = VIEWS) => {
     }
     const [u, v] = inPhotograph(scene, at.pose, point.x, point.y);
     return {
-      hit: targets.some(
-        ([x, y, w, h]) => u >= x && u <= x + w && v >= y && v <= y + h,
-      ),
+      hit:
+        point.failsItsPart &&
+        targets.some(
+          ([x, y, w, h]) => u >= x && u <= x + w && v >= y && v <= y + h,
+        ),
       chance,
     };
   };
@@ -263,8 +304,17 @@ export const readerOf = (scene: Scene, views: Views = VIEWS) => {
         ]);
       }
     }
-    const tracks = [...entries].map(
+    const followedFirst = [...entries].map(
       ([id, list]) => [id, follow(list)] as const,
+    );
+    const seenWhole = scene.parts.map((_, part) => {
+      const mine = followedFirst.filter(([, track]) => track.part === part);
+      return (wholeIn[part] ?? []).filter((frame) =>
+        mine.some(([, track]) => track.frames.has(frame)),
+      );
+    });
+    const tracks = followedFirst.map(
+      ([id, track]) => [id, inTime(track, seenWhole)] as const,
     );
     const followed = tracks.map(([, track]) => track);
     const parts = scene.parts.map(({ defective, touching }, part) => {
@@ -325,6 +375,7 @@ export const readerOf = (scene: Scene, views: Views = VIEWS) => {
       condition: scene.condition,
       label: scene.label,
       verdict,
+      onAPart: verdict !== "FAIL" || parts.some(({ word }) => word === "FAIL"),
       reason:
         verdict === "HOLD"
           ? ([...reasons].sort(
@@ -348,10 +399,7 @@ export const readerOf = (scene: Scene, views: Views = VIEWS) => {
         touching,
       })),
       within: pairShare(scoresOf(true), scoresOf(false)),
-      peak: judged(
-        handed,
-        new Map(tracks.map(([id, { part }]) => [id, part] as const)),
-      ),
+      peak: judged(handed, new Map(tracks)),
       onNothing: onNothing.length,
       doubles: parts.filter(({ double }) => double).length,
       switches: parts.filter(({ switched }) => switched).length,
@@ -380,7 +428,8 @@ export const readAll = (
 const pooled: Readonly<Record<string, (condition: string) => boolean>> = {
   "every mild": (condition) => condition.endsWith("-mild"),
   "every moderate": (condition) => condition.endsWith("-moderate"),
-  "every severe": (condition) => condition.endsWith("-severe"),
+  "every severe but drops": (condition) =>
+    condition.endsWith("-severe") && condition !== "drops-severe",
 };
 
 const byPicture = (readings: readonly Reading[]) => {
@@ -394,15 +443,17 @@ const byPicture = (readings: readonly Reading[]) => {
   return [...pictures.values()];
 };
 
-const isCommitted = ({ verdict }: Reading) => verdict !== "HOLD";
-const isWrong = ({ verdict, label }: Reading) =>
+const isCovered = ({ verdict, onAPart }: Reading) =>
+  verdict !== "HOLD" && onAPart;
+const isWrong = ({ verdict, label, onAPart }: Reading) =>
   (verdict === "PASS" && label === "anomaly") ||
-  (verdict === "FAIL" && label === "normal");
+  (verdict === "FAIL" && (label === "normal" || !onAPart));
 
 export const figuresOf = (
   readings: readonly Reading[],
   condition: string,
   category = "all",
+  wanted?: FigureName,
 ): Figure[] => {
   const inCondition = pooled[condition] ?? ((name) => name === condition);
   const chosen = readings.filter(
@@ -410,7 +461,7 @@ export const figuresOf = (
       inCondition(reading.condition) &&
       (category === "all" || reading.category === category),
   );
-  const coverage = mean(chosen.map((reading) => Number(isCommitted(reading))));
+  const coverage = mean(chosen.map((reading) => Number(isCovered(reading))));
   const row = (
     figure: FigureName,
     value: number | null,
@@ -479,51 +530,69 @@ export const figuresOf = (
     );
   };
   const partShare = (figure: FigureName, defective: boolean) => {
-    const shareIn = (drawn: readonly (readonly Reading[])[]) =>
-      mean(
-        drawn
-          .flat()
-          .flatMap(({ parts }) => parts)
-          .filter((part) => part.defective === defective)
-          .map(({ word }) => Number(word === "FAIL")),
-      );
-    const pictures = byPicture(chosen);
+    const pictures = byPicture(chosen).map((picture) => {
+      const parts = picture
+        .flatMap((reading) => reading.parts)
+        .filter((part) => part.defective === defective);
+      return {
+        failed: parts.filter(({ word }) => word === "FAIL").length,
+        of: parts.length,
+      };
+    });
+    const total = (
+      drawn: readonly { failed: number; of: number }[],
+      what: "failed" | "of",
+    ) => drawn.reduce((sum, picture) => sum + picture[what], 0);
+    const shareIn = (drawn: Parameters<typeof total>[0]) => {
+      const of = total(drawn, "of");
+      return of > 0 ? total(drawn, "failed") / of : null;
+    };
     return row(
       figure,
       shareIn(pictures),
-      chosen
-        .flatMap(({ parts }) => parts)
-        .filter((part) => part.defective === defective).length,
+      pictures.filter(({ of }) => of > 0).length,
       bootstrap(pictures, shareIn),
     );
   };
 
-  return [
-    ...share("coverage", chosen, isCommitted),
-    ...share("defect recall", anomalous, failed),
-    ...share("false alarm", normal, failed),
-    ...share("committed wrong", chosen.filter(isCommitted), isWrong),
-    ...row("time p50", nearestRank(times, 0.5), times.length),
-    ...row("time p95", nearestRank(times, 0.95), times.length),
-    ...averaged(
-      "same photograph",
-      compared,
-      ({ within }) => within ?? 0,
-      false,
-    ),
-    ...share("peak on the defect", pointed, ({ peak }) => peak?.hit ?? false),
-    ...row(
-      "chance",
-      mean(pointed.map(({ peak }) => peak?.chance ?? 0)),
-      pointed.length,
-    ),
-    ...row(
-      "picture AUROC",
-      auroc(byPicture(chosen)),
-      byPicture(chosen).length,
-      bootstrap(byPicture(chosen), auroc),
-    ),
-    ...partShare("part recall", true),
-    ...partShare("part false alarm", false),
-  ];
+  const figures: Readonly<Record<FigureName, () => Figure[]>> = {
+    coverage: () => share("coverage", chosen, isCovered),
+    "defect recall": () =>
+      share(
+        "defect recall",
+        anomalous,
+        (reading) => failed(reading) && reading.onAPart,
+      ),
+    "false alarm": () => share("false alarm", normal, failed),
+    "committed wrong": () =>
+      share(
+        "committed wrong",
+        chosen.filter(({ verdict }) => verdict !== "HOLD"),
+        isWrong,
+      ),
+    "time p50": () => row("time p50", nearestRank(times, 0.5), times.length),
+    "time p95": () => row("time p95", nearestRank(times, 0.95), times.length),
+    "same photograph": () =>
+      averaged("same photograph", compared, ({ within }) => within ?? 0, false),
+    "peak on the defect": () =>
+      share("peak on the defect", pointed, ({ peak }) => peak?.hit ?? false),
+    chance: () =>
+      row(
+        "chance",
+        mean(pointed.map(({ peak }) => peak?.chance ?? 0)),
+        pointed.length,
+      ),
+    "picture AUROC": () =>
+      row(
+        "picture AUROC",
+        auroc(byPicture(chosen)),
+        byPicture(chosen).length,
+        bootstrap(byPicture(chosen), auroc),
+      ),
+    "part recall": () => partShare("part recall", true),
+    "part false alarm": () => partShare("part false alarm", false),
+  };
+  return wanted
+    ? figures[wanted]()
+    : Object.values(figures).flatMap((figure) => figure());
 };

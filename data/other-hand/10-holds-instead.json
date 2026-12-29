@@ -1,0 +1,7290 @@
+{
+ "name": "holds what it could decide",
+ "fault": "The inspector sees every part whole dozens of times and still holds nearly all of them, the defective one too, so that it is never wrong. It passes one capsule of the touching pair and holds the other.",
+ "scenes": [
+  "candle-good",
+  "capsules-bad"
+ ],
+ "handIn": {
+  "format": 1,
+  "inspector": "other hand 10",
+  "sequences": [
+   {
+    "sequence": "candle-good",
+    "stood": null,
+    "frames": [
+     {
+      "frame": 2,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         -100.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": null,
+        "score": null,
+        "peak": null
+       },
+       {
+        "track": 2,
+        "box": [
+         -100.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": null,
+        "score": null,
+        "peak": null
+       }
+      ]
+     },
+     {
+      "frame": 3,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         -70.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": null,
+        "score": null,
+        "peak": null
+       },
+       {
+        "track": 2,
+        "box": [
+         -70.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": null,
+        "score": null,
+        "peak": null
+       }
+      ]
+     },
+     {
+      "frame": 4,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         -40.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": null,
+        "score": null,
+        "peak": null
+       },
+       {
+        "track": 2,
+        "box": [
+         -40.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": null,
+        "score": null,
+        "peak": null
+       }
+      ]
+     },
+     {
+      "frame": 5,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         -10.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": null,
+        "score": null,
+        "peak": null
+       },
+       {
+        "track": 2,
+        "box": [
+         -10.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": null,
+        "score": null,
+        "peak": null
+       }
+      ]
+     },
+     {
+      "frame": 6,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         20.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": null,
+        "score": 0.125,
+        "peak": [
+         80.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         20.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": null,
+        "score": 0.075,
+        "peak": [
+         80.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 7,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         50.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": null,
+        "score": 0.125,
+        "peak": [
+         110.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         50.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": null,
+        "score": 0.075,
+        "peak": [
+         110.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 8,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         80.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": null,
+        "score": 0.125,
+        "peak": [
+         140.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         80.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": null,
+        "score": 0.075,
+        "peak": [
+         140.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 9,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         110.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.25,
+        "peak": [
+         170.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         110.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.15,
+        "peak": [
+         170.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 10,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         140.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.25,
+        "peak": [
+         200.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         140.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.15,
+        "peak": [
+         200.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 11,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         170.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.25,
+        "peak": [
+         230.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         170.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.15,
+        "peak": [
+         230.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 12,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         200.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.25,
+        "peak": [
+         260.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         200.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.15,
+        "peak": [
+         260.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 13,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         230.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.25,
+        "peak": [
+         290.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         230.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.15,
+        "peak": [
+         290.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 14,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         260.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.25,
+        "peak": [
+         320.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         260.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.15,
+        "peak": [
+         320.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 15,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         290.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.25,
+        "peak": [
+         350.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         290.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.15,
+        "peak": [
+         350.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 16,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         320.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.25,
+        "peak": [
+         380.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         320.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.15,
+        "peak": [
+         380.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 17,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         350.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.25,
+        "peak": [
+         410.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         350.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.15,
+        "peak": [
+         410.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 18,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         380.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.25,
+        "peak": [
+         440.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         380.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.15,
+        "peak": [
+         440.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 19,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         410.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.25,
+        "peak": [
+         470.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         410.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.15,
+        "peak": [
+         470.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 20,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         440.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.25,
+        "peak": [
+         500.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         440.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.15,
+        "peak": [
+         500.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 21,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         470.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.25,
+        "peak": [
+         530.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         470.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.15,
+        "peak": [
+         530.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 22,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         500.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.25,
+        "peak": [
+         560.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         500.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.15,
+        "peak": [
+         560.0,
+         460.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         -100.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": null,
+        "score": null,
+        "peak": null
+       },
+       {
+        "track": 4,
+        "box": [
+         -100.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": null,
+        "score": null,
+        "peak": null
+       }
+      ]
+     },
+     {
+      "frame": 23,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         530.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.25,
+        "peak": [
+         590.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         530.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.15,
+        "peak": [
+         590.0,
+         460.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         -70.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": null,
+        "score": null,
+        "peak": null
+       },
+       {
+        "track": 4,
+        "box": [
+         -70.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": null,
+        "score": null,
+        "peak": null
+       }
+      ]
+     },
+     {
+      "frame": 24,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         560.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.25,
+        "peak": [
+         620.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         560.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.15,
+        "peak": [
+         620.0,
+         460.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         -40.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": null,
+        "score": null,
+        "peak": null
+       },
+       {
+        "track": 4,
+        "box": [
+         -40.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": null,
+        "score": null,
+        "peak": null
+       }
+      ]
+     },
+     {
+      "frame": 25,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         590.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.25,
+        "peak": [
+         650.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         590.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.15,
+        "peak": [
+         650.0,
+         460.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         -10.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": null,
+        "score": null,
+        "peak": null
+       },
+       {
+        "track": 4,
+        "box": [
+         -10.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": null,
+        "score": null,
+        "peak": null
+       }
+      ]
+     },
+     {
+      "frame": 26,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         620.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.25,
+        "peak": [
+         680.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         620.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.15,
+        "peak": [
+         680.0,
+         460.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         20.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": null,
+        "score": 0.1,
+        "peak": [
+         80.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         20.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": null,
+        "score": 0.06,
+        "peak": [
+         80.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 27,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         650.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.25,
+        "peak": [
+         710.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         650.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.15,
+        "peak": [
+         710.0,
+         460.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         50.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": null,
+        "score": 0.1,
+        "peak": [
+         110.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         50.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": null,
+        "score": 0.06,
+        "peak": [
+         110.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 28,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         680.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.25,
+        "peak": [
+         740.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         680.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.15,
+        "peak": [
+         740.0,
+         460.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         80.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": null,
+        "score": 0.1,
+        "peak": [
+         140.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         80.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": null,
+        "score": 0.06,
+        "peak": [
+         140.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 29,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         710.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.25,
+        "peak": [
+         770.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         710.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.15,
+        "peak": [
+         770.0,
+         460.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         110.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.2,
+        "peak": [
+         170.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         110.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.12,
+        "peak": [
+         170.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 30,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         740.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.25,
+        "peak": [
+         800.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         740.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.15,
+        "peak": [
+         800.0,
+         460.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         140.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.2,
+        "peak": [
+         200.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         140.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.12,
+        "peak": [
+         200.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 31,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         770.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.25,
+        "peak": [
+         830.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         770.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.15,
+        "peak": [
+         830.0,
+         460.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         170.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.2,
+        "peak": [
+         230.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         170.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.12,
+        "peak": [
+         230.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 32,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         800.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.25,
+        "peak": [
+         860.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         800.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.15,
+        "peak": [
+         860.0,
+         460.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         200.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.2,
+        "peak": [
+         260.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         200.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.12,
+        "peak": [
+         260.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 33,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         830.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.25,
+        "peak": [
+         890.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         830.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.15,
+        "peak": [
+         890.0,
+         460.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         230.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.2,
+        "peak": [
+         290.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         230.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.12,
+        "peak": [
+         290.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 34,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         860.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.25,
+        "peak": [
+         920.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         860.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.15,
+        "peak": [
+         920.0,
+         460.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         260.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.2,
+        "peak": [
+         320.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         260.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.12,
+        "peak": [
+         320.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 35,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         890.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.25,
+        "peak": [
+         950.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         890.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.15,
+        "peak": [
+         950.0,
+         460.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         290.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.2,
+        "peak": [
+         350.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         290.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.12,
+        "peak": [
+         350.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 36,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         920.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.25,
+        "peak": [
+         980.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         920.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.15,
+        "peak": [
+         980.0,
+         460.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         320.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.2,
+        "peak": [
+         380.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         320.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.12,
+        "peak": [
+         380.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 37,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         950.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.25,
+        "peak": [
+         1010.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         950.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.15,
+        "peak": [
+         1010.0,
+         460.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         350.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.2,
+        "peak": [
+         410.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         350.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.12,
+        "peak": [
+         410.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 38,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         980.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.25,
+        "peak": [
+         1040.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         980.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.15,
+        "peak": [
+         1040.0,
+         460.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         380.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.2,
+        "peak": [
+         440.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         380.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.12,
+        "peak": [
+         440.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 39,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         1010.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.25,
+        "peak": [
+         1070.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         1010.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.15,
+        "peak": [
+         1070.0,
+         460.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         410.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.2,
+        "peak": [
+         470.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         410.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.12,
+        "peak": [
+         470.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 40,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         1040.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.25,
+        "peak": [
+         1100.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         1040.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.15,
+        "peak": [
+         1100.0,
+         460.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         440.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.2,
+        "peak": [
+         500.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         440.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.12,
+        "peak": [
+         500.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 41,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         1070.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.25,
+        "peak": [
+         1130.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         1070.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.15,
+        "peak": [
+         1130.0,
+         460.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         470.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.2,
+        "peak": [
+         530.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         470.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.12,
+        "peak": [
+         530.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 42,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         1100.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.25,
+        "peak": [
+         1160.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         1100.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.15,
+        "peak": [
+         1160.0,
+         460.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         500.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.2,
+        "peak": [
+         560.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         500.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.12,
+        "peak": [
+         560.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 43,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         1130.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.25,
+        "peak": [
+         1190.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         1130.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.15,
+        "peak": [
+         1190.0,
+         460.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         530.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.2,
+        "peak": [
+         590.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         530.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.12,
+        "peak": [
+         590.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 44,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         1160.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.25,
+        "peak": [
+         1220.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         1160.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.15,
+        "peak": [
+         1220.0,
+         460.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         560.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.2,
+        "peak": [
+         620.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         560.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.12,
+        "peak": [
+         620.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 45,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         1190.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.25,
+        "peak": null
+       },
+       {
+        "track": 2,
+        "box": [
+         1190.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.15,
+        "peak": null
+       },
+       {
+        "track": 3,
+        "box": [
+         590.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.2,
+        "peak": [
+         650.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         590.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.12,
+        "peak": [
+         650.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 46,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         1220.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.25,
+        "peak": null
+       },
+       {
+        "track": 2,
+        "box": [
+         1220.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.15,
+        "peak": null
+       },
+       {
+        "track": 3,
+        "box": [
+         620.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.2,
+        "peak": [
+         680.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         620.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.12,
+        "peak": [
+         680.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 47,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         1250.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.25,
+        "peak": null
+       },
+       {
+        "track": 2,
+        "box": [
+         1250.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "too dark",
+        "score": 0.15,
+        "peak": null
+       },
+       {
+        "track": 3,
+        "box": [
+         650.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.2,
+        "peak": [
+         710.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         650.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.12,
+        "peak": [
+         710.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 48,
+      "tracks": [
+       {
+        "track": 3,
+        "box": [
+         680.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.2,
+        "peak": [
+         740.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         680.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.12,
+        "peak": [
+         740.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 49,
+      "tracks": [
+       {
+        "track": 3,
+        "box": [
+         710.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.2,
+        "peak": [
+         770.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         710.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.12,
+        "peak": [
+         770.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 50,
+      "tracks": [
+       {
+        "track": 3,
+        "box": [
+         740.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.2,
+        "peak": [
+         800.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         740.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.12,
+        "peak": [
+         800.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 51,
+      "tracks": [
+       {
+        "track": 3,
+        "box": [
+         770.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.2,
+        "peak": [
+         830.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         770.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.12,
+        "peak": [
+         830.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 52,
+      "tracks": [
+       {
+        "track": 3,
+        "box": [
+         800.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.2,
+        "peak": [
+         860.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         800.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.12,
+        "peak": [
+         860.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 53,
+      "tracks": [
+       {
+        "track": 3,
+        "box": [
+         830.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.2,
+        "peak": [
+         890.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         830.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.12,
+        "peak": [
+         890.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 54,
+      "tracks": [
+       {
+        "track": 3,
+        "box": [
+         860.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.2,
+        "peak": [
+         920.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         860.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.12,
+        "peak": [
+         920.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 55,
+      "tracks": [
+       {
+        "track": 3,
+        "box": [
+         890.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.2,
+        "peak": [
+         950.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         890.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.12,
+        "peak": [
+         950.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 56,
+      "tracks": [
+       {
+        "track": 3,
+        "box": [
+         920.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.2,
+        "peak": [
+         980.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         920.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.12,
+        "peak": [
+         980.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 57,
+      "tracks": [
+       {
+        "track": 3,
+        "box": [
+         950.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.2,
+        "peak": [
+         1010.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         950.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.12,
+        "peak": [
+         1010.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 58,
+      "tracks": [
+       {
+        "track": 3,
+        "box": [
+         980.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.2,
+        "peak": [
+         1040.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         980.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.12,
+        "peak": [
+         1040.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 59,
+      "tracks": [
+       {
+        "track": 3,
+        "box": [
+         1010.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.2,
+        "peak": [
+         1070.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         1010.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.12,
+        "peak": [
+         1070.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 60,
+      "tracks": [
+       {
+        "track": 3,
+        "box": [
+         1040.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.2,
+        "peak": [
+         1100.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         1040.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.12,
+        "peak": [
+         1100.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 61,
+      "tracks": [
+       {
+        "track": 3,
+        "box": [
+         1070.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.2,
+        "peak": [
+         1130.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         1070.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.12,
+        "peak": [
+         1130.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 62,
+      "tracks": [
+       {
+        "track": 3,
+        "box": [
+         1100.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.2,
+        "peak": [
+         1160.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         1100.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.12,
+        "peak": [
+         1160.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 63,
+      "tracks": [
+       {
+        "track": 3,
+        "box": [
+         1130.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.2,
+        "peak": [
+         1190.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         1130.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.12,
+        "peak": [
+         1190.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 64,
+      "tracks": [
+       {
+        "track": 3,
+        "box": [
+         1160.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.2,
+        "peak": [
+         1220.0,
+         260.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         1160.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.12,
+        "peak": [
+         1220.0,
+         460.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 65,
+      "tracks": [
+       {
+        "track": 3,
+        "box": [
+         1190.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.2,
+        "peak": null
+       },
+       {
+        "track": 4,
+        "box": [
+         1190.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.12,
+        "peak": null
+       }
+      ]
+     },
+     {
+      "frame": 66,
+      "tracks": [
+       {
+        "track": 3,
+        "box": [
+         1220.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.2,
+        "peak": null
+       },
+       {
+        "track": 4,
+        "box": [
+         1220.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.12,
+        "peak": null
+       }
+      ]
+     },
+     {
+      "frame": 67,
+      "tracks": [
+       {
+        "track": 3,
+        "box": [
+         1250.0,
+         200.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.2,
+        "peak": null
+       },
+       {
+        "track": 4,
+        "box": [
+         1250.0,
+         400.0,
+         120,
+         120
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.12,
+        "peak": null
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "sequence": "capsules-bad",
+    "stood": null,
+    "frames": [
+     {
+      "frame": 4,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         -30.0,
+         380.0,
+         60,
+         140
+        ],
+        "verdict": null,
+        "score": null,
+        "peak": null
+       }
+      ]
+     },
+     {
+      "frame": 5,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         0.0,
+         380.0,
+         60,
+         140
+        ],
+        "verdict": null,
+        "score": 0.15,
+        "peak": [
+         30.0,
+         450.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 6,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         30.0,
+         380.0,
+         60,
+         140
+        ],
+        "verdict": null,
+        "score": 0.15,
+        "peak": [
+         60.0,
+         450.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 7,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         60.0,
+         380.0,
+         60,
+         140
+        ],
+        "verdict": null,
+        "score": 0.15,
+        "peak": [
+         90.0,
+         450.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 8,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         90.0,
+         380.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.3,
+        "peak": [
+         120.0,
+         450.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 9,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         120.0,
+         380.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.3,
+        "peak": [
+         150.0,
+         450.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 10,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         150.0,
+         380.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.3,
+        "peak": [
+         180.0,
+         450.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         -30.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": null,
+        "score": null,
+        "peak": null
+       }
+      ]
+     },
+     {
+      "frame": 11,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         180.0,
+         380.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.3,
+        "peak": [
+         210.0,
+         450.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         0.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": null,
+        "score": null,
+        "peak": null
+       }
+      ]
+     },
+     {
+      "frame": 12,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         210.0,
+         380.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.3,
+        "peak": [
+         240.0,
+         450.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         30.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": null,
+        "score": null,
+        "peak": null
+       },
+       {
+        "track": 3,
+        "box": [
+         -40.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": null,
+        "score": null,
+        "peak": null
+       }
+      ]
+     },
+     {
+      "frame": 13,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         240.0,
+         380.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.3,
+        "peak": [
+         270.0,
+         450.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         60.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": null,
+        "score": null,
+        "peak": null
+       },
+       {
+        "track": 3,
+        "box": [
+         -10.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": null,
+        "score": null,
+        "peak": null
+       }
+      ]
+     },
+     {
+      "frame": 14,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         270.0,
+         380.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.3,
+        "peak": [
+         300.0,
+         450.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         90.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": null,
+        "score": 0.15,
+        "peak": [
+         85.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         20.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": null,
+        "score": 0.46,
+        "peak": [
+         85.0,
+         280.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 15,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         300.0,
+         380.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.3,
+        "peak": [
+         330.0,
+         450.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         120.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": null,
+        "score": 0.15,
+        "peak": [
+         115.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         50.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": null,
+        "score": 0.46,
+        "peak": [
+         115.0,
+         280.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 16,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         330.0,
+         380.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.3,
+        "peak": [
+         360.0,
+         450.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         150.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": null,
+        "score": 0.15,
+        "peak": [
+         145.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         80.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": null,
+        "score": 0.46,
+        "peak": [
+         145.0,
+         280.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 17,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         360.0,
+         380.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.3,
+        "peak": [
+         390.0,
+         450.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         180.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.3,
+        "peak": [
+         175.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         110.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.92,
+        "peak": [
+         175.0,
+         280.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 18,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         390.0,
+         380.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.3,
+        "peak": [
+         420.0,
+         450.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         210.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.3,
+        "peak": [
+         205.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         140.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.92,
+        "peak": [
+         205.0,
+         280.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 19,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         420.0,
+         380.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.3,
+        "peak": [
+         450.0,
+         450.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         240.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.3,
+        "peak": [
+         235.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         170.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.92,
+        "peak": [
+         235.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         -30.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": null,
+        "score": null,
+        "peak": null
+       }
+      ]
+     },
+     {
+      "frame": 20,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         450.0,
+         380.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.3,
+        "peak": [
+         480.0,
+         450.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         270.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.3,
+        "peak": [
+         265.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         200.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.92,
+        "peak": [
+         265.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         0.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": null,
+        "score": 0.45,
+        "peak": [
+         20.0,
+         270.0,
+         0.8
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 21,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         480.0,
+         380.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.3,
+        "peak": [
+         510.0,
+         450.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         300.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.3,
+        "peak": [
+         295.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         230.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.92,
+        "peak": [
+         295.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         30.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": null,
+        "score": 0.45,
+        "peak": [
+         50.0,
+         270.0,
+         0.8
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 22,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         510.0,
+         380.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.3,
+        "peak": [
+         540.0,
+         450.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         330.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.3,
+        "peak": [
+         325.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         260.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.92,
+        "peak": [
+         325.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         60.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": null,
+        "score": 0.45,
+        "peak": [
+         80.0,
+         270.0,
+         0.8
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 23,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         540.0,
+         380.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.3,
+        "peak": [
+         570.0,
+         450.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         360.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.3,
+        "peak": [
+         355.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         290.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.92,
+        "peak": [
+         355.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         90.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "too small",
+        "score": 0.9,
+        "peak": [
+         110.0,
+         270.0,
+         0.8
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 24,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         570.0,
+         380.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.3,
+        "peak": [
+         600.0,
+         450.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         390.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.3,
+        "peak": [
+         385.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         320.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.92,
+        "peak": [
+         385.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         120.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "too small",
+        "score": 0.9,
+        "peak": [
+         140.0,
+         270.0,
+         0.8
+        ]
+       },
+       {
+        "track": 5,
+        "box": [
+         -30.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": null,
+        "score": null,
+        "peak": null
+       }
+      ]
+     },
+     {
+      "frame": 25,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         600.0,
+         380.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.3,
+        "peak": [
+         630.0,
+         450.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         420.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.3,
+        "peak": [
+         415.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         350.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.92,
+        "peak": [
+         415.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         150.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "too small",
+        "score": 0.9,
+        "peak": [
+         170.0,
+         270.0,
+         0.8
+        ]
+       },
+       {
+        "track": 5,
+        "box": [
+         0.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": null,
+        "score": 0.1,
+        "peak": [
+         30.0,
+         280.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 26,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         630.0,
+         380.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.3,
+        "peak": [
+         660.0,
+         450.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         450.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.3,
+        "peak": [
+         445.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         380.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.92,
+        "peak": [
+         445.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         180.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "too small",
+        "score": 0.9,
+        "peak": [
+         200.0,
+         270.0,
+         0.8
+        ]
+       },
+       {
+        "track": 5,
+        "box": [
+         30.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": null,
+        "score": 0.1,
+        "peak": [
+         60.0,
+         280.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 27,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         660.0,
+         380.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.3,
+        "peak": [
+         690.0,
+         450.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         480.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.3,
+        "peak": [
+         475.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         410.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.92,
+        "peak": [
+         475.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         210.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "too small",
+        "score": 0.9,
+        "peak": [
+         230.0,
+         270.0,
+         0.8
+        ]
+       },
+       {
+        "track": 5,
+        "box": [
+         60.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": null,
+        "score": 0.1,
+        "peak": [
+         90.0,
+         280.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 28,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         690.0,
+         380.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.3,
+        "peak": [
+         720.0,
+         450.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         510.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.3,
+        "peak": [
+         505.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         440.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.92,
+        "peak": [
+         505.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         240.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "too small",
+        "score": 0.9,
+        "peak": [
+         260.0,
+         270.0,
+         0.8
+        ]
+       },
+       {
+        "track": 5,
+        "box": [
+         90.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.2,
+        "peak": [
+         120.0,
+         280.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 29,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         720.0,
+         380.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.3,
+        "peak": [
+         750.0,
+         450.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         540.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.3,
+        "peak": [
+         535.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         470.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.92,
+        "peak": [
+         535.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         270.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "too small",
+        "score": 0.9,
+        "peak": [
+         290.0,
+         270.0,
+         0.8
+        ]
+       },
+       {
+        "track": 5,
+        "box": [
+         120.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.2,
+        "peak": [
+         150.0,
+         280.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 30,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         750.0,
+         380.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.3,
+        "peak": [
+         780.0,
+         450.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         570.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.3,
+        "peak": [
+         565.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         500.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.92,
+        "peak": [
+         565.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         300.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "too small",
+        "score": 0.9,
+        "peak": [
+         320.0,
+         270.0,
+         0.85
+        ]
+       },
+       {
+        "track": 5,
+        "box": [
+         150.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.2,
+        "peak": [
+         180.0,
+         280.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 31,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         780.0,
+         380.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.3,
+        "peak": [
+         810.0,
+         450.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         600.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.3,
+        "peak": [
+         595.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         530.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.92,
+        "peak": [
+         595.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         330.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "too small",
+        "score": 0.9,
+        "peak": [
+         350.0,
+         270.0,
+         0.8
+        ]
+       },
+       {
+        "track": 5,
+        "box": [
+         180.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.2,
+        "peak": [
+         210.0,
+         280.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 32,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         810.0,
+         380.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.3,
+        "peak": [
+         840.0,
+         450.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         630.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.3,
+        "peak": [
+         625.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         560.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.92,
+        "peak": [
+         625.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         360.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "too small",
+        "score": 0.9,
+        "peak": [
+         380.0,
+         270.0,
+         0.8
+        ]
+       },
+       {
+        "track": 5,
+        "box": [
+         210.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.2,
+        "peak": [
+         240.0,
+         280.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 33,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         840.0,
+         380.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.3,
+        "peak": [
+         870.0,
+         450.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         660.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.3,
+        "peak": [
+         655.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         590.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.92,
+        "peak": [
+         655.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         390.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "too small",
+        "score": 0.9,
+        "peak": [
+         410.0,
+         270.0,
+         0.8
+        ]
+       },
+       {
+        "track": 5,
+        "box": [
+         240.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.2,
+        "peak": [
+         270.0,
+         280.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 34,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         870.0,
+         380.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.3,
+        "peak": [
+         900.0,
+         450.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         690.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.3,
+        "peak": [
+         685.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         620.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.92,
+        "peak": [
+         685.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         420.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "too small",
+        "score": 0.9,
+        "peak": [
+         440.0,
+         270.0,
+         0.8
+        ]
+       },
+       {
+        "track": 5,
+        "box": [
+         270.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.2,
+        "peak": [
+         300.0,
+         280.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 35,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         900.0,
+         380.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.3,
+        "peak": [
+         930.0,
+         450.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         720.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.3,
+        "peak": [
+         715.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         650.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.92,
+        "peak": [
+         715.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         450.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "too small",
+        "score": 0.9,
+        "peak": [
+         470.0,
+         270.0,
+         0.8
+        ]
+       },
+       {
+        "track": 5,
+        "box": [
+         300.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.2,
+        "peak": [
+         330.0,
+         280.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 36,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         930.0,
+         380.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.3,
+        "peak": [
+         960.0,
+         450.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         750.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.3,
+        "peak": [
+         745.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         680.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.92,
+        "peak": [
+         745.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         480.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "too small",
+        "score": 0.9,
+        "peak": [
+         500.0,
+         270.0,
+         0.8
+        ]
+       },
+       {
+        "track": 5,
+        "box": [
+         330.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.2,
+        "peak": [
+         360.0,
+         280.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 37,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         960.0,
+         380.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.3,
+        "peak": [
+         990.0,
+         450.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         780.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.3,
+        "peak": [
+         775.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         710.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.92,
+        "peak": [
+         775.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         510.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "too small",
+        "score": 0.9,
+        "peak": [
+         530.0,
+         270.0,
+         0.8
+        ]
+       },
+       {
+        "track": 5,
+        "box": [
+         360.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.2,
+        "peak": [
+         390.0,
+         280.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 38,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         990.0,
+         380.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.3,
+        "peak": [
+         1020.0,
+         450.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         810.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.3,
+        "peak": [
+         805.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         740.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.92,
+        "peak": [
+         805.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         540.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "too small",
+        "score": 0.9,
+        "peak": [
+         560.0,
+         270.0,
+         0.8
+        ]
+       },
+       {
+        "track": 5,
+        "box": [
+         390.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.2,
+        "peak": [
+         420.0,
+         280.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 39,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         1020.0,
+         380.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.3,
+        "peak": [
+         1050.0,
+         450.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         840.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.3,
+        "peak": [
+         835.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         770.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.92,
+        "peak": [
+         835.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         570.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "too small",
+        "score": 0.9,
+        "peak": [
+         590.0,
+         270.0,
+         0.8
+        ]
+       },
+       {
+        "track": 5,
+        "box": [
+         420.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.2,
+        "peak": [
+         450.0,
+         280.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 40,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         1050.0,
+         380.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.3,
+        "peak": [
+         1080.0,
+         450.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         870.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.3,
+        "peak": [
+         865.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         800.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.92,
+        "peak": [
+         865.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         600.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "too small",
+        "score": 0.9,
+        "peak": [
+         620.0,
+         270.0,
+         0.8
+        ]
+       },
+       {
+        "track": 5,
+        "box": [
+         450.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.2,
+        "peak": [
+         480.0,
+         280.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 41,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         1080.0,
+         380.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.3,
+        "peak": [
+         1110.0,
+         450.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         900.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.3,
+        "peak": [
+         895.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         830.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.92,
+        "peak": [
+         895.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         630.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "too small",
+        "score": 0.9,
+        "peak": [
+         650.0,
+         270.0,
+         0.8
+        ]
+       },
+       {
+        "track": 5,
+        "box": [
+         480.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.2,
+        "peak": [
+         510.0,
+         280.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 42,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         1110.0,
+         380.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.3,
+        "peak": [
+         1140.0,
+         450.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         930.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.3,
+        "peak": [
+         925.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         860.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.92,
+        "peak": [
+         925.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         660.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "too small",
+        "score": 0.9,
+        "peak": [
+         680.0,
+         270.0,
+         0.8
+        ]
+       },
+       {
+        "track": 5,
+        "box": [
+         510.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.2,
+        "peak": [
+         540.0,
+         280.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 43,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         1140.0,
+         380.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.3,
+        "peak": [
+         1170.0,
+         450.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         960.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.3,
+        "peak": [
+         955.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         890.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.92,
+        "peak": [
+         955.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         690.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "too small",
+        "score": 0.9,
+        "peak": [
+         710.0,
+         270.0,
+         0.8
+        ]
+       },
+       {
+        "track": 5,
+        "box": [
+         540.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.2,
+        "peak": [
+         570.0,
+         280.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 44,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         1170.0,
+         380.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.3,
+        "peak": [
+         1200.0,
+         450.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         990.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.3,
+        "peak": [
+         985.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         920.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.92,
+        "peak": [
+         985.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         720.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "too small",
+        "score": 0.9,
+        "peak": [
+         740.0,
+         270.0,
+         0.8
+        ]
+       },
+       {
+        "track": 5,
+        "box": [
+         570.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.2,
+        "peak": [
+         600.0,
+         280.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 45,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         1200.0,
+         380.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.3,
+        "peak": [
+         1230.0,
+         450.0,
+         0.1
+        ]
+       },
+       {
+        "track": 2,
+        "box": [
+         1020.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.3,
+        "peak": [
+         1015.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         950.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.92,
+        "peak": [
+         1015.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         750.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "too small",
+        "score": 0.9,
+        "peak": [
+         770.0,
+         270.0,
+         0.8
+        ]
+       },
+       {
+        "track": 5,
+        "box": [
+         600.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.2,
+        "peak": [
+         630.0,
+         280.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 46,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         1230.0,
+         380.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.3,
+        "peak": null
+       },
+       {
+        "track": 2,
+        "box": [
+         1050.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.3,
+        "peak": [
+         1045.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         980.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.92,
+        "peak": [
+         1045.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         780.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "too small",
+        "score": 0.9,
+        "peak": [
+         800.0,
+         270.0,
+         0.8
+        ]
+       },
+       {
+        "track": 5,
+        "box": [
+         630.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.2,
+        "peak": [
+         660.0,
+         280.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 47,
+      "tracks": [
+       {
+        "track": 1,
+        "box": [
+         1260.0,
+         380.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.3,
+        "peak": null
+       },
+       {
+        "track": 2,
+        "box": [
+         1080.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.3,
+        "peak": [
+         1075.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         1010.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.92,
+        "peak": [
+         1075.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         810.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "too small",
+        "score": 0.9,
+        "peak": [
+         830.0,
+         270.0,
+         0.8
+        ]
+       },
+       {
+        "track": 5,
+        "box": [
+         660.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.2,
+        "peak": [
+         690.0,
+         280.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 48,
+      "tracks": [
+       {
+        "track": 2,
+        "box": [
+         1110.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.3,
+        "peak": [
+         1105.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         1040.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.92,
+        "peak": [
+         1105.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         840.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "too small",
+        "score": 0.9,
+        "peak": [
+         860.0,
+         270.0,
+         0.8
+        ]
+       },
+       {
+        "track": 5,
+        "box": [
+         690.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.2,
+        "peak": [
+         720.0,
+         280.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 49,
+      "tracks": [
+       {
+        "track": 2,
+        "box": [
+         1140.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.3,
+        "peak": [
+         1135.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         1070.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.92,
+        "peak": [
+         1135.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         870.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "too small",
+        "score": 0.9,
+        "peak": [
+         890.0,
+         270.0,
+         0.8
+        ]
+       },
+       {
+        "track": 5,
+        "box": [
+         720.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.2,
+        "peak": [
+         750.0,
+         280.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 50,
+      "tracks": [
+       {
+        "track": 2,
+        "box": [
+         1170.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.3,
+        "peak": [
+         1165.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         1100.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.92,
+        "peak": [
+         1165.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         900.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "too small",
+        "score": 0.9,
+        "peak": [
+         920.0,
+         270.0,
+         0.8
+        ]
+       },
+       {
+        "track": 5,
+        "box": [
+         750.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.2,
+        "peak": [
+         780.0,
+         280.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 51,
+      "tracks": [
+       {
+        "track": 2,
+        "box": [
+         1200.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.3,
+        "peak": [
+         1195.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 3,
+        "box": [
+         1130.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.92,
+        "peak": [
+         1195.0,
+         280.0,
+         0.1
+        ]
+       },
+       {
+        "track": 4,
+        "box": [
+         930.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "too small",
+        "score": 0.9,
+        "peak": [
+         950.0,
+         270.0,
+         0.8
+        ]
+       },
+       {
+        "track": 5,
+        "box": [
+         780.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.2,
+        "peak": [
+         810.0,
+         280.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 52,
+      "tracks": [
+       {
+        "track": 2,
+        "box": [
+         1230.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.3,
+        "peak": null
+       },
+       {
+        "track": 3,
+        "box": [
+         1160.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.92,
+        "peak": null
+       },
+       {
+        "track": 4,
+        "box": [
+         960.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "too small",
+        "score": 0.9,
+        "peak": [
+         980.0,
+         270.0,
+         0.8
+        ]
+       },
+       {
+        "track": 5,
+        "box": [
+         810.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.2,
+        "peak": [
+         840.0,
+         280.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 53,
+      "tracks": [
+       {
+        "track": 2,
+        "box": [
+         1260.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.3,
+        "peak": null
+       },
+       {
+        "track": 3,
+        "box": [
+         1190.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.92,
+        "peak": null
+       },
+       {
+        "track": 4,
+        "box": [
+         990.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "too small",
+        "score": 0.9,
+        "peak": [
+         1010.0,
+         270.0,
+         0.8
+        ]
+       },
+       {
+        "track": 5,
+        "box": [
+         840.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.2,
+        "peak": [
+         870.0,
+         280.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 54,
+      "tracks": [
+       {
+        "track": 3,
+        "box": [
+         1220.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.92,
+        "peak": null
+       },
+       {
+        "track": 4,
+        "box": [
+         1020.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "too small",
+        "score": 0.9,
+        "peak": [
+         1040.0,
+         270.0,
+         0.8
+        ]
+       },
+       {
+        "track": 5,
+        "box": [
+         870.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.2,
+        "peak": [
+         900.0,
+         280.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 55,
+      "tracks": [
+       {
+        "track": 3,
+        "box": [
+         1250.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "blurred",
+        "score": 0.92,
+        "peak": null
+       },
+       {
+        "track": 4,
+        "box": [
+         1050.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "too small",
+        "score": 0.9,
+        "peak": [
+         1070.0,
+         270.0,
+         0.8
+        ]
+       },
+       {
+        "track": 5,
+        "box": [
+         900.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.2,
+        "peak": [
+         930.0,
+         280.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 56,
+      "tracks": [
+       {
+        "track": 4,
+        "box": [
+         1080.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "too small",
+        "score": 0.9,
+        "peak": [
+         1100.0,
+         270.0,
+         0.8
+        ]
+       },
+       {
+        "track": 5,
+        "box": [
+         930.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.2,
+        "peak": [
+         960.0,
+         280.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 57,
+      "tracks": [
+       {
+        "track": 4,
+        "box": [
+         1110.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "too small",
+        "score": 0.9,
+        "peak": [
+         1130.0,
+         270.0,
+         0.8
+        ]
+       },
+       {
+        "track": 5,
+        "box": [
+         960.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.2,
+        "peak": [
+         990.0,
+         280.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 58,
+      "tracks": [
+       {
+        "track": 4,
+        "box": [
+         1140.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "too small",
+        "score": 0.9,
+        "peak": [
+         1160.0,
+         270.0,
+         0.8
+        ]
+       },
+       {
+        "track": 5,
+        "box": [
+         990.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.2,
+        "peak": [
+         1020.0,
+         280.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 59,
+      "tracks": [
+       {
+        "track": 4,
+        "box": [
+         1170.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "too small",
+        "score": 0.9,
+        "peak": [
+         1190.0,
+         270.0,
+         0.8
+        ]
+       },
+       {
+        "track": 5,
+        "box": [
+         1020.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.2,
+        "peak": [
+         1050.0,
+         280.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 60,
+      "tracks": [
+       {
+        "track": 4,
+        "box": [
+         1200.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "too small",
+        "score": 0.9,
+        "peak": [
+         1220.0,
+         270.0,
+         0.8
+        ]
+       },
+       {
+        "track": 5,
+        "box": [
+         1050.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.2,
+        "peak": [
+         1080.0,
+         280.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 61,
+      "tracks": [
+       {
+        "track": 4,
+        "box": [
+         1230.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "too small",
+        "score": 0.9,
+        "peak": null
+       },
+       {
+        "track": 5,
+        "box": [
+         1080.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.2,
+        "peak": [
+         1110.0,
+         280.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 62,
+      "tracks": [
+       {
+        "track": 4,
+        "box": [
+         1260.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "HOLD",
+        "reason": "too small",
+        "score": 0.9,
+        "peak": null
+       },
+       {
+        "track": 5,
+        "box": [
+         1110.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.2,
+        "peak": [
+         1140.0,
+         280.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 63,
+      "tracks": [
+       {
+        "track": 5,
+        "box": [
+         1140.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.2,
+        "peak": [
+         1170.0,
+         280.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 64,
+      "tracks": [
+       {
+        "track": 5,
+        "box": [
+         1170.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.2,
+        "peak": [
+         1200.0,
+         280.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 65,
+      "tracks": [
+       {
+        "track": 5,
+        "box": [
+         1200.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.2,
+        "peak": [
+         1230.0,
+         280.0,
+         0.1
+        ]
+       }
+      ]
+     },
+     {
+      "frame": 66,
+      "tracks": [
+       {
+        "track": 5,
+        "box": [
+         1230.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.2,
+        "peak": null
+       }
+      ]
+     },
+     {
+      "frame": 67,
+      "tracks": [
+       {
+        "track": 5,
+        "box": [
+         1260.0,
+         210.0,
+         60,
+         140
+        ],
+        "verdict": "PASS",
+        "score": 0.2,
+        "peak": null
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "expected": {
+  "refused": null,
+  "readings": [
+   {
+    "verdict": "HOLD",
+    "reason": "blurred",
+    "time": null,
+    "score": 0.25,
+    "within": null,
+    "peak": null,
+    "onNothing": 0,
+    "doubles": 0,
+    "switches": 0,
+    "early": 0,
+    "revised": 0,
+    "offset": 0,
+    "onAPart": true
+   },
+   {
+    "verdict": "HOLD",
+    "reason": "blurred",
+    "time": null,
+    "score": 0.92,
+    "within": 1,
+    "peak": {
+     "hit": false,
+     "chance": 0.03513824884792627
+    },
+    "onNothing": 0,
+    "doubles": 0,
+    "switches": 0,
+    "early": 0,
+    "revised": 0,
+    "offset": 0,
+    "onAPart": true
+   }
+  ],
+  "figures": [
+   {
+    "figure": "coverage",
+    "condition": "clean",
+    "value": 0,
+    "of": 2
+   },
+   {
+    "figure": "defect recall",
+    "condition": "clean",
+    "value": 0,
+    "of": 1
+   },
+   {
+    "figure": "false alarm",
+    "condition": "clean",
+    "value": 0,
+    "of": 1
+   },
+   {
+    "figure": "same photograph",
+    "condition": "clean",
+    "value": 1,
+    "of": 1
+   },
+   {
+    "figure": "peak on the defect",
+    "condition": "clean",
+    "value": 0,
+    "of": 1
+   }
+  ]
+ },
+ "because": "candle-good: two parts are held as too dark, two as blurred, a tie. The picture's order is its list of parts, and its first part, the upper left, is blurred; that the right candles came into the frame first does not matter. capsules-bad: the pair is PASS only if every track on it says PASS, so it is HOLD, blurred. Held: the defective one, too small; the pair and the capsule at u = 650, blurred: two against one, blurred. Were the pair read as PASS, it would be a tie and the answer too small. No FAIL and not every part PASS: HOLD, no time. The picture's score is the highest of its parts', the pair's 0.92; same photograph leaves the pair out: 0.9 beats 0.2 and 0.3: 1. The one point is 0.85 in frame 30 at (220, 110), in the first defect, but its track says HOLD, so it does not hit. Growth is 140/56 = 2.5: the defects grow to 25 x 45 = 1125 and 25 x 25 = 625 and share 15 x 15 = 225, so the union is 1525, all inside the defective capsule. Whole parts are 8400 each and 18200 for the pair. In frame 30 all are whole: 1525/43400 = 0.0351382. Two capsules' tracks on a pair are no double."
+}

@@ -37,10 +37,11 @@ export const paired = (onlyFirst: number, onlySecond: number, of: number) => {
 export const bootstrap = <T>(
   pictures: readonly T[],
   figure: (drawn: readonly T[]) => number | null,
+  resamples = RESAMPLES,
 ): Interval | null => {
   const random = streamOf("kickout-lane-bootstrap-1");
   const values: number[] = [];
-  for (let i = 0; i < RESAMPLES && pictures.length > 0; i += 1) {
+  for (let i = 0; i < resamples && pictures.length > 0; i += 1) {
     const value = figure(
       pictures.map(() => pictures[random.integer(pictures.length)] as T),
     );

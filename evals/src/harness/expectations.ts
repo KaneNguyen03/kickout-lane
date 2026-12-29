@@ -1,5 +1,12 @@
+import { readJson } from "../sequences/system.ts";
 import type { Case } from "./cases.ts";
-import type { Figure, HandedSequence, Reading, Scene } from "./types.ts";
+import type {
+  Figure,
+  HandIn,
+  HandedSequence,
+  Reading,
+  Scene,
+} from "./types.ts";
 
 export type Scorer = {
   readonly readAll: (
@@ -50,4 +57,48 @@ export const misses = (
         ];
   });
   return [...wrongReadings, ...wrongFigures];
+};
+
+type FromAnotherHand = {
+  readonly name: string;
+  readonly scenes: readonly string[];
+  readonly handIn: HandIn;
+  readonly expected: {
+    readonly refused: string | null;
+    readonly readings?: Case["readings"];
+    readonly figures?: Case["figures"];
+  };
+  readonly because: string;
+};
+
+const names = [
+  "01-ghost",
+  "02-late-boxes",
+  "03-counted-twice",
+  "04-pass-after-fail",
+  "05-views-by-the-clock",
+  "06-stood-too-soon",
+  "07-gives-up-after-fail",
+  "08-glow-at-the-edge",
+  "09-new-number",
+  "10-holds-instead",
+];
+
+export const casesFromAnotherHand = () => {
+  const given = readJson<Scene[]>("data/other-hand/scenes.json");
+  return names.map((name) => {
+    const file = readJson<FromAnotherHand>(`data/other-hand/${name}.json`);
+    const { refused, readings = [], figures = [] } = file.expected;
+    return {
+      name,
+      because: file.because,
+      refused,
+      scenes: file.scenes.flatMap((sequence) =>
+        given.filter((scene) => scene.sequence === sequence),
+      ),
+      handIn: file.handIn,
+      readings,
+      figures,
+    };
+  });
 };
