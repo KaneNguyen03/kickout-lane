@@ -7,5 +7,6 @@ Test logs, one per plan entry. Each entry adds `entry-NN-<name>.md` with the com
 - [entry-02-overlays.md](entry-02-overlays.md): plan entry 2, the 100 overlays, one line each.
 - [entry-03-design.md](entry-03-design.md): plan entry 3, the design: the closing review of entry 2, the gates, the new gates red on planted faults, what changed after looking, the three people, sizes, fonts, departures.
 - [entry-04-spike.md](entry-04-spike.md): plan entry 4, spike S1: the closing review of entry 3, the order of the work, the runs, the planted slownesses, the hunt for figures too good, the gates.
+- [entry-06-sequences.md](entry-06-sequences.md): plan entry 6, the sequences and the noise suite: the closing review of entry 4, the decoder, the sheets and the readers, the runs, the hashes on each machine, the trivial reader, OpenCV beside them, the broken generators, the gates.
 
 `privacy-signoff.md` does not exist yet. Kane creates it before the first frame, clip or photograph that he or a visitor took is committed, listing each file he signs off by its path and SHA-256 (`AGENTS.md` rule 6).
