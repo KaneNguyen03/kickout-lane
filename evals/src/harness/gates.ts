@@ -6,6 +6,7 @@ export type Gate = {
   readonly figure: FigureName;
   readonly condition: string;
   readonly category: string;
+  readonly over: number;
   readonly atLeast?: number;
   readonly atMost?: number;
   readonly lowEndAbove?: number;
@@ -19,10 +20,10 @@ export type Gated = Gate & {
 };
 
 const meets = (
-  { atLeast, atMost, lowEndAbove }: Gate,
+  { over, atLeast, atMost, lowEndAbove }: Gate,
   row: Figure | undefined,
 ) => {
-  if (!row || row.value === null) {
+  if (!row || row.value === null || row.of < over) {
     return false;
   }
   return (
@@ -35,14 +36,14 @@ const meets = (
 export const gated = (
   gates: readonly Gate[],
   readings: readonly Reading[],
-): Gated[] => {
-  const rows = new Map<string, readonly Figure[]>();
-  return gates.map((gate) => {
-    const group = `${gate.condition}/${gate.category}`;
-    const figures =
-      rows.get(group) ?? figuresOf(readings, gate.condition, gate.category);
-    rows.set(group, figures);
-    const row = figures.find(({ figure }) => figure === gate.figure);
+): Gated[] =>
+  gates.map((gate) => {
+    const [row] = figuresOf(
+      readings,
+      gate.condition,
+      gate.category,
+      gate.figure,
+    );
     return {
       ...gate,
       value: row?.value ?? null,
@@ -51,7 +52,6 @@ export const gated = (
       met: meets(gate, row),
     };
   });
-};
 
 export const verdictOn = (rows: readonly Gated[]) =>
   rows.length > 0 && rows.every(({ met }) => met);
