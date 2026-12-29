@@ -275,6 +275,43 @@ const half = (track: number, x: number, says: readonly Says[]): Follow => ({
 
 const chanceOfOne = 0.0277806;
 
+const from = (start: number) => (t: number) => start + 20 * t;
+const quickA: Follow = {
+  track: 2,
+  at: A,
+  from: 0,
+  says: [
+    [0, null],
+    [2, "FAIL"],
+  ],
+  score: 0.9,
+};
+const quickB: Follow = {
+  track: 1,
+  at: B,
+  from: 0,
+  says: [
+    [0, null],
+    [3, "PASS"],
+  ],
+  score: 0.1,
+};
+const aside = (px: number): readonly Follow[] => [
+  { ...quickB, aside: px },
+  { ...quickB, track: 2, at: A, aside: px },
+];
+const besideTouching = scene("s", {
+  parts: [
+    good([20, 50, 60, 100]),
+    { box: [120, 50, 200, 100], defective: false, touching: true },
+  ],
+  left: steps20,
+});
+const smallOnTouching = (side: number): readonly Follow[] => [
+  { ...quickB, at: [20, 50, 60, 100] },
+  { ...quickA, at: [200, 80, side, side] },
+];
+
 export const cases: readonly Case[] = [
   one(
     "01 a defective part failed, its neighbour passed",
@@ -828,6 +865,82 @@ export const cases: readonly Case[] = [
       { track: 2, at: [200, 90, 10, 10], from: 0, says: [[0, "FAIL"]] },
     ],
     { verdict: "FAIL", onAPart: false, onNothing: 1 },
+    steps20,
+  ),
+  one(
+    "35 a defect with less than half of itself in view does not count",
+    "At frame 0 the frame's edge cuts 9 px off A, which is whole at 0.91. The defect is 17 px wide and starts at A's edge: 8 of 17 are in view, 0.471. The point on it misses, and with no defect in view chance is 0.",
+    scene("s", {
+      parts: [good(B), bad(A)],
+      defects: [[20, 90, 17, 20]],
+      left: from(-29),
+    }),
+    2,
+    [quickB, { ...quickA, peaks: { 0: [33, 100, 0.8] } }],
+    { verdict: "FAIL", peak: { hit: false, chance: 0 } },
+    from(-29),
+  ),
+  one(
+    "36 a defect with more than half of itself in view counts",
+    "The same with a defect 19 px wide: 10 of 19 are in view, 0.526. It hits. Grown it covers 22.571 x 23.571 = 532.04 px, 42.09 of them beside A: 532.04 of 20,042.09 is 0.02655. A was whole at 0.91 in frame 0, so frames 0 to 2 are three views and the FAIL since 2 counts, after 3 frames.",
+    scene("s", {
+      parts: [good(B), bad(A)],
+      defects: [[20, 90, 19, 20]],
+      left: from(-29),
+    }),
+    2,
+    [quickB, { ...quickA, peaks: { 0: [33, 100, 0.8] } }],
+    {
+      verdict: "FAIL",
+      time: 3,
+      early: 0,
+      peak: { hit: true, chance: 0.0265462 },
+    },
+    from(-29),
+  ),
+  one(
+    "37 a part 0.89 in view is not whole",
+    "At frame 0 the frame's edge cuts 11 px off A. Its FAIL since 2 rests on frames 1 and 2: two views of three.",
+    scene("s", { ...spoiled, left: from(-31) }),
+    2,
+    [quickB, quickA],
+    { verdict: "HOLD", reason: "early verdict", early: 1 },
+    from(-31),
+  ),
+  one(
+    "38 boxes 33 px off still lie on their parts",
+    "67 of 133 px: IoU 0.504.",
+    scene("s", { left: steps20 }),
+    3,
+    aside(33),
+    { verdict: "PASS", offset: 33, onNothing: 0 },
+    steps20,
+  ),
+  one(
+    "39 boxes 34 px off lie on nothing",
+    "66 of 134 px: IoU 0.493.",
+    scene("s", { left: steps20 }),
+    3,
+    aside(34),
+    { verdict: "HOLD", reason: "never tracked", onNothing: 2 },
+    steps20,
+  ),
+  one(
+    "40 a box of a quarter of a single part lies on a touching one",
+    "The single part covers 6,000 px, a quarter is 1,500. 39 x 39 is 1,521.",
+    besideTouching,
+    2,
+    smallOnTouching(39),
+    { verdict: "FAIL", onAPart: true, onNothing: 0, time: 3 },
+    steps20,
+  ),
+  one(
+    "41 a box of less than a quarter lies on nothing",
+    "38 x 38 is 1,444.",
+    besideTouching,
+    2,
+    smallOnTouching(38),
+    { verdict: "FAIL", onAPart: false, onNothing: 1, time: null },
     steps20,
   ),
 ];

@@ -1,12 +1,20 @@
 import { describe, expect, it } from "vitest";
 import { files, readJson, sha256 } from "../sequences/system.ts";
 import type { Gate } from "./gates.ts";
-import { VIEWS } from "./score.ts";
+import {
+  AGREES,
+  DEFECT_IN_VIEW,
+  GROWTH,
+  LEAST_CAPSULE,
+  SHOWN_WHOLE,
+  VIEWS,
+} from "./score.ts";
 
 const path = "evals/src/harness/thresholds.json";
 const file = readJson<{
   amendment: string;
   views: typeof VIEWS;
+  reading: Record<string, number>;
   gates: Gate[];
 }>(path);
 
@@ -35,7 +43,14 @@ describe("the thresholds are frozen", () => {
     );
   });
 
-  it("the scorer asks for the views the file names", () => {
+  it("the scorer reads by the numbers the file names", () => {
     expect(file.views).toEqual(VIEWS);
+    expect(file.reading).toEqual({
+      defectInView: DEFECT_IN_VIEW,
+      boxAgrees: AGREES,
+      partWhole: SHOWN_WHOLE,
+      leastOnTouching: LEAST_CAPSULE,
+      partsOfAPartGrown: 1 / GROWTH,
+    });
   });
 });

@@ -3,7 +3,7 @@ import { files, readJson, sha256 } from "../sequences/system.ts";
 import { failsWholly, verdictOn, type Gate } from "./gates.ts";
 import { made } from "./made.ts";
 import { readmeWith, resultsPage } from "./page.ts";
-import type { Results } from "./results.ts";
+import { scorerHash, type Results } from "./results.ts";
 
 const path = "evals/src/harness/thresholds.json";
 const file = readJson<{ gates: Gate[] }>(path);
@@ -11,8 +11,9 @@ const file = readJson<{ gates: Gate[] }>(path);
 describe("what is published is what was counted", () => {
   const results = readJson<Results>("evals/results/nightly.json");
 
-  it("the results were counted against these thresholds", () => {
+  it("the results were counted against these thresholds, by this scorer", () => {
     expect(results.thresholds).toBe(sha256(files.readFileSync(path)));
+    expect(results.scorer).toBe(scorerHash());
   });
 
   it("every made inspector fails the gate named beforehand, and the oracle none", () => {

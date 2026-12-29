@@ -1,5 +1,5 @@
 import { CONDITIONS, conditionName } from "@kickout-lane/core";
-import { readJson } from "../sequences/system.ts";
+import { files, readJson, sha256 } from "../sequences/system.ts";
 import { gated, type Gate, type Gated } from "./gates.ts";
 import type { Made } from "./made.ts";
 import { figuresOf } from "./score.ts";
@@ -38,6 +38,7 @@ export type Results = {
   readonly format: 1;
   readonly run: string;
   readonly thresholds: string;
+  readonly scorer: string;
   readonly sequences: { readonly test: number; readonly calibration: number };
   readonly pictures: readonly string[];
   readonly beside: Readonly<Record<string, Beside>>;
@@ -69,6 +70,13 @@ const found = <T>(value: T | undefined, what: string): T => {
   }
   return value;
 };
+
+const SCORER = ["score", "statistics", "gates"].map(
+  (name) => `evals/src/harness/${name}.ts`,
+);
+
+export const scorerHash = () =>
+  sha256(...SCORER.map((path) => files.readFileSync(path)));
 
 export const besideFigures = (): Record<string, Beside> => {
   const { rows } = readJson<Background>("data/background.json");

@@ -6,12 +6,20 @@
     "FAIL": 3,
     "PASS": 4
   },
+  "reading": {
+    "defectInView": 0.5,
+    "boxAgrees": 0.5,
+    "partWhole": 0.9,
+    "leastOnTouching": 0.25,
+    "partsOfAPartGrown": 56
+  },
   "because": {
     "coverage and time": "Plan section 4, as it was approved. The time is counted from the first frame that shows a part whole to its verdict; a picture's is its slowest part's for PASS and its quickest FAIL's for FAIL.",
+    "reading": "How score.ts reads a hand-in: a defect counts from half in view; a box lies on a part from an agreement of 0.5; a part is whole from 0.9 in view; a box on touching capsules needs a quarter of a single part's area; a defect's box is grown by 1/56 of a part. They stand here so that the hash holds them too.",
     "early verdicts": "A verdict before three whole views for FAIL or four for PASS rests on a frame counted twice, or on none. An inspector that keeps the rule of plan section 2 gives none; 0.05 leaves room for a part's edge misjudged. Asked for on clean sequences and under severe drops, where a gap tempts an inspector to fill it with the frame before.",
     "severe": "One rule for all eight kinds: where the frames that arrive no longer show the defect plainly, by entry 6's readers, a severe kind keeps the ceiling of 0.20; where they show it as plainly as the clean ones, it gets the floor of a moderate one. defectPlain is what the readers said, agents and not people, two a round. Only drops change sides. That kind tests the tracker and the scheduler, not the eye. Decided by the coordinator before any score existed.",
-    "same photograph": "The lower end of the 95 % interval must lie above what light alone can get. Ridge on the light, size and place of a part beside its neighbours', learned on one set and tried on the other, got 0.849 at most (capsules, test) and 0.817 (candles, calibration): 0.85.",
-    "peak on the defect": "The lower end of the 95 % interval must lie above what a blind pointer can get. The brightest spot hit 0.30 of the capsule pictures of test and the darkest 0.30 of PCB1's, chance a tenth of that and less: 0.30, for all four categories, because 50 pictures cannot tell one category's luck from another's.",
+    "same photograph": "Set before any inspector existed, from the readers tried until then: a ridge on the light, size and place of a part beside its neighbours', learned on one set and tried on the other, got 0.849 at most (capsules, test) and 0.817 (candles, calibration): 0.85, for the lower end of the 95 % interval. The review found a stronger one, 0.873 on capsules, whose lower end of 0.814 does not meet the gate. The floor stays. Met, the gate shows that the defective part was ranked above its neighbours. It does not show that this took more than light.",
+    "peak on the defect": "Set before any inspector existed, from the pointers tried until then: the brightest spot hit 0.30 of the capsule pictures of test and the darkest 0.30 of PCB1's, chance a tenth of that and less: 0.30, for the lower end of the 95 % interval, in all four categories. The review found a stronger one, which learned only what good parts look like in lightness and colour. It hits 0.50 of the candle and 0.46 of the cashew pictures, meets the gate there, and does point at the defect. The floor stays. Met, the gate shows that the defect was pointed at and its part failed. It does not show that this took more than light and colour.",
     "over": "How many pictures a gate must have counted. Over fewer it is not met."
   },
   "gates": [

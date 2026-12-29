@@ -23,6 +23,7 @@ import {
   besideFigures,
   compared,
   scored,
+  scorerHash,
   type Results,
 } from "./harness/results.ts";
 import { tried } from "./harness/trial.ts";
@@ -36,6 +37,7 @@ import {
   runNode,
   sha256,
   writeJson,
+  writeRows,
 } from "./sequences/system.ts";
 
 const THRESHOLDS = "evals/src/harness/thresholds.json";
@@ -267,6 +269,7 @@ const nightly = async () => {
     format: 1,
     run: option("name", "a nightly run"),
     thresholds: sha256(files.readFileSync(THRESHOLDS)),
+    scorer: scorerHash(),
     sequences: {
       test: looks.test.length,
       calibration: looks.calibration.length,
@@ -283,7 +286,7 @@ const nightly = async () => {
       ),
     ),
   };
-  writeJson(option("out", RESULTS), results);
+  writeRows(option("out", RESULTS), results);
   const surprises = results.inspectors.filter((inspector) =>
     inspector.failsAt === null
       ? !verdictOn(inspector.gates)

@@ -19,7 +19,7 @@ export type Gated = Gate & {
   readonly met: boolean;
 };
 
-const meets = (
+export const meets = (
   { over, atLeast, atMost, lowEndAbove }: Gate,
   row: Figure | undefined,
 ) => {
