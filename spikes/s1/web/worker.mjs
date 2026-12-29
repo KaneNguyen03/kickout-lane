@@ -9,7 +9,7 @@ self.onmessage = async ({ data }) => {
           ? await warm(data.count)
           : data.kind === "kernel"
             ? kernel()
-            : await locateAll(data.urls);
+            : await locateAll(data.items, data.width, data.framed);
     self.postMessage({ id: data.id, result });
   } catch (error) {
     self.postMessage({ id: data.id, error: String(error?.stack ?? error) });

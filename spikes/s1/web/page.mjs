@@ -41,13 +41,26 @@ const mainKernel = () => {
   return { ms: performance.now() - start, total };
 };
 
+const seen = () => ({
+  visibility: document.visibilityState,
+  focus: document.hasFocus(),
+});
+
 window.spike = {
   load: start,
-  warm: (count) =>
-    where === "main" ? pipeline.warm(count) : ask({ kind: "warm", count }),
+  warm: async (count) => {
+    const before = seen();
+    const result =
+      where === "main"
+        ? await pipeline.warm(count)
+        : await ask({ kind: "warm", count });
+    return { ...result, page: [before, seen()] };
+  },
   kernel: () =>
     where === "main" ? pipeline.kernel() : ask({ kind: "kernel" }),
-  locateAll: (urls) =>
-    where === "main" ? pipeline.locateAll(urls) : ask({ kind: "locate", urls }),
+  locateAll: (items, width, framed) =>
+    where === "main"
+      ? pipeline.locateAll(items, width, framed)
+      : ask({ kind: "locate", items, width, framed }),
   mainKernel,
 };

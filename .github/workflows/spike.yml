@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runner: [a, b]
+        runner: [a, b, c, d, e, f, g, h]
     env:
       PYTHONPATH: jobs/src:jobs/backbone/src
       RUN: ${{ matrix.runner }}

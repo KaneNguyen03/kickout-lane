@@ -17,6 +17,7 @@ const out = option("out", join(here, "logs", "run.json"));
 const repeats = Number(option("repeats", "5"));
 const warmCount = Number(option("warm", "40"));
 const smoke = process.argv.includes("--smoke");
+const agreementOnly = process.argv.includes("--agreement");
 
 const types = {
   ".html": "text/html",
@@ -71,7 +72,6 @@ const launch = async () => {
     `--user-data-dir=${profile}`,
     "--no-first-run",
     "--no-default-browser-check",
-    "--enable-unsafe-webgpu",
     "about:blank",
   ]);
   for (let attempt = 0; attempt < 300; attempt += 1) {
@@ -185,12 +185,24 @@ const openPage = async (cdp, origin, throttle, applyThrottle) => {
   return { targetId, sessionId, worker };
 };
 
-const frames = [
-  "/pack/candle/anomaly-097.jpg",
-  "/pack/capsules/anomaly-059.jpg",
-  "/pack/cashew/anomaly-032.jpg",
-  "/pack/pcb1/anomaly-013.jpg",
+const SHARE = { candle: 0.02, capsules: 0.003, cashew: 0.05, pcb1: 0.05 };
+const TIMED = [
+  "candle/anomaly-097.jpg",
+  "capsules/anomaly-059.jpg",
+  "cashew/anomaly-032.jpg",
+  "pcb1/anomaly-013.jpg",
 ];
+const pack = JSON.parse(
+  await readFile(join(repository, "data", "pack", "pack.json"), "utf8"),
+);
+const packItem = (item) => ({
+  url: `/pack/${item.file}`,
+  boxes: item.parts.map((part) => part.box),
+  share: SHARE[item.category],
+});
+const frames = TIMED.map((file) =>
+  packItem(pack.find((item) => item.file === file)),
+);
 
 const run = async (cdp, origins, settings) => {
   const origin = settings.isolated === false ? origins.open : origins.isolated;
@@ -205,16 +217,17 @@ const run = async (cdp, origins, settings) => {
     page.sessionId,
     `spike.load(${JSON.stringify({
       where: settings.where,
-      runtime: settings.webgpu
-        ? "/ort/ort.jspi.min.mjs"
-        : "/ort/ort.wasm.min.mjs",
+      runtime: "/ort/ort.wasm.min.mjs",
       threads: settings.threads,
-      webgpu: Boolean(settings.webgpu),
       locatorWidth: settings.locatorWidth ?? 416,
       crops: settings.crops ?? 2,
-      minimumShare: 0.002,
-      models: !smoke,
+      locator: settings.locator !== false,
+      verifier: settings.verifier !== false && !smoke,
+      yolox: Boolean(settings.yolox) && !smoke,
+      noSpinning: Boolean(settings.noSpinning),
       plantSleepMs: settings.plantSleepMs ?? 0,
+      coarseClockMs: settings.coarseClockMs ?? 0,
+      firstMeasurement: Boolean(settings.firstMeasurement),
       frames,
     })})`,
   );
@@ -243,12 +256,8 @@ const run = async (cdp, origins, settings) => {
 };
 
 const agreement = async (cdp, origins) => {
-  const pack = JSON.parse(
-    await readFile(join(repository, "data", "pack", "pack.json"), "utf8"),
-  );
-  const share = { candle: 0.02, capsules: 0.003, cashew: 0.05, pcb1: 0.05 };
-  const result = {};
-  for (const category of Object.keys(share)) {
+  const result = [];
+  for (const category of Object.keys(SHARE)) {
     const items = pack
       .filter((item) => item.category === category)
       .slice(0, smoke ? 3 : undefined);
@@ -256,19 +265,28 @@ const agreement = async (cdp, origins) => {
     await evaluate(
       cdp,
       page.sessionId,
-      `spike.load(${JSON.stringify({ where: "main", runtime: "/ort/ort.wasm.min.mjs", threads: 1, locatorWidth: 416, minimumShare: share[category], models: !smoke, frames: frames.slice(0, 1) })})`,
+      `spike.load(${JSON.stringify({ where: "main", runtime: "/ort/ort.wasm.min.mjs", threads: 1, locatorWidth: 416, crops: 1, locator: true, verifier: false, yolox: false, frames: frames.slice(0, 1) })})`,
     );
-    const found = await evaluate(
-      cdp,
-      page.sessionId,
-      `spike.locateAll(${JSON.stringify(items.map((item) => `/pack/${item.file}`))})`,
-    );
+    for (const width of [416, 320, 256]) {
+      for (const framed of [false, true]) {
+        const found = await evaluate(
+          cdp,
+          page.sessionId,
+          `spike.locateAll(${JSON.stringify(items.map(packItem))}, ${width}, ${framed})`,
+        );
+        result.push({
+          category,
+          width,
+          framed,
+          items: items.map((item, index) => ({
+            id: item.id,
+            expected: item.parts.map((part) => part.box),
+            found: found[index],
+          })),
+        });
+      }
+    }
     await cdp.send("Target.closeTarget", { targetId: page.targetId });
-    result[category] = items.map((item, index) => ({
-      id: item.id,
-      expected: item.parts.map((part) => part.box),
-      found: found[index],
-    }));
   }
   return result;
 };
@@ -339,6 +357,85 @@ const sizes = async () => {
   );
 };
 
+const BAR = [
+  ...[416, 320, 256].map((locatorWidth) => ({
+    where: "main",
+    threads: 1,
+    throttle: 4,
+    locatorWidth,
+    crops: 1,
+  })),
+  { where: "main", threads: 1, throttle: 4, locatorWidth: 416, crops: 2 },
+  ...[1, 2, 4, 0].map((threads) => ({
+    where: "worker",
+    threads,
+    throttle: 1,
+    locatorWidth: 416,
+    crops: 2,
+  })),
+];
+const ALSO = [
+  {
+    where: "worker",
+    threads: 4,
+    throttle: 1,
+    locatorWidth: 416,
+    crops: 2,
+    noSpinning: true,
+  },
+  ...[
+    ["main", 1, 4],
+    ["worker", 1, 1],
+    ["worker", 0, 1],
+  ].map(([where, threads, throttle]) => ({
+    where,
+    threads,
+    throttle,
+    locator: false,
+    verifier: false,
+    yolox: true,
+  })),
+];
+const PLANTED = [
+  {
+    fault: "a stage that sleeps 30 ms",
+    where: "worker",
+    threads: 1,
+    throttle: 1,
+    plantSleepMs: 30,
+  },
+  {
+    fault: "4x throttle asked, none applied",
+    where: "main",
+    threads: 1,
+    throttle: 4,
+    crops: 1,
+    applyThrottle: false,
+  },
+  {
+    fault: "4 threads asked, page not cross-origin isolated",
+    where: "worker",
+    threads: 4,
+    throttle: 1,
+    isolated: false,
+  },
+  {
+    fault:
+      "frames built as in the first measurement, the cloth read from the frame's border",
+    where: "worker",
+    threads: 1,
+    throttle: 1,
+    firstMeasurement: true,
+  },
+  {
+    fault: "a clock coarsened to 1 ms",
+    where: "worker",
+    threads: 1,
+    throttle: 1,
+    coarseClockMs: 1,
+  },
+];
+
 const main = async () => {
   const isolated = await serve(true);
   const open = await serve(false);
@@ -349,6 +446,7 @@ const main = async () => {
   const { child, version } = await launch();
   const cdp = await connect(version.webSocketDebuggerUrl);
   const log = {
+    version: 2,
     machine: {
       cpu: cpus()[0].model,
       cores: cpus().length,
@@ -356,92 +454,27 @@ const main = async () => {
       node: process.version,
       browser: version.Browser,
     },
-    plan: { repeats, warm: warmCount },
-    sizes: await sizes(),
+    plan: { repeats, warm: warmCount, frames: TIMED },
+    sizes: agreementOnly ? [] : await sizes(),
     runs: [],
-    exits: [],
     planted: [],
   };
-  const grid = smoke
-    ? [
-        ["worker", 1, 1],
-        ["main", 1, 1],
-        ["main", 1, 4],
-      ]
-    : [
-        ["worker", 1, 1],
-        ["worker", 4, 1],
-        ["worker", 1, 4],
-        ["main", 1, 1],
-        ["main", 1, 4],
-        ["main", 1, 6],
-        ["main", 4, 1],
-        ["main", 4, 4],
-        ["main", 4, 6],
-      ];
-  for (const [where, threads, throttle] of grid) {
-    for (let repeat = 1; repeat <= (smoke ? 1 : repeats); repeat += 1) {
-      log.runs.push({
-        repeat,
-        ...(await run(cdp, origins, { where, threads, throttle })),
-      });
+  const conditions = [
+    ...BAR.map((settings) => ({ group: "bar", ...settings })),
+    ...ALSO.map((settings) => ({ group: "also", ...settings })),
+  ];
+  for (
+    let repeat = 1;
+    repeat <= (agreementOnly ? 0 : smoke ? 1 : repeats);
+    repeat += 1
+  ) {
+    for (const settings of conditions) {
+      log.runs.push({ repeat, ...(await run(cdp, origins, settings)) });
     }
   }
-  for (const exit of [
-    { threads: 1, throttle: 4, locatorWidth: 320 },
-    { threads: 1, throttle: 4, locatorWidth: 256 },
-    { threads: 1, throttle: 4, locatorWidth: 256, crops: 1 },
-    { threads: 4, throttle: 1, locatorWidth: 320 },
-    { threads: 4, throttle: 1, locatorWidth: 256 },
-    { threads: 2, throttle: 1 },
-  ]) {
-    for (let repeat = 1; repeat <= (smoke ? 1 : repeats); repeat += 1) {
-      log.exits.push({
-        repeat,
-        ...(await run(cdp, origins, { where: "main", ...exit })),
-      });
-    }
+  for (const { fault, ...settings } of agreementOnly ? [] : PLANTED) {
+    log.planted.push({ fault, ...(await run(cdp, origins, settings)) });
   }
-  if (log.runs[0].load.webgpuAdapter) {
-    for (let repeat = 1; repeat <= repeats; repeat += 1) {
-      log.runs.push({
-        repeat,
-        ...(await run(cdp, origins, {
-          where: "worker",
-          threads: 1,
-          throttle: 1,
-          webgpu: true,
-        })),
-      });
-    }
-  }
-  log.planted.push({
-    fault: "a stage that sleeps 30 ms",
-    ...(await run(cdp, origins, {
-      where: "main",
-      threads: 1,
-      throttle: 1,
-      plantSleepMs: 30,
-    })),
-  });
-  log.planted.push({
-    fault: "4x throttle asked, none applied",
-    ...(await run(cdp, origins, {
-      where: "main",
-      threads: 1,
-      throttle: 4,
-      applyThrottle: false,
-    })),
-  });
-  log.planted.push({
-    fault: "4 threads asked, page not cross-origin isolated",
-    ...(await run(cdp, origins, {
-      where: "main",
-      threads: 4,
-      throttle: 1,
-      isolated: false,
-    })),
-  });
   log.agreement = await agreement(cdp, origins);
   log.machine.loadavgAfter = loadavg();
   cdp.close();
