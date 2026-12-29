@@ -17,21 +17,24 @@ S15, tests only. The three ways to the truth that no check held each turn red on
 
 ## The order of the work
 
-| Commit    | What was pushed                                                                                              |
-| --------- | ------------------------------------------------------------------------------------------------------------ |
-| `8a6f335` | S15                                                                                                          |
-| `e393e88` | the contract, thirty cases and eight sums worked out by hand. No scorer existed                              |
-| `07cb457` | the scorer, the baselines and the cheats; a pass over all 10,400 sequences                                   |
-| `9b90ba7` | what another hand found; fourteen broken scorers                                                             |
-| `00cc6d2` | the thresholds, frozen, with the plan's amendment                                                            |
-| `ac6b310` | the pull request's run, the nightly run, the page, `compare`                                                 |
-| `ee6b4b0` | the gate on early verdicts, after CI showed a cheat that met every gate; the thresholds frozen a second time |
+| Commit    | What was pushed                                                                                                                                                 |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `8a6f335` | S15                                                                                                                                                             |
+| `e393e88` | the contract, thirty cases and eight sums worked out by hand. No scorer existed                                                                                 |
+| `07cb457` | the scorer, the baselines and the cheats; a pass over all 10,400 sequences                                                                                      |
+| `9b90ba7` | what another hand found; fourteen broken scorers                                                                                                                |
+| `00cc6d2` | the thresholds, frozen, with the plan's amendment                                                                                                               |
+| `ac6b310` | the pull request's run, the nightly run, the page, `compare`                                                                                                    |
+| `ee6b4b0` | the gate on early verdicts, after CI showed a cheat that met every gate; the thresholds frozen again                                                            |
+| `33cbafa` | that gate's two rows named apart, since the cheat must fail every row of the gate it is named for; the thresholds frozen a third and last time; four more cases |
 
 **The thirty cases.** The scorer met all thirty on its first run. One of the eight sums was my own slip: the upper end of Wilson's interval for 180 of 200 is 0.9343, and I had written 0.9344; the plan's 0.934 stands. Case 12 was changed later, with the contract: a track that takes over a part needs four whole views of its own, so its PASS counts one frame later.
 
 ## Every look at test or calibration
 
-No inspector exists, so no score of one could be seen. These are the looks at what readers that find nothing get. The first six used scratch scripts on the still photographs, the others the committed cheats on the moving frames.
+No inspector exists, so no score of one could be seen. These are the looks at what readers that find nothing get. The first six used scratch scripts on the still photographs, the others the committed cheats on the moving frames. Each figure counts 50 anomalous pictures of a category in each set, or for capsules within the photograph 41 (calibration) and 44 (test), with no picture held back.
+
+> These results come from still photographs that this project sets in motion and degrades on purpose. They show how the inspector behaves under that controlled noise, not how robust it is on a real production line or through a real camera.
 
 | #   | UTC   | What was looked at                                                                                                                   | What it showed                                                                                                                           |
 | --- | ----- | ------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
@@ -58,7 +61,7 @@ counts a frame twice across a gap: fails nothing
 Error: counts a frame twice across a gap does not fail coverage, severe drops
 ```
 
-It knows the truth and fills every dropped frame with the one before, so its verdicts come one to three frames too soon wherever a gap falls on a part's first whole views. The scorer threw those verdicts out, but enough sequences have no gap there that coverage stayed over 0.50. The gate was wrong and not the cheat. The share of pictures with an early verdict now has a gate of its own. The thresholds were frozen again, and the plan's amendment names the new hash.
+It knows the truth and fills every dropped frame with the one before, so its verdicts come one to three frames too soon wherever a gap falls on a part's first whole views. The scorer threw those verdicts out, but enough sequences have no gap there that coverage stayed over 0.50. The gate was wrong and not the cheat. The share of pictures with an early verdict now has a gate of its own. The thresholds were frozen again, and the plan's amendment names the new hash. On all 400 pictures the cheat's coverage under severe drops is 0.79 and its share of early verdicts 0.35, where 0.05 is allowed; on clean sequences it gives none.
 
 ## Another hand
 
@@ -89,5 +92,43 @@ After each change it worked its figures out again from the new text, without see
 - **Refusals:** twenty hand-ins, each refused for the reason its test names.
 - **The freeze:** a threshold moved from 0.85 to 0.80 changes the hash, and the test is red.
 - **The choice of sequences:** a list with one missing, one with another hash, one twice and one nobody asked for are each refused.
-- **The made inspectors:** the run in CI was red twice, on the cheat above.
+- **The made inspectors:** the `evals` job was red three times on the cheat above: at `ac6b310` and `6862902` because no gate stopped it, at `ee6b4b0` because the new gate's clean row, which it meets, bore the same name.
 - **`tools/test_pipeline.py`** holds the job's 15 minutes, the pinned Node and Ubuntu, and `uv run --locked`.
+
+## The runs
+
+| Run                                   | Head      | What it was                                   | Result                                                                                                                            |
+| ------------------------------------- | --------- | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| 52541614184                           | `07cb457` | every test sequence, calibration's clean ones | 10,400 made, all with the hash of `data/sequences.json`; eight shards, 37 to 62 minutes each, 26.6 process-hours for the test set |
+| 52555575256                           | `ac6b310` | CI                                            | `evals` red: the cheat above                                                                                                      |
+| 52555489913, 52556235009, 52559030274 | –         | nightly, started and stopped by me            | nothing of them is used: the results file lacked two counts, then the gate, then the gates' names changed                         |
+| 52562018230                           | `33cbafa` | CI                                            | all four jobs green; `evals` 290 s                                                                                                |
+| 52562009351                           | `33cbafa` | the whole nightly run, end to end             | green: calibration 6 minutes, eight shards 39 to 69, scoring 2. **The published results are its artefact, byte for byte**         |
+
+The nightly workflow had a push trigger on this branch, because a new workflow file reaches `workflow_dispatch` only once it is on `main`. The last commit removes it. It now starts at 02:17 UTC when `main` has moved since its last green run, or by hand.
+
+The pull request's 288 sequences took 4.4, 5.9 and 7.1 minutes on the first three runners, and the whole job 290 to 474 s.
+
+## Gates on the final head
+
+Run here on the tree of the last commit, before it was made.
+
+| Command             | Result                                                |
+| ------------------- | ----------------------------------------------------- |
+| `npm run lint`      | exit 0                                                |
+| `npm run typecheck` | exit 0                                                |
+| `npm test`          | exit 0: Vitest 16 files, 343 tests; pytest 364 passed |
+| `npm run build`     | exit 0                                                |
+
+`npm run evals` was not run here: this machine gives a build about a twentieth of one core. CI runs it on every head. `npm test` ran three more times on the pushed head; the pull request's "logs" comment holds them.
+
+## Not verified
+
+- **No real inspector has been through this.** The refusals, the matching and the rule for touching capsules were tried on made hand-ins and on small worlds only. The first real one may show a rule that is too strict, and after the freeze that takes an amendment.
+- **Whether a good model can meet 0.85 on capsules.** The gate stands on what light gets, not on what a model can do.
+- **A stronger blind reader than those tried.** The floors stand on ridges, single numbers and seven kinds of pointer. Somebody may find a better one; then the floor is too low.
+- **The sixty overlays** were read by the builder and an agent, not by a person who knows capsules.
+- **The other hand** is an agent of the builder's. It never saw the scorer, but it had the builder's answers to its questions, and it revised its files with the contract.
+- **The simulation of the photograph gate's errors** assumes an inspector that finds some defects outright and knows nothing of the rest. One whose scores overlap in another way errs a little differently.
+- **The schedule itself:** the nightly workflow ran by push. Its first run by the clock comes after the merge.
+- **What an inspector costs a frame** is not known, so whether 288 sequences still fit into 15 minutes with one is entry 16's to measure.

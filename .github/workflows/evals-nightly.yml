@@ -4,9 +4,6 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "17 2 * * *"
-  push:
-    branches: [KaneNguyen03/kl-07-harness]
-    paths: [evals/looks-request.json]
 
 permissions: {}
 

@@ -167,12 +167,12 @@ Nineteen inspectors were made, eighteen of them to fail. Each has the gate it mu
 
 ## What a pull request sees, and what only the night sees
 
-Making frames is what costs; reading a hand-in costs nothing beside it. Measured on GitHub's runner, four processes at once:
+Making frames is what costs; reading a hand-in costs nothing beside it. Four processes at once on GitHub's runners; the chosen row was measured on three of them, the first two are reckoned from it:
 
 | What could be had                                                     | Sequences |           Frames alone | Verdict                                                                                            |
 | --------------------------------------------------------------------- | --------: | ---------------------: | -------------------------------------------------------------------------------------------------- |
-| the 80 pictures of the subset under all 25 conditions                 |     2,000 |        about 1.4 hours | no: the job has 15 minutes                                                                         |
-| all 400 pictures clean                                                |       400 |        about 6 minutes | possible, but nothing would hold the noise                                                         |
+| the 80 pictures of the subset under all 25 conditions                 |     2,000 |         1 to 1.5 hours | no: the job has 15 minutes                                                                         |
+| all 400 pictures clean                                                |       400 |         5 to 8 minutes | possible, but nothing would hold the noise                                                         |
 | fewer conditions a day, in turn                                       |         – |       as few as wanted | no: the same pull request would be green on Monday and red on Tuesday                              |
 | frames kept between runs                                              |       288 |                      0 | no: a clean frame is 1.4 MB losslessly packed, so these are about 45 GB, and the cache holds 10 GB |
 | the gate's small grey pictures, 160 × 120, kept                       |     2,000 |                      0 | about 3 GB: possible for entry 10, whose gate reads nothing else                                   |

@@ -12,7 +12,12 @@ import { learnedFrom, type Learned } from "./harness/learn.ts";
 import type { Look } from "./harness/light.ts";
 import { conditionsIn, looksAt, madeAsHashed } from "./harness/looks.ts";
 import { made } from "./harness/made.ts";
-import { failedGates, readmeWith, resultsPage } from "./harness/page.ts";
+import {
+  SENTENCE,
+  failedGates,
+  readmeWith,
+  resultsPage,
+} from "./harness/page.ts";
 import { peakPasses, photographPasses } from "./harness/power.ts";
 import {
   besideFigures,
@@ -207,7 +212,7 @@ const pullRequest = async () => {
     const failed = [
       ...new Set(rows.filter(({ met }) => !met).map(({ gate }) => gate)),
     ];
-    say(`${inspector.name}: fails ${failed.join(", ") || "nothing"}`);
+    say(`${inspector.name}: fails ${failed.join("; ") || "nothing"}`);
     return inspector.failsAt === null
       ? failed.map((gate) => `${inspector.name} fails ${gate}`)
       : failsWholly(rows, inspector.failsAt)
@@ -286,7 +291,7 @@ const nightly = async () => {
   );
   for (const inspector of results.inspectors) {
     say(
-      `${inspector.name}: fails ${failedGates(inspector).join(", ") || "nothing"}`,
+      `${inspector.name}: fails ${failedGates(inspector).join("; ") || "nothing"}`,
     );
   }
   say(`read and scored in ${minutes(start)} minutes`);
@@ -326,6 +331,7 @@ const compare = () => {
   say(
     `${a.name} less ${b.name}, paired by picture. A HOLD is neither right nor wrong, so read the three together. These are figures of the whole picture: on VisA only their difference may be claimed.`,
   );
+  say(SENTENCE);
   const points = (value: number) => (100 * value).toFixed(1);
   for (const row of compared(a, b)) {
     say(

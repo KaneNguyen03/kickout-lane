@@ -7,6 +7,20 @@ Kickout Lane will be a visual inspection line that runs entirely in the visitor'
 The scoreboard is built and the inspector is not. So far: the dataset, four categories of the public VisA photographs with part and defect boxes; the design; a spike that timed a locator and a backbone in a browser; the moving pictures, 20,000 sequences in which those photographs slide past and are spoiled in eight ways at three levels; and the evaluation, with its gates frozen before there is anything to evaluate. There is no locator, tracker, verifier or page yet.
 
 <!-- results: made by node evals/src/run.ts page -->
+
+**No inspector is scored yet.** The bar it will have to clear stands, and was set before one existed: above what a reader of light, size and place can get without knowing what a defect is.
+
+| On clean test sequences                               | Best reader of light, size or place | Lower end of its interval | That end must lie above | Pictures |
+| ----------------------------------------------------- | ----------------------------------: | ------------------------: | ----------------------: | -------: |
+| defective over good parts of one photograph, candle   |                                0.71 |                      0.60 |                    0.85 |       50 |
+| defective over good parts of one photograph, capsules |                                0.81 |                      0.74 |                    0.85 |       44 |
+| points at the defect and fails that part, candle      |                                0.10 |                      0.04 |                    0.30 |       50 |
+| points at the defect and fails that part, capsules    |                                0.20 |                      0.11 |                    0.30 |       50 |
+| points at the defect and fails that part, cashew      |                                0.22 |                      0.13 |                    0.30 |       50 |
+| points at the defect and fails that part, pcb1        |                                0.22 |                      0.13 |                    0.30 |       50 |
+
+Each has a verdict on at least 1.00 of the pictures. These results come from still photographs that this project sets in motion and degrades on purpose. They show how the inspector behaves under that controlled noise, not how robust it is on a real production line or through a real camera.
+
 <!-- end of results -->
 
 On VisA the background alone tells many defective photographs from good ones, so no figure of a whole picture is used as proof here. [docs/evals/harness.md](docs/evals/harness.md) says what is, who was made to fail it, and what this scorecard will never be able to say. The build plan is [docs/plan.md](docs/plan.md), whose section 7 lists the entries in order.

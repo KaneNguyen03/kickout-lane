@@ -159,7 +159,7 @@ export const resultsPage = (
         return [
           inspector.name,
           inspector.failsAt ?? "nothing",
-          failedGates(inspector).join(", ") || "nothing",
+          failedGates(inspector).join("; ") || "nothing",
           gate("clean"),
           extremes(inspector, "-mild", true),
           extremes(inspector, "-moderate", true),
@@ -224,9 +224,8 @@ const START = "<!-- results: made by node evals/src/run.ts page -->";
 const END = "<!-- end of results -->";
 
 export const readmeWith = (readme: string, results: Results) => {
-  const cheats = results.inspectors.filter(
-    ({ failsAt }) =>
-      failsAt === "same photograph" || failsAt === "peak on the defect",
+  const cheats = results.inspectors.filter(({ name }) =>
+    /^(reads|points|random) /.test(name),
   );
   const best = (
     gate: "same photograph" | "peak on the defect",
@@ -248,14 +247,14 @@ export const readmeWith = (readme: string, results: Results) => {
   const block = [
     START,
     "",
-    "**No inspector is scored yet.** The bar it will have to clear stands, and was set before one existed: above what inspectors that find nothing can get.",
+    "**No inspector is scored yet.** The bar it will have to clear stands, and was set before one existed: above what a reader of light, size and place can get without knowing what a defect is.",
     "",
     ...table(
       [
         "On clean test sequences",
-        "Best that finds nothing",
+        "Best reader of light, size or place",
         "Lower end of its interval",
-        "Must lie above",
+        "That end must lie above",
         "Pictures",
       ],
       [
@@ -270,7 +269,7 @@ export const readmeWith = (readme: string, results: Results) => {
       ],
     ),
     "",
-    `Coverage of each: ${shown(Math.min(...cheats.map(({ figures }) => pick(figures, "coverage", "all")?.value ?? 0)))} or more. ${SENTENCE}`,
+    `Each has a verdict on at least ${shown(Math.min(...cheats.map(({ figures }) => pick(figures, "coverage", "all")?.value ?? 0)))} of the pictures. ${SENTENCE}`,
     "",
     END,
   ].join("\n");
