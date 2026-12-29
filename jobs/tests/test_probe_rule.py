@@ -1,0 +1,124 @@
+import pytest
+from kickout_lane_jobs.probe.rule import (
+    Subject,
+    found,
+    live_subject,
+    locator,
+    noise_ranges,
+    placed,
+    told_apart,
+)
+
+
+def six(kept: int, ghosts: int = 0, told: int = 6, width: float = 115) -> Subject:
+    return Subject(6, kept, ghosts, width, told)
+
+
+def three(kept: int, ghosts: int = 0, told: int = 3, width: float = 115) -> Subject:
+    return Subject(3, kept, ghosts, width, told)
+
+
+IDEAL = (six(6), three(3), six(6))
+MIDDLING = (six(4, 1, 4), three(2, 0, 2), six(6))
+HOPELESS = (six(1, 5, 3), three(0, 2, 1), six(3, 4, 3))
+STEADY_HAND = {"dim": 0.9, "blur": 0.95, "noise": 1.0, "shake": 1.5}
+USUAL_PHONE = {"dim": 0.4, "blur": 0.5, "noise": 2.0, "shake": 8.0}
+WALKING = {"dim": 0.3, "blur": 0.2, "noise": 6.0, "shake": 45.0}
+
+
+@pytest.mark.parametrize(
+    ("desk", "answer"),
+    [
+        (IDEAL, "stays"),
+        ((six(4, 1), three(3), six(6)), "stays, on a sheet of paper"),
+        (MIDDLING, "not shown"),
+        (HOPELESS, "entry 26 moves forward"),
+    ],
+)
+def test_the_first_rule_can_give_each_of_its_answers(
+    desk: tuple[Subject, Subject, Subject], answer: str
+) -> None:
+    assert locator(desk[0], desk[1]).answer == answer
+
+
+@pytest.mark.parametrize(
+    ("desk", "answer"),
+    [
+        (IDEAL, "cashews"),
+        ((six(3), three(1), six(6)), "the card"),
+        (MIDDLING, "not shown"),
+        (HOPELESS, "neither, until entry 26"),
+    ],
+)
+def test_the_second_rule_can_give_each_of_its_answers(
+    desk: tuple[Subject, Subject, Subject], answer: str
+) -> None:
+    assert live_subject(*desk).answer == answer
+
+
+@pytest.mark.parametrize(
+    ("phone", "answer"),
+    [
+        (STEADY_HAND, "not shown"),
+        (USUAL_PHONE, "they fit"),
+        (WALKING, "too narrow"),
+    ],
+)
+def test_the_third_rule_can_give_each_of_its_answers(
+    phone: dict[str, float], answer: str
+) -> None:
+    assert noise_ranges(phone).answer == answer
+
+
+@pytest.mark.parametrize(
+    ("subject", "shown"),
+    [
+        (six(6), "yes"),
+        (six(6, width=64), "yes"),
+        (six(6, width=63.9), "not shown"),
+        (six(6, ghosts=1), "not shown"),
+        (six(5), "not shown"),
+        (six(4), "not shown"),
+        (six(3), "no"),
+        (six(6, ghosts=3), "no"),
+        (three(2), "not shown"),
+        (three(1), "no"),
+        (three(3, ghosts=1), "not shown"),
+        (three(3, ghosts=2), "no"),
+    ],
+)
+def test_the_edges_of_found(subject: Subject, shown: str) -> None:
+    assert found(subject) == shown
+
+
+@pytest.mark.parametrize(
+    ("subject", "shown"),
+    [
+        (six(6, told=5), "yes"),
+        (six(6, told=4), "not shown"),
+        (six(6, told=3), "no"),
+        (three(3, told=3), "yes"),
+        (three(3, told=2), "not shown"),
+        (three(3, told=1), "no"),
+    ],
+)
+def test_the_edges_of_told_apart(subject: Subject, shown: str) -> None:
+    assert told_apart(subject) == shown
+
+
+@pytest.mark.parametrize(
+    ("kind", "value", "place"),
+    [
+        ("dim", 0.51, "short of our mild"),
+        ("dim", 0.50, "within our levels"),
+        ("dim", 0.11, "within our levels"),
+        ("dim", 0.10, "worse than our severe"),
+        ("blur", 0.08, "worse than our severe"),
+        ("noise", 5.1, "short of our mild"),
+        ("noise", 14.0, "worse than our severe"),
+        ("shake", 5.2, "within our levels"),
+        ("shake", 29.1, "worse than our severe"),
+    ],
+)
+def test_the_edges_of_our_levels(kind: str, value: float, place: str) -> None:
+    assert placed(kind, value) == place

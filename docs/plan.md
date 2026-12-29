@@ -299,15 +299,20 @@ Shot list:
 2. The same in dim light.
 3. The same with the phone moving.
 4. The printed card, steady.
-5. The desk empty for 5 s, then a hand placing a cashew.
+5. A white sheet of paper filling the picture, empty for 5 s, then a hand laying three cashews on it: one whole, one broken, one burnt.
 
 No faces, audio off. Kane sends the files to the coordinator; they stay out of the repository unless he agrees.
 
 Decided from them, in entry 8: whether the classical locator survives a real desk or the GPU slot (entry 26) moves forward; whether live mode targets cashews or the card; whether the noise ranges match real phone footage.
 
+**Amendment of 29 December 2026: the rule and shot 5** (entry 5, before any clip exists).
+- `docs/spikes/g0-rule.md` holds each decision's figures, limits and in-between, and entry 8 may not move a limit after it has seen a clip. "Not shown" is an answer; it changes nothing here.
+- Shot 5 was "the desk empty for 5 s, then a hand placing a cashew". It fed no decision that shot 1 does not feed. The list had no shot for the answer between "it works on a desk" and "it needs a learned model", which is that it works on a sheet of paper; that answer costs a line of text instead of the GPU slot. The empty seconds and the hand stay, on the paper.
+- The cashews lie in two rows, whole and spoiled, the hollow side away from the phone as in VisA's pictures, all at the height where the printed card's dark field just fills the picture, about 22 cm. At arm's length a real cashew is about 42 px wide, under the 64 that section 2 asks for.
+
 Entries 9–18 and 20–22 need nothing from these clips and continue beside G0.
 
-8. **Camera probe result.** Runs the kit on the five clips and records the three decisions with their evidence. Verifiable: `docs/spikes/g0.md` with statistics and overlays (shown only if Kane agrees). Depends on: G0, 5.
+8. **Camera probe result.** Runs the kit on the five clips and records the three decisions with their evidence. Verifiable: `docs/spikes/g0.md` with statistics and overlays (shown only if Kane agrees). Depends on: G0, 5. Decides by `docs/spikes/g0-rule.md`.
 
 **Phase D: real-time core** (beside G0)
 

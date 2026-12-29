@@ -7,9 +7,11 @@ import {
   LEVELS,
   conditionName,
   defocus,
+  frameAt,
   jpegRoundTrip,
   levelValue,
   motionBlur,
+  prepare,
   sensorNoise,
   streamOf,
   type Kind,
@@ -24,7 +26,13 @@ import {
   testEntries,
   type Entry,
 } from "./catalogue.ts";
-import { decodeEntry, makeSequence, type SequenceRecord } from "./make.ts";
+import {
+  boxesOf,
+  decodeEntry,
+  makeSequence,
+  planFor,
+  type SequenceRecord,
+} from "./make.ts";
 import { encodePng } from "./png.ts";
 import { sheetFor } from "./sheets.ts";
 import { files, host, readJson, writeJson } from "./system.ts";
@@ -221,6 +229,31 @@ const sheets = () => {
   writeJson(`${folder}/key.json`, keys);
 };
 
+const frames = () => {
+  const folder = option("out", "data/extracted/frames");
+  files.mkdirSync(folder, { recursive: true });
+  const id = option("photo", "cashew/normal/016");
+  const name = option("condition", "clean");
+  const entry = tests().find((item) => item.id === id);
+  const condition = CONDITIONS.find((item) => conditionName(item) === name);
+  if (!entry || !condition) {
+    throw new Error(`no photograph ${id} or no condition ${name}`);
+  }
+  const plan = planFor(entry, condition);
+  const scaled = prepare(decodeEntry(entry), plan);
+  const count = Math.min(Number(option("count", "45")), plan.path.frames);
+  const first = Math.floor((plan.path.frames - count) / 2);
+  for (let t = first; t < first + count; t += 1) {
+    const { image } = frameAt(plan, scaled, boxesOf(entry), t);
+    if (image) {
+      files.writeFileSync(
+        `${folder}/${String(t).padStart(4, "0")}.png`,
+        encodePng(image),
+      );
+    }
+  }
+};
+
 const anotherHand = () => {
   const folder = option("out", "data/extracted/another-hand");
   files.mkdirSync(folder, { recursive: true });
@@ -288,6 +321,7 @@ const commands: Record<string, () => void> = {
   sample,
   merge,
   sheets,
+  frames,
   "another-hand": anotherHand,
 };
 const run = commands[command];
