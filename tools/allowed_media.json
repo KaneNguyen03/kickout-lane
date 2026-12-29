@@ -3630,7 +3630,7 @@
   },
   {
     "path": "docs/design/screenshots/03-b-exits-1440-light.jpg",
-    "sha256": "b02eb2d8b4e0046db3fe769d383ba715a02f439df490f859e3adf329e6581ccf",
+    "sha256": "d402382aed188a56c093db70f829910a77cd7f7c16d82c9f694e9c91553a8940",
     "source": "this project",
     "licence": "MIT",
     "shows": [
@@ -3644,7 +3644,7 @@
   },
   {
     "path": "docs/design/screenshots/04-b-exits-390-light.jpg",
-    "sha256": "0fb880810b7704b9c6d4703d37e6af843114965abe27e9fcadaf57add1ffbea2",
+    "sha256": "84747853a2cd926868f433ddbc7485e2d9beb813928a2a69b4406889b9f6fcf9",
     "source": "this project",
     "licence": "MIT",
     "shows": [
@@ -3658,7 +3658,7 @@
   },
   {
     "path": "docs/design/screenshots/05-b-exits-1440-dark.jpg",
-    "sha256": "72a933683366ae3f5358be48c65406a30a3b1be9983bb8756f1ecf1751497cd2",
+    "sha256": "6d07deaa514b0bd8f19a30a65aa5394363a84e3318385d7708f8df4f282ed816",
     "source": "this project",
     "licence": "MIT",
     "shows": [
@@ -3672,7 +3672,7 @@
   },
   {
     "path": "docs/design/screenshots/06-b-exits-390-dark.jpg",
-    "sha256": "7ce0a1da706c707447e242f180bfcb426c92d2a2da9f697c311445587f8648b9",
+    "sha256": "d23fa87579bdb1aa3bd830a5fdd153beffb16b21525e25bf1f67ae5d949007fa",
     "source": "this project",
     "licence": "MIT",
     "shows": [
@@ -3734,7 +3734,7 @@
   },
   {
     "path": "docs/design/screenshots/11-worse-1440-light.jpg",
-    "sha256": "d61e82299a64a9486fe2f25b753b448cbbb980682771d8578913b4c971611dee",
+    "sha256": "b55cecfe8fcf0a9a206d0f75b496e6ce6f4fe3eaa35a04d95130c28f20681fe3",
     "source": "this project",
     "licence": "MIT",
     "shows": [
@@ -3743,7 +3743,7 @@
   },
   {
     "path": "docs/design/screenshots/12-worse-390-light.jpg",
-    "sha256": "ffab26a298e252cd351dae1827e1db86b541a40bf2704ef1b3ab9848646f39dc",
+    "sha256": "3ce06025b134f250560f2b50ae3f9492681cf9427ea749ca2a97554cbe2892d4",
     "source": "this project",
     "licence": "MIT",
     "shows": [
@@ -3759,7 +3759,7 @@
   },
   {
     "path": "docs/design/screenshots/14-scorecard-390-light.jpg",
-    "sha256": "19f6d750f2ebed7b31f61da5092dd931f332dae7f42eb29d17352a1456842669",
+    "sha256": "fa2167bfa5afd892c8b342d54cd48172b92713ca3bede3f67c46283f7a0c908c",
     "source": "this project",
     "licence": "MIT",
     "shows": []
@@ -3798,7 +3798,7 @@
   },
   {
     "path": "docs/design/screenshots/19-states-1440-light.jpg",
-    "sha256": "e85c89449a05c5a52a4520802dc8c770f9ebbc215e9b66a257094e3f17198e31",
+    "sha256": "d466f2755dd5b9d31394bcf23f59ea6c00660b73fb47a40ceaad947de0e44937",
     "source": "this project",
     "licence": "MIT",
     "shows": [
@@ -3807,7 +3807,7 @@
   },
   {
     "path": "docs/design/screenshots/20-states-390-light.jpg",
-    "sha256": "aae6b87b0a4ab843bbea893d6b364ecbd6be3f1952ebf3665cb6e9c5c86cf168",
+    "sha256": "f523ec957943a19aa2b7439cf515fc157e1843d50eeef0d342b10aaf7f4b6a6c",
     "source": "this project",
     "licence": "MIT",
     "shows": [

@@ -1,0 +1,14 @@
+{
+  "yolox_nano": {
+    "url": "https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_nano.onnx",
+    "size": 3659407,
+    "sha256": "c789161ed43c8269fcd4e67c67eeeb4e80c622da2eb296a20bc6007bd18a0b7d",
+    "licence": "Apache-2.0",
+    "project": "https://github.com/Megvii-BaseDetection/YOLOX"
+  },
+  "backbone_weights": {
+    "url": "https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k/resolve/76b303ec28c466e9df37f4745dfb7aef20ab87ae/model.safetensors",
+    "sha256": "46d2c063b18125884c48937afa4c49e18128869e52e8db96df48bf0a4d7ff697",
+    "licence": "apache-2.0, by the model card"
+  }
+}

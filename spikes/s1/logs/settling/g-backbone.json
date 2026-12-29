@@ -1,0 +1,1 @@
+{"model": "mobilenetv3_small_100", "input": [3, 224, 224], "outputs": {"stage1": [16, 56, 56], "stage2": [24, 28, 28], "stage3": [48, 14, 14]}, "opset": 18, "torch": "2.14.1+cpu", "timm": "1.0.32"}

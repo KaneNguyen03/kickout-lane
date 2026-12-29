@@ -1,0 +1,67 @@
+name: spike
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: spike
+  cancel-in-progress: false
+
+env:
+  UV_LOCKED: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [a, b, c, d, e, f, g, h]
+    env:
+      PYTHONPATH: jobs/src:jobs/backbone/src
+      RUN: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.13.13"
+          enable-cache: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26
+      - name: models
+        run: |
+          set -euo pipefail
+          mkdir -p spikes/s1/models spikes/s1/logs
+          sources=spikes/s1/sources.json
+          weights="$RUNNER_TEMP/model.safetensors"
+          curl -sSfL -o "$weights" "$(jq -r .backbone_weights.url $sources)"
+          echo "$(jq -r .backbone_weights.sha256 $sources)  $weights" | sha256sum -c
+          uv sync --project jobs/backbone
+          uv run --project jobs/backbone python -m kickout_lane_backbone.export "$weights" spikes/s1/models/backbone.onnx | tee "spikes/s1/logs/$RUN-backbone.json"
+          yolox=spikes/s1/models/yolox_nano.onnx
+          curl -sSfL -o "$yolox" "$(jq -r .yolox_nano.url $sources)"
+          test "$(stat -c %s "$yolox")" = "$(jq -r .yolox_nano.size $sources)"
+          echo "$(jq -r .yolox_nano.sha256 $sources)  $yolox" | sha256sum -c
+          sha256sum spikes/s1/models/*.onnx | tee "spikes/s1/logs/$RUN-models.sha256"
+      - run: npm ci --prefix spikes/s1
+      - name: measure
+        run: |
+          set -euo pipefail
+          { lscpu; nproc; google-chrome --version; uptime; } > "spikes/s1/logs/$RUN-machine.txt"
+          node spikes/s1/measure.mjs --chrome "$(command -v google-chrome)" --out "spikes/s1/logs/$RUN.json"
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: spike-${{ matrix.runner }}
+          path: |
+            spikes/s1/logs/${{ matrix.runner }}.json
+            spikes/s1/logs/${{ matrix.runner }}-*

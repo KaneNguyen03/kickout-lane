@@ -347,6 +347,23 @@ closed = {
     ),
     "an SVG that embeds a picture": ("site/public/icon.svg", embedding, []),
     "an SVG with a script": ("site/public/icon.svg", scripted, []),
+    "an SVG with a script in a namespace": (
+        "site/public/icon.svg",
+        b'<svg:svg xmlns:svg="http://www.w3.org/2000/svg">'
+        b"<svg:script>alert(1)</svg:script></svg:svg>",
+        [],
+    ),
+    "an SVG with a data address behind an entity": (
+        "site/public/icon.svg",
+        b'<svg xmlns="http://www.w3.org/2000/svg"><filter id="f">'
+        b'<feImage href="data&#58;image/jpeg;base64,/9j/4AAQ"/></filter></svg>',
+        [],
+    ),
+    "an SVG with an event attribute": (
+        "site/public/icon.svg",
+        b'<svg xmlns="http://www.w3.org/2000/svg" onload="alert(1)"></svg>',
+        [],
+    ),
     "a picture outside the design and the site": ("docs/qa/frame.jpg", stranger, []),
 }
 
