@@ -1,0 +1,84 @@
+name: sequences
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [KaneNguyen03/kl-06-sequences]
+    paths: [data/sequences-request.json]
+
+permissions: {}
+
+concurrency:
+  group: sequences
+  cancel-in-progress: false
+
+env:
+  UV_LOCKED: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  calibration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.13.13"
+          enable-cache: false
+      - run: uv sync
+      - run: npm run dataset -- fetch
+      - run: npm run dataset -- calibration
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: calibration
+          path: data/extracted/calibration/
+
+  hash:
+    needs: calibration
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    env:
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26
+      - run: npm ci
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: calibration
+          path: data/extracted/calibration/
+      - name: hash
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          { lscpu; nproc; node --version; uptime; } > "out/machine-$SHARD.txt"
+          pids=()
+          for part in 0 1 2 3; do
+            node evals/src/sequences/main.ts hash --set all --shard "$((SHARD * 4 + part))" --of 64 --out "out/hash-$SHARD-$part.json" &
+            pids+=("$!")
+          done
+          for pid in "${pids[@]}"; do
+            wait "$pid"
+          done
+          node evals/src/sequences/main.ts sample --out "out/sample-$SHARD.json"
+          uptime >> "out/machine-$SHARD.txt"
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: hash-${{ matrix.shard }}
+          path: out/

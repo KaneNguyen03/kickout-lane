@@ -6,3 +6,7 @@ tools/allowed_media.json
 spikes/s1/logs/
 docs/spikes/s1-tables-first.md
 docs/spikes/s1-tables.md
+data/sequence-sources.json
+data/sequences.json
+data/sequence-reader.json
+data/sequence-another-hand.json
