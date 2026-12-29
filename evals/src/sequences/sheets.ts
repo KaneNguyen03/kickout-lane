@@ -3,9 +3,6 @@ import {
   blank,
   frameAt,
   prepare,
-  poseAt,
-  place,
-  photoScale,
   streamOf,
   type Condition,
   type Kind,
@@ -103,21 +100,11 @@ const conditionsFor = (kind: Kind): readonly Condition[] => [
 const conditionLabel = (condition: Condition) =>
   condition.kind === "clean" ? "clean" : condition.level;
 
-const defectCentre = (entry: Entry, condition: Condition, t: number) => {
-  const plan = planFor(entry, condition);
-  const pose = poseAt(plan.path, entry, t);
-  const scale = photoScale(entry.height, plan.path);
-  const scaledSize = {
-    width: Math.max(1, Math.round(entry.width * scale)),
-    height: Math.max(1, Math.round(entry.height * scale)),
-  };
-  const defect = entry.defects[0] ?? entry.parts[0] ?? [0, 0, 1, 1];
-  const placed = place(defect, scale, scaledSize, pose);
-  return {
-    cx: placed.box[0] + placed.box[2] / 2,
-    cy: placed.box[1] + placed.box[3] / 2,
-    box: placed.box,
-  };
+const defectCentre = (entry: Entry, t: number) => {
+  const plan = planFor(entry, { kind: "clean" });
+  const { defects, parts } = frameAt(plan, null, boxesOf(entry), t);
+  const [x, y, w, h] = (defects[0] ?? parts[0])?.box ?? [0, 0, 1, 1];
+  return { cx: x + w / 2, cy: y + h / 2, box: [x, y, w, h] };
 };
 
 const tileFor = (
@@ -180,7 +167,7 @@ export const sheetFor = (
       const left = GAP + column * (cellWidth + GAP);
       const top = GAP + rowIndex * (tile + GAP);
       if (!strip) {
-        const anchor = defectCentre(entry, condition, middle);
+        const anchor = defectCentre(entry, middle);
         paste(
           canvas,
           tileFor(entry, photo, condition, middle, tile, anchor),
@@ -191,7 +178,7 @@ export const sheetFor = (
       }
       for (let k = 0; k < STRIP_FRAMES; k += 1) {
         const t = middle + k;
-        const still = defectCentre(entry, { kind: "clean" }, t);
+        const still = defectCentre(entry, t);
         paste(
           canvas,
           tileFor(entry, photo, condition, t, tile, still),

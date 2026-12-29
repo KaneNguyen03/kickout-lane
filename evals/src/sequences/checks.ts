@@ -8,6 +8,7 @@ import {
   type Frame,
   type Kind,
   type Placed,
+  type Point,
   type Rgb,
 } from "@kickout-lane/core";
 
@@ -153,28 +154,6 @@ export const laplacianVariance = (image: Rgb) => {
   }
   const s = spread(values);
   return s * s;
-};
-
-export const blockiness = (image: Rgb) => {
-  const { width, height, data } = image;
-  let edge = 0;
-  let inside = 0;
-  let edges = 0;
-  let insides = 0;
-  for (let y = 0; y < height; y += 1) {
-    for (let x = 1; x < width; x += 1) {
-      const at = (y * width + x) * 3 + 1;
-      const step = Math.abs((data[at] ?? 0) - (data[at - 3] ?? 0));
-      if (x % 8 === 0) {
-        edge += step;
-        edges += 1;
-      } else {
-        inside += step;
-        insides += 1;
-      }
-    }
-  }
-  return edge / edges - inside / insides;
 };
 
 export type Grouped = { readonly label: string; readonly value: number };
@@ -395,4 +374,166 @@ export const anchorsRise = (kind: Kind): Verdict => {
   const up = rising.every((v, i) => i === 0 || v > (rising[i - 1] ?? 0));
   const down = rising.every((v, i) => i === 0 || v < (rising[i - 1] ?? 0));
   return verdict(up || down, `${kind} anchors ${rising.join(", ")}`);
+};
+
+const GROUND = 40;
+const PEAK = 200;
+const MARK_SIGMA = 4;
+
+export const markedPhoto = (
+  width: number,
+  height: number,
+  marks: readonly Point[],
+): Rgb => {
+  const image = blank(width, height);
+  image.data.fill(GROUND);
+  for (const [cx, cy] of marks) {
+    for (let y = Math.floor(cy) - 20; y < cy + 20; y += 1) {
+      for (let x = Math.floor(cx) - 20; x < cx + 20; x += 1) {
+        const away = (x + 0.5 - cx) ** 2 + (y + 0.5 - cy) ** 2;
+        const value = GROUND + PEAK * Math.exp(-away / (2 * MARK_SIGMA ** 2));
+        image.data.fill(
+          Math.round(value),
+          (y * width + x) * 3,
+          (y * width + x + 1) * 3,
+        );
+      }
+    }
+  }
+  return image;
+};
+
+export const findMark = (
+  image: Rgb,
+  near: Point,
+  reach: number,
+): Point | null => {
+  let [cx, cy] = near;
+  for (let turn = 0; turn < 4; turn += 1) {
+    const left = Math.round(cx) - reach;
+    const top = Math.round(cy) - reach;
+    if (
+      left < 0 ||
+      top < 0 ||
+      left + 2 * reach > image.width ||
+      top + 2 * reach > image.height
+    ) {
+      return null;
+    }
+    let total = 0;
+    let across = 0;
+    let down = 0;
+    for (let y = top; y < top + 2 * reach; y += 1) {
+      for (let x = left; x < left + 2 * reach; x += 1) {
+        const at = (y * image.width + x) * 3 + 1;
+        const weight = Math.max(0, (image.data[at] ?? 0) - GROUND);
+        total += weight;
+        across += weight * (x + 0.5);
+        down += weight * (y + 0.5);
+      }
+    }
+    if (total < 10 * PEAK) {
+      return null;
+    }
+    cx = across / total;
+    cy = down / total;
+  }
+  return [cx, cy];
+};
+
+export type Sighting = {
+  readonly frame: number;
+  readonly mark: number;
+  readonly seen: Point;
+  readonly told: Point;
+};
+
+export const marksStand = (
+  sightings: readonly Sighting[],
+  within = 0.1,
+): Verdict => {
+  const offsets = sightings.map(({ seen, told }) =>
+    Math.hypot(seen[0] - told[0], seen[1] - told[1]),
+  );
+  const worst = Math.max(...offsets);
+  return verdict(
+    offsets.length > 0 && worst < within,
+    `${offsets.length} marks, the furthest ${worst.toFixed(3)} px from its truth, under ${within} asked`,
+  );
+};
+
+export const brightShare = (image: Rgb, area: number) => {
+  let total = 0;
+  for (let i = 1; i < image.data.length; i += 3) {
+    const value = image.data[i] ?? 0;
+    total += value > 80 ? (value - 40) / 210 : 0;
+  }
+  return total / area;
+};
+
+export const sharesAgree = (
+  pairs: readonly { readonly seen: number; readonly told: number }[],
+): Verdict => {
+  const worst = Math.max(
+    ...pairs.map(({ seen, told }) => Math.abs(seen - told)),
+  );
+  return verdict(
+    pairs.length > 0 && worst < 0.03,
+    `${pairs.length} shares, the furthest ${worst.toFixed(3)} from the pixels, under 0.03 asked`,
+  );
+};
+
+export const burstsHold = (
+  schedules: readonly (readonly boolean[])[],
+  rate: number,
+  burst: number,
+): Verdict => {
+  const all = schedules.flat();
+  const dropped = all.filter(Boolean).length;
+  const bursts = schedules
+    .flatMap((schedule) =>
+      schedule.map((gone, i) => gone && !(schedule[i - 1] ?? false)),
+    )
+    .filter(Boolean).length;
+  const share = dropped / all.length;
+  const length = dropped / Math.max(1, bursts);
+  return verdict(
+    Math.abs(share / rate - 1) < 0.1 && Math.abs(length / burst - 1) < 0.1,
+    `share ${share.toFixed(3)} for ${rate}, mean burst ${length.toFixed(2)} for ${burst}, each within a tenth asked`,
+  );
+};
+
+export const flat = (value: number, width = 256, height = 256): Rgb => ({
+  width,
+  height,
+  data: new Uint8Array(width * height * 3).fill(value),
+});
+
+export const noiseFollows = (
+  make: (image: Rgb) => Rgb,
+  meanAt: (value: number) => number,
+  varianceAt: (value: number) => number,
+  values: readonly number[],
+): Verdict => {
+  const gaps = values.map((value) => {
+    const made = [...make(flat(value)).data];
+    const variance = spread(made) ** 2;
+    return Math.max(
+      Math.abs(mean(made) / meanAt(value) - 1),
+      Math.abs(variance / varianceAt(value) - 1),
+    );
+  });
+  const worst = Math.max(...gaps);
+  return verdict(
+    worst < 0.05,
+    `mean and variance at ${values.join(", ")}: at most ${(100 * worst).toFixed(1)} % from the formula, under 5 % asked`,
+  );
+};
+
+export const sameBytes = (first: Rgb | null, second: Rgb | null): Verdict => {
+  const differ =
+    first && second
+      ? first.data.reduce((n, v, i) => n + (v === second.data[i] ? 0 : 1), 0)
+      : -1;
+  return verdict(differ === 0, `${differ} bytes differ`);
 };

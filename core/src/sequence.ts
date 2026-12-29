@@ -28,16 +28,17 @@ import {
   FRAME,
   STILL,
   pathOf,
-  photoScale,
   place,
   poseAt,
   render,
   resample,
+  scaledSize,
   type Box,
   type Path,
   type Placed,
   type Pose,
   type Shake,
+  type Size,
 } from "./scene.ts";
 
 export type Condition =
@@ -62,11 +63,9 @@ const SWING: Record<Kind, number> = {
   shake: 0,
 };
 
-export type Photo = { readonly width: number; readonly height: number };
-
 export type Plan = {
   readonly path: Path;
-  readonly photo: Photo;
+  readonly photo: Size;
   readonly base: Settings;
   readonly swing: Swing;
   readonly swingShare: Partial<Record<keyof Settings, number>>;
@@ -79,7 +78,7 @@ export type Plan = {
 export const planOf = (
   pathSeed: string,
   seed: string,
-  photo: Photo,
+  photo: Size,
   base: Settings,
   swingShare: Partial<Record<keyof Settings, number>> = {},
   shapeSeed = seed,
@@ -96,7 +95,7 @@ export const planOf = (
 export const planForCondition = (
   pathSeed: string,
   seed: string,
-  photo: Photo,
+  photo: Size,
   condition: Condition,
   shapeSeed = seed,
 ): Plan => {
@@ -158,27 +157,35 @@ export type Frame = {
   readonly image: Rgb | null;
 };
 
-export const prepare = (photo: Rgb, plan: Plan): Rgb =>
-  resample(photo, photoScale(photo.height, plan.path));
+export const prepare = (photo: Rgb, plan: Plan): Rgb => {
+  const { width, height } = plan.photo;
+  if (photo.width !== width || photo.height !== height) {
+    throw new Error(
+      `the picture is ${photo.width} x ${photo.height}, its plan ${width} x ${height}`,
+    );
+  }
+  return resample(photo, scaledSize(photo, plan.path));
+};
 
 export const frameAt = (
   plan: Plan,
-  scaled: Rgb,
+  scaled: Rgb | null,
   boxes: { readonly parts: readonly Box[]; readonly defects: readonly Box[] },
   index: number,
-  withImage = true,
 ): Frame => {
   const settings = settingsAt(plan, index);
   const pose = planPose(plan, index);
-  const scale = photoScale(plan.photo.height, plan.path);
+  const size = scaled ?? scaledSize(plan.photo, plan.path);
   const before = planPose(plan, index - settings.exposure / 2);
   const after = planPose(plan, index + settings.exposure / 2);
   const blur = [after.x - before.x, after.y - before.y] as const;
   const dropped = plan.dropped[index] ?? false;
-  const parts = boxes.parts.map((box) => place(box, scale, scaled, pose));
-  const defects = boxes.defects.map((box) => place(box, scale, scaled, pose));
+  const parts = boxes.parts.map((box) => place(box, plan.photo, size, pose));
+  const defects = boxes.defects.map((box) =>
+    place(box, plan.photo, size, pose),
+  );
   const micros = Math.round((index * 1_000_000) / FRAME.fps);
-  if (!withImage || dropped) {
+  if (!scaled || dropped) {
     return {
       index,
       micros,

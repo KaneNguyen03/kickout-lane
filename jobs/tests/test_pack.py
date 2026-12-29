@@ -14,6 +14,7 @@ from kickout_lane_jobs.dataset.pack import (
     target_size,
     with_other_sources,
 )
+from numpy.typing import NDArray
 from scenes import jpeg, png
 
 repository = Path(__file__).resolve().parents[2]
@@ -124,6 +125,30 @@ def test_every_defect_region_of_every_pack_picture_is_whole() -> None:
 
     assert sum(item["mask"] is not None for item in items) == 200
     assert found == []
+
+
+def outside_every_box(mask: NDArray[np.uint8], boxes: list[list[int]]) -> int:
+    left = mask > 0
+    for x, y, w, h in boxes:
+        left[y : y + h, x : x + w] = False
+    return int(left.sum())
+
+
+def test_every_defect_box_of_the_pack_holds_its_masks_pixels() -> None:
+    folder = repository / "data/pack"
+    items = json.loads((folder / "pack.json").read_text(encoding="utf-8"))
+    kept, moved = 0, 0
+    for item in items:
+        if item["mask"] is None:
+            continue
+        mask = decode((folder / item["mask"]).read_bytes(), 0)
+        assert mask is not None
+        boxes = [defect["box"] for defect in item["defects"]]
+        kept += outside_every_box(mask, boxes)
+        moved += outside_every_box(mask, [[x + 6, y, w, h] for x, y, w, h in boxes])
+
+    assert kept == 0
+    assert moved > 0
 
 
 def test_the_pack_folder_holds_only_what_pack_json_lists() -> None:

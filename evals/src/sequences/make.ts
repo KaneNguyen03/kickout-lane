@@ -7,6 +7,7 @@ import {
   settingsAt,
   type Condition,
   type Frame,
+  type Placed,
   type Plan,
   type Rgb,
   type Settings,
@@ -24,20 +25,19 @@ export const BORDER = 8;
 
 const fixed = (value: number, digits = 3) => value.toFixed(digits);
 
+const placedValues = ({ box, corners, visible }: Placed) => [
+  ...[...box, ...corners.flat()].map((value) => fixed(value)),
+  fixed(visible, 4),
+];
+
 export const truthLine = (frame: Frame) =>
   [
     frame.index,
     frame.micros,
     frame.dropped ? 1 : 0,
-    ...frame.parts.flatMap((part) => [
-      ...part.box.map((value) => fixed(value)),
-      fixed(part.visible, 4),
-    ]),
+    ...frame.parts.flatMap(placedValues),
     "|",
-    ...frame.defects.flatMap((defect) => [
-      ...defect.box.map((value) => fixed(value)),
-      fixed(defect.visible, 4),
-    ]),
+    ...frame.defects.flatMap(placedValues),
   ].join(" ");
 
 const borderPixels = (image: Rgb) => {

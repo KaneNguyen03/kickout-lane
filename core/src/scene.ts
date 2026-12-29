@@ -5,6 +5,7 @@ export const FRAME = { width: 1280, height: 720, fps: 30 } as const;
 export const BELT = [70, 72, 74] as const;
 export const PHOTO_HEIGHT_SHARE = 0.85;
 
+export type Size = { readonly width: number; readonly height: number };
 export type Box = readonly [number, number, number, number];
 export type Point = readonly [number, number];
 
@@ -46,10 +47,15 @@ const TURN = 2 * Math.PI;
 export const photoScale = (photoHeight: number, path: Pick<Path, "scale">) =>
   ((PHOTO_HEIGHT_SHARE * FRAME.height) / photoHeight) * path.scale;
 
-export const pathOf = (
-  random: Random,
-  photo: { readonly width: number; readonly height: number },
-): Path => {
+export const scaledSize = (photo: Size, path: Pick<Path, "scale">): Size => {
+  const scale = photoScale(photo.height, path);
+  return {
+    width: Math.max(1, Math.round(photo.width * scale)),
+    height: Math.max(1, Math.round(photo.height * scale)),
+  };
+};
+
+export const pathOf = (random: Random, photo: Size): Path => {
   const direction = random.sign() > 0 ? 1 : -1;
   const speed = random.between(14, 26);
   const wobble = random.between(0, 0.06);
@@ -97,7 +103,7 @@ export const travelAt = (path: Path, t: number) =>
 
 export const poseAt = (
   path: Path,
-  photo: { readonly width: number; readonly height: number },
+  photo: Size,
   t: number,
   shake: Shake = STILL,
 ): Pose => {
@@ -124,9 +130,7 @@ export const poseAt = (
   };
 };
 
-export const resample = (image: Rgb, scale: number): Rgb => {
-  const width = Math.max(1, Math.round(image.width * scale));
-  const height = Math.max(1, Math.round(image.height * scale));
+export const resample = (image: Rgb, { width, height }: Size): Rgb => {
   const weights = (inSize: number, outSize: number) => {
     const ratio = inSize / outSize;
     const support = Math.max(1, ratio);
@@ -267,10 +271,44 @@ export type Placed = {
   readonly visible: number;
 };
 
+const areaOf = (corners: readonly Point[]) =>
+  Math.abs(
+    corners.reduce((total, [x, y], i) => {
+      const [u, v] = corners[(i + 1) % corners.length] ?? [x, y];
+      return total + x * v - u * y;
+    }, 0),
+  ) / 2;
+
+const keepSide = (
+  corners: readonly Point[],
+  axis: 0 | 1,
+  limit: number,
+  side: 1 | -1,
+): Point[] =>
+  corners.flatMap((from, i) => {
+    const to = corners[(i + 1) % corners.length] ?? from;
+    const a = side * (from[axis] - limit);
+    const b = side * (to[axis] - limit);
+    const share = a / (a - b);
+    const cut: Point = [
+      from[0] + (to[0] - from[0]) * share,
+      from[1] + (to[1] - from[1]) * share,
+    ];
+    return a >= 0 ? (b >= 0 ? [to] : [cut]) : b >= 0 ? [cut, to] : [];
+  });
+
+const insideFrame = (corners: readonly Point[]) =>
+  keepSide(
+    keepSide(keepSide(keepSide(corners, 0, 0, 1), 0, FRAME.width, -1), 1, 0, 1),
+    1,
+    FRAME.height,
+    -1,
+  );
+
 export const place = (
   box: Box,
-  scale: number,
-  scaled: { readonly width: number; readonly height: number },
+  photo: Size,
+  scaled: Size,
   pose: Pose,
 ): Placed => {
   const cos = Math.cos(pose.angle);
@@ -284,8 +322,8 @@ export const place = (
       [x, y + h],
     ] as const
   ).map(([u, v]) => {
-    const qx = u * scale - scaled.width / 2;
-    const qy = v * scale - scaled.height / 2;
+    const qx = (u / photo.width - 0.5) * scaled.width;
+    const qy = (v / photo.height - 0.5) * scaled.height;
     return [cos * qx - sin * qy + pose.x, sin * qx + cos * qy + pose.y];
   });
   const xs = corners.map((point) => point[0]);
@@ -294,13 +332,10 @@ export const place = (
   const top = Math.min(...ys);
   const right = Math.max(...xs);
   const bottom = Math.max(...ys);
-  const inside =
-    Math.max(0, Math.min(FRAME.width, right) - Math.max(0, left)) *
-    Math.max(0, Math.min(FRAME.height, bottom) - Math.max(0, top));
-  const area = (right - left) * (bottom - top);
+  const area = areaOf(corners);
   return {
     corners,
     box: [left, top, right - left, bottom - top],
-    visible: area > 0 ? inside / area : 0,
+    visible: area > 0 ? areaOf(insideFrame(corners)) / area : 0,
   };
 };

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   ANCHORS,
+  CONDITIONS,
   FRAME,
   KINDS,
   LEVELS,
@@ -15,22 +16,30 @@ import {
   planOf,
   planPose,
   photoScale,
+  poseAt,
   prepare,
   render,
   resample,
   sensorNoise,
   settingsAt,
+  shakeAt,
   streamOf,
   glare,
   type Box,
+  type Condition,
+  type Frame,
   type Kind,
   type Plan,
+  type Point,
   type Rgb,
 } from "@kickout-lane/core";
 import {
   calibrationEntries,
   pathSeed,
+  scaledBox,
   sequenceSeed,
+  shapeSeed,
+  targetSize,
   testEntries,
   type Entry,
 } from "./catalogue.ts";
@@ -41,33 +50,38 @@ import {
   blurFitsMotion,
   blurFollows,
   brightBox,
+  brightShare,
+  burstsHold,
   dropsVary,
+  findMark,
+  flat,
   keepsSomething,
   laplacianVariance,
+  markedPhoto,
+  marksStand,
   meanSquaredError,
   noiseDiffers,
+  noiseFollows,
   persists,
   residual,
   sameAcrossLabels,
+  sameBytes,
   setsApart,
+  sharesAgree,
   squarePhoto,
   strictlyRises,
   timesHoldGaps,
   truthMatches,
   wholeInView,
 } from "./checks.ts";
-import { decodeEntry, planFor } from "./make.ts";
+import { boxesOf, decodeEntry, planFor } from "./make.ts";
 import { readJson } from "./system.ts";
 
 const images = readJson<{ images: Parameters<typeof calibrationEntries>[0] }>(
   "data/manifest.json",
 ).images;
 const entries = testEntries(readJson("data/pack/pack.json"), images);
-const calibration = calibrationEntries(
-  readJson<{ images: Parameters<typeof calibrationEntries>[0] }>(
-    "data/manifest.json",
-  ).images,
-);
+const calibration = calibrationEntries(images);
 
 const plansFor = (
   kind: Kind | "clean",
@@ -77,6 +91,11 @@ const plansFor = (
     entry,
     plan: planFor(entry, kind === "clean" ? { kind } : { kind, level }),
   }));
+
+const NO_BOXES = { parts: [], defects: [] };
+
+const everyIndex = (plan: Plan) =>
+  Array.from({ length: plan.path.frames }, (_, t) => t);
 
 const texture = (width = 320, height = 180): Rgb => {
   const random = streamOf("checks", "texture");
@@ -92,16 +111,9 @@ const texture = (width = 320, height = 180): Rgb => {
 
 const midPartY = (entry: Entry, plan: Plan) => {
   const t = Math.floor(plan.path.frames / 2);
-  const pose = planPose(plan, t);
-  const scale = photoScale(entry.height, plan.path);
-  const size = {
-    width: Math.round(entry.width * scale),
-    height: Math.round(entry.height * scale),
-  };
-  const ys = entry.parts.map((box) => {
-    const placed = place(box, scale, size, pose);
-    return placed.box[1] + placed.box[3] / 2;
-  });
+  const ys = frameAt(plan, null, boxesOf(entry), t).parts.map(
+    ({ box }) => box[1] + box[3] / 2,
+  );
   return ys.reduce((a, b) => a + b, 0) / Math.max(1, ys.length);
 };
 
@@ -131,7 +143,7 @@ const photoCrop = (): Rgb => {
 
 const realCrop = photoCrop();
 
-describe("the fifteen broken generators, each caught", () => {
+describe("fifteen broken generators, each caught", () => {
   it("1. a degradation that begins anew in each frame", () => {
     const plan = plansFor("dim")[0]?.plan;
     if (!plan) {
@@ -243,15 +255,14 @@ describe("the fifteen broken generators, each caught", () => {
     const t = Math.floor(tilted.path.frames / 2);
     const pose = planPose(tilted, t);
     const frame = render(scaled, pose);
-    const scale = photoScale(entry.height, tilted.path);
-    return { box, frame, scale, scaled, pose, entry };
+    return { box, frame, photo, scaled, pose };
   };
 
   it("7. the defect's place shifted by the resize", () => {
-    const { box, frame, scale, scaled, pose } = squareCase(0);
+    const { box, frame, photo, scaled, pose } = squareCase(0);
     const seen = brightBox(frame);
-    expect(truthMatches(seen, place(box, scale, scaled, pose)).ok).toBe(true);
-    expect(truthMatches(seen, place(box, 1, scaled, pose)).ok).toBe(false);
+    expect(truthMatches(seen, place(box, photo, scaled, pose)).ok).toBe(true);
+    expect(truthMatches(seen, place(box, scaled, scaled, pose)).ok).toBe(false);
   });
 
   it("8. a path whose speed depends on the label", () => {
@@ -274,8 +285,9 @@ describe("the fifteen broken generators, each caught", () => {
     }
     const plan = planOf(pathSeed(a), "belt", a, NONE);
     const pose = planPose(plan, Math.floor(plan.path.frames / 2));
-    const photoA = resample(squarePhoto(a.width, a.height, [0, 0, 1, 1]), 0.6);
-    const photoB = resample(squarePhoto(b.width, b.height, [0, 0, 1, 1]), 0.6);
+    const size = { width: 600, height: 550 };
+    const photoA = resample(squarePhoto(a.width, a.height, [0, 0, 1, 1]), size);
+    const photoB = resample(squarePhoto(b.width, b.height, [0, 0, 1, 1]), size);
     photoB.data.fill(200);
     const first = render(photoA, pose);
     const second = render(photoB, pose);
@@ -297,11 +309,11 @@ describe("the fifteen broken generators, each caught", () => {
   });
 
   it("10. truth boxes that ignore the rotation", () => {
-    const { box, frame, scale, scaled, pose } = squareCase(0.07);
+    const { box, frame, photo, scaled, pose } = squareCase(0.07);
     const seen = brightBox(frame);
-    expect(truthMatches(seen, place(box, scale, scaled, pose)).ok).toBe(true);
+    expect(truthMatches(seen, place(box, photo, scaled, pose)).ok).toBe(true);
     expect(
-      truthMatches(seen, place(box, scale, scaled, { ...pose, angle: 0 })).ok,
+      truthMatches(seen, place(box, photo, scaled, { ...pose, angle: 0 })).ok,
     ).toBe(false);
   });
 
@@ -318,8 +330,8 @@ describe("the fifteen broken generators, each caught", () => {
       throw new Error("Math.random was called");
     };
     try {
-      const once = frameAt(plan, scaled, { parts: [], defects: [] }, 20).image;
-      const twice = frameAt(plan, scaled, { parts: [], defects: [] }, 20).image;
+      const once = frameAt(plan, scaled, NO_BOXES, 20).image;
+      const twice = frameAt(plan, scaled, NO_BOXES, 20).image;
       expect(
         once && twice && once.data.every((v, i) => v === twice.data[i]),
       ).toBe(true);
@@ -327,7 +339,7 @@ describe("the fifteen broken generators, each caught", () => {
       Math.random = original;
     }
     const careless = () => {
-      const image = frameAt(plan, scaled, { parts: [], defects: [] }, 20).image;
+      const image = frameAt(plan, scaled, NO_BOXES, 20).image;
       return image
         ? image.data.map((v) =>
             Math.min(255, v + Math.floor(Math.random() * 2)),
@@ -371,13 +383,7 @@ describe("the fifteen broken generators, each caught", () => {
       .slice(0, 40)
       .flatMap(({ entry, plan }) =>
         [10, 30, 50].map((t) => {
-          const frame = frameAt(
-            plan,
-            { width: 1, height: 1, data: new Uint8Array(3) },
-            { parts: [], defects: [] },
-            t,
-            false,
-          );
+          const frame = frameAt(plan, null, NO_BOXES, t);
           const step = Math.hypot(
             planPose(plan, t + 0.5).x - planPose(plan, t - 0.5).x,
             planPose(plan, t + 0.5).y - planPose(plan, t - 0.5).y,
@@ -404,13 +410,7 @@ describe("the fifteen broken generators, each caught", () => {
       throw new Error("no plan");
     }
     const all = Array.from({ length: plan.path.frames }, (_, t) =>
-      frameAt(
-        plan,
-        { width: 1, height: 1, data: new Uint8Array(3) },
-        { parts: [], defects: [] },
-        t,
-        false,
-      ),
+      frameAt(plan, null, NO_BOXES, t),
     );
     const delivered = all.filter((frame) => !frame.dropped);
     expect(timesHoldGaps(delivered, plan.dropped).ok).toBe(true);
@@ -435,21 +435,461 @@ describe("the fifteen broken generators, each caught", () => {
   });
 });
 
+const HALF = 10;
+
+const centresOf = (frame: Frame) =>
+  frame.parts.map(({ corners }): Point => [
+    corners.reduce((total, [x]) => total + x, 0) / corners.length,
+    corners.reduce((total, [, y]) => total + y, 0) / corners.length,
+  ]);
+
+type Ruler = { readonly inset: number; readonly reach: number };
+
+const markedViews = (
+  entry: Entry,
+  condition: Condition,
+  { inset, reach }: Ruler,
+) => {
+  const { width, height } = entry;
+  const marks: Point[] = [
+    [inset, inset],
+    [width - inset, inset],
+    [width - inset, height - inset],
+    [inset, height - inset],
+    [width / 2, height / 2],
+  ];
+  const boxes = {
+    parts: marks.map(([x, y]): Box => [x - HALF, y - HALF, 2 * HALF, 2 * HALF]),
+    defects: [],
+  };
+  const plan = planFor(entry, condition);
+  const scaled = prepare(markedPhoto(width, height, marks), plan);
+  const inView = ([x, y]: Point) =>
+    Math.min(x, FRAME.width - x, y, FRAME.height - y) > reach + 2;
+  const truths = everyIndex(plan)
+    .map((t) => frameAt(plan, null, boxes, t))
+    .filter((frame) => !frame.dropped);
+  const chosen = new Set(
+    marks.flatMap((_, mark) => {
+      const seen = truths.filter((frame) => {
+        const centre = centresOf(frame)[mark];
+        return centre !== undefined && inView(centre);
+      });
+      return [seen[0], seen[seen.length >> 1], seen[seen.length - 1]].flatMap(
+        (frame) => (frame ? [frame.index] : []),
+      );
+    }),
+  );
+  const views = [...chosen].map((t) => {
+    const frame = frameAt(plan, scaled, boxes, t);
+    return centresOf(frame).flatMap((centre, mark) => {
+      if (!frame.image || !inView(centre)) {
+        return [];
+      }
+      const seen =
+        findMark(frame.image, centre, reach) ?? ([Infinity, 0] as const);
+      return [{ frame, mark, seen }];
+    });
+  });
+  return { plan, scaled, boxes, views: views.flat() };
+};
+
+type Marked = ReturnType<typeof markedViews>;
+
+const against = (
+  cases: readonly Marked[],
+  truthOf: (marked: Marked, frame: Frame) => readonly Point[],
+) =>
+  marksStand(
+    cases.flatMap((marked) =>
+      marked.views.map(({ frame, mark, seen }) => ({
+        frame: frame.index,
+        mark,
+        seen,
+        told: truthOf(marked, frame)[mark] ?? ([0, 0] as const),
+      })),
+    ),
+  );
+
+const moved =
+  (dx: number) =>
+  (_: Marked, frame: Frame): readonly Point[] =>
+    centresOf(frame).map(([x, y]) => [x + dx, y]);
+
+const atTime =
+  (late: number) =>
+  ({ plan, scaled, boxes }: Marked, { micros }: Frame): readonly Point[] => {
+    const t = ((micros + late) * FRAME.fps) / 1_000_000;
+    const pose = poseAt(plan.path, plan.photo, t, shakeAt(plan, t));
+    return boxes.parts.map(([x, y, w, h]) => {
+      const { corners } = place([x, y, w, h], plan.photo, scaled, pose);
+      const [first, , third] = corners;
+      return [
+        ((first?.[0] ?? 0) + (third?.[0] ?? 0)) / 2,
+        ((first?.[1] ?? 0) + (third?.[1] ?? 0)) / 2,
+      ];
+    });
+  };
+
+const onePerCategory = [7, 107, 207, 307].flatMap((i) => entries[i] ?? []);
+
+describe("the truth stands where and when the pixels stand", () => {
+  const sharp = { inset: 30, reach: 14 };
+  const spread = { inset: 90, reach: 28 };
+
+  it.each<[string, Condition, number, Ruler]>([
+    ["clean", { kind: "clean" }, 4, sharp],
+    ["shake", { kind: "shake", level: "severe" }, 4, sharp],
+    ["motion", { kind: "motion", level: "severe" }, 1, spread],
+    ["defocus", { kind: "defocus", level: "severe" }, 1, spread],
+    ["drops", { kind: "drops", level: "severe" }, 1, sharp],
+  ])(
+    "16 to 18. a truth half a pixel off, three pixels off or a frame late: %s",
+    (_, condition, count, ruler) => {
+      const cases = onePerCategory
+        .slice(0, count)
+        .map((entry) => markedViews(entry, condition, ruler));
+      const real = against(cases, (__, frame) => centresOf(frame));
+      expect(real.ok, real.why).toBe(true);
+      expect(against(cases, moved(0.5)).ok).toBe(false);
+      expect(against(cases, moved(3)).ok).toBe(false);
+      expect(
+        against(cases, ({ plan, boxes }, frame) =>
+          centresOf(frameAt(plan, null, boxes, frame.index - 1)),
+        ).ok,
+      ).toBe(false);
+      const unrounded = against(cases, ({ plan, scaled, boxes }, frame) => {
+        const scale = photoScale(plan.photo.height, plan.path);
+        const exact = {
+          width: scaled.width / scale,
+          height: scaled.height / scale,
+        };
+        return centresOf({
+          ...frame,
+          parts: boxes.parts.map((box) =>
+            place(box, exact, scaled, frame.pose),
+          ),
+        });
+      });
+      expect(unrounded.ok, unrounded.why).toBe(false);
+      expect(against(cases, atTime(0)).ok).toBe(true);
+      expect(against(cases, atTime(33_333)).ok).toBe(false);
+    },
+  );
+
+  it("a dropped frame's truth is that moment's, as in the clean sequence", () => {
+    const cases = plansFor("drops", "severe").slice(0, 20);
+    const gaps = cases.flatMap(({ entry, plan }) => {
+      const clean = planFor(entry, { kind: "clean" });
+      const truth = (from: Plan, t: number) => {
+        const { parts, defects } = frameAt(from, null, boxesOf(entry), t);
+        return JSON.stringify([parts, defects]);
+      };
+      return everyIndex(plan)
+        .filter((t) => t > 0 && plan.dropped[t])
+        .map((t) => ({
+          real: truth(plan, t) === truth(clean, t),
+          stale: truth(plan, t - 1) === truth(clean, t),
+        }));
+    });
+    expect(gaps.length).toBeGreaterThan(100);
+    expect(gaps.every(({ real }) => real)).toBe(true);
+    expect(gaps.some(({ stale }) => stale)).toBe(false);
+  });
+
+  it("the share in view is the share of the box's own pixels", () => {
+    const [entry] = entries;
+    if (!entry) {
+      throw new Error("no entry");
+    }
+    const box: Box = [400, 300, 40, 300];
+    const base = planOf(pathSeed(entry), "share", entry, NONE);
+    const plan: Plan = { ...base, path: { ...base.path, tilt: 0.07 } };
+    const scaled = prepare(squarePhoto(entry.width, entry.height, box), plan);
+    const area =
+      ((box[2] * scaled.width) / entry.width) *
+      ((box[3] * scaled.height) / entry.height);
+    const cut = Array.from({ length: plan.path.frames * 4 }, (_, i) => i / 4)
+      .map((t) => ({ t, placed: place(box, entry, scaled, planPose(plan, t)) }))
+      .filter(({ placed }) => placed.visible > 0 && placed.visible < 1);
+    const pairs = cut.map(({ t, placed }) => {
+      const [x, , w] = placed.box;
+      const upright =
+        (Math.min(FRAME.width, x + w) - Math.max(0, x)) / Math.max(1, w);
+      const seen = brightShare(render(scaled, planPose(plan, t)), area);
+      return { seen, told: placed.visible, upright };
+    });
+    const real = sharesAgree(pairs);
+    expect(real.ok, real.why).toBe(true);
+    expect(
+      sharesAgree(pairs.map(({ seen, upright }) => ({ seen, told: upright })))
+        .ok,
+    ).toBe(false);
+  });
+
+  it("a picture of another size than its plan's is refused", () => {
+    const [entry] = entries;
+    if (!entry) {
+      throw new Error("no entry");
+    }
+    const plan = planFor(entry, { kind: "clean" });
+    expect(() =>
+      prepare(flat(40, entry.width, entry.height), plan),
+    ).not.toThrow();
+    expect(() =>
+      prepare(flat(40, entry.width, entry.height - 1), plan),
+    ).toThrow("its plan");
+  });
+
+  it("the belt moves with the photograph's travel, to the pixel", () => {
+    const [entry] = entries;
+    if (!entry) {
+      throw new Error("no entry");
+    }
+    const plan = planFor(entry, { kind: "clean" });
+    const speck = flat(40, 8, 8);
+    const [first, second] = [40, 41].map((t) => planPose(plan, t));
+    if (!first || !second) {
+      throw new Error("no poses");
+    }
+    const grain = (image: Rgb, x: number) =>
+      image.data[(5 * image.width + x) * 3];
+    const shiftOf = (before: Rgb, after: Rgb) =>
+      Array.from({ length: 81 }, (_, i) => i - 40).find((shift) =>
+        Array.from({ length: 900 }, (_, i) => i + 100).every(
+          (x) => grain(before, x) === grain(after, x + shift),
+        ),
+      );
+    const travel = second.x - first.x;
+    const at = render(speck, first);
+    const moved = shiftOf(at, render(speck, second));
+    const still = shiftOf(at, render(speck, { ...second, beltX: first.beltX }));
+    expect(Math.abs((moved ?? Infinity) - travel)).toBeLessThan(1);
+    expect(Math.abs((still ?? Infinity) - travel)).toBeGreaterThan(1);
+  });
+
+  it("the calibration's boxes are reckoned as the pack's were", () => {
+    const manifest = new Map(images.map((image) => [image.id, image]));
+    const reckoned = (scale: typeof scaledBox) =>
+      entries.map(({ id, width, height, parts, defects }) => {
+        const image = manifest.get(id);
+        if (!image) {
+          return false;
+        }
+        const source = [image.width, image.height] as const;
+        const size = targetSize(image.width, image.height);
+        const boxes = (list: typeof image.defects) =>
+          list.map(({ box }) => scale(box, source, size));
+        return (
+          JSON.stringify([size, boxes(image.parts), boxes(image.defects)]) ===
+          JSON.stringify([[width, height], parts, defects])
+        );
+      });
+    expect(reckoned(scaledBox).every(Boolean)).toBe(true);
+    const nearest: typeof scaledBox = ([x, y, w, h], source, size) => [
+      Math.round((x * size[0]) / source[0]),
+      Math.round((y * size[1]) / source[1]),
+      Math.round((w * size[0]) / source[0]),
+      Math.round((h * size[1]) / source[1]),
+    ];
+    expect(reckoned(nearest).every(Boolean)).toBe(false);
+  });
+});
+
+describe("what the page says of the noise, the order, the bursts and the pairs", () => {
+  const shot = (value: number) => 18 ** 2 * ((0.6 * value) / 128 + 0.63 ** 2);
+  const plainNoise = (image: Rgb, change: (value: number) => number) => ({
+    ...image,
+    data: image.data.map(change),
+  });
+
+  it("19. noise that does not grow with the signal", () => {
+    const levels = [64, 128, 192];
+    const same = (value: number) => value;
+    const real = noiseFollows(
+      (image) => sensorNoise(image, 18, streamOf("flat")),
+      same,
+      shot,
+      levels,
+    );
+    expect(real.ok, real.why).toBe(true);
+    const random = streamOf("flat");
+    const even = (image: Rgb) =>
+      plainNoise(image, (value) => value + 18 * random.normal());
+    expect(noiseFollows(even, same, shot, levels).ok).toBe(false);
+  });
+
+  it("20. the same noise in every frame", () => {
+    const entry = onePerCategory[0];
+    if (!entry) {
+      throw new Error("no entry");
+    }
+    const photo = decodeEntry(entry);
+    const noisy = planFor(entry, { kind: "noise", level: "moderate" });
+    const clean = planFor(entry, { kind: "clean" });
+    const scaled = prepare(photo, clean);
+    const image = (plan: Plan, t: number) =>
+      frameAt(plan, scaled, NO_BOXES, t).image ?? flat(0);
+    const still = [40, 41].map((t) => image(clean, t));
+    const [first, second] = still.map((frame, i) =>
+      residual(image(noisy, 40 + i), frame),
+    );
+    const [a, b] = still.map((frame) =>
+      residual(sensorNoise(frame, 18, streamOf("one")), frame),
+    );
+    if (!first || !second || !a || !b) {
+      throw new Error("no frames");
+    }
+    expect(noiseDiffers(first, second).ok).toBe(true);
+    expect(noiseDiffers(a, b).ok).toBe(false);
+  });
+
+  it("21. noise that wraps round at white", () => {
+    const darkest = (image: Rgb) => image.data.reduce((a, b) => Math.min(a, b));
+    const floor = 255 - 6 * Math.sqrt(shot(255));
+    expect(
+      darkest(sensorNoise(flat(255), 18, streamOf("white"))),
+    ).toBeGreaterThan(floor);
+    const random = streamOf("white");
+    const wrapped = plainNoise(
+      flat(255),
+      (value) => (value + Math.round(18 * random.normal())) & 255,
+    );
+    expect(darkest(wrapped)).toBeLessThan(floor);
+  });
+
+  it("22. JPEG before the noise, or any other two steps changed about", () => {
+    const entry = onePerCategory[0];
+    if (!entry) {
+      throw new Error("no entry");
+    }
+    const plan = planOf(pathSeed(entry), "order", entry, {
+      light: 0.35,
+      exposure: 0.6,
+      defocus: 2,
+      noise: 18,
+      quality: 8,
+      glare: 0.6,
+      drops: 0,
+      shake: 10,
+    });
+    const t = Math.floor(plan.path.frames / 2);
+    const scaled = prepare(decodeEntry(entry), plan);
+    const frame = frameAt(plan, scaled, NO_BOXES, t);
+    const { settings, blur, pose } = frame;
+    const steps: ((image: Rgb) => Rgb)[] = [
+      (image) => motionBlur(image, blur[0], blur[1]),
+      (image) => defocus(image, settings.defocus),
+      (image) => dim(image, settings.light, streamOf(plan.seed, "dim", t)),
+      (image) => glare(image, plan.spot, settings.glare),
+      (image) =>
+        sensorNoise(image, settings.noise, streamOf(plan.seed, "noise", t)),
+      (image) => jpegRoundTrip(image, settings.quality),
+    ];
+    const start = render(scaled, pose);
+    const made = (order: typeof steps) =>
+      order.reduce((image, step) => step(image), start);
+    expect(sameBytes(frame.image, made(steps)).ok).toBe(true);
+    for (let i = 0; i + 1 < steps.length; i += 1) {
+      const swapped = [
+        ...steps.slice(0, i),
+        ...steps.slice(i, i + 2).reverse(),
+        ...steps.slice(i + 2),
+      ];
+      expect(sameBytes(frame.image, made(swapped)).ok, `step ${i}`).toBe(false);
+    }
+  });
+
+  it.each([
+    ["mild", 0.05, 1.3],
+    ["moderate", 0.15, 1.9],
+    ["severe", 0.35, 3.1],
+  ] as const)(
+    "23. drops one by one, without bursts: %s",
+    (level, rate, burst) => {
+      const schedules = [...entries, ...calibration].map(
+        (entry) => planFor(entry, { kind: "drops", level }).dropped,
+      );
+      const real = burstsHold(schedules, rate, burst);
+      expect(real.ok, real.why).toBe(true);
+      const random = streamOf("one by one");
+      const single = schedules.map((schedule) =>
+        schedule.map(() => random.uniform() < rate),
+      );
+      expect(burstsHold(single, rate, burst).ok).toBe(false);
+    },
+  );
+
+  it("24. dim light that only darkens", () => {
+    const light = 0.35;
+    const meanAt = (value: number) => value * light ** 0.7;
+    const varianceAt = (value: number) =>
+      light ** -0.6 * ((value * light) / 2 + 1.44);
+    const levels = [96, 160, 224];
+    const real = noiseFollows(
+      (image) => dim(image, light, streamOf("dusk")),
+      meanAt,
+      varianceAt,
+      levels,
+    );
+    expect(real.ok, real.why).toBe(true);
+    const darkened = (image: Rgb) => plainNoise(image, meanAt);
+    expect(noiseFollows(darkened, meanAt, varianceAt, levels).ok).toBe(false);
+  });
+
+  it("25. paths and shapes keyed by photograph, or shapes by level", () => {
+    const byId = new Map(
+      [...entries, ...calibration].map((entry) => [entry.id, entry]),
+    );
+    const pairs = images.flatMap(({ id, partner }) => {
+      const first = byId.get(id);
+      const second = byId.get(partner ?? "");
+      return first && second ? [[first, second] as const] : [];
+    });
+    expect(pairs.length).toBe(399);
+    const shape = (entry: Entry, condition: Condition) => {
+      const { path, swing, shake, spot } = planFor(entry, condition);
+      return JSON.stringify([
+        pathSeed(entry),
+        shapeSeed(entry, condition),
+        path,
+        swing,
+        shake,
+        spot,
+      ]);
+    };
+    const shared = (keyed: (entry: Entry) => Entry) =>
+      pairs.map(([first, second]) =>
+        CONDITIONS.every(
+          (condition) =>
+            shape(keyed(first), condition) === shape(keyed(second), condition),
+        ),
+      );
+    expect(shared((entry) => entry).every(Boolean)).toBe(true);
+    const own = (entry: Entry) => ({ ...entry, pair: entry.key });
+    expect(shared(own).some(Boolean)).toBe(false);
+    const shapes = (seed: typeof shapeSeed) =>
+      KINDS.map(
+        (kind) =>
+          new Set(
+            LEVELS.map((level) => seed(entries[0] as Entry, { kind, level })),
+          ).size,
+      );
+    expect(shapes(shape).every((n) => n === 1)).toBe(true);
+    expect(shapes(sequenceSeed).every((n) => n === 1)).toBe(false);
+  });
+});
+
 describe("the paths", () => {
   it("show every part wholly in view for at least ten frames", () => {
     const visible = plansFor("clean")
       .slice(0, 60)
       .flatMap(({ entry, plan }) => {
-        const scale = photoScale(entry.height, plan.path);
-        const size = {
-          width: Math.round(entry.width * scale),
-          height: Math.round(entry.height * scale),
-        };
-        return entry.parts.map((box) =>
-          Array.from(
-            { length: plan.path.frames },
-            (_, t) => place(box, scale, size, planPose(plan, t)).visible,
-          ),
+        const frames = everyIndex(plan).map((t) =>
+          frameAt(plan, null, boxesOf(entry), t),
+        );
+        return entry.parts.map((_, i) =>
+          frames.map(({ parts }) => parts[i]?.visible ?? 0),
         );
       });
     expect(wholeInView(visible).ok).toBe(true);
