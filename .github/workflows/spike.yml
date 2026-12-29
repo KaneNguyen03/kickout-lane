@@ -2,9 +2,6 @@ name: spike
 
 on:
   workflow_dispatch:
-  push:
-    branches: [KaneNguyen03/kl-04-spike]
-    paths: [spikes/s1/run-request.json]
 
 permissions: {}
 
@@ -53,8 +50,7 @@ jobs:
           yolox=spikes/s1/models/yolox_nano.onnx
           curl -sSfL -o "$yolox" "$(jq -r .yolox_nano.url $sources)"
           test "$(stat -c %s "$yolox")" = "$(jq -r .yolox_nano.size $sources)"
-          pinned="$(jq -r .yolox_nano.sha256 $sources)"
-          if [ "$pinned" != null ]; then echo "$pinned  $yolox" | sha256sum -c; fi
+          echo "$(jq -r .yolox_nano.sha256 $sources)  $yolox" | sha256sum -c
           sha256sum spikes/s1/models/*.onnx | tee "spikes/s1/logs/$RUN-models.sha256"
       - run: npm ci --prefix spikes/s1
       - name: measure
@@ -66,4 +62,6 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: spike-${{ matrix.runner }}
-          path: spikes/s1/logs/
+          path: |
+            spikes/s1/logs/${{ matrix.runner }}.json
+            spikes/s1/logs/${{ matrix.runner }}-*

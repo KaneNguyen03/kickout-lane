@@ -3,3 +3,5 @@ docs/plan.md
 data/
 docs/design/contrast.md
 tools/allowed_media.json
+spikes/s1/logs/
+docs/spikes/s1-tables.md

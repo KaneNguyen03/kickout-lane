@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 
 const logs = process.argv.slice(2).map((path) => ({
-  name: path.split("/").pop().replace(".json", ""),
+  name: path.split("/").slice(-2).join("/").replace(".json", ""),
   ...JSON.parse(readFileSync(path, "utf8")),
 }));
 
@@ -43,7 +43,10 @@ const baseline = (log, where, threads) =>
       !run.settings.webgpu,
   );
 
-const out = [];
+const out = [
+  "# Spike S1: the tables\n",
+  `Made from the raw logs by \`node spikes/s1/tables.mjs ${process.argv.slice(2).join(" ")}\`. Times are in milliseconds unless a column says otherwise. The answer and what the tables cannot say are in [s1.md](s1.md).\n`,
+];
 
 out.push("### Machines\n");
 out.push(
@@ -273,18 +276,23 @@ for (const log of logs) {
 }
 out.push(table(["Runner", "Fault", "What the measurement shows"], planted));
 
-out.push("\n### Two runners\n");
-if (logs.length === 2) {
-  const [a, b] = logs.map(groups);
+out.push("\n### Every runner, locator + 2 crops p95, ms\n");
+if (logs.length > 1) {
+  const all = logs.map(groups);
   out.push(
     table(
-      ["Condition", "Locator + 2 crops p95, a / b", "b over a"],
-      [...a.keys()]
-        .filter((name) => b.has(name))
+      ["Condition", ...logs.map((log) => log.name), "Slowest over fastest"],
+      [...all[0].keys()]
+        .filter((name) => all.every((found) => found.has(name)))
         .map((name) => {
-          const pa = stage(a.get(name), "pipeline", 0.95);
-          const pb = stage(b.get(name), "pipeline", 0.95);
-          return [name, `${ms(pa)} / ${ms(pb)}`, (pb / pa).toFixed(2)];
+          const p95 = all.map((found) =>
+            stage(found.get(name), "pipeline", 0.95),
+          );
+          return [
+            name,
+            ...p95.map(ms),
+            (Math.max(...p95) / Math.min(...p95)).toFixed(2),
+          ];
         }),
     ),
   );
