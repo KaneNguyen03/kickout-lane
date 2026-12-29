@@ -157,13 +157,13 @@
    "cells": 100,
    "median": 0.5,
    "highest": 0.516,
-   "lowest": 0.487,
+   "lowest": 0.482,
    "above_their_shuffles": 0,
    "furthest_from_chance": {
     "category": "candle",
-    "condition": "glare-mild",
-    "auroc": 0.516,
-    "shuffled_95th": 0.627,
+    "condition": "motion-severe",
+    "auroc": 0.482,
+    "shuffled_95th": 0.63,
     "positive": 50,
     "negative": 50
    },
@@ -257,7 +257,7 @@
    "cells": 100,
    "median": 0.584,
    "highest": 0.721,
-   "lowest": 0.476,
+   "lowest": 0.469,
    "above_their_shuffles": 41,
    "furthest_from_chance": {
     "category": "cashew",
@@ -357,13 +357,13 @@
    "cells": 100,
    "median": 0.5,
    "highest": 0.516,
-   "lowest": 0.487,
+   "lowest": 0.482,
    "above_their_shuffles": 0,
    "furthest_from_chance": {
     "category": "candle",
-    "condition": "glare-mild",
-    "auroc": 0.516,
-    "shuffled_95th": 0.627,
+    "condition": "motion-severe",
+    "auroc": 0.482,
+    "shuffled_95th": 0.63,
     "positive": 50,
     "negative": 50
    },
@@ -993,16 +993,16 @@
   {
    "features": "the frame's border",
    "condition": "motion-severe",
-   "auroc": 0.865,
-   "shuffled_95th": 0.865,
+   "auroc": 0.863,
+   "shuffled_95th": 0.863,
    "positive": 400,
    "negative": 400
   },
   {
    "features": "the frame's border",
    "condition": "noise-mild",
-   "auroc": 0.883,
-   "shuffled_95th": 0.883,
+   "auroc": 0.993,
+   "shuffled_95th": 0.993,
    "positive": 400,
    "negative": 400
   },
@@ -1535,8 +1535,8 @@
     "mild",
     "moderate"
    ],
-   "auroc": 0.963,
-   "shuffled_95th": 0.963,
+   "auroc": 0.91,
+   "shuffled_95th": 0.91,
    "positive": 400,
    "negative": 400
   },
@@ -1571,8 +1571,8 @@
     "moderate",
     "severe"
    ],
-   "auroc": 0.62,
-   "shuffled_95th": 0.62,
+   "auroc": 0.616,
+   "shuffled_95th": 0.616,
    "positive": 400,
    "negative": 400
   },

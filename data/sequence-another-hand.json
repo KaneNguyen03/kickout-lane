@@ -5,48 +5,48 @@
    "crop": "candle",
    "kind": "jpeg",
    "level": "mild",
-   "value": 30.0,
+   "value": 15.0,
    "same_bytes_share": 1.0,
    "largest_difference": 0,
    "ours": {
-    "mean_shift": 0.411,
-    "residual_spread": 3.239,
-    "clipped_share": 0.0026,
-    "gradient_kept_across": 0.963,
-    "gradient_kept_down": 0.956,
-    "laplacian_variance": 87.0
+    "mean_shift": 0.564,
+    "residual_spread": 5.656,
+    "clipped_share": 0.0118,
+    "gradient_kept_across": 0.75,
+    "gradient_kept_down": 0.753,
+    "laplacian_variance": 49.9
    },
    "opencv": {
-    "mean_shift": 0.411,
-    "residual_spread": 3.239,
-    "clipped_share": 0.0026,
-    "gradient_kept_across": 0.963,
-    "gradient_kept_down": 0.956,
-    "laplacian_variance": 87.0
+    "mean_shift": 0.564,
+    "residual_spread": 5.656,
+    "clipped_share": 0.0118,
+    "gradient_kept_across": 0.75,
+    "gradient_kept_down": 0.753,
+    "laplacian_variance": 49.9
    }
   },
   {
    "crop": "candle",
    "kind": "noise",
    "level": "mild",
-   "value": 6.0,
-   "same_bytes_share": 0.0548,
-   "largest_difference": 36,
+   "value": 10.0,
+   "same_bytes_share": 0.0362,
+   "largest_difference": 60,
    "ours": {
-    "mean_shift": 0.012,
-    "residual_spread": 4.6,
-    "clipped_share": 0.0062,
-    "gradient_kept_across": 3.183,
-    "gradient_kept_down": 2.517,
-    "laplacian_variance": 525.9
+    "mean_shift": 0.036,
+    "residual_spread": 7.578,
+    "clipped_share": 0.0204,
+    "gradient_kept_across": 7.004,
+    "gradient_kept_down": 5.169,
+    "laplacian_variance": 1272.6
    },
    "opencv": {
-    "mean_shift": 0.028,
-    "residual_spread": 5.957,
-    "clipped_share": 0.0138,
-    "gradient_kept_across": 4.706,
-    "gradient_kept_down": 3.585,
-    "laplacian_variance": 821.3
+    "mean_shift": 0.175,
+    "residual_spread": 9.7,
+    "clipped_share": 0.0438,
+    "gradient_kept_across": 11.036,
+    "gradient_kept_down": 8.001,
+    "laplacian_variance": 2057.7
    }
   },
   {
@@ -293,48 +293,48 @@
    "crop": "capsules",
    "kind": "jpeg",
    "level": "mild",
-   "value": 30.0,
+   "value": 15.0,
    "same_bytes_share": 1.0,
    "largest_difference": 0,
    "ours": {
-    "mean_shift": 0.107,
-    "residual_spread": 6.27,
-    "clipped_share": 0.0036,
-    "gradient_kept_across": 0.965,
-    "gradient_kept_down": 0.955,
-    "laplacian_variance": 199.0
+    "mean_shift": 0.071,
+    "residual_spread": 8.984,
+    "clipped_share": 0.0045,
+    "gradient_kept_across": 0.811,
+    "gradient_kept_down": 0.775,
+    "laplacian_variance": 147.5
    },
    "opencv": {
-    "mean_shift": 0.107,
-    "residual_spread": 6.27,
-    "clipped_share": 0.0036,
-    "gradient_kept_across": 0.965,
-    "gradient_kept_down": 0.955,
-    "laplacian_variance": 199.0
+    "mean_shift": 0.071,
+    "residual_spread": 8.984,
+    "clipped_share": 0.0045,
+    "gradient_kept_across": 0.811,
+    "gradient_kept_down": 0.775,
+    "laplacian_variance": 147.5
    }
   },
   {
    "crop": "capsules",
    "kind": "noise",
    "level": "mild",
-   "value": 6.0,
-   "same_bytes_share": 0.0493,
-   "largest_difference": 44,
+   "value": 10.0,
+   "same_bytes_share": 0.03,
+   "largest_difference": 73,
    "ours": {
-    "mean_shift": -0.008,
-    "residual_spread": 5.739,
-    "clipped_share": 0.0033,
-    "gradient_kept_across": 1.969,
-    "gradient_kept_down": 2.18,
-    "laplacian_variance": 967.8
+    "mean_shift": -0.021,
+    "residual_spread": 9.546,
+    "clipped_share": 0.005,
+    "gradient_kept_across": 3.679,
+    "gradient_kept_down": 4.277,
+    "laplacian_variance": 2281.9
    },
    "opencv": {
-    "mean_shift": -0.009,
-    "residual_spread": 6.0,
-    "clipped_share": 0.0037,
-    "gradient_kept_across": 1.934,
-    "gradient_kept_down": 2.15,
-    "laplacian_variance": 941.3
+    "mean_shift": -0.01,
+    "residual_spread": 9.97,
+    "clipped_share": 0.0069,
+    "gradient_kept_across": 3.584,
+    "gradient_kept_down": 4.185,
+    "laplacian_variance": 2207.0
    }
   },
   {
@@ -581,48 +581,48 @@
    "crop": "cashew",
    "kind": "jpeg",
    "level": "mild",
-   "value": 30.0,
+   "value": 15.0,
    "same_bytes_share": 1.0,
    "largest_difference": 0,
    "ours": {
-    "mean_shift": 0.235,
-    "residual_spread": 5.563,
-    "clipped_share": 0.0398,
-    "gradient_kept_across": 0.866,
-    "gradient_kept_down": 0.905,
-    "laplacian_variance": 292.6
+    "mean_shift": -0.061,
+    "residual_spread": 7.557,
+    "clipped_share": 0.0478,
+    "gradient_kept_across": 0.636,
+    "gradient_kept_down": 0.732,
+    "laplacian_variance": 201.3
    },
    "opencv": {
-    "mean_shift": 0.235,
-    "residual_spread": 5.563,
-    "clipped_share": 0.0398,
-    "gradient_kept_across": 0.866,
-    "gradient_kept_down": 0.905,
-    "laplacian_variance": 292.6
+    "mean_shift": -0.061,
+    "residual_spread": 7.557,
+    "clipped_share": 0.0478,
+    "gradient_kept_across": 0.636,
+    "gradient_kept_down": 0.732,
+    "laplacian_variance": 201.3
    }
   },
   {
    "crop": "cashew",
    "kind": "noise",
    "level": "mild",
-   "value": 6.0,
-   "same_bytes_share": 0.0653,
-   "largest_difference": 40,
+   "value": 10.0,
+   "same_bytes_share": 0.056,
+   "largest_difference": 68,
    "ours": {
-    "mean_shift": -0.292,
-    "residual_spread": 6.082,
-    "clipped_share": 0.0636,
-    "gradient_kept_across": 2.227,
-    "gradient_kept_down": 2.03,
-    "laplacian_variance": 1228.1
+    "mean_shift": -0.669,
+    "residual_spread": 9.935,
+    "clipped_share": 0.0842,
+    "gradient_kept_across": 4.397,
+    "gradient_kept_down": 3.847,
+    "laplacian_variance": 2739.8
    },
    "opencv": {
-    "mean_shift": -0.18,
-    "residual_spread": 5.813,
-    "clipped_share": 0.0565,
-    "gradient_kept_across": 2.028,
-    "gradient_kept_down": 1.859,
-    "laplacian_variance": 1090.2
+    "mean_shift": -0.429,
+    "residual_spread": 9.531,
+    "clipped_share": 0.0776,
+    "gradient_kept_across": 3.839,
+    "gradient_kept_down": 3.382,
+    "laplacian_variance": 2356.5
    }
   },
   {
@@ -869,48 +869,48 @@
    "crop": "pcb1",
    "kind": "jpeg",
    "level": "mild",
-   "value": 30.0,
+   "value": 15.0,
    "same_bytes_share": 1.0,
    "largest_difference": 0,
    "ours": {
-    "mean_shift": -0.161,
-    "residual_spread": 7.396,
-    "clipped_share": 0.0501,
-    "gradient_kept_across": 1.003,
-    "gradient_kept_down": 0.978,
-    "laplacian_variance": 827.1
+    "mean_shift": -0.311,
+    "residual_spread": 10.533,
+    "clipped_share": 0.0493,
+    "gradient_kept_across": 0.934,
+    "gradient_kept_down": 0.898,
+    "laplacian_variance": 729.1
    },
    "opencv": {
-    "mean_shift": -0.161,
-    "residual_spread": 7.396,
-    "clipped_share": 0.0501,
-    "gradient_kept_across": 1.003,
-    "gradient_kept_down": 0.978,
-    "laplacian_variance": 827.1
+    "mean_shift": -0.311,
+    "residual_spread": 10.533,
+    "clipped_share": 0.0493,
+    "gradient_kept_across": 0.934,
+    "gradient_kept_down": 0.898,
+    "laplacian_variance": 729.1
    }
   },
   {
    "crop": "pcb1",
    "kind": "noise",
    "level": "mild",
-   "value": 6.0,
-   "same_bytes_share": 0.0686,
-   "largest_difference": 42,
+   "value": 10.0,
+   "same_bytes_share": 0.0559,
+   "largest_difference": 68,
    "ours": {
-    "mean_shift": -0.33,
-    "residual_spread": 6.249,
-    "clipped_share": 0.0641,
-    "gradient_kept_across": 1.317,
-    "gradient_kept_down": 1.239,
-    "laplacian_variance": 1634.2
+    "mean_shift": -0.687,
+    "residual_spread": 10.262,
+    "clipped_share": 0.0781,
+    "gradient_kept_across": 1.862,
+    "gradient_kept_down": 1.647,
+    "laplacian_variance": 2961.1
    },
    "opencv": {
-    "mean_shift": -0.228,
-    "residual_spread": 5.816,
-    "clipped_share": 0.0585,
-    "gradient_kept_across": 1.27,
-    "gradient_kept_down": 1.204,
-    "laplacian_variance": 1516.8
+    "mean_shift": -0.481,
+    "residual_spread": 9.587,
+    "clipped_share": 0.0721,
+    "gradient_kept_across": 1.738,
+    "gradient_kept_down": 1.553,
+    "laplacian_variance": 2654.3
    }
   },
   {
