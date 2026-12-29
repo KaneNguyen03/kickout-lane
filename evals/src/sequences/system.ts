@@ -80,5 +80,29 @@ export const now = () => timing.performance.now();
 export const readJson = <T>(path: string): T =>
   JSON.parse(files.readFileSync(path, "utf8")) as T;
 
+const WIDEST_ROW = 1000;
+
+export const inRows = (value: unknown, margin = ""): string => {
+  const flat = JSON.stringify(value);
+  if (
+    typeof value !== "object" ||
+    value === null ||
+    flat.length <= WIDEST_ROW
+  ) {
+    return flat;
+  }
+  const inner = `${margin} `;
+  const rows = Array.isArray(value)
+    ? value.map((item) => inRows(item, inner))
+    : Object.entries(value).map(
+        ([key, item]) => `${JSON.stringify(key)}: ${inRows(item, inner)}`,
+      );
+  const [open, close] = Array.isArray(value) ? ["[", "]"] : ["{", "}"];
+  return `${open}\n${rows.map((row) => inner + row).join(",\n")}\n${margin}${close}`;
+};
+
+export const writeRows = (path: string, value: unknown) =>
+  files.writeFileSync(path, `${inRows(value)}\n`);
+
 export const writeJson = (path: string, value: unknown) =>
   files.writeFileSync(path, `${JSON.stringify(value, null, 1)}\n`);

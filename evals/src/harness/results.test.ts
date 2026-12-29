@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { inRows } from "../sequences/system.ts";
 import { compared } from "./results.ts";
 import { hitsNeeded, peakPasses, photographPasses } from "./power.ts";
 
@@ -47,6 +48,19 @@ describe("two results compared, paired by picture", () => {
         { pictures: pictures.slice(1), verdicts: {} },
       ),
     ).toThrow("not on the same pictures");
+  });
+});
+
+describe("a data file in rows", () => {
+  it("keeps the content, and gives each row a line of its own", () => {
+    const row = { frame: 1, tracks: [{ box: [1.5, 2, 3, 4], verdict: null }] };
+    const value = {
+      name: "a file",
+      rows: Array.from({ length: 40 }, () => row),
+    };
+    const text = inRows(value);
+    expect(JSON.parse(text)).toEqual(value);
+    expect(text.split("\n").length).toBe(40 + 5);
   });
 });
 
