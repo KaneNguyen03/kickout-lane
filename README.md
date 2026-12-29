@@ -4,7 +4,28 @@ Kickout Lane will be a visual inspection line that runs entirely in the visitor'
 
 ## Status
 
-Nothing is measured yet. Entry 1 built the scaffold; entry 2 built the dataset: four categories of the public VisA photographs (capsules, candles, a circuit board and cashews), fetched by a pinned hash, split by seed into fit, calibration and test pictures, with part and defect boxes, a near-duplicate check, a privacy and licence gate for every picture in the repository, and a test pack of the 400 test pictures under their licence notice. There is no model, motion, camera, worker, WebAssembly or deployment, and no result of any kind. The evaluation job runs and says that nothing is measured yet. [docs/data.md](docs/data.md) describes the dataset; the build plan is [docs/plan.md](docs/plan.md), whose section 7 lists the entries in order.
+The scoreboard is built and the inspector is not. So far: the dataset, four categories of the public VisA photographs with part and defect boxes; the design; a spike that timed a locator and a backbone in a browser; the moving pictures, 20,000 sequences in which those photographs slide past and are spoiled in eight ways at three levels; and the evaluation, with its gates frozen before there is anything to evaluate. There is no locator, tracker, verifier or page yet.
+
+<!-- results: made by node evals/src/run.ts page -->
+
+**No inspector is scored yet.** The bar it will have to clear was set before one existed, from what simple readers of light, size and place had got until then: at most 0.849 within a photograph (44 capsule pictures) and 0.30 at the defect (50 pictures), on still photographs and with no picture held back. The table has the readers that this repository keeps, on the moving ones.
+
+A gate that is met shows that the defective part was ranked above its neighbours, or that the defect was pointed at and its part failed. It does not show that this took more than light and colour. The review found a pointer that learned only what good parts look like, in lightness and colour. It pointed at the defect in 0.50 of the candle and 0.46 of the cashew pictures, 50 of each and a verdict on every one, and met the peak's gate in both. Whether an inspector sees more than that will be read off its difference to that pointer on the same pictures, never off a gate.
+
+| On clean test sequences                               | Best reader kept here | Lower end of its interval | That end must lie above | Pictures |
+| ----------------------------------------------------- | --------------------: | ------------------------: | ----------------------: | -------: |
+| defective over good parts of one photograph, candle   |                  0.71 |                      0.60 |                    0.85 |       50 |
+| defective over good parts of one photograph, capsules |                  0.81 |                      0.74 |                    0.85 |       44 |
+| points at the defect and fails that part, candle      |                  0.10 |                      0.04 |                    0.30 |       50 |
+| points at the defect and fails that part, capsules    |                  0.20 |                      0.11 |                    0.30 |       50 |
+| points at the defect and fails that part, cashew      |                  0.22 |                      0.13 |                    0.30 |       50 |
+| points at the defect and fails that part, pcb1        |                  0.22 |                      0.13 |                    0.30 |       50 |
+
+Each gave a verdict on every picture. These results come from still photographs that this project sets in motion and degrades on purpose. They show how the inspector behaves under that controlled noise, not how robust it is on a real production line or through a real camera.
+
+<!-- end of results -->
+
+On VisA the background alone tells many defective photographs from good ones, so no figure of a whole picture is used as proof here. [docs/evals/harness.md](docs/evals/harness.md) says what is, who was made to fail it, and what this scorecard will never be able to say. The build plan is [docs/plan.md](docs/plan.md), whose section 7 lists the entries in order.
 
 ## Run the checks
 
@@ -21,7 +42,7 @@ npm run build
 npm run dataset
 ```
 
-`npm run dataset` fetches the 1.93 GB archive once, keeps 0.75 GB of it under `data/extracted/` (ignored by git), and rewrites `data/manifest.json` byte for byte.
+`npm run evals` makes 288 of the moving sequences and takes five to seven minutes on a GitHub runner. `npm run dataset` fetches the 1.93 GB archive once, keeps 0.75 GB of it under `data/extracted/` (ignored by git), and rewrites `data/manifest.json` byte for byte.
 
 [AGENTS.md](AGENTS.md) describes the layout, the commands and the rules every change follows. [docs/README.md](docs/README.md) indexes the documents.
 

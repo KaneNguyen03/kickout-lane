@@ -1,0 +1,421 @@
+{
+  "format": 1,
+  "frozen": "2026-12-29",
+  "amendment": "Amendment of 29 December 2026",
+  "views": {
+    "FAIL": 3,
+    "PASS": 4
+  },
+  "reading": {
+    "defectInView": 0.5,
+    "boxAgrees": 0.5,
+    "partWhole": 0.9,
+    "leastOnTouching": 0.25,
+    "partsOfAPartGrown": 56
+  },
+  "because": {
+    "coverage and time": "Plan section 4, as it was approved. The time is counted from the first frame that shows a part whole to its verdict; a picture's is its slowest part's for PASS and its quickest FAIL's for FAIL.",
+    "reading": "How score.ts reads a hand-in: a defect counts from half in view; a box lies on a part from an agreement of 0.5; a part is whole from 0.9 in view; a box on touching capsules needs a quarter of a single part's area; a defect's box is grown by 1/56 of a part. They stand here so that the hash holds them too.",
+    "early verdicts": "A verdict before three whole views for FAIL or four for PASS rests on a frame counted twice, or on none. An inspector that keeps the rule of plan section 2 gives none; 0.05 leaves room for a part's edge misjudged. Asked for on clean sequences and under severe drops, where a gap tempts an inspector to fill it with the frame before.",
+    "severe": "One rule for all eight kinds: where the frames that arrive no longer show the defect plainly, by entry 6's readers, a severe kind keeps the ceiling of 0.20; where they show it as plainly as the clean ones, it gets the floor of a moderate one. defectPlain is what the readers said, agents and not people, two a round. Only drops change sides. That kind tests the tracker and the scheduler, not the eye. Decided by the coordinator before any score existed.",
+    "same photograph": "Set before any inspector existed, from the readers tried until then: a ridge on the light, size and place of a part beside its neighbours', learned on one set and tried on the other, got 0.849 at most (capsules, test) and 0.817 (candles, calibration): 0.85, for the lower end of the 95 % interval. The review found a stronger one, 0.873 on capsules, whose lower end of 0.814 does not meet the gate. The floor stays. Met, the gate shows that the defective part was ranked above its neighbours. It does not show that this took more than light.",
+    "peak on the defect": "Set before any inspector existed, from the pointers tried until then: the brightest spot hit 0.30 of the capsule pictures of test and the darkest 0.30 of PCB1's, chance a tenth of that and less: 0.30, for the lower end of the 95 % interval, in all four categories. The review found a stronger one, which learned only what good parts look like in lightness and colour. It hits 0.50 of the candle and 0.46 of the cashew pictures, meets the gate there, and does point at the defect. The floor stays. Met, the gate shows that the defect was pointed at and its part failed. It does not show that this took more than light and colour.",
+    "over": "How many pictures a gate must have counted. Over fewer it is not met."
+  },
+  "gates": [
+    {
+      "gate": "coverage, clean",
+      "figure": "coverage",
+      "condition": "clean",
+      "category": "all",
+      "over": 400,
+      "atLeast": 0.9
+    },
+    {
+      "gate": "coverage, mild",
+      "figure": "coverage",
+      "condition": "dim-mild",
+      "category": "all",
+      "over": 400,
+      "atLeast": 0.75
+    },
+    {
+      "gate": "coverage, mild",
+      "figure": "coverage",
+      "condition": "motion-mild",
+      "category": "all",
+      "over": 400,
+      "atLeast": 0.75
+    },
+    {
+      "gate": "coverage, mild",
+      "figure": "coverage",
+      "condition": "defocus-mild",
+      "category": "all",
+      "over": 400,
+      "atLeast": 0.75
+    },
+    {
+      "gate": "coverage, mild",
+      "figure": "coverage",
+      "condition": "noise-mild",
+      "category": "all",
+      "over": 400,
+      "atLeast": 0.75
+    },
+    {
+      "gate": "coverage, mild",
+      "figure": "coverage",
+      "condition": "jpeg-mild",
+      "category": "all",
+      "over": 400,
+      "atLeast": 0.75
+    },
+    {
+      "gate": "coverage, mild",
+      "figure": "coverage",
+      "condition": "glare-mild",
+      "category": "all",
+      "over": 400,
+      "atLeast": 0.75
+    },
+    {
+      "gate": "coverage, mild",
+      "figure": "coverage",
+      "condition": "drops-mild",
+      "category": "all",
+      "over": 400,
+      "atLeast": 0.75
+    },
+    {
+      "gate": "coverage, mild",
+      "figure": "coverage",
+      "condition": "shake-mild",
+      "category": "all",
+      "over": 400,
+      "atLeast": 0.75
+    },
+    {
+      "gate": "coverage, moderate",
+      "figure": "coverage",
+      "condition": "dim-moderate",
+      "category": "all",
+      "over": 400,
+      "atLeast": 0.5
+    },
+    {
+      "gate": "coverage, moderate",
+      "figure": "coverage",
+      "condition": "motion-moderate",
+      "category": "all",
+      "over": 400,
+      "atLeast": 0.5
+    },
+    {
+      "gate": "coverage, moderate",
+      "figure": "coverage",
+      "condition": "defocus-moderate",
+      "category": "all",
+      "over": 400,
+      "atLeast": 0.5
+    },
+    {
+      "gate": "coverage, moderate",
+      "figure": "coverage",
+      "condition": "noise-moderate",
+      "category": "all",
+      "over": 400,
+      "atLeast": 0.5
+    },
+    {
+      "gate": "coverage, moderate",
+      "figure": "coverage",
+      "condition": "jpeg-moderate",
+      "category": "all",
+      "over": 400,
+      "atLeast": 0.5
+    },
+    {
+      "gate": "coverage, moderate",
+      "figure": "coverage",
+      "condition": "glare-moderate",
+      "category": "all",
+      "over": 400,
+      "atLeast": 0.5
+    },
+    {
+      "gate": "coverage, moderate",
+      "figure": "coverage",
+      "condition": "drops-moderate",
+      "category": "all",
+      "over": 400,
+      "atLeast": 0.5
+    },
+    {
+      "gate": "coverage, moderate",
+      "figure": "coverage",
+      "condition": "shake-moderate",
+      "category": "all",
+      "over": 400,
+      "atLeast": 0.5
+    },
+    {
+      "gate": "committed, severe",
+      "figure": "coverage",
+      "condition": "dim-severe",
+      "category": "all",
+      "over": 400,
+      "atMost": 0.2,
+      "defectPlain": "0 of 8"
+    },
+    {
+      "gate": "committed, severe",
+      "figure": "coverage",
+      "condition": "motion-severe",
+      "category": "all",
+      "over": 400,
+      "atMost": 0.2,
+      "defectPlain": "0 of 8"
+    },
+    {
+      "gate": "committed, severe",
+      "figure": "coverage",
+      "condition": "defocus-severe",
+      "category": "all",
+      "over": 400,
+      "atMost": 0.2,
+      "defectPlain": "0 of 8"
+    },
+    {
+      "gate": "committed, severe",
+      "figure": "coverage",
+      "condition": "noise-severe",
+      "category": "all",
+      "over": 400,
+      "atMost": 0.2,
+      "defectPlain": "9 of 16"
+    },
+    {
+      "gate": "committed, severe",
+      "figure": "coverage",
+      "condition": "jpeg-severe",
+      "category": "all",
+      "over": 400,
+      "atMost": 0.2,
+      "defectPlain": "3 of 16"
+    },
+    {
+      "gate": "committed, severe",
+      "figure": "coverage",
+      "condition": "glare-severe",
+      "category": "all",
+      "over": 400,
+      "atMost": 0.2,
+      "defectPlain": "0 of 8"
+    },
+    {
+      "gate": "committed, severe",
+      "figure": "coverage",
+      "condition": "shake-severe",
+      "category": "all",
+      "over": 400,
+      "atMost": 0.2,
+      "defectPlain": "0 of 8"
+    },
+    {
+      "gate": "coverage, severe drops",
+      "figure": "coverage",
+      "condition": "drops-severe",
+      "category": "all",
+      "over": 400,
+      "atLeast": 0.5,
+      "defectPlain": "as in the clean frames, 6 of 8"
+    },
+    {
+      "gate": "early verdicts, clean",
+      "figure": "early verdicts",
+      "condition": "clean",
+      "category": "all",
+      "over": 400,
+      "atMost": 0.05
+    },
+    {
+      "gate": "early verdicts, severe drops",
+      "figure": "early verdicts",
+      "condition": "drops-severe",
+      "category": "all",
+      "over": 400,
+      "atMost": 0.05
+    },
+    {
+      "gate": "time to verdict",
+      "figure": "time p50",
+      "condition": "clean",
+      "category": "all",
+      "over": 360,
+      "atMost": 15
+    },
+    {
+      "gate": "time to verdict",
+      "figure": "time p95",
+      "condition": "clean",
+      "category": "all",
+      "over": 360,
+      "atMost": 45
+    },
+    {
+      "gate": "same photograph",
+      "figure": "same photograph",
+      "condition": "clean",
+      "category": "candle",
+      "over": 50,
+      "lowEndAbove": 0.85
+    },
+    {
+      "gate": "same photograph",
+      "figure": "same photograph",
+      "condition": "clean",
+      "category": "capsules",
+      "over": 44,
+      "lowEndAbove": 0.85
+    },
+    {
+      "gate": "peak on the defect",
+      "figure": "peak on the defect",
+      "condition": "clean",
+      "category": "candle",
+      "over": 50,
+      "lowEndAbove": 0.3
+    },
+    {
+      "gate": "peak on the defect",
+      "figure": "peak on the defect",
+      "condition": "clean",
+      "category": "capsules",
+      "over": 50,
+      "lowEndAbove": 0.3
+    },
+    {
+      "gate": "peak on the defect",
+      "figure": "peak on the defect",
+      "condition": "clean",
+      "category": "cashew",
+      "over": 50,
+      "lowEndAbove": 0.3
+    },
+    {
+      "gate": "peak on the defect",
+      "figure": "peak on the defect",
+      "condition": "clean",
+      "category": "pcb1",
+      "over": 50,
+      "lowEndAbove": 0.3
+    }
+  ],
+  "pullRequest": [
+    {
+      "gate": "coverage, clean",
+      "figure": "coverage",
+      "condition": "clean",
+      "category": "all",
+      "over": 240,
+      "atLeast": 0.9
+    },
+    {
+      "gate": "coverage, mild",
+      "figure": "coverage",
+      "condition": "every mild",
+      "category": "all",
+      "over": 16,
+      "atLeast": 0.75
+    },
+    {
+      "gate": "coverage, moderate",
+      "figure": "coverage",
+      "condition": "every moderate",
+      "category": "all",
+      "over": 16,
+      "atLeast": 0.5
+    },
+    {
+      "gate": "committed, severe",
+      "figure": "coverage",
+      "condition": "every severe but drops",
+      "category": "all",
+      "over": 14,
+      "atMost": 0.2
+    },
+    {
+      "gate": "early verdicts, clean",
+      "figure": "early verdicts",
+      "condition": "clean",
+      "category": "all",
+      "over": 240,
+      "atMost": 0.05
+    },
+    {
+      "gate": "time to verdict",
+      "figure": "time p50",
+      "condition": "clean",
+      "category": "all",
+      "over": 216,
+      "atMost": 15
+    },
+    {
+      "gate": "time to verdict",
+      "figure": "time p95",
+      "condition": "clean",
+      "category": "all",
+      "over": 216,
+      "atMost": 45
+    },
+    {
+      "gate": "same photograph",
+      "figure": "same photograph",
+      "condition": "clean",
+      "category": "candle",
+      "over": 50,
+      "lowEndAbove": 0.85
+    },
+    {
+      "gate": "same photograph",
+      "figure": "same photograph",
+      "condition": "clean",
+      "category": "capsules",
+      "over": 44,
+      "lowEndAbove": 0.85
+    },
+    {
+      "gate": "peak on the defect",
+      "figure": "peak on the defect",
+      "condition": "clean",
+      "category": "candle",
+      "over": 50,
+      "lowEndAbove": 0.3
+    },
+    {
+      "gate": "peak on the defect",
+      "figure": "peak on the defect",
+      "condition": "clean",
+      "category": "capsules",
+      "over": 50,
+      "lowEndAbove": 0.3
+    },
+    {
+      "gate": "peak on the defect",
+      "figure": "peak on the defect",
+      "condition": "clean",
+      "category": "cashew",
+      "over": 50,
+      "lowEndAbove": 0.3
+    },
+    {
+      "gate": "peak on the defect",
+      "figure": "peak on the defect",
+      "condition": "clean",
+      "category": "pcb1",
+      "over": 50,
+      "lowEndAbove": 0.3
+    }
+  ]
+}

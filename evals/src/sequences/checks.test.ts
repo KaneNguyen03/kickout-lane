@@ -438,8 +438,8 @@ describe("fifteen broken generators, each caught", () => {
 
 const HALF = 10;
 
-const centresOf = (frame: Frame) =>
-  frame.parts.map(({ corners }): Point => [
+const centresOf = (frame: Frame, of: "parts" | "defects" = "parts") =>
+  frame[of].map(({ corners }): Point => [
     corners.reduce((total, [x]) => total + x, 0) / corners.length,
     corners.reduce((total, [, y]) => total + y, 0) / corners.length,
   ]);
@@ -459,10 +459,13 @@ const markedViews = (
     [inset, height - inset],
     [width / 2, height / 2],
   ];
-  const boxes = {
-    parts: marks.map(([x, y]): Box => [x - HALF, y - HALF, 2 * HALF, 2 * HALF]),
-    defects: [],
-  };
+  const marked = marks.map(([x, y]): Box => [
+    x - HALF,
+    y - HALF,
+    2 * HALF,
+    2 * HALF,
+  ]);
+  const boxes = { parts: marked, defects: marked };
   const plan = planFor(entry, condition);
   const scaled = prepare(markedPhoto(width, height, marks), plan);
   const inView = ([x, y]: Point) =>
@@ -552,6 +555,14 @@ describe("the truth stands where and when the pixels stand", () => {
         .map((entry) => markedViews(entry, condition, ruler));
       const real = against(cases, (__, frame) => centresOf(frame));
       expect(real.ok, real.why).toBe(true);
+      const defects = against(cases, (__, frame) =>
+        centresOf(frame, "defects"),
+      );
+      expect(defects.ok, defects.why).toBe(true);
+      const withoutPixels = against(cases, ({ plan, boxes }, frame) =>
+        centresOf(frameAt(plan, null, boxes, frame.index), "defects"),
+      );
+      expect(withoutPixels.ok, withoutPixels.why).toBe(true);
       expect(against(cases, moved(0.5)).ok).toBe(false);
       expect(against(cases, moved(3)).ok).toBe(false);
       expect(
@@ -598,35 +609,84 @@ describe("the truth stands where and when the pixels stand", () => {
     expect(gaps.some(({ stale }) => stale)).toBe(false);
   });
 
-  it("the share in view is the share of the box's own pixels", () => {
-    const [entry] = entries;
-    if (!entry) {
-      throw new Error("no entry");
-    }
-    const box: Box = [400, 300, 40, 300];
-    const base = planOf(pathSeed(entry), "share", entry, NONE);
-    const plan: Plan = { ...base, path: { ...base.path, tilt: 0.07 } };
-    const scaled = prepare(squarePhoto(entry.width, entry.height, box), plan);
-    const area =
-      ((box[2] * scaled.width) / entry.width) *
-      ((box[3] * scaled.height) / entry.height);
-    const cut = Array.from({ length: plan.path.frames * 4 }, (_, i) => i / 4)
-      .map((t) => ({ t, placed: place(box, entry, scaled, planPose(plan, t)) }))
-      .filter(({ placed }) => placed.visible > 0 && placed.visible < 1);
-    const pairs = cut.map(({ t, placed }) => {
-      const [x, , w] = placed.box;
-      const upright =
-        (Math.min(FRAME.width, x + w) - Math.max(0, x)) / Math.max(1, w);
-      const seen = brightShare(render(scaled, planPose(plan, t)), area);
-      return { seen, told: placed.visible, upright };
+  it("the truth asked for without pixels is the truth given with them", () => {
+    const told = (plan: Plan, entry: Entry, scaled: Rgb | null, t: number) => {
+      const frame = frameAt(plan, scaled, boxesOf(entry), t);
+      return JSON.stringify({ ...frame, image: null });
+    };
+    const pairs = onePerCategory.flatMap((entry) => {
+      const plan = planFor(entry, { kind: "shake", level: "severe" });
+      const scaled = prepare(flat(40, entry.width, entry.height), plan);
+      const last = plan.path.frames - 1;
+      return [0, last >> 1, last].map((t) => ({
+        given: told(plan, entry, scaled, t),
+        asked: told(plan, entry, null, t),
+        before: told(plan, entry, null, t - 1),
+      }));
     });
-    const real = sharesAgree(pairs);
-    expect(real.ok, real.why).toBe(true);
-    expect(
-      sharesAgree(pairs.map(({ seen, upright }) => ({ seen, told: upright })))
-        .ok,
-    ).toBe(false);
+    expect(pairs.length).toBe(12);
+    expect(pairs.every(({ given, asked }) => given === asked)).toBe(true);
+    expect(pairs.some(({ given, before }) => given === before)).toBe(false);
   });
+
+  it.each([
+    [
+      "left and right",
+      [400, 300, 40, 300],
+      (plan: Plan, step: number) => planPose(plan, step / 4),
+    ],
+    [
+      "top and bottom",
+      [300, 400, 300, 40],
+      (plan: Plan, step: number) => ({
+        ...planPose(plan, 0),
+        x: FRAME.width / 2,
+        y: 4 * step - FRAME.height / 2,
+      }),
+    ],
+  ] as const)(
+    "the share in view is the share of the box's own pixels, cut at the %s",
+    (_, bar, poseOf) => {
+      const [entry] = entries;
+      if (!entry) {
+        throw new Error("no entry");
+      }
+      const box: Box = [...bar];
+      const base = planOf(pathSeed(entry), "share", entry, NONE);
+      const plan: Plan = { ...base, path: { ...base.path, tilt: 0.07 } };
+      const scaled = prepare(squarePhoto(entry.width, entry.height, box), plan);
+      const area =
+        ((box[2] * scaled.width) / entry.width) *
+        ((box[3] * scaled.height) / entry.height);
+      const poses = Array.from({ length: plan.path.frames * 4 }, (__, step) =>
+        poseOf(plan, step),
+      );
+      const pairs = poses.flatMap((pose) => {
+        const told = place(box, entry, scaled, pose);
+        if (told.visible <= 0 || told.visible >= 1) {
+          return [];
+        }
+        const [x, y, w, h] = told.box;
+        const within = (from: number, size: number, limit: number) =>
+          (Math.min(limit, from + size) - Math.max(0, from)) /
+          Math.max(1, size);
+        return [
+          {
+            seen: brightShare(render(scaled, pose), area),
+            told: told.visible,
+            upright: within(x, w, FRAME.width) * within(y, h, FRAME.height),
+          },
+        ];
+      });
+      expect(pairs.length).toBeGreaterThan(5);
+      const real = sharesAgree(pairs);
+      expect(real.ok, real.why).toBe(true);
+      expect(
+        sharesAgree(pairs.map(({ seen, upright }) => ({ seen, told: upright })))
+          .ok,
+      ).toBe(false);
+    },
+  );
 
   it("a picture of another size than its plan's is refused", () => {
     const [entry] = entries;
@@ -679,8 +739,9 @@ describe("the truth stands where and when the pixels stand", () => {
         }
         const source = [image.width, image.height] as const;
         const size = targetSize(image.width, image.height);
-        const boxes = (list: typeof image.defects) =>
-          list.map(({ box }) => scale(box, source, size));
+        const boxes = (
+          list: readonly { box: (typeof image.defects)[number]["box"] }[],
+        ) => list.map(({ box }) => scale(box, source, size));
         return (
           JSON.stringify([size, boxes(image.parts), boxes(image.defects)]) ===
           JSON.stringify([[width, height], parts, defects])

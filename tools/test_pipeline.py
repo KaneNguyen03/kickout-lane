@@ -14,14 +14,18 @@ lint_steps = [
     "eslint .",
     "eslint --quiet --config eslint.no-comments.config.js .",
     "prettier --check .",
-    "uv run ruff check",
-    "uv run ruff format --check",
-    "uv run python tools/no_comments.py",
-    "uv run python tools/privacy_gate.py",
+    "uv run --locked ruff check",
+    "uv run --locked ruff format --check",
+    "uv run --locked python tools/no_comments.py",
+    "uv run --locked python tools/privacy_gate.py",
 ]
 script_steps = {
-    "typecheck": ["tsc -b", "uv run ruff check --select ANN", "uv run mypy"],
-    "test": ["vitest run", "uv run pytest"],
+    "typecheck": [
+        "tsc -b",
+        "uv run --locked ruff check --select ANN",
+        "uv run --locked mypy",
+    ],
+    "test": ["vitest run", "uv run --locked pytest"],
     "evals": ["node evals/src/run.ts"],
 }
 header = """name: ci
@@ -43,7 +47,7 @@ checkout = """      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273b
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: 26
+          node-version: 26.13.1
           cache: npm
 """
 uv = """      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
@@ -52,9 +56,9 @@ uv = """      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e95
 """
 
 
-def job(script: str, with_uv: bool) -> str:
+def job(script: str, with_uv: bool, minutes: int = 10) -> str:
     return (
-        "    runs-on: ubuntu-latest\n    timeout-minutes: 10\n    steps:\n"
+        f"    runs-on: ubuntu-24.04\n    timeout-minutes: {minutes}\n    steps:\n"
         + checkout
         + (uv if with_uv else "")
         + "      - run: npm ci\n"
@@ -67,7 +71,7 @@ jobs = {
     "lint": job("npm run lint", True),
     "types": job("npm run typecheck", True),
     "test": job("npm test", True),
-    "evals": job("npm run evals", False),
+    "evals": job("npm run evals", False, 15),
 }
 
 
