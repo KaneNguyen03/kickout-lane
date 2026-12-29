@@ -59,7 +59,10 @@ import {
 import { decodeEntry, planFor } from "./make.ts";
 import { readJson } from "./system.ts";
 
-const entries = testEntries(readJson("data/pack/pack.json"));
+const images = readJson<{ images: Parameters<typeof calibrationEntries>[0] }>(
+  "data/manifest.json",
+).images;
+const entries = testEntries(readJson("data/pack/pack.json"), images);
 const calibration = calibrationEntries(
   readJson<{ images: Parameters<typeof calibrationEntries>[0] }>(
     "data/manifest.json",

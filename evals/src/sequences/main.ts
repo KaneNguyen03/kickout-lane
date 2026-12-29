@@ -48,7 +48,12 @@ const rest = () => {
   return out;
 };
 
-const tests = () => testEntries(readJson("data/pack/pack.json"));
+const manifestImages = () =>
+  readJson<{ images: Parameters<typeof calibrationEntries>[0] }>(
+    "data/manifest.json",
+  ).images;
+const tests = () =>
+  testEntries(readJson("data/pack/pack.json"), manifestImages());
 const calibrations = () =>
   calibrationEntries(
     readJson<{ images: Parameters<typeof calibrationEntries>[0] }>(
@@ -114,6 +119,20 @@ const merge = () => {
     byPhoto.set(key, [...(byPhoto.get(key) ?? []), record]);
   }
   const entries = entriesOf("all");
+  const madeFiles = new Map<string, string>();
+  for (const item of readJson<{ id: string; sha256: string }[]>(
+    "data/pack/pack.json",
+  )) {
+    madeFiles.set(`test/${item.id}`, item.sha256);
+  }
+  const calibrationList = option("calibration");
+  if (calibrationList) {
+    for (const item of readJson<{ id: string; sha256: string }[]>(
+      calibrationList,
+    )) {
+      madeFiles.set(`calibration/${item.id}`, item.sha256);
+    }
+  }
   const setOf = (set: string) =>
     entries
       .filter((entry) => entry.set === set)
@@ -122,6 +141,7 @@ const merge = () => {
         return {
           id: entry.id,
           key: entry.key,
+          file_sha256: madeFiles.get(`${set}/${entry.id}`) ?? null,
           frames: own[0]?.frames ?? null,
           sequences: Object.fromEntries(
             CONDITIONS.map((condition) => {

@@ -20,6 +20,7 @@ export type Entry = {
   readonly label: string;
   readonly file: string;
   readonly key: string;
+  readonly pair: string;
   readonly width: number;
   readonly height: number;
   readonly parts: readonly Box[];
@@ -49,6 +50,33 @@ type ManifestImage = {
   height: number;
   parts: { box: [number, number, number, number]; touching: boolean }[];
   defects: { box: [number, number, number, number] }[];
+  partner?: string | null;
+  group?: number | null;
+};
+
+export const pairKeys = (images: readonly ManifestImage[]) => {
+  const byId = new Map(images.map((image) => [image.id, image]));
+  const groups = new Map<number, string[]>();
+  for (const image of images) {
+    if (image.group !== null && image.group !== undefined) {
+      groups.set(image.group, [...(groups.get(image.group) ?? []), image.id]);
+    }
+  }
+  const pair = new Map(images.map((image) => [image.id, image.sha256]));
+  for (const image of images) {
+    const partner = image.partner ? byId.get(image.partner) : undefined;
+    if (image.label !== "anomaly" || !partner) {
+      continue;
+    }
+    const members =
+      partner.group !== null && partner.group !== undefined
+        ? (groups.get(partner.group) ?? [partner.id])
+        : [partner.id];
+    for (const id of members) {
+      pair.set(id, image.sha256);
+    }
+  }
+  return pair;
 };
 
 export const targetSize = (width: number, height: number): [number, number] => {
@@ -75,28 +103,37 @@ export const scaledBox = (
   return [left, top, right - left, bottom - top];
 };
 
-export const testEntries = (pack: readonly PackItem[]): Entry[] =>
-  pack.map((item) => ({
+export const testEntries = (
+  pack: readonly PackItem[],
+  images: readonly ManifestImage[],
+): Entry[] => {
+  const pairs = pairKeys(images);
+  return pack.map((item) => ({
     set: "test",
     id: item.id,
     category: item.category,
     label: item.label,
     file: `data/pack/${item.file}`,
     key: item.source_sha256,
+    pair: pairs.get(item.id) ?? item.source_sha256,
     width: item.size[0],
     height: item.size[1],
     parts: item.parts.map((part) => part.box),
     touching: item.parts.map((part) => part.touching),
     defects: item.defects.map((defect) => defect.box),
   }));
+};
 
 export const calibrationFile = (image: ManifestImage) => {
   const stem = (image.image.split("/").pop() ?? "").replace(/\.[^.]+$/, "");
   return `data/extracted/calibration/${image.category}/${image.label}-${stem}.jpg`;
 };
 
-export const calibrationEntries = (images: readonly ManifestImage[]): Entry[] =>
-  images
+export const calibrationEntries = (
+  images: readonly ManifestImage[],
+): Entry[] => {
+  const pairs = pairKeys(images);
+  return images
     .filter((image) => image.split === "calibration")
     .map((image) => {
       const source = [image.width, image.height] as const;
@@ -108,6 +145,7 @@ export const calibrationEntries = (images: readonly ManifestImage[]): Entry[] =>
         label: image.label,
         file: calibrationFile(image),
         key: image.sha256,
+        pair: pairs.get(image.id) ?? image.sha256,
         width: size[0],
         height: size[1],
         parts: image.parts.map((part) => scaledBox(part.box, source, size)),
@@ -117,15 +155,16 @@ export const calibrationEntries = (images: readonly ManifestImage[]): Entry[] =>
         ),
       };
     });
+};
 
 export const pathSeed = (entry: Entry) =>
-  `${BASE}/${entry.set}/path/${entry.key}`;
+  `${BASE}/${entry.set}/path/${entry.pair}`;
 
 export const sequenceSeed = (entry: Entry, condition: Condition) =>
   `${BASE}/${entry.set}/${conditionName(condition)}/${entry.key}`;
 
 export const shapeSeed = (entry: Entry, condition: Condition) =>
-  `${BASE}/${entry.set}/${condition.kind}/${entry.key}`;
+  `${BASE}/${entry.set}/${condition.kind}/${entry.pair}`;
 
 export const sequenceId = (entry: Entry, condition: Condition) =>
   `${entry.set}/${entry.id}/${conditionName(condition)}`;
