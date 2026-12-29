@@ -1,6 +1,6 @@
 {
  "name": "a time to verdict its own frames contradict",
- "fault": "The frames are all right and say FAIL from frame 8, but `stood` claims frame 6, the first that showed the part whole.",
+ "fault": "The frames are all right and say FAIL from frame 8, but `stood` claims frame 6, the first in which nothing of the part was cut.",
  "scenes": [
   "candle-bad"
  ],

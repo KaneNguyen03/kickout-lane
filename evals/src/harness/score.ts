@@ -14,7 +14,8 @@ export const VIEWS = { FAIL: 3, PASS: 4 } as const;
 export const AGREES = 0.5;
 export const DEFECT_IN_VIEW = 0.5;
 export const GROWTH = 1 / 56;
-const WHOLE = 1 - 1e-9;
+export const LEAST_CAPSULE = 0.25;
+export const SHOWN_WHOLE = 0.9;
 
 type Views = { readonly FAIL: number; readonly PASS: number };
 
@@ -35,9 +36,14 @@ const overlap = (a: Box, b: Box) =>
   Math.max(0, Math.min(a[0] + a[2], b[0] + b[2]) - Math.max(a[0], b[0])) *
   Math.max(0, Math.min(a[1] + a[3], b[1] + b[3]) - Math.max(a[1], b[1]));
 
-const agreement = (track: Box, part: Box, touching: boolean) => {
+const agreement = (
+  track: Box,
+  part: Box,
+  touching: boolean,
+  leastArea: number,
+) => {
   const shared = overlap(track, part);
-  if (shared <= 0) {
+  if (shared <= 0 || (touching && areaOf(track) < leastArea)) {
     return 0;
   }
   const over = touching ? areaOf(track) : areaOf(track) + areaOf(part) - shared;
@@ -122,7 +128,7 @@ export const readerOf = (scene: Scene, views: Views = VIEWS) => {
           pose,
           parts: scene.parts.map(({ box }) => {
             const { box: upright, visible } = placed(box);
-            return { box: cutToFrame(upright), whole: visible >= WHOLE };
+            return { box: cutToFrame(upright), whole: visible >= SHOWN_WHOLE };
           }),
           defects: scene.defects.map(
             (box) => placed(box).visible >= DEFECT_IN_VIEW,
@@ -148,6 +154,16 @@ export const readerOf = (scene: Scene, views: Views = VIEWS) => {
     h + 2 * growth,
   ]);
 
+  const leastArea =
+    LEAST_CAPSULE *
+    (nearestRank(
+      scene.parts
+        .filter(({ touching }) => !touching)
+        .map(({ box }) => areaOf(box)),
+      0.5,
+    ) ?? 0) *
+    ((scene.scaled.width * scene.scaled.height) /
+      (scene.photo.width * scene.photo.height));
   const anyDefective = scene.parts.some(({ defective }) => defective);
 
   const follow = (
@@ -162,7 +178,12 @@ export const readerOf = (scene: Scene, views: Views = VIEWS) => {
       for (let i = 0; i < parts.length; i += 1) {
         const part = parts[i];
         const agreed = part
-          ? agreement(box, part.box, scene.parts[i]?.touching ?? false)
+          ? agreement(
+              box,
+              part.box,
+              scene.parts[i]?.touching ?? false,
+              leastArea,
+            )
           : 0;
         if (agreed >= AGREES && agreed > most) {
           best = i;
@@ -180,12 +201,32 @@ export const readerOf = (scene: Scene, views: Views = VIEWS) => {
     const word = said[said.length - 1] ?? "HOLD";
     const start = said.findLastIndex((verdict) => verdict !== word) + 1;
     const since = entries[start]?.frame ?? 0;
+    const viewsBy = (entry: number) =>
+      entries.filter(
+        ({ frame }, i) =>
+          i <= entry &&
+          part !== null &&
+          lain[i] === part &&
+          frames.get(frame)?.parts[part]?.whole === true,
+      ).length;
+    const givenTooSoon = (entry: number) => {
+      const verdict = said[entry];
+      return (
+        part !== null &&
+        (verdict === "PASS" || verdict === "FAIL") &&
+        said[entry - 1] !== verdict &&
+        viewsBy(entry) < views[verdict]
+      );
+    };
+    const counts = !givenTooSoon(start);
     return {
       part,
-      word,
-      reason: entries[entries.length - 1]?.track.reason ?? null,
+      word: counts ? word : "HOLD",
+      reason: counts
+        ? (entries[entries.length - 1]?.track.reason ?? null)
+        : "early verdict",
       since,
-      early: false,
+      early: said.some((_, entry) => givenTooSoon(entry)),
       revised: said.filter(
         (verdict, i) =>
           (verdict === "PASS" || verdict === "FAIL") &&
@@ -212,21 +253,6 @@ export const readerOf = (scene: Scene, views: Views = VIEWS) => {
         ];
       }),
     };
-  };
-
-  const inTime = (
-    track: Followed,
-    seenWhole: readonly (readonly number[])[],
-  ): Followed => {
-    const { part, word, since } = track;
-    const early =
-      part !== null &&
-      word !== "HOLD" &&
-      (seenWhole[part] ?? []).filter((frame) => frame <= since).length <
-        views[word];
-    return early
-      ? { ...track, early, word: "HOLD", reason: "early verdict" }
-      : track;
   };
 
   const pointOf = (
@@ -304,17 +330,8 @@ export const readerOf = (scene: Scene, views: Views = VIEWS) => {
         ]);
       }
     }
-    const followedFirst = [...entries].map(
+    const tracks = [...entries].map(
       ([id, list]) => [id, follow(list)] as const,
-    );
-    const seenWhole = scene.parts.map((_, part) => {
-      const mine = followedFirst.filter(([, track]) => track.part === part);
-      return (wholeIn[part] ?? []).filter((frame) =>
-        mine.some(([, track]) => track.frames.has(frame)),
-      );
-    });
-    const tracks = followedFirst.map(
-      ([id, track]) => [id, inTime(track, seenWhole)] as const,
     );
     const followed = tracks.map(([, track]) => track);
     const parts = scene.parts.map(({ defective, touching }, part) => {
@@ -563,6 +580,8 @@ export const figuresOf = (
         anomalous,
         (reading) => failed(reading) && reading.onAPart,
       ),
+    "early verdicts": () =>
+      share("early verdicts", chosen, ({ early }) => early > 0),
     "false alarm": () => share("false alarm", normal, failed),
     "committed wrong": () =>
       share(

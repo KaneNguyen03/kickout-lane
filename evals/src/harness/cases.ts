@@ -436,7 +436,7 @@ export const cases: readonly Case[] = [
   ),
   one(
     "12 a part handed from one track to another",
-    "Track 2 leaves A at frame 7 as HOLD. Track 3 takes it from 8 and says PASS since 10: A is PASS after 5 frames, on two tracks that never met.",
+    "Track 2 leaves A at frame 7 as HOLD. Track 3 takes it from 8 and says PASS since 11, its own fourth view (8, 9, 10, 11): 11 - 6 + 1 = 6 frames, on two tracks that never met.",
     scene("s"),
     null,
     [
@@ -448,11 +448,11 @@ export const cases: readonly Case[] = [
         from: 8,
         says: [
           [8, null],
-          [10, "PASS"],
+          [11, "PASS"],
         ],
       },
     ],
-    { verdict: "PASS", time: 5, switches: 1, doubles: 0 },
+    { verdict: "PASS", time: 6, switches: 1, doubles: 0, early: 0 },
   ),
   one(
     "13 boxes one frame late still lie on their parts, one frame's travel off",

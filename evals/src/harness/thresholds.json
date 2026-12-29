@@ -8,6 +8,7 @@
   },
   "because": {
     "coverage and time": "Plan section 4, as it was approved. The time is counted from the first frame that shows a part whole to its verdict; a picture's is its slowest part's for PASS and its quickest FAIL's for FAIL.",
+    "early verdicts": "A verdict before three whole views for FAIL or four for PASS rests on a frame counted twice, or on none. An inspector that keeps the rule of plan section 2 gives none; 0.05 leaves room for a part's edge misjudged. Asked for on clean sequences and under severe drops, where a gap tempts an inspector to fill it with the frame before.",
     "severe": "One rule for all eight kinds: where the frames that arrive no longer show the defect plainly, by entry 6's readers, a severe kind keeps the ceiling of 0.20; where they show it as plainly as the clean ones, it gets the floor of a moderate one. defectPlain is what the readers said, agents and not people, two a round. Only drops change sides. That kind tests the tracker and the scheduler, not the eye. Decided by the coordinator before any score existed.",
     "same photograph": "The lower end of the 95 % interval must lie above what light alone can get. Ridge on the light, size and place of a part beside its neighbours', learned on one set and tried on the other, got 0.849 at most (capsules, test) and 0.817 (candles, calibration): 0.85.",
     "peak on the defect": "The lower end of the 95 % interval must lie above what a blind pointer can get. The brightest spot hit 0.30 of the capsule pictures of test and the darkest 0.30 of PCB1's, chance a tenth of that and less: 0.30, for all four categories, because 50 pictures cannot tell one category's luck from another's.",
@@ -223,6 +224,22 @@
       "defectPlain": "as in the clean frames, 6 of 8"
     },
     {
+      "gate": "early verdicts",
+      "figure": "early verdicts",
+      "condition": "clean",
+      "category": "all",
+      "over": 400,
+      "atMost": 0.05
+    },
+    {
+      "gate": "early verdicts",
+      "figure": "early verdicts",
+      "condition": "drops-severe",
+      "category": "all",
+      "over": 400,
+      "atMost": 0.05
+    },
+    {
       "gate": "time to verdict",
       "figure": "time p50",
       "condition": "clean",
@@ -319,6 +336,14 @@
       "category": "all",
       "over": 14,
       "atMost": 0.2
+    },
+    {
+      "gate": "early verdicts",
+      "figure": "early verdicts",
+      "condition": "clean",
+      "category": "all",
+      "over": 240,
+      "atMost": 0.05
     },
     {
       "gate": "time to verdict",

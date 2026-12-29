@@ -86,6 +86,7 @@ export type Reading = {
 
 export type FigureName =
   | "coverage"
+  | "early verdicts"
   | "defect recall"
   | "false alarm"
   | "committed wrong"

@@ -7847,7 +7847,7 @@
    {
     "verdict": "FAIL",
     "reason": null,
-    "time": 3,
+    "time": 4,
     "score": 0.95,
     "within": 0.6666666666666666,
     "peak": {
@@ -7864,7 +7864,7 @@
    {
     "verdict": "PASS",
     "reason": null,
-    "time": 4,
+    "time": 5,
     "score": 0.95,
     "within": null,
     "peak": null,
@@ -7915,5 +7915,5 @@
    }
   ]
  },
- "because": "A point (u, v) stands at (30f - 800 + u, 160 + v) in frame f. The two candles at u = 640 show in frames 2 to 47 and are whole in 6 to 44; the two at u = 40 show in 22 to 67 and are whole in 26 to 64. The second box agrees 110 x 110 / (28800 - 12100) = 0.72 with the part, and 2200/3800 = 0.58 where both are cut the most, so both tracks lie on it: doubles 1, switches 0. A part is PASS if one of its tracks says PASS, so the second track's HOLD changes nothing: candle-good is PASS, each part after 4 views, time 4. Its `stood` is null all the same, because not every track's last word is PASS. The part's score is the highest of its tracks', 0.95, so it is the picture's in both. Same photograph: 0.9 beats 0.2 and 0.12 and loses to 0.95: 2/3, over three pairs of parts, not four of tracks. AUROC: 0.95 against 0.95, a tie: 0.5. Growth is 120/56 = 2.142857, so the grown defect is 34.285714 x 24.285714 = 832.653061, inside its part. Whole parts are 14400 each: 832.653061/28800 = 0.0289116 with two whole, /57600 = 0.0144558 with four. Best peak in frame 30, four whole. One box in five is off, so the median distance is 0."
+ "because": "A point (u, v) stands at (30f - 800 + u, 160 + v) in frame f. The two candles at u = 640 show in frames 2 to 47 and are whole in 5 to 44; the two at u = 40 show in 22 to 67 and are whole in 25 to 64. In 5 and 25 the left edge is 10 px out: 110/120 = 0.917, at least 0.9 and so whole, though these inspectors only begin their own count at 6 and 26, when nothing is cut. The second box agrees 110 x 110 / (28800 - 12100) = 0.72 with the part, and 2200/3800 = 0.58 where both are cut the most, so both tracks lie on it: doubles 1, switches 0. A part is PASS if one of its tracks says PASS, so the second track's HOLD changes nothing: candle-good is PASS, its right parts since 9 and its left ones since 29: 9 - 5 + 1 = 29 - 25 + 1 = 5. candle-bad is FAIL since 8: time 4. Its `stood` is null all the same, because not every track's last word is PASS. The part's score is the highest of its tracks', 0.95, so it is the picture's in both. Same photograph: 0.9 beats 0.2 and 0.12 and loses to 0.95: 2/3, over three pairs of parts, not four of tracks. AUROC: 0.95 against 0.95, a tie: 0.5. Growth is 120/56 = 2.142857, so the grown defect is 34.285714 x 24.285714 = 832.653061, inside its part. Whole parts are 14400 each: 832.653061/28800 = 0.0289116 with two whole, /57600 = 0.0144558 with four. Best peak in frame 30, four whole. One box in five is off, so the median distance is 0."
 }

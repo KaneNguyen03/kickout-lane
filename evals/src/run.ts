@@ -194,7 +194,10 @@ const pullRequest = async () => {
         : scored(
             inspector,
             gates
-              .filter(({ figure }) => figure === "coverage")
+              .filter(
+                ({ figure }) =>
+                  figure === "coverage" || figure === "early verdicts",
+              )
               .map((gate) => ({ ...gate, over: 80 })),
             wide[inspector.name] ?? [],
             [],

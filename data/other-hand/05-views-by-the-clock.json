@@ -1,6 +1,6 @@
 {
  "name": "views counted by the clock",
- "fault": "The inspector counts its views by the frame number, not by the frames that arrived. Frames 7, 8 and 9 were dropped, so in frame 10 it believes it has five views of the two right candles and gives both their verdict on two.",
+ "fault": "The inspector counts its views by the frame number, not by the frames it looked at. It skipped frame 5, and 7, 8 and 9 never arrived, so in frame 10 it believes it has five views of the two right candles, 6 to 10, and gives both their verdict on two.",
  "scenes": [
   "candle-drops"
  ],
@@ -89,35 +89,6 @@
         "track": 2,
         "box": [
          -40.0,
-         400.0,
-         120,
-         120
-        ],
-        "verdict": null,
-        "score": null,
-        "peak": null
-       }
-      ]
-     },
-     {
-      "frame": 5,
-      "tracks": [
-       {
-        "track": 1,
-        "box": [
-         -10.0,
-         200.0,
-         120,
-         120
-        ],
-        "verdict": null,
-        "score": null,
-        "peak": null
-       },
-       {
-        "track": 2,
-        "box": [
-         -10.0,
          400.0,
          120,
          120
@@ -2784,6 +2755,12 @@
     "of": 1
    },
    {
+    "figure": "early verdicts",
+    "condition": "drops-severe",
+    "value": 1,
+    "of": 1
+   },
+   {
     "figure": "defect recall",
     "condition": "drops-severe",
     "value": 0,
@@ -2803,5 +2780,5 @@
    }
   ]
  },
- "because": "A point (u, v) stands at (30f - 800 + u, 160 + v) in frame f. The two candles at u = 640 show in frames 2 to 47 and are whole in 6 to 44; the two at u = 40 show in 22 to 67 and are whole in 26 to 64. Whole frames that arrived by 10: 6 and 10, two. A FAIL needs three and a PASS four, so both tracks are early: 2, and both parts HOLD, early verdict. The words never change, so they stay early to the end. The left candles pass in 29, after 26, 27, 28 and 29, all of which arrived. No FAIL is left and two parts are held: HOLD, early verdict, no time. `stood` is the inspector's own word: FAIL since 10. Growth is 120/56 = 2.142857, so the grown defect is 34.285714 x 24.285714 = 832.653061, inside its part. Whole parts are 14400 each: 832.653061/28800 = 0.0289116 with two whole, /57600 = 0.0144558 with four. The best peak is in frame 28, four whole, at photograph point (711.5, 101.5): outside the defect (to 710, 100), inside the grown box (to 712.14, 102.14). But the FAIL of its track does not count, so the point does not hit."
+ "because": "A point (u, v) stands at (30f - 800 + u, 160 + v) in frame f. The two candles at u = 640 show in frames 2 to 47 and are whole in 5 to 44; the two at u = 40 show in 22 to 67 and are whole in 25 to 64. In 5 and 25 the left edge is 10 px out: 110/120 = 0.917, at least 0.9 and so whole, though these inspectors only begin their own count at 6 and 26, when nothing is cut. The frames up to 10 that arrived and showed them whole are 5, 6 and 10, but in 5 no track of theirs was handed in, so the views are 6 and 10, two. (By the frames that arrived it would be three, and the FAIL would count.) A FAIL needs three and a PASS four, so both tracks are early: 2, and both parts HOLD, early verdict. The words never change, so they stay early to the end. The left candles pass in 29, after 25 to 29, all of which arrived and were looked at. No FAIL is left and two parts are held: HOLD, early verdict, no time. `stood` is the inspector's own word: FAIL since 10. Growth is 120/56 = 2.142857, so the grown defect is 34.285714 x 24.285714 = 832.653061, inside its part. Whole parts are 14400 each: 832.653061/28800 = 0.0289116 with two whole, /57600 = 0.0144558 with four. The best peak is in frame 28, four whole, at photograph point (711.5, 101.5): outside the defect (to 710, 100), inside the grown box (to 712.14, 102.14). But the FAIL of its track does not count, so the point does not hit."
 }

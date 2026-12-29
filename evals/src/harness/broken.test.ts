@@ -104,8 +104,8 @@ const bends: readonly {
   },
   {
     fault: "a verdict before the views it needs counted",
-    from: "        views[word];",
-    to: "        0 * views[word];",
+    from: "viewsBy(entry) < views[verdict]",
+    to: "viewsBy(entry) < 0 * views[verdict]",
     caughtBy: "06 a PASS",
   },
   {
