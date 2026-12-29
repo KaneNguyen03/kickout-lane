@@ -3,7 +3,7 @@ import { readJson } from "../sequences/system.ts";
 import { gated, type Gate, type Gated } from "./gates.ts";
 import type { Made } from "./made.ts";
 import { figuresOf } from "./score.ts";
-import { paired } from "./statistics.ts";
+import { nearestRank, paired } from "./statistics.ts";
 import type { Figure, FigureName, Reading } from "./types.ts";
 
 export const CATEGORIES = ["candle", "capsules", "cashew", "pcb1"] as const;
@@ -29,6 +29,8 @@ export type Scored = {
   readonly figures: readonly Figure[];
   readonly calibration: readonly Figure[];
   readonly counted: Readonly<Record<string, number>>;
+  readonly boxesOff: number | null;
+  readonly held: Readonly<Record<string, Readonly<Record<string, number>>>>;
   readonly verdicts: Readonly<Record<string, string>>;
 };
 
@@ -154,6 +156,34 @@ export const scored = (
     "early verdicts": total(readings, "early"),
     "changed verdicts": total(readings, "revised"),
   },
+  boxesOff: short(
+    nearestRank(
+      readings.flatMap(({ offset }) => (offset === null ? [] : [offset])),
+      0.5,
+    ),
+  ),
+  held: Object.fromEntries(
+    CONDITIONS.map(conditionName).flatMap((condition) => {
+      const reasons = readings.flatMap((reading) =>
+        reading.condition === condition && reading.reason
+          ? [reading.reason]
+          : [],
+      );
+      return reasons.length > 0
+        ? [
+            [
+              condition,
+              Object.fromEntries(
+                [...new Set(reasons)].map((reason) => [
+                  reason,
+                  reasons.filter((other) => other === reason).length,
+                ]),
+              ),
+            ],
+          ]
+        : [];
+    }),
+  ),
   verdicts: Object.fromEntries(
     CONDITIONS.map(conditionName).flatMap((condition) => {
       const said = new Map(
