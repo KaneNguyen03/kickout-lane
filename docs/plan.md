@@ -120,7 +120,7 @@ camera or <video> replay ─▶ main thread: requestVideoFrameCallback ─▶ Im
 | **Glass to box, p95** | **≤120 ms** | **≤220 ms** |
 | Processed frames per second | ≥15 | ≥8 |
 
-What S1 measured on its proxy, headless Chromium on eight GitHub runners with no detector in the loop (`docs/spikes/s1.md`): at 4× on one thread, locator at 416 px plus one crop took 44 to 86 ms p95, and plus two crops 77 to 132 ms, over 120 on three runners; one crop alone took 25 to 57 ms p95, so two crops miss the phone column's 50 ms. At 1× on the runtime's 2 threads, locator plus two crops took 17 to 28 ms p95. Each figure is a p95 of 200 frames per runner, every one of whose parts the locator found, on four still VisA test-pack photographs set in a 1280 × 720 frame; the runners have 2 cores with 2 threads each, and no device claim follows.
+What S1 measured on its proxy, headless Chromium on eight GitHub runners with no detector in the loop (`docs/spikes/s1.md`): at 4× on one thread, locator at 416 px plus one crop took 44 to 86 ms p95, and plus two crops 77 to 132 ms, over 120 on three runners; one crop alone took 25 to 57 ms p95, so two crops miss the phone column's 50 ms, and one crop misses it on one runner of eight (56.5 ms p95). The locator's figures leave out reading the cloth. At 1× on the runtime's 2 threads, locator plus two crops took 17 to 28 ms p95. Each figure is a p95 of 200 frames per runner, every one of whose parts the locator found, on four still VisA test-pack photographs set in a 1280 × 720 frame; the runners have 2 cores with 2 threads each, and no device claim follows.
 
 **Decisions over several frames.**
 - **Usable frame:** passes the gate, shows the whole part, and the part is at least 64 px wide.
