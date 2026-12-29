@@ -1,0 +1,1820 @@
+{
+ "probe": "ridge on the numbers and their squares, five folds by photograph",
+ "shuffles": 50,
+ "label": [
+  {
+   "features": "path",
+   "cells": 100,
+   "median": 0.5,
+   "highest": 0.5,
+   "lowest": 0.488,
+   "above_their_shuffles": 0,
+   "furthest_from_chance": {
+    "category": "candle",
+    "condition": "clean",
+    "auroc": 0.488,
+    "shuffled_95th": 0.683,
+    "positive": 50,
+    "negative": 50
+   },
+   "by_category_clean": [
+    {
+     "category": "candle",
+     "condition": "clean",
+     "auroc": 0.488,
+     "shuffled_95th": 0.683,
+     "positive": 50,
+     "negative": 50
+    },
+    {
+     "category": "capsules",
+     "condition": "clean",
+     "auroc": 0.5,
+     "shuffled_95th": 0.625,
+     "positive": 50,
+     "negative": 50
+    },
+    {
+     "category": "cashew",
+     "condition": "clean",
+     "auroc": 0.5,
+     "shuffled_95th": 0.597,
+     "positive": 50,
+     "negative": 50
+    },
+    {
+     "category": "pcb1",
+     "condition": "clean",
+     "auroc": 0.5,
+     "shuffled_95th": 0.638,
+     "positive": 50,
+     "negative": 50
+    }
+   ]
+  },
+  {
+   "features": "length",
+   "cells": 100,
+   "median": 0.5,
+   "highest": 0.509,
+   "lowest": 0.5,
+   "above_their_shuffles": 0,
+   "furthest_from_chance": {
+    "category": "candle",
+    "condition": "drops-moderate",
+    "auroc": 0.509,
+    "shuffled_95th": 0.624,
+    "positive": 50,
+    "negative": 50
+   },
+   "by_category_clean": [
+    {
+     "category": "candle",
+     "condition": "clean",
+     "auroc": 0.506,
+     "shuffled_95th": 0.614,
+     "positive": 50,
+     "negative": 50
+    },
+    {
+     "category": "capsules",
+     "condition": "clean",
+     "auroc": 0.5,
+     "shuffled_95th": 0.594,
+     "positive": 50,
+     "negative": 50
+    },
+    {
+     "category": "cashew",
+     "condition": "clean",
+     "auroc": 0.5,
+     "shuffled_95th": 0.572,
+     "positive": 50,
+     "negative": 50
+    },
+    {
+     "category": "pcb1",
+     "condition": "clean",
+     "auroc": 0.5,
+     "shuffled_95th": 0.582,
+     "positive": 50,
+     "negative": 50
+    }
+   ]
+  },
+  {
+   "features": "sizes",
+   "cells": 100,
+   "median": 0.5,
+   "highest": 0.516,
+   "lowest": 0.5,
+   "above_their_shuffles": 0,
+   "furthest_from_chance": {
+    "category": "candle",
+    "condition": "clean",
+    "auroc": 0.516,
+    "shuffled_95th": 0.545,
+    "positive": 50,
+    "negative": 50
+   },
+   "by_category_clean": [
+    {
+     "category": "candle",
+     "condition": "clean",
+     "auroc": 0.516,
+     "shuffled_95th": 0.545,
+     "positive": 50,
+     "negative": 50
+    },
+    {
+     "category": "capsules",
+     "condition": "clean",
+     "auroc": 0.5,
+     "shuffled_95th": 0.618,
+     "positive": 50,
+     "negative": 50
+    },
+    {
+     "category": "cashew",
+     "condition": "clean",
+     "auroc": 0.5,
+     "shuffled_95th": 0.605,
+     "positive": 50,
+     "negative": 50
+    },
+    {
+     "category": "pcb1",
+     "condition": "clean",
+     "auroc": 0.5,
+     "shuffled_95th": 0.558,
+     "positive": 50,
+     "negative": 50
+    }
+   ]
+  },
+  {
+   "features": "noise strength",
+   "cells": 100,
+   "median": 0.5,
+   "highest": 0.516,
+   "lowest": 0.487,
+   "above_their_shuffles": 0,
+   "furthest_from_chance": {
+    "category": "candle",
+    "condition": "glare-mild",
+    "auroc": 0.516,
+    "shuffled_95th": 0.627,
+    "positive": 50,
+    "negative": 50
+   },
+   "by_category_clean": [
+    {
+     "category": "candle",
+     "condition": "clean",
+     "auroc": 0.51,
+     "shuffled_95th": 0.579,
+     "positive": 50,
+     "negative": 50
+    },
+    {
+     "category": "capsules",
+     "condition": "clean",
+     "auroc": 0.5,
+     "shuffled_95th": 0.595,
+     "positive": 50,
+     "negative": 50
+    },
+    {
+     "category": "cashew",
+     "condition": "clean",
+     "auroc": 0.5,
+     "shuffled_95th": 0.584,
+     "positive": 50,
+     "negative": 50
+    },
+    {
+     "category": "pcb1",
+     "condition": "clean",
+     "auroc": 0.5,
+     "shuffled_95th": 0.584,
+     "positive": 50,
+     "negative": 50
+    }
+   ]
+  },
+  {
+   "features": "file size",
+   "cells": 100,
+   "median": 0.631,
+   "highest": 0.794,
+   "lowest": 0.495,
+   "above_their_shuffles": 50,
+   "furthest_from_chance": {
+    "category": "cashew",
+    "condition": "clean",
+    "auroc": 0.794,
+    "shuffled_95th": 0.567,
+    "positive": 50,
+    "negative": 50
+   },
+   "by_category_clean": [
+    {
+     "category": "candle",
+     "condition": "clean",
+     "auroc": 0.495,
+     "shuffled_95th": 0.589,
+     "positive": 50,
+     "negative": 50
+    },
+    {
+     "category": "capsules",
+     "condition": "clean",
+     "auroc": 0.542,
+     "shuffled_95th": 0.586,
+     "positive": 50,
+     "negative": 50
+    },
+    {
+     "category": "cashew",
+     "condition": "clean",
+     "auroc": 0.794,
+     "shuffled_95th": 0.567,
+     "positive": 50,
+     "negative": 50
+    },
+    {
+     "category": "pcb1",
+     "condition": "clean",
+     "auroc": 0.719,
+     "shuffled_95th": 0.623,
+     "positive": 50,
+     "negative": 50
+    }
+   ]
+  },
+  {
+   "features": "everything outside the picture",
+   "cells": 100,
+   "median": 0.584,
+   "highest": 0.721,
+   "lowest": 0.476,
+   "above_their_shuffles": 41,
+   "furthest_from_chance": {
+    "category": "cashew",
+    "condition": "dim-mild",
+    "auroc": 0.721,
+    "shuffled_95th": 0.568,
+    "positive": 50,
+    "negative": 50
+   },
+   "by_category_clean": [
+    {
+     "category": "candle",
+     "condition": "clean",
+     "auroc": 0.493,
+     "shuffled_95th": 0.638,
+     "positive": 50,
+     "negative": 50
+    },
+    {
+     "category": "capsules",
+     "condition": "clean",
+     "auroc": 0.558,
+     "shuffled_95th": 0.61,
+     "positive": 50,
+     "negative": 50
+    },
+    {
+     "category": "cashew",
+     "condition": "clean",
+     "auroc": 0.669,
+     "shuffled_95th": 0.629,
+     "positive": 50,
+     "negative": 50
+    },
+    {
+     "category": "pcb1",
+     "condition": "clean",
+     "auroc": 0.666,
+     "shuffled_95th": 0.61,
+     "positive": 50,
+     "negative": 50
+    }
+   ]
+  },
+  {
+   "features": "the frame's border",
+   "cells": 100,
+   "median": 0.747,
+   "highest": 0.896,
+   "lowest": 0.527,
+   "above_their_shuffles": 92,
+   "furthest_from_chance": {
+    "category": "candle",
+    "condition": "motion-mild",
+    "auroc": 0.896,
+    "shuffled_95th": 0.596,
+    "positive": 50,
+    "negative": 50
+   },
+   "by_category_clean": [
+    {
+     "category": "candle",
+     "condition": "clean",
+     "auroc": 0.893,
+     "shuffled_95th": 0.598,
+     "positive": 50,
+     "negative": 50
+    },
+    {
+     "category": "capsules",
+     "condition": "clean",
+     "auroc": 0.78,
+     "shuffled_95th": 0.619,
+     "positive": 50,
+     "negative": 50
+    },
+    {
+     "category": "cashew",
+     "condition": "clean",
+     "auroc": 0.797,
+     "shuffled_95th": 0.619,
+     "positive": 50,
+     "negative": 50
+    },
+    {
+     "category": "pcb1",
+     "condition": "clean",
+     "auroc": 0.703,
+     "shuffled_95th": 0.602,
+     "positive": 50,
+     "negative": 50
+    }
+   ]
+  },
+  {
+   "features": "the degradation alone",
+   "cells": 100,
+   "median": 0.5,
+   "highest": 0.516,
+   "lowest": 0.487,
+   "above_their_shuffles": 0,
+   "furthest_from_chance": {
+    "category": "candle",
+    "condition": "glare-mild",
+    "auroc": 0.516,
+    "shuffled_95th": 0.627,
+    "positive": 50,
+    "negative": 50
+   },
+   "by_category_clean": [
+    {
+     "category": "candle",
+     "condition": "clean",
+     "auroc": 0.51,
+     "shuffled_95th": 0.579,
+     "positive": 50,
+     "negative": 50
+    },
+    {
+     "category": "capsules",
+     "condition": "clean",
+     "auroc": 0.5,
+     "shuffled_95th": 0.595,
+     "positive": 50,
+     "negative": 50
+    },
+    {
+     "category": "cashew",
+     "condition": "clean",
+     "auroc": 0.5,
+     "shuffled_95th": 0.584,
+     "positive": 50,
+     "negative": 50
+    },
+    {
+     "category": "pcb1",
+     "condition": "clean",
+     "auroc": 0.5,
+     "shuffled_95th": 0.584,
+     "positive": 50,
+     "negative": 50
+    }
+   ]
+  }
+ ],
+ "category": [
+  {
+   "features": "path",
+   "category": "candle",
+   "auroc": 0.538,
+   "shuffled_95th": 0.566,
+   "positive": 100,
+   "negative": 300
+  },
+  {
+   "features": "path",
+   "category": "capsules",
+   "auroc": 0.569,
+   "shuffled_95th": 0.557,
+   "positive": 100,
+   "negative": 300
+  },
+  {
+   "features": "path",
+   "category": "cashew",
+   "auroc": 0.54,
+   "shuffled_95th": 0.576,
+   "positive": 100,
+   "negative": 300
+  },
+  {
+   "features": "path",
+   "category": "pcb1",
+   "auroc": 0.525,
+   "shuffled_95th": 0.573,
+   "positive": 100,
+   "negative": 300
+  },
+  {
+   "features": "length",
+   "category": "candle",
+   "auroc": 0.551,
+   "shuffled_95th": 0.573,
+   "positive": 100,
+   "negative": 300
+  },
+  {
+   "features": "length",
+   "category": "capsules",
+   "auroc": 0.678,
+   "shuffled_95th": 0.547,
+   "positive": 100,
+   "negative": 300
+  },
+  {
+   "features": "length",
+   "category": "cashew",
+   "auroc": 0.554,
+   "shuffled_95th": 0.547,
+   "positive": 100,
+   "negative": 300
+  },
+  {
+   "features": "length",
+   "category": "pcb1",
+   "auroc": 0.578,
+   "shuffled_95th": 0.571,
+   "positive": 100,
+   "negative": 300
+  },
+  {
+   "features": "sizes",
+   "category": "candle",
+   "auroc": 0.667,
+   "shuffled_95th": 0.53,
+   "positive": 100,
+   "negative": 300
+  },
+  {
+   "features": "sizes",
+   "category": "capsules",
+   "auroc": 1.0,
+   "shuffled_95th": 0.553,
+   "positive": 100,
+   "negative": 300
+  },
+  {
+   "features": "sizes",
+   "category": "cashew",
+   "auroc": 1.0,
+   "shuffled_95th": 0.555,
+   "positive": 100,
+   "negative": 300
+  },
+  {
+   "features": "sizes",
+   "category": "pcb1",
+   "auroc": 1.0,
+   "shuffled_95th": 0.536,
+   "positive": 100,
+   "negative": 300
+  },
+  {
+   "features": "noise strength",
+   "category": "candle",
+   "auroc": 0.494,
+   "shuffled_95th": 0.561,
+   "positive": 100,
+   "negative": 300
+  },
+  {
+   "features": "noise strength",
+   "category": "capsules",
+   "auroc": 0.503,
+   "shuffled_95th": 0.554,
+   "positive": 100,
+   "negative": 300
+  },
+  {
+   "features": "noise strength",
+   "category": "cashew",
+   "auroc": 0.476,
+   "shuffled_95th": 0.573,
+   "positive": 100,
+   "negative": 300
+  },
+  {
+   "features": "noise strength",
+   "category": "pcb1",
+   "auroc": 0.482,
+   "shuffled_95th": 0.571,
+   "positive": 100,
+   "negative": 300
+  },
+  {
+   "features": "file size",
+   "category": "candle",
+   "auroc": 1.0,
+   "shuffled_95th": 0.543,
+   "positive": 100,
+   "negative": 300
+  },
+  {
+   "features": "file size",
+   "category": "capsules",
+   "auroc": 0.942,
+   "shuffled_95th": 0.542,
+   "positive": 100,
+   "negative": 300
+  },
+  {
+   "features": "file size",
+   "category": "cashew",
+   "auroc": 1.0,
+   "shuffled_95th": 0.544,
+   "positive": 100,
+   "negative": 300
+  },
+  {
+   "features": "file size",
+   "category": "pcb1",
+   "auroc": 0.996,
+   "shuffled_95th": 0.553,
+   "positive": 100,
+   "negative": 300
+  },
+  {
+   "features": "everything outside the picture",
+   "category": "candle",
+   "auroc": 1.0,
+   "shuffled_95th": 0.561,
+   "positive": 100,
+   "negative": 300
+  },
+  {
+   "features": "everything outside the picture",
+   "category": "capsules",
+   "auroc": 1.0,
+   "shuffled_95th": 0.569,
+   "positive": 100,
+   "negative": 300
+  },
+  {
+   "features": "everything outside the picture",
+   "category": "cashew",
+   "auroc": 1.0,
+   "shuffled_95th": 0.58,
+   "positive": 100,
+   "negative": 300
+  },
+  {
+   "features": "everything outside the picture",
+   "category": "pcb1",
+   "auroc": 1.0,
+   "shuffled_95th": 0.562,
+   "positive": 100,
+   "negative": 300
+  },
+  {
+   "features": "the frame's border",
+   "category": "candle",
+   "auroc": 1.0,
+   "shuffled_95th": 0.572,
+   "positive": 100,
+   "negative": 300
+  },
+  {
+   "features": "the frame's border",
+   "category": "capsules",
+   "auroc": 1.0,
+   "shuffled_95th": 0.575,
+   "positive": 100,
+   "negative": 300
+  },
+  {
+   "features": "the frame's border",
+   "category": "cashew",
+   "auroc": 1.0,
+   "shuffled_95th": 0.569,
+   "positive": 100,
+   "negative": 300
+  },
+  {
+   "features": "the frame's border",
+   "category": "pcb1",
+   "auroc": 1.0,
+   "shuffled_95th": 0.564,
+   "positive": 100,
+   "negative": 300
+  },
+  {
+   "features": "the degradation alone",
+   "category": "candle",
+   "auroc": 0.494,
+   "shuffled_95th": 0.561,
+   "positive": 100,
+   "negative": 300
+  },
+  {
+   "features": "the degradation alone",
+   "category": "capsules",
+   "auroc": 0.503,
+   "shuffled_95th": 0.554,
+   "positive": 100,
+   "negative": 300
+  },
+  {
+   "features": "the degradation alone",
+   "category": "cashew",
+   "auroc": 0.476,
+   "shuffled_95th": 0.573,
+   "positive": 100,
+   "negative": 300
+  },
+  {
+   "features": "the degradation alone",
+   "category": "pcb1",
+   "auroc": 0.482,
+   "shuffled_95th": 0.571,
+   "positive": 100,
+   "negative": 300
+  }
+ ],
+ "condition": [
+  {
+   "features": "path",
+   "condition": "defocus-mild",
+   "auroc": 0.5,
+   "shuffled_95th": 0.5,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "path",
+   "condition": "defocus-moderate",
+   "auroc": 0.5,
+   "shuffled_95th": 0.5,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "path",
+   "condition": "defocus-severe",
+   "auroc": 0.5,
+   "shuffled_95th": 0.5,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "path",
+   "condition": "dim-mild",
+   "auroc": 0.5,
+   "shuffled_95th": 0.5,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "path",
+   "condition": "dim-moderate",
+   "auroc": 0.5,
+   "shuffled_95th": 0.5,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "path",
+   "condition": "dim-severe",
+   "auroc": 0.5,
+   "shuffled_95th": 0.5,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "path",
+   "condition": "drops-mild",
+   "auroc": 0.5,
+   "shuffled_95th": 0.5,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "path",
+   "condition": "drops-moderate",
+   "auroc": 0.5,
+   "shuffled_95th": 0.5,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "path",
+   "condition": "drops-severe",
+   "auroc": 0.5,
+   "shuffled_95th": 0.5,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "path",
+   "condition": "glare-mild",
+   "auroc": 0.5,
+   "shuffled_95th": 0.5,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "path",
+   "condition": "glare-moderate",
+   "auroc": 0.5,
+   "shuffled_95th": 0.5,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "path",
+   "condition": "glare-severe",
+   "auroc": 0.5,
+   "shuffled_95th": 0.5,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "path",
+   "condition": "jpeg-mild",
+   "auroc": 0.5,
+   "shuffled_95th": 0.5,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "path",
+   "condition": "jpeg-moderate",
+   "auroc": 0.5,
+   "shuffled_95th": 0.5,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "path",
+   "condition": "jpeg-severe",
+   "auroc": 0.5,
+   "shuffled_95th": 0.5,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "path",
+   "condition": "motion-mild",
+   "auroc": 0.5,
+   "shuffled_95th": 0.5,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "path",
+   "condition": "motion-moderate",
+   "auroc": 0.5,
+   "shuffled_95th": 0.5,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "path",
+   "condition": "motion-severe",
+   "auroc": 0.5,
+   "shuffled_95th": 0.5,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "path",
+   "condition": "noise-mild",
+   "auroc": 0.5,
+   "shuffled_95th": 0.5,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "path",
+   "condition": "noise-moderate",
+   "auroc": 0.5,
+   "shuffled_95th": 0.5,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "path",
+   "condition": "noise-severe",
+   "auroc": 0.5,
+   "shuffled_95th": 0.5,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "path",
+   "condition": "shake-mild",
+   "auroc": 0.5,
+   "shuffled_95th": 0.5,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "path",
+   "condition": "shake-moderate",
+   "auroc": 0.5,
+   "shuffled_95th": 0.5,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "path",
+   "condition": "shake-severe",
+   "auroc": 0.5,
+   "shuffled_95th": 0.5,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the frame's border",
+   "condition": "defocus-mild",
+   "auroc": 0.754,
+   "shuffled_95th": 0.754,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the frame's border",
+   "condition": "defocus-moderate",
+   "auroc": 0.847,
+   "shuffled_95th": 0.847,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the frame's border",
+   "condition": "defocus-severe",
+   "auroc": 0.925,
+   "shuffled_95th": 0.925,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the frame's border",
+   "condition": "dim-mild",
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the frame's border",
+   "condition": "dim-moderate",
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the frame's border",
+   "condition": "dim-severe",
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the frame's border",
+   "condition": "drops-mild",
+   "auroc": 0.511,
+   "shuffled_95th": 0.511,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the frame's border",
+   "condition": "drops-moderate",
+   "auroc": 0.528,
+   "shuffled_95th": 0.528,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the frame's border",
+   "condition": "drops-severe",
+   "auroc": 0.524,
+   "shuffled_95th": 0.524,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the frame's border",
+   "condition": "glare-mild",
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the frame's border",
+   "condition": "glare-moderate",
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the frame's border",
+   "condition": "glare-severe",
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the frame's border",
+   "condition": "jpeg-mild",
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the frame's border",
+   "condition": "jpeg-moderate",
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the frame's border",
+   "condition": "jpeg-severe",
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the frame's border",
+   "condition": "motion-mild",
+   "auroc": 0.743,
+   "shuffled_95th": 0.743,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the frame's border",
+   "condition": "motion-moderate",
+   "auroc": 0.815,
+   "shuffled_95th": 0.815,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the frame's border",
+   "condition": "motion-severe",
+   "auroc": 0.865,
+   "shuffled_95th": 0.865,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the frame's border",
+   "condition": "noise-mild",
+   "auroc": 0.883,
+   "shuffled_95th": 0.883,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the frame's border",
+   "condition": "noise-moderate",
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the frame's border",
+   "condition": "noise-severe",
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the frame's border",
+   "condition": "shake-mild",
+   "auroc": 0.524,
+   "shuffled_95th": 0.524,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the frame's border",
+   "condition": "shake-moderate",
+   "auroc": 0.529,
+   "shuffled_95th": 0.529,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the frame's border",
+   "condition": "shake-severe",
+   "auroc": 0.655,
+   "shuffled_95th": 0.655,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the degradation alone",
+   "condition": "defocus-mild",
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the degradation alone",
+   "condition": "defocus-moderate",
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the degradation alone",
+   "condition": "defocus-severe",
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the degradation alone",
+   "condition": "dim-mild",
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the degradation alone",
+   "condition": "dim-moderate",
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the degradation alone",
+   "condition": "dim-severe",
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the degradation alone",
+   "condition": "drops-mild",
+   "auroc": 0.988,
+   "shuffled_95th": 0.988,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the degradation alone",
+   "condition": "drops-moderate",
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the degradation alone",
+   "condition": "drops-severe",
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the degradation alone",
+   "condition": "glare-mild",
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the degradation alone",
+   "condition": "glare-moderate",
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the degradation alone",
+   "condition": "glare-severe",
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the degradation alone",
+   "condition": "jpeg-mild",
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the degradation alone",
+   "condition": "jpeg-moderate",
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the degradation alone",
+   "condition": "jpeg-severe",
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the degradation alone",
+   "condition": "motion-mild",
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the degradation alone",
+   "condition": "motion-moderate",
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the degradation alone",
+   "condition": "motion-severe",
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the degradation alone",
+   "condition": "noise-mild",
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the degradation alone",
+   "condition": "noise-moderate",
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the degradation alone",
+   "condition": "noise-severe",
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the degradation alone",
+   "condition": "shake-mild",
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the degradation alone",
+   "condition": "shake-moderate",
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the degradation alone",
+   "condition": "shake-severe",
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  }
+ ],
+ "level": [
+  {
+   "features": "path",
+   "kind": "defocus",
+   "levels": [
+    "mild",
+    "moderate"
+   ],
+   "auroc": 0.5,
+   "shuffled_95th": 0.5,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "path",
+   "kind": "defocus",
+   "levels": [
+    "moderate",
+    "severe"
+   ],
+   "auroc": 0.5,
+   "shuffled_95th": 0.5,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "path",
+   "kind": "dim",
+   "levels": [
+    "mild",
+    "moderate"
+   ],
+   "auroc": 0.5,
+   "shuffled_95th": 0.5,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "path",
+   "kind": "dim",
+   "levels": [
+    "moderate",
+    "severe"
+   ],
+   "auroc": 0.5,
+   "shuffled_95th": 0.5,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "path",
+   "kind": "drops",
+   "levels": [
+    "mild",
+    "moderate"
+   ],
+   "auroc": 0.5,
+   "shuffled_95th": 0.5,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "path",
+   "kind": "drops",
+   "levels": [
+    "moderate",
+    "severe"
+   ],
+   "auroc": 0.5,
+   "shuffled_95th": 0.5,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "path",
+   "kind": "glare",
+   "levels": [
+    "mild",
+    "moderate"
+   ],
+   "auroc": 0.5,
+   "shuffled_95th": 0.5,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "path",
+   "kind": "glare",
+   "levels": [
+    "moderate",
+    "severe"
+   ],
+   "auroc": 0.5,
+   "shuffled_95th": 0.5,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "path",
+   "kind": "jpeg",
+   "levels": [
+    "mild",
+    "moderate"
+   ],
+   "auroc": 0.5,
+   "shuffled_95th": 0.5,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "path",
+   "kind": "jpeg",
+   "levels": [
+    "moderate",
+    "severe"
+   ],
+   "auroc": 0.5,
+   "shuffled_95th": 0.5,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "path",
+   "kind": "motion",
+   "levels": [
+    "mild",
+    "moderate"
+   ],
+   "auroc": 0.5,
+   "shuffled_95th": 0.5,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "path",
+   "kind": "motion",
+   "levels": [
+    "moderate",
+    "severe"
+   ],
+   "auroc": 0.5,
+   "shuffled_95th": 0.5,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "path",
+   "kind": "noise",
+   "levels": [
+    "mild",
+    "moderate"
+   ],
+   "auroc": 0.5,
+   "shuffled_95th": 0.5,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "path",
+   "kind": "noise",
+   "levels": [
+    "moderate",
+    "severe"
+   ],
+   "auroc": 0.5,
+   "shuffled_95th": 0.5,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "path",
+   "kind": "shake",
+   "levels": [
+    "mild",
+    "moderate"
+   ],
+   "auroc": 0.5,
+   "shuffled_95th": 0.5,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "path",
+   "kind": "shake",
+   "levels": [
+    "moderate",
+    "severe"
+   ],
+   "auroc": 0.5,
+   "shuffled_95th": 0.5,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the frame's border",
+   "kind": "defocus",
+   "levels": [
+    "mild",
+    "moderate"
+   ],
+   "auroc": 0.675,
+   "shuffled_95th": 0.675,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the frame's border",
+   "kind": "defocus",
+   "levels": [
+    "moderate",
+    "severe"
+   ],
+   "auroc": 0.762,
+   "shuffled_95th": 0.762,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the frame's border",
+   "kind": "dim",
+   "levels": [
+    "mild",
+    "moderate"
+   ],
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the frame's border",
+   "kind": "dim",
+   "levels": [
+    "moderate",
+    "severe"
+   ],
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the frame's border",
+   "kind": "drops",
+   "levels": [
+    "mild",
+    "moderate"
+   ],
+   "auroc": 0.512,
+   "shuffled_95th": 0.512,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the frame's border",
+   "kind": "drops",
+   "levels": [
+    "moderate",
+    "severe"
+   ],
+   "auroc": 0.511,
+   "shuffled_95th": 0.511,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the frame's border",
+   "kind": "glare",
+   "levels": [
+    "mild",
+    "moderate"
+   ],
+   "auroc": 0.999,
+   "shuffled_95th": 0.999,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the frame's border",
+   "kind": "glare",
+   "levels": [
+    "moderate",
+    "severe"
+   ],
+   "auroc": 0.97,
+   "shuffled_95th": 0.97,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the frame's border",
+   "kind": "jpeg",
+   "levels": [
+    "mild",
+    "moderate"
+   ],
+   "auroc": 0.963,
+   "shuffled_95th": 0.963,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the frame's border",
+   "kind": "jpeg",
+   "levels": [
+    "moderate",
+    "severe"
+   ],
+   "auroc": 0.782,
+   "shuffled_95th": 0.782,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the frame's border",
+   "kind": "motion",
+   "levels": [
+    "mild",
+    "moderate"
+   ],
+   "auroc": 0.623,
+   "shuffled_95th": 0.623,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the frame's border",
+   "kind": "motion",
+   "levels": [
+    "moderate",
+    "severe"
+   ],
+   "auroc": 0.62,
+   "shuffled_95th": 0.62,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the frame's border",
+   "kind": "noise",
+   "levels": [
+    "mild",
+    "moderate"
+   ],
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the frame's border",
+   "kind": "noise",
+   "levels": [
+    "moderate",
+    "severe"
+   ],
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the frame's border",
+   "kind": "shake",
+   "levels": [
+    "mild",
+    "moderate"
+   ],
+   "auroc": 0.518,
+   "shuffled_95th": 0.518,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the frame's border",
+   "kind": "shake",
+   "levels": [
+    "moderate",
+    "severe"
+   ],
+   "auroc": 0.638,
+   "shuffled_95th": 0.638,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the degradation alone",
+   "kind": "defocus",
+   "levels": [
+    "mild",
+    "moderate"
+   ],
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the degradation alone",
+   "kind": "defocus",
+   "levels": [
+    "moderate",
+    "severe"
+   ],
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the degradation alone",
+   "kind": "dim",
+   "levels": [
+    "mild",
+    "moderate"
+   ],
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the degradation alone",
+   "kind": "dim",
+   "levels": [
+    "moderate",
+    "severe"
+   ],
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the degradation alone",
+   "kind": "drops",
+   "levels": [
+    "mild",
+    "moderate"
+   ],
+   "auroc": 0.968,
+   "shuffled_95th": 0.968,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the degradation alone",
+   "kind": "drops",
+   "levels": [
+    "moderate",
+    "severe"
+   ],
+   "auroc": 0.988,
+   "shuffled_95th": 0.988,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the degradation alone",
+   "kind": "glare",
+   "levels": [
+    "mild",
+    "moderate"
+   ],
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the degradation alone",
+   "kind": "glare",
+   "levels": [
+    "moderate",
+    "severe"
+   ],
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the degradation alone",
+   "kind": "jpeg",
+   "levels": [
+    "mild",
+    "moderate"
+   ],
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the degradation alone",
+   "kind": "jpeg",
+   "levels": [
+    "moderate",
+    "severe"
+   ],
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the degradation alone",
+   "kind": "motion",
+   "levels": [
+    "mild",
+    "moderate"
+   ],
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the degradation alone",
+   "kind": "motion",
+   "levels": [
+    "moderate",
+    "severe"
+   ],
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the degradation alone",
+   "kind": "noise",
+   "levels": [
+    "mild",
+    "moderate"
+   ],
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the degradation alone",
+   "kind": "noise",
+   "levels": [
+    "moderate",
+    "severe"
+   ],
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the degradation alone",
+   "kind": "shake",
+   "levels": [
+    "mild",
+    "moderate"
+   ],
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  },
+  {
+   "features": "the degradation alone",
+   "kind": "shake",
+   "levels": [
+    "moderate",
+    "severe"
+   ],
+   "auroc": 1.0,
+   "shuffled_95th": 1.0,
+   "positive": 400,
+   "negative": 400
+  }
+ ]
+}

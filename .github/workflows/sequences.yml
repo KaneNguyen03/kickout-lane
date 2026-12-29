@@ -2,9 +2,6 @@ name: sequences
 
 on:
   workflow_dispatch:
-  push:
-    branches: [KaneNguyen03/kl-06-sequences]
-    paths: [data/sequences-request.json]
 
 permissions: {}
 
