@@ -193,8 +193,12 @@ const sheets = () => {
   files.mkdirSync(folder, { recursive: true });
   const entries = tests();
   const subset = subsetOf(entries);
+  const nth = Number(option("nth", "1"));
+  const kinds = option("kinds", KINDS.join(",")).split(",");
   const rows = ["candle", "capsules", "cashew", "pcb1"].map((category) => {
-    const id = subset.find((name) => name.startsWith(`${category}/anomaly/`));
+    const id = subset.filter((name) => name.startsWith(`${category}/anomaly/`))[
+      nth - 1
+    ];
     const entry = entries.find((item) => item.id === id);
     if (!entry) {
       throw new Error(`no anomalous ${category} picture in the subset`);
@@ -202,7 +206,7 @@ const sheets = () => {
     return { entry, photo: decodeEntry(entry) };
   });
   const keys = [];
-  for (const kind of KINDS) {
+  for (const kind of KINDS.filter((name) => kinds.includes(name))) {
     for (const blind of [true, false]) {
       const { image, key } = sheetFor(kind, rows, blind);
       files.writeFileSync(
