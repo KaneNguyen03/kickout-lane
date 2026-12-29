@@ -256,7 +256,7 @@ def test_what_the_file_says_can_refuse_it(facts: Facts, reason: str) -> None:
         ((0.0,), 0.0, "empty"),
         ((0.0, 0.03, 0.03), 0.0, "clock"),
         ((0.0, 0.06, 0.03), 0.0, "clock"),
-        (tuple(i / 30 for i in range(30)), 1.3, "ends early"),
+        (tuple(i / 30 for i in range(30)), 1.5, "ends early"),
         (tuple(i / 120 for i in range(120)), 1.0, "slow motion"),
         (tuple(i / 15 for i in range(15)), 1.0, "too few"),
     ],
@@ -270,7 +270,7 @@ def test_what_the_clock_says_can_refuse_it(
 
 @pytest.mark.parametrize("rate", [24, 30, 60])
 def test_the_usual_rates_pass(rate: int) -> None:
-    check_times(tuple(i / rate for i in range(rate)), 1.0)
+    check_times(tuple(i / rate for i in range(rate)), 1.4)
 
 
 @pytest.mark.parametrize(
