@@ -1,5 +1,10 @@
+from pathlib import Path
+
 import pytest
+from kickout_lane_jobs.probe.places import GHOST, KEPT, SLOTS
 from kickout_lane_jobs.probe.rule import (
+    KINDS,
+    NARROWEST,
     Subject,
     found,
     live_subject,
@@ -122,3 +127,16 @@ def test_the_edges_of_told_apart(subject: Subject, shown: str) -> None:
 )
 def test_the_edges_of_our_levels(kind: str, value: float, place: str) -> None:
     assert placed(kind, value) == place
+
+
+def test_the_page_and_the_rule_hold_the_same_limits() -> None:
+    page = Path("docs/spikes/g0-rule.md").read_text(encoding="utf-8")
+    rows = [line.split("|") for line in page.splitlines() if line.startswith("| **")]
+    limits = {row[1].strip(" *"): row[4].strip() for row in rows if len(row) == 6}
+    assert limits == {
+        kind: f"{mild:.{1 if mild > 1 else 2}f}, {severe:.{1 if severe > 1 else 2}f}"
+        for kind, (mild, severe) in KINDS.items()
+    }
+    assert f"at least {KEPT} of the {SLOTS} frames" in page
+    assert f"at least {GHOST} of the {SLOTS} frames" in page
+    assert f"the width is at least {NARROWEST} px" in page

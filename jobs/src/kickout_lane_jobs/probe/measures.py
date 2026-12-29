@@ -54,16 +54,16 @@ def gate_size(grey: Grey) -> Grey:
 
 
 def laplacian_variance(grey: Grey) -> float:
-    return float(cv2.Laplacian(grey, cv2.CV_64F).var())
+    _, spread = cv2.meanStdDev(cv2.Laplacian(grey, cv2.CV_16S))
+    return float(spread[0, 0] ** 2)
 
 
 def noise_of(grey: Grey) -> float:
     fine = np.abs(cv2.filter2D(grey, cv2.CV_32F, FINE))
     rows, columns = grey.shape[0] // BLOCK, grey.shape[1] // BLOCK
-    blocks = fine[: rows * BLOCK, : columns * BLOCK].reshape(
-        rows, BLOCK, columns, BLOCK
-    )
-    spread = blocks.mean(axis=(1, 3)) * math.sqrt(math.pi / 2) / 6
+    whole = fine[: rows * BLOCK, : columns * BLOCK]
+    blocks = cv2.resize(whole, (columns, rows), interpolation=cv2.INTER_AREA)
+    spread = blocks * math.sqrt(math.pi / 2) / 6
     return float(np.percentile(spread, QUIET))
 
 

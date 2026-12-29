@@ -37,6 +37,7 @@ Phone screenshots are 390 CSS pixels wide at twice the density; desktop ones are
 18. [Live camera, phone](screenshots/18-camera-390-light.jpg).
 19. [States, desktop](screenshots/19-states-1440-light.jpg): loading, too slow, no threads, camera refused, no part known, tab hidden, the end of the replay.
 20. [States, phone](screenshots/20-states-390-light.jpg).
+21. [The printed card](screenshots/21-card-1123-light.jpg): one A4 page, sideways, to print from [mockups/card.html](mockups/card.html) at 100 %. Six cashews of the pack, three good and three defective, on one dark field of 27.7 × 15.6 cm, with VisA's notice. Each is about 4.7 cm wide; `docs/spikes/g0-rule.md` has the reckoning. Entry 5 made it.
 
 ## The loop
 
@@ -55,6 +56,8 @@ All from the test pack, with the CC BY 4.0 notice wherever they are shown. They 
 - **`candle/anomaly-068`**: extra wax on a rim. A kicked-out crop.
 - **`cashew/anomaly-032`**: a cashew broken in its middle. The camera page's "what it knows".
 - **Good parts** from `candle/normal-0029`, `candle/normal-0061` and `capsules/normal-022`. The latter is also dimmed and blurred by CSS for the HOLD crops and Make it worse.
+
+The card shows `cashew/normal-016`, `-060` and `-074`, and `cashew/anomaly-012` (a piece missing), `-026` (a hole) and `-032` (a break).
 
 PCB1 is not shown in the screens. Its print was read before choosing: "HC-SR04", "Vcc Trig Echo Gnd", "T", "R", and "LS2" under a missing transducer (041). There is no brand and no person. Its only role here is in the contrast measure (`pcb1/anomaly-013`).
 

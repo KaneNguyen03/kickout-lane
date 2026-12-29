@@ -30,16 +30,18 @@ The phone is always at one height: where the dark field of the printed card just
 - **A place** is a box that comes back: boxes of the twelve frames that overlap by at least 0.3 are one place. The kit numbers the places and draws them.
 - **What a person or an agent adds.** For each place one word: which row its cashew lies in, or "nothing" when the box holds anything but exactly one cashew. Then each of two readers, who know neither the rows nor this page, gets the crops of the places in a shuffled order and says "whole" or "defective".
 
-| Figure     | What it is                                                                                                                                                                   |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **kept**   | cashews with a place of their own in at least 9 of the 12 frames. Verdicts need three or four whole views, so a part found three times in four has them within half a second |
-| **ghosts** | places on nothing in at least 3 of the 12 frames: long enough to get the three views of a FAIL. On the paper, the larger of the count when it is empty and when it is laid   |
-| **width**  | the median width of the kept places, in px. Below 64 a part is not usable (plan section 2)                                                                                   |
-| **told**   | how many of the crops the worse of the two readers names rightly                                                                                                             |
-| **dim**    | shot 2's median brightness over shot 1's, on the quality gate's 160 × 120 grey picture                                                                                       |
-| **blur**   | shot 3's median Laplacian variance over shot 1's, on the same small picture, each divided by its brightness squared                                                          |
-| **noise**  | shot 2's grain: the spread of the fine detail in the quietest tenth of the blocks of 16 × 16 px, at 1,280 px                                                                 |
-| **shake**  | shot 3's movement less its own average over a second, root mean square per axis, in px at 1,280                                                                              |
+| Figure     | What it is                                                                                                                                                                                    |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **kept**   | cashews with a place of their own in at least 9 of the 12 frames. Verdicts need three or four whole views, so a part found three times in four has them within half a second                  |
+| **ghosts** | places on nothing in at least 3 of the 12 frames: long enough to get the three views of a FAIL. On the paper, places in the empty seconds count too, unless a floor would remove them (below) |
+| **width**  | the median width of the kept places, in px. Below 64 a part is not usable (plan section 2)                                                                                                    |
+| **told**   | how many of the crops the worse of the two readers names rightly                                                                                                                              |
+| **dim**    | shot 2's median brightness over shot 1's, on the quality gate's 160 × 120 grey picture                                                                                                        |
+| **blur**   | shot 3's median Laplacian variance over shot 1's, on the same small picture, each divided by its brightness squared                                                                           |
+| **noise**  | shot 2's grain: the spread of the fine detail in the quietest tenth of the blocks of 16 × 16 px, at 1,280 px                                                                                  |
+| **shake**  | shot 3's movement less its own average over a second, root mean square per axis, in px at 1,280                                                                                               |
+
+**The floor, a change of 29 December 2026.** The locator sets its threshold anew for every picture, so on an empty sheet it cuts the grain in two and draws boxes round it. The kit's first run on its own sample showed that: a threshold of 0 and up to eleven boxes on the empty sheet, against 61 and three boxes with three cashews on it. As this page first stood, two such boxes would have made the best sheet a "no" and moved the GPU slot forward, for a fault that one line mends: a least contrast under which there is no part. So a ghost of the empty seconds counts only when no such floor exists, that is when twice the highest threshold on the empty sheet is more than the lowest one with the cashews on it. The change was pushed before the kit had read a clip that anybody else filmed.
 
 ## Decision 1: does the classical locator survive a real desk?
 
@@ -86,6 +88,8 @@ Our levels, read with the kit's own measures on our own frames of two cashew pho
 | **noise** | 10 / 18 / 30 at mid grey                      | 5.2 / 8.9 / 13.9 (clean 1.3)  | 5.2, 13.9                 |
 | **shake** | 4 / 10 / 24 px                                | 5.2 / 12.3 / 29.0 (clean 1.0) | 5.2, 29.0                 |
 
+> These results come from still photographs that this project sets in motion and degrades on purpose. They show how the inspector behaves under that controlled noise, not how robust it is on a real production line or through a real camera.
+
 A clip cannot say whether it was the lens or the hand that blurred it, so blur has one row: its mild is the milder of the two, its severe the lower.
 
 Each kind is placed: **short of our mild**, **within our levels** or **worse than our severe**. Then:
@@ -123,7 +127,47 @@ A phone's main camera is about as wide as a 26 mm lens on film, so its picture i
 | a cashew, 2.5 cm             |   115 px |    63 px |                  42 px |
 | a cashew on the card, 4.7 cm |   215 px |   118 px |                  79 px |
 
-So at arm's length the card is usable and a real cashew is not: a visitor has to come within 40 cm of it. In our own sequences a cashew is about 330 px wide, three times as wide as on this desk.
+So at arm's length a cashew on the card is still wide enough and a real one is not: a visitor has to come within 40 cm of it. Wide enough is not found, though. Once the white edge of the page is in the picture, the locator takes the whole card for one part (tried on pictures of the card laid on two made desks at 30, 40 and 60 cm: no cashew found in any of the six). So the dark field has to fill the picture, and shot 4 is filmed that way. In our own sequences a cashew is about 330 px wide, three times as wide as on this desk.
+
+## Running the kit
+
+The clips and the page stay in folders outside every git repository; the kit refuses any other. Name the files `1` to `5` after their shots, whatever their suffix.
+
+```bash
+export PYTHONPATH=jobs/src
+uv run --locked python -m kickout_lane_jobs.probe intake <folder of clips> --out <new folder>
+uv run --locked python -m kickout_lane_jobs.probe decide <that folder> <reading.json>
+```
+
+- **`intake`** writes `page.html`, `figures.json`, the twelve overlays of each span and, in `crops/`, the crops for the readers. It never prints a file's name, because a phone writes the date into it, and it reads neither the place, the phone nor the date from the file, nor the sound.
+- **`reading.json`** is what the readers add. Under `rows`, one word for each numbered place: `whole`, `defective`, or `nothing` for a box that holds anything but exactly one cashew. Under `readers`, two lists of crop names with `whole` or `defective`. A place without a word counts as `nothing`.
+
+```json
+{
+  "rows": { "shot 1": { "1": "whole", "2": "defective", "3": "nothing" } },
+  "readers": [{ "0a1b2c3d": "whole" }, { "0a1b2c3d": "defective" }]
+}
+```
+
+- **`decide`** prints the three answers by `rule.py`. A shot that was refused answers nothing: "not shown".
+
+**What it refuses, in English for the log and in Vietnamese for Kane:** a file that does not open; one with no picture; one that ends before the length it states; HDR (HLG, PQ, Dolby Vision, or ten bits a colour); a mirrored picture; a longer side under 1,280 px; more than 65 or fewer than 20 pictures a second; times that do not rise; a clip too short for its shot. It never shows a refused clip's figures.
+
+**What it reads:** MP4 and MOV with a turn written in the file; 24 to 60 pictures a second and a rate that wavers, by the time stamped on each picture; 1080p and 4K; H.264 and HEVC as far as OpenCV's build decodes them. For a file of another kind (WebM, MKV) the turn and HDR cannot be checked, and the page says "not checked".
+
+## What later entries must know
+
+- **Entry 8.**
+  - Film first, limits never: this page's numbers stand in `rule.py`, and a test holds the two equal.
+  - Give the readers the crops only, not the overlays, which show the rows, and not this page.
+  - A single shot can be filmed again while the cashews still lie there. The sheet for Kane, [g0-shots.vi.md](g0-shots.vi.md), asks to keep them until the clips are read, so run `intake` at once.
+- **Entry 10, the quality gate.** On the 160 × 120 picture of the plan (`cashew/normal/016`, five frames a level):
+  - The Laplacian variance falls with the light as well as with blur: 519 on a clean frame, 140 under mild dim light, 35 and 10 below it. Divide it by the brightness squared and the light is nearly gone.
+  - It does not see noise: 519 clean, 530, 549 and 583 at the three levels. The frame difference hardly does either (6.4 clean, 6.8 to 7.7). A gate that is to hold noisy frames back needs a measure at full size, such as `noise_of`.
+  - A phone lifts the exposure in a dim room, so a dim desk may arrive bright and noisy, not dark.
+- **Entry 15, the locator.** A camera does not know a photograph's share, so the smallest part here is a share of the frame, 0.002. Boxes on the picture's edge are left out. Wood grain of a cashew's own colour runs into the cashews and gives long thin boxes of its own; a page with a white edge is one part.
+- **Entry 19, live mode.** Ask the visitor to come within 40 cm of a real cashew, to let the card's dark field fill the picture, and to lay a cashew with its hollow side away, as on the card. A card printed in grey is found as well as one in colour, but the verifier will have learned colour. An iPhone changes its lens when it comes close.
+- **Entry 25, the forty clips.** The sheet's settings hold there too, and `intake` reads any number of clips in a folder.
 
 ## What this rule cannot say
 

@@ -6,7 +6,14 @@ from pathlib import Path
 import numpy as np
 
 from kickout_lane_jobs.dataset.images import decode
+from kickout_lane_jobs.probe.decide import decided
+from kickout_lane_jobs.probe.intake import (
+    Misplaced,
+    intake,
+    outside_a_repository,
+)
 from kickout_lane_jobs.probe.measures import RATE, Meter, Reading, summary
+from kickout_lane_jobs.probe.sample import DESKS, make
 
 
 def frames_in(folder: Path) -> list[Reading]:
@@ -23,11 +30,35 @@ def frames_in(folder: Path) -> list[Reading]:
 def main(arguments: list[str]) -> int:
     parser = argparse.ArgumentParser(prog="probe")
     commands = parser.add_subparsers(dest="command", required=True)
+    take = commands.add_parser("intake", help="a folder of clips in, one page out")
+    take.add_argument("clips", type=Path)
+    take.add_argument("--out", type=Path, required=True)
+    answer = commands.add_parser("decide", help="the three answers by the rule")
+    answer.add_argument("page", type=Path, help="the folder intake wrote")
+    answer.add_argument("reading", type=Path, help="what the readers said, as JSON")
+    made = commands.add_parser("sample", help="five clips made from VisA stills")
+    made.add_argument("desk", choices=DESKS)
+    made.add_argument("--out", type=Path, required=True)
     levels = commands.add_parser("levels", help="our own frames in the kit's units")
     levels.add_argument("folder", type=Path)
     options = parser.parse_args(arguments)
-    figures = summary(frames_in(options.folder))
-    print(json.dumps({name: float(np.round(v, 2)) for name, v in figures.items()}))
+    if options.command == "intake":
+        try:
+            intake(options.clips, options.out)
+        except Misplaced as misplaced:
+            print(misplaced, file=sys.stderr)
+            return 2
+        print("wrote page.html, figures.json and the overlays")
+    elif options.command == "decide":
+        clips = json.loads((options.page / "figures.json").read_text(encoding="utf-8"))
+        reading = json.loads(options.reading.read_text(encoding="utf-8"))
+        for question, said in decided(clips, reading).items():
+            print(f"{question}: {said.answer} ({said.because})")
+    elif options.command == "sample":
+        make(options.desk, outside_a_repository(options.out))
+    else:
+        figures = summary(frames_in(options.folder))
+        print(json.dumps({name: float(np.round(v, 2)) for name, v in figures.items()}))
     return 0
 
 
