@@ -312,6 +312,27 @@ const smallOnTouching = (side: number): readonly Follow[] => [
   { ...quickA, at: [200, 80, side, side] },
 ];
 
+const TALL: Box = [140, 0, 100, 200];
+const passTall: Follow = {
+  track: 3,
+  at: TALL,
+  from: 4,
+  says: [
+    [4, null],
+    [7, "PASS"],
+  ],
+  score: 0.1,
+};
+const singles: readonly Box[] = [
+  [100, 50, 20, 100],
+  [20, 50, 60, 100],
+  [140, 50, 60, 100],
+];
+const twoParts = (sequence: string, follows: readonly Follow[]) => {
+  const made = scene(sequence, { left: steps20 });
+  return { scene: made, handed: handed(made, 3, follows, steps20) };
+};
+
 export const cases: readonly Case[] = [
   one(
     "01 a defective part failed, its neighbour passed",
@@ -942,6 +963,44 @@ export const cases: readonly Case[] = [
     smallOnTouching(38),
     { verdict: "FAIL", onAPart: false, onNothing: 1, time: null },
     steps20,
+  ),
+  one(
+    "42 a defect grows by the median part, not by the largest",
+    "The longer sides are 100, 100 and 200 px, the median 100: the defect is grown by 1.786 to 81.786, and a point at 82 misses. By the largest it would reach 83.571, by the mean 82.381. Of the parts' 40,000 px it covers 555.61: 0.01389.",
+    scene("s", { ...spoiled, parts: [...spoiled.parts, good(TALL)] }),
+    8,
+    [passB, { ...failA, peaks: { 9: [82, 100, 0.8] } }, passTall],
+    { verdict: "FAIL", peak: { hit: false, chance: 0.0138903 } },
+  ),
+  one(
+    "43 a touching box is measured by the median single part, not by the smallest",
+    "The single parts cover 2,000, 6,000 and 6,000 px, so a box on the touching one needs 1,500, and 38 x 38 = 1,444 lies on nothing. By the smallest it would need 500.",
+    scene("s", {
+      parts: [
+        ...singles.map(good),
+        { box: [220, 50, 160, 100], defective: false, touching: true },
+      ],
+      left: steps20,
+    }),
+    2,
+    [
+      ...singles.map((at, i) => ({ ...quickB, track: 3 + i, at })),
+      { ...quickA, at: [280, 80, 38, 38] },
+    ],
+    { verdict: "FAIL", onAPart: false, onNothing: 1, time: null },
+    steps20,
+  ),
+  several(
+    "44 one early track makes its picture early",
+    "In p1 one part of two is passed after one view, in p2 none: 1 picture of 2.",
+    [
+      twoParts("p1", [
+        { ...quickB, says: [[0, "PASS"]] },
+        { ...quickB, track: 2, at: A },
+      ]),
+      twoParts("p2", [quickB, { ...quickB, track: 2, at: A }]),
+    ],
+    [{ figure: "early verdicts", condition: "clean", value: 0.5, of: 2 }],
   ),
 ];
 

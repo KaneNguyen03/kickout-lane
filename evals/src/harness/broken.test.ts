@@ -126,6 +126,24 @@ const bends: readonly {
     to: 'verdict !== "HOLD" || (onAPart && false);',
     caughtBy: "01-ghost",
   },
+  {
+    fault: "a defect grown by the largest part",
+    from: "scene.parts.map(({ box }) => Math.max(box[2], box[3])),\n      0.5,",
+    to: "scene.parts.map(({ box }) => Math.max(box[2], box[3])),\n      1,",
+    caughtBy: "42",
+  },
+  {
+    fault: "a touching box measured by the smallest single part",
+    from: ".map(({ box }) => areaOf(box)),\n      0.5,",
+    to: ".map(({ box }) => areaOf(box)),\n      0.01,",
+    caughtBy: "43",
+  },
+  {
+    fault: "a picture early only from two early tracks",
+    from: "({ early }) => early > 0",
+    to: "({ early }) => early > 1",
+    caughtBy: "44",
+  },
 ];
 
 describe("broken scorers, each caught by a named case", () => {

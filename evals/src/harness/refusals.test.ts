@@ -73,6 +73,11 @@ describe("what a hand-in is refused for, in words", () => {
       "handed in after frame",
     ],
     [
+      "the same frame twice in a row",
+      withSequence({ frames: [firstFrame, firstFrame, ...otherFrames] }),
+      "handed in after frame",
+    ],
+    [
       "a track twice in one frame",
       withSequence({
         frames: [
