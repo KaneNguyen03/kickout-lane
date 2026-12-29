@@ -8,18 +8,20 @@ The scoreboard is built and the inspector is not. So far: the dataset, four cate
 
 <!-- results: made by node evals/src/run.ts page -->
 
-**No inspector is scored yet.** The bar it will have to clear stands, and was set before one existed: above what a reader of light, size and place can get without knowing what a defect is.
+**No inspector is scored yet.** The bar it will have to clear was set before one existed, from what simple readers of light, size and place had got until then: at most 0.849 within a photograph (44 capsule pictures) and 0.30 at the defect (50 pictures), on still photographs and with no picture held back. The table has the readers that this repository keeps, on the moving ones.
 
-| On clean test sequences                               | Best reader of light, size or place | Lower end of its interval | That end must lie above | Pictures |
-| ----------------------------------------------------- | ----------------------------------: | ------------------------: | ----------------------: | -------: |
-| defective over good parts of one photograph, candle   |                                0.71 |                      0.60 |                    0.85 |       50 |
-| defective over good parts of one photograph, capsules |                                0.81 |                      0.74 |                    0.85 |       44 |
-| points at the defect and fails that part, candle      |                                0.10 |                      0.04 |                    0.30 |       50 |
-| points at the defect and fails that part, capsules    |                                0.20 |                      0.11 |                    0.30 |       50 |
-| points at the defect and fails that part, cashew      |                                0.22 |                      0.13 |                    0.30 |       50 |
-| points at the defect and fails that part, pcb1        |                                0.22 |                      0.13 |                    0.30 |       50 |
+A gate that is met shows that the defective part was ranked above its neighbours, or that the defect was pointed at and its part failed. It does not show that this took more than light and colour. The review found a pointer that learned only what good parts look like, in lightness and colour. It pointed at the defect in 0.50 of the candle and 0.46 of the cashew pictures, 50 of each and a verdict on every one, and met the peak's gate in both. Whether an inspector sees more than that will be read off its difference to that pointer on the same pictures, never off a gate.
 
-Each has a verdict on at least 1.00 of the pictures. These results come from still photographs that this project sets in motion and degrades on purpose. They show how the inspector behaves under that controlled noise, not how robust it is on a real production line or through a real camera.
+| On clean test sequences                               | Best reader kept here | Lower end of its interval | That end must lie above | Pictures |
+| ----------------------------------------------------- | --------------------: | ------------------------: | ----------------------: | -------: |
+| defective over good parts of one photograph, candle   |                  0.71 |                      0.60 |                    0.85 |       50 |
+| defective over good parts of one photograph, capsules |                  0.81 |                      0.74 |                    0.85 |       44 |
+| points at the defect and fails that part, candle      |                  0.10 |                      0.04 |                    0.30 |       50 |
+| points at the defect and fails that part, capsules    |                  0.20 |                      0.11 |                    0.30 |       50 |
+| points at the defect and fails that part, cashew      |                  0.22 |                      0.13 |                    0.30 |       50 |
+| points at the defect and fails that part, pcb1        |                  0.22 |                      0.13 |                    0.30 |       50 |
+
+Each gave a verdict on every picture. These results come from still photographs that this project sets in motion and degrades on purpose. They show how the inspector behaves under that controlled noise, not how robust it is on a real production line or through a real camera.
 
 <!-- end of results -->
 

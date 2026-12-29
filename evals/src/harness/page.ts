@@ -10,6 +10,9 @@ import type { Figure, FigureName } from "./types.ts";
 export const SENTENCE =
   "These results come from still photographs that this project sets in motion and degrades on purpose. They show how the inspector behaves under that controlled noise, not how robust it is on a real production line or through a real camera.";
 
+const WHAT_IT_SHOWS =
+  "A gate that is met shows that the defective part was ranked above its neighbours, or that the defect was pointed at and its part failed. It does not show that this took more than light and colour. The review found a pointer that learned only what good parts look like, in lightness and colour. It pointed at the defect in 0.50 of the candle and 0.46 of the cashew pictures, 50 of each and a verdict on every one, and met the peak's gate in both. Whether an inspector sees more than that will be read off its difference to that pointer on the same pictures, never off a gate.";
+
 type Severe = Gate & { readonly defectPlain?: string };
 
 const shown = (value: number | null | undefined) =>
@@ -88,7 +91,9 @@ export const resultsPage = (
     "",
     `**No inspector exists yet, so no score of one is here.** What follows are inspectors made to fail, and one that knows the truth, on ${sequences.test.toLocaleString("en-US")} sequences of the 400 test pictures (${run}) and the ${sequences.calibration} clean sequences of calibration. Thresholds: \`evals/src/harness/thresholds.json\`, SHA-256 \`${thresholds}\`.`,
     "",
-    "## The two gates that can show a defect was found",
+    "## The two gates that look at the defect",
+    "",
+    WHAT_IT_SHOWS,
     "",
     "Each cell: the figure on the clean test sequences, from the lower end of its 95 % interval, which the gate asks to be above the floor; then the figure on calibration, where the cheats learned what they know.",
     "",
@@ -244,15 +249,23 @@ export const readmeWith = (readme: string, results: Results) => {
       String(top.of),
     ];
   };
+  const least = Math.min(
+    ...cheats.map(
+      ({ figures }) => pick(figures, "coverage", "all")?.value ?? 0,
+    ),
+  );
+  const everyPicture = least === 1;
   const block = [
     START,
     "",
-    "**No inspector is scored yet.** The bar it will have to clear stands, and was set before one existed: above what a reader of light, size and place can get without knowing what a defect is.",
+    "**No inspector is scored yet.** The bar it will have to clear was set before one existed, from what simple readers of light, size and place had got until then: at most 0.849 within a photograph (44 capsule pictures) and 0.30 at the defect (50 pictures), on still photographs and with no picture held back. The table has the readers that this repository keeps, on the moving ones.",
+    "",
+    WHAT_IT_SHOWS,
     "",
     ...table(
       [
         "On clean test sequences",
-        "Best reader of light, size or place",
+        "Best reader kept here",
         "Lower end of its interval",
         "That end must lie above",
         "Pictures",
@@ -269,7 +282,7 @@ export const readmeWith = (readme: string, results: Results) => {
       ],
     ),
     "",
-    `Each has a verdict on at least ${shown(Math.min(...cheats.map(({ figures }) => pick(figures, "coverage", "all")?.value ?? 0)))} of the pictures. ${SENTENCE}`,
+    `${everyPicture ? "Each gave a verdict on every picture." : `Each gave a verdict on at least ${shown(least)} of the pictures.`} ${SENTENCE}`,
     "",
     END,
   ].join("\n");
