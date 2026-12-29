@@ -15,6 +15,7 @@ SLOTS = 12
 SAME = 0.3
 KEPT = 9
 GHOST = 3
+Shift = tuple[float, float]
 LOCATOR = Settings(expected=None, smallest=0.002)
 
 
@@ -56,12 +57,21 @@ def overlap(first: Box, second: Box) -> float:
     return shared / (first[2] * first[3] + second[2] * second[3] - shared)
 
 
-def linked(found: list[list[Box]]) -> list[Place]:
+def shifted(box: Box, shift: Shift) -> Box:
+    return (box[0] + round(shift[0]), box[1] + round(shift[1]), box[2], box[3])
+
+
+def linked(found: list[list[Box]], at: list[Shift]) -> list[Place]:
     places: list[Place] = []
     for slot, boxes in enumerate(found):
+
+        def carried(place: Place, now: int = slot) -> Box:
+            then = at[max(place.boxes)]
+            return shifted(place.last, (at[now][0] - then[0], at[now][1] - then[1]))
+
         pairs = sorted(
             (
-                (overlap(place.last, box), place.number, index)
+                (overlap(carried(place), box), place.number, index)
                 for place in places
                 for index, box in enumerate(boxes)
             ),

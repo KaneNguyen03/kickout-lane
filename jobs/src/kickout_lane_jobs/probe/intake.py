@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Any
 
 import cv2
+import numpy as np
 
 from kickout_lane_jobs.dataset.boxes import Box
 from kickout_lane_jobs.dataset.images import Image
@@ -16,12 +17,13 @@ from kickout_lane_jobs.probe.clip import (
     open_clip,
     pictures,
 )
-from kickout_lane_jobs.probe.measures import Meter, summary, working_size
+from kickout_lane_jobs.probe.measures import Meter, path_of, summary, working_size
 from kickout_lane_jobs.probe.page import page_of
 from kickout_lane_jobs.probe.places import (
     GHOST,
     KEPT,
     Place,
+    Shift,
     boxes_on,
     chosen,
     linked,
@@ -117,10 +119,11 @@ def look(
     frames: list[int],
     clip: Clip,
     picked: Picked,
+    at: dict[int, Shift],
     out: Path,
 ) -> tuple[dict[str, Any], list[Place]]:
     found = [boxes_on(picked[index]) for index in frames]
-    places = linked(found)
+    places = linked(found, [at[index] for index in frames])
     rows = []
     for slot, index in enumerate(frames):
         shown = [(str(p.number), p.boxes[slot]) for p in places if slot in p.boxes]
@@ -175,8 +178,11 @@ def read_clip(name: str, shot: str | None, path: Path, out: Path) -> dict[str, A
         "spans": {},
         "crops": {},
     }
+    route = path_of(readings)
+    near = {index: int(np.abs(np.array(steady) - index).argmin()) for index in looked}
+    at = {index: (route[i][0], route[i][1]) for index, i in near.items()}
     for span, frames in spans.items():
-        seen, places = look(name, span, frames, clip, picked, out)
+        seen, places = look(name, span, frames, clip, picked, at, out)
         result["spans"][span] = seen
         if shot in ("1", "4") or span == "laid":
             result["crops"] |= crops(name, places, frames, picked, out / "crops")

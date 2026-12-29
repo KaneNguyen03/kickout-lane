@@ -41,7 +41,9 @@ def test_boxes_that_come_back_are_one_place() -> None:
     cashew: Box = (100, 100, 100, 60)
     drifted: Box = (120, 110, 100, 60)
     beside: Box = (400, 100, 100, 60)
-    places = linked([[cashew, beside], [drifted], [beside, (125, 112, 100, 60)]])
+    still_there = [(0.0, 0.0)] * 3
+    found = [[cashew, beside], [drifted], [beside, (125, 112, 100, 60)]]
+    places = linked(found, still_there)
     assert [sorted(place.boxes) for place in places] == [[0, 1, 2], [0, 2]]
     assert places[0].boxes[1] == drifted
 
@@ -49,7 +51,16 @@ def test_boxes_that_come_back_are_one_place() -> None:
 def test_two_boxes_in_one_frame_are_two_places() -> None:
     one: Box = (100, 100, 100, 60)
     near: Box = (110, 100, 100, 60)
-    assert len(linked([[one], [one, near]])) == 2
+    assert len(linked([[one], [one, near]], [(0.0, 0.0)] * 2)) == 2
+
+
+def test_a_place_follows_the_hand_that_holds_the_phone() -> None:
+    drift = [(0.0, 0.0), (90.0, -60.0), (200.0, 10.0)]
+    boxes: list[list[Box]] = [
+        [(500 + int(dx), 300 + int(dy), 60, 60)] for dx, dy in drift
+    ]
+    assert len(linked(boxes, drift)) == 1
+    assert len(linked(boxes, [(0.0, 0.0)] * 3)) == 3
 
 
 def test_an_ideal_desk_a_sheet_and_the_card_give_every_cashew_one_box() -> None:
@@ -103,9 +114,8 @@ def test_shake_is_what_is_left_of_a_smooth_path() -> None:
     clock = np.arange(120)
     jerk = 10 * np.sin(clock)
     path = np.stack([7.0 * clock + jerk, jerk], axis=1)
-    steps = [(float(x), float(y)) for x, y in np.diff(path, axis=0)]
-    assert shake_of(steps) == pytest.approx(10 / np.sqrt(2), rel=0.1)
-    straight = [(7.0, 0.0)] * 120
+    assert shake_of(path) == pytest.approx(10 / np.sqrt(2), rel=0.1)
+    straight = np.stack([7.0 * clock, 0.0 * clock], axis=1)
     assert shake_of(straight) == pytest.approx(0, abs=1e-6)
 
 

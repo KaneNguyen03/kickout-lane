@@ -27,7 +27,14 @@ class Reading:
     sharpness: float
     noise: float
     difference: float | None
-    step: tuple[float, float] | None
+    moved: tuple[float, float] | None
+    lasted: float | None
+
+    @property
+    def speed(self) -> float | None:
+        if self.moved is None or self.lasted is None:
+            return None
+        return math.hypot(*self.moved) / self.lasted / RATE
 
 
 def resized(image: Image, size: tuple[int, int]) -> Image:
@@ -83,14 +90,13 @@ class Meter:
     def read(self, image: Image, seconds: float) -> Reading:
         grey = grey_of(image)
         small = gate_size(grey)
-        difference = step = None
+        difference = moved = lasted = None
         if self.before is not None:
             earlier, last = self.before
-            share = 1 / RATE / (seconds - earlier)
+            lasted = seconds - earlier
             change = np.abs(small.astype(np.int16) - gate_size(last).astype(np.int16))
             difference = float(change.mean())
-            dx, dy = movement(last, grey)
-            step = (dx * share, dy * share)
+            moved = movement(last, grey)
         self.before = (seconds, grey)
         return Reading(
             seconds,
@@ -99,15 +105,15 @@ class Meter:
             laplacian_variance(grey),
             noise_of(grey),
             difference,
-            step,
+            moved,
+            lasted,
         )
 
 
-def shake_of(steps: list[tuple[float, float]]) -> float:
+def shake_of(path: NDArray[np.float64]) -> float:
     length = round(SMOOTHED * RATE) | 1
-    if len(steps) < 2 * length:
+    if len(path) < 2 * length:
         return math.nan
-    path = np.cumsum(np.asarray(steps, dtype=np.float64), axis=0)
     kernel = np.ones(length) / length
     smooth = np.stack(
         [np.convolve(path[:, axis], kernel, mode="valid") for axis in (0, 1)], axis=1
@@ -117,12 +123,12 @@ def shake_of(steps: list[tuple[float, float]]) -> float:
     return float(np.sqrt((left**2).mean()))
 
 
-def speed_of(steps: list[tuple[float, float]]) -> float:
-    return float(np.median([math.hypot(*step) for step in steps])) if steps else 0.0
+def path_of(readings: list[Reading]) -> NDArray[np.float64]:
+    return np.cumsum([reading.moved or (0.0, 0.0) for reading in readings], axis=0)
 
 
 def summary(readings: list[Reading]) -> dict[str, float]:
-    steps = [reading.step for reading in readings if reading.step]
+    speeds = [r.speed for r in readings if r.speed is not None]
     changes = [r.difference for r in readings if r.difference is not None]
     return {
         "brightness": float(np.median([r.brightness for r in readings])),
@@ -130,6 +136,6 @@ def summary(readings: list[Reading]) -> dict[str, float]:
         "sharpness": float(np.median([r.sharpness for r in readings])),
         "noise": float(np.median([r.noise for r in readings])),
         "difference": float(np.median(changes)) if changes else math.nan,
-        "speed": speed_of(steps),
-        "shake": shake_of(steps),
+        "speed": float(np.median(speeds)) if speeds else math.nan,
+        "shake": shake_of(path_of(readings)),
     }
