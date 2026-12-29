@@ -27,7 +27,7 @@ The phone is always at one height: where the dark field of the printed card just
 - **The working picture.** Every frame is turned upright and shrunk by area to 1,280 px on its longer side, the size of our own frames. At most 30 frames a second are read, by the time stamped on each.
 - **The frames that are looked at.** The span of a shot is cut into twelve equal parts and the frame in the middle of each is taken. The span is the clip without its first and last second. Shot 5 has two: seconds 1 to 4 (empty) and the last five without the last one (laid).
 - **The locator** is entry 2's (`find_parts` in `jobs/src/kickout_lane_jobs/dataset/boxes.py`): brighter or more coloured than the median of the picture's edge, Otsu's threshold, opening, closing, filled holes. The smallest part it may report is 0.2 % of the picture, which is an oval 64 px wide and 37 px high. A box that touches the picture's edge is left out, because a cut part is never judged.
-- **A place** is a box that comes back: boxes of the twelve frames that overlap by at least 0.3 are one place, once the movement of the phone between the two frames is taken off. Nobody holds a phone as still as a stand does. The kit numbers the places and draws them.
+- **A place** is a box that comes back: boxes of two of the twelve frames are one place when, once the movement of the phone between them is taken off, their middles lie within 0.8 of the larger one's longer side and neither is more than three times as large as the other. Cashews three fingers apart lie twice as far from each other. Nobody holds a phone as still as a stand does. The kit numbers the places and draws them.
 - **What a person or an agent adds.** For each place one word: which row its cashew lies in, or "nothing" when the box holds no cashew, more than one, a piece of one, or one in a box more than twice as large as the cashew needs (the agreement of 0.5 that the evaluation asks of a box). Then each of two readers, who know neither the rows nor this page, gets the crops of the places in a shuffled order and says "whole" or "defective".
 
 | Figure     | What it is                                                                                                                                                                                    |
@@ -160,6 +160,7 @@ uv run --locked python -m kickout_lane_jobs.probe decide <that folder> <reading.
 - **Entry 8.**
   - Film first, limits never: this page's numbers stand in `rule.py`, and a test holds the two equal.
   - Give the readers the crops only, not the overlays, which show the rows, and not this page.
+  - If one cashew has two numbers, a hand or a jerk broke its place; do not add the two up, film the shot again. A hand that moves through the picture is taken for the phone's movement.
   - A single shot can be filmed again while the cashews still lie there. The sheet for Kane, [g0-shots.vi.md](g0-shots.vi.md), asks to keep them until the clips are read, so run `intake` at once.
 - **Entry 10, the quality gate.** On the 160 × 120 picture of the plan (`cashew/normal/016`, five frames a level):
   - The Laplacian variance falls with the light as well as with blur: 519 on a clean frame, 140 under mild dim light, 35 and 10 below it. Divide it by the brightness squared and the light is nearly gone.

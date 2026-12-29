@@ -1,3 +1,4 @@
+import math
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -12,7 +13,8 @@ from kickout_lane_jobs.dataset.boxes import (
 from kickout_lane_jobs.dataset.images import Image, halve
 
 SLOTS = 12
-SAME = 0.3
+NEAR = 0.8
+ALIKE = 3
 KEPT = 9
 GHOST = 3
 Shift = tuple[float, float]
@@ -50,11 +52,12 @@ def threshold_on(image: Image) -> int:
     return otsu(foreground_score(halve(image)))
 
 
-def overlap(first: Box, second: Box) -> float:
-    width = min(first[0] + first[2], second[0] + second[2]) - max(first[0], second[0])
-    height = min(first[1] + first[3], second[1] + second[3]) - max(first[1], second[1])
-    shared = max(0, width) * max(0, height)
-    return shared / (first[2] * first[3] + second[2] * second[3] - shared)
+def apart(first: Box, second: Box) -> float:
+    (x, y, w, h), (u, v, p, q) = first, second
+    if not 1 / ALIKE <= (w * h) / (p * q) <= ALIKE:
+        return math.inf
+    way = math.hypot(x + w / 2 - u - p / 2, y + h / 2 - v - q / 2)
+    return way / max(w, h, p, q)
 
 
 def shifted(box: Box, shift: Shift) -> Box:
@@ -71,16 +74,15 @@ def linked(found: list[list[Box]], at: list[Shift]) -> list[Place]:
 
         pairs = sorted(
             (
-                (overlap(carried(place), box), place.number, index)
+                (apart(carried(place), box), place.number, index)
                 for place in places
                 for index, box in enumerate(boxes)
-            ),
-            reverse=True,
+            )
         )
         taken: set[int] = set()
-        for share, number, index in pairs:
+        for way, number, index in pairs:
             place = places[number - 1]
-            if share >= SAME and index not in taken and slot not in place.boxes:
+            if way <= NEAR and index not in taken and slot not in place.boxes:
                 place.boxes[slot] = boxes[index]
                 taken.add(index)
         for index, box in enumerate(boxes):

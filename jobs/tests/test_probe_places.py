@@ -54,6 +54,18 @@ def test_two_boxes_in_one_frame_are_two_places() -> None:
     assert len(linked([[one], [one, near]], [(0.0, 0.0)] * 2)) == 2
 
 
+def test_a_box_of_another_size_or_further_off_is_another_place() -> None:
+    cashew: Box = (100, 100, 100, 60)
+    still_there = [(0.0, 0.0)] * 2
+    for box, places in (
+        ((180, 100, 100, 60), 1),
+        ((181, 100, 100, 60), 2),
+        ((100, 100, 200, 90), 1),
+        ((60, 90, 200, 95), 2),
+    ):
+        assert len(linked([[cashew], [box]], still_there)) == places
+
+
 def test_a_place_follows_the_hand_that_holds_the_phone() -> None:
     drift = [(0.0, 0.0), (90.0, -60.0), (200.0, 10.0)]
     boxes: list[list[Box]] = [

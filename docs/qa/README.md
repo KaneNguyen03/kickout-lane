@@ -7,6 +7,7 @@ Test logs, one per plan entry. Each entry adds `entry-NN-<name>.md` with the com
 - [entry-02-overlays.md](entry-02-overlays.md): plan entry 2, the 100 overlays, one line each.
 - [entry-03-design.md](entry-03-design.md): plan entry 3, the design: the closing review of entry 2, the gates, the new gates red on planted faults, what changed after looking, the three people, sizes, fonts, departures.
 - [entry-04-spike.md](entry-04-spike.md): plan entry 4, spike S1: the closing review of entry 3, the order of the work, the runs, the planted slownesses, the hunt for figures too good, the gates.
+- [entry-05-camera-probe.md](entry-05-camera-probe.md): plan entry 5, the camera probe kit: the closing review of entry 7, the rule before any video, our levels in the kit's units, what OpenCV reads of a phone's file, the eight broken intakes, three made desks, strangers' clips, the sheet read by people who knew nothing.
 - [entry-06-sequences.md](entry-06-sequences.md): plan entry 6, the sequences and the noise suite: the closing review of entry 4, the decoder, the sheets and the readers, the runs, the hashes on each machine, the trivial reader, OpenCV beside them, the broken generators, the gates.
 - [entry-07-harness.md](entry-07-harness.md): plan entry 7, the evaluation: the closing review of entry 6, the order of the work, every look at test and calibration, the other hand, the cheat that got through, the sixty overlays, the runs, the gates.
 
