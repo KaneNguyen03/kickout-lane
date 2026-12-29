@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { Condition } from "@kickout-lane/core";
+import { CONDITIONS, conditionName } from "@kickout-lane/core";
 import { calibrationEntries, testEntries } from "./catalogue.ts";
 import { decodeEntry, makeSequence } from "./make.ts";
 import { readJson } from "./system.ts";
@@ -22,26 +22,22 @@ const catalogue = readJson<Catalogue>("data/sequences.json");
 const shortest = [...catalogue.sets.test].sort(
   (a, b) => a.frames - b.frames,
 )[0];
+const entry = entries.find((item) => item.id === shortest?.id);
 
 describe("the same seed gives the same hashes", () => {
-  const conditions: Condition[] = [
-    { kind: "clean" },
-    { kind: "noise", level: "mild" },
-  ];
-
-  it.each(conditions)(
-    "remakes $kind of the shortest test sequence",
-    (condition) => {
-      const entry = entries.find((item) => item.id === shortest?.id);
+  it.each(
+    CONDITIONS.map(
+      (condition) => [conditionName(condition), condition] as const,
+    ),
+  )(
+    "remakes the shortest test photograph under %s",
+    (name, condition) => {
       if (!entry || !shortest) {
         throw new Error("no test sequence");
       }
-      const name =
-        condition.kind === "clean"
-          ? "clean"
-          : `${condition.kind}-${condition.level}`;
       const made = makeSequence(entry, condition, decodeEntry(entry));
       expect([made.delivered, made.sha256]).toEqual(shortest.sequences[name]);
     },
+    600_000,
   );
 });

@@ -63,7 +63,7 @@ export const NORMAL_TABLE = Float32Array.from({ length: 65536 }, (_, i) =>
 );
 
 const rotate = (value: number, bits: number) =>
-  ((value << bits) | (value >>> (32 - bits))) >>> 0;
+  (value << bits) | (value >>> (32 - bits));
 
 export class Random {
   private a: number;
@@ -72,10 +72,10 @@ export class Random {
   private d: number;
 
   constructor(seed: Seed) {
-    this.a = (seed[0] | seed[1] | seed[2] | seed[3]) === 0 ? 1 : seed[0];
-    this.b = seed[1];
-    this.c = seed[2];
-    this.d = seed[3];
+    this.a = (seed[0] | seed[1] | seed[2] | seed[3]) === 0 ? 1 : seed[0] | 0;
+    this.b = seed[1] | 0;
+    this.c = seed[2] | 0;
+    this.d = seed[3] | 0;
   }
 
   next(): number {
