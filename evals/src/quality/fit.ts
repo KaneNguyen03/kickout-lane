@@ -32,7 +32,7 @@ const rightFor = (name: string): readonly QualityWord[] =>
   RIGHT_WORDS[name.replace(WITHOUT_BELT, "").split("-")[0] ?? ""] ??
   [];
 
-const rowsOf = (items: readonly Item[]) =>
+export const rowsOf = (items: readonly Item[]) =>
   [...grouped(items, ({ seen }) => seen.condition)].map(([condition, own]) =>
     conditionRow(condition, own),
   );

@@ -1,15 +1,56 @@
-import { conditionName, type Quality } from "@kickout-lane/core";
+import {
+  conditionName,
+  type Quality,
+  type QualityWord,
+} from "@kickout-lane/core";
 import type { Job } from "../harness/choice.ts";
 import { defectiveParts, truly, type Made } from "../harness/made.ts";
 import { sceneOf } from "../harness/scenes.ts";
 import { sightOf, type Sight } from "../harness/sight.ts";
 import { numbersFrom, type Read } from "./readings.ts";
-import { NEEDED, mostSaid, type Seen } from "./rule.ts";
+import { qualityFrom } from "./marks.ts";
+import type { Item } from "./report.ts";
+import { NEEDED, judgedBy, mostSaid, type Seen } from "./rule.ts";
 
 const partsThatDecide = (sight: Sight) =>
   sight.scene.label === "anomaly"
     ? defectiveParts(sight)
     : sight.scene.parts.map((_, part) => part);
+
+export type Marked = {
+  readonly sequence: string;
+  readonly quality: string;
+};
+
+type Shown = Omit<Seen, "numbers"> & { readonly frames: number };
+
+export const shownIn = ({ entry, condition }: Job): Shown => {
+  const sight = sightOf(sceneOf(entry, condition));
+  const placeOf = new Map(sight.placed.map(({ frame }, i) => [frame, i]));
+  return {
+    category: entry.category,
+    label: sight.scene.label,
+    condition: sight.scene.condition,
+    pair: entry.pair,
+    frames: sight.placed.length,
+    wholeIn: sight.wholeIn.map((frames) =>
+      frames.map((frame) => placeOf.get(frame) ?? NaN),
+    ),
+    decides: partsThatDecide(sight),
+  };
+};
+
+export const itemMarked = (
+  seen: Shown,
+  quality: string,
+  without: QualityWord | null = null,
+): Item => {
+  if (quality.length !== seen.frames) {
+    throw new Error(`${quality.length} frames judged of ${seen.frames}`);
+  }
+  const read = [...quality].map((mark) => qualityFrom(mark, without));
+  return { seen, judged: judgedBy(seen, read) };
+};
 
 export const seenIn = ({ entry, condition }: Job, read: Read): Seen => {
   const sight = sightOf(sceneOf(entry, condition));

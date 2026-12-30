@@ -1,0 +1,5 @@
+{
+  "amendment": "Amendment of 30 December 2026: the quality gate is frozen",
+  "nightly": ["committed, severe: jpeg-severe"],
+  "pullRequest": ["committed, severe: every severe but drops"]
+}

@@ -1,5 +1,7 @@
 import {
+  QUALITY_LIMITS,
   conditionName,
+  gateOf,
   type Box,
   type Condition,
   type Frame,
@@ -7,6 +9,7 @@ import {
 } from "@kickout-lane/core";
 import type { Entry } from "../sequences/catalogue.ts";
 import { makeSequence } from "../sequences/make.ts";
+import { markOf } from "../quality/marks.ts";
 import { opaqueName, sceneOf } from "./scenes.ts";
 import { sightOf } from "./sight.ts";
 
@@ -28,6 +31,7 @@ export type Look = {
   readonly border: readonly number[];
   readonly fileBytes: number;
   readonly parts: readonly (PartLight | null)[];
+  readonly quality: string;
 };
 
 const BLUR = 2;
@@ -141,7 +145,12 @@ export const lookAt = (
   const sight = sightOf(sceneOf(entry, condition));
   const parts: (PartLight | null)[] = entry.parts.map(() => null);
   const middles = parts.map((_, part) => sight.middleOf(part));
+  const gate = gateOf(QUALITY_LIMITS);
+  const marks: string[] = [];
   const onFrame = (frame: Frame) => {
+    if (frame.image) {
+      marks.push(markOf(gate(frame.image, frame.micros / 1000)));
+    }
     middles.forEach((middle, part) => {
       const box = frame.parts[part]?.box;
       if (frame.image && middle === frame.index && box) {
@@ -162,5 +171,6 @@ export const lookAt = (
     ]),
     fileBytes: made.features.file_bytes ?? 0,
     parts,
+    quality: marks.join(""),
   };
 };

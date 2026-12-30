@@ -32,6 +32,7 @@ const looks = () => {
       border: [],
       fileBytes: 0,
       parts: [],
+      quality: "",
     };
   });
 };

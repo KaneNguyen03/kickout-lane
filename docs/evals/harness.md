@@ -235,7 +235,7 @@ Making frames is what costs; reading a hand-in costs nothing beside it. Four pro
 
 - **Entry 10, the quality gate.**
   - The floors and ceilings are in `thresholds.json`: coverage of at least 0.90 clean, 0.75 under each mild and 0.50 under each moderate condition, and at most 0.20 under each severe one but drops. **Severe drops have a floor of 0.50**: do not hold because frames are missing.
-  - The six reasons for HOLD have none for "too noisy", "too much glare" or "too compressed". The made inspectors say `blurred` there. Another reason needs the plan's word.
+  - Since entry 10 the reasons for HOLD hold "too noisy", "too much glare" and "too compressed" as well. The made inspectors still say `blurred` there; no gate reads a reason.
   - The pull request sees 16 pictures a level. Calibrate and judge on the nightly run, or on the kept small pictures (above).
 - **Entries 11 and 12, the tracker and the state machine.** Drive them without pixels, over all 10,000 sequences. Count a view only when the inspector's own box lies wholly inside the frame. An edge misjudged by 10 px gives early verdicts in 0.050 of the pictures, exactly the limit, and one misjudged by 15 px in 0.22. A part lost and found again under a new number once in each sequence brings the 95th percentile of the time to 41 of the 45 frames allowed. One slip of a view turns four gates red, so read the early one first (the review's honest inspectors, 400 test pictures, clean and under severe drops). A verdict before three or four whole views is an early verdict and has its own gate. A track's views are its own: a part followed again under a new number needs three or four new ones. Every track must end with a word.
 - **Entry 13, the verifier's fit.**

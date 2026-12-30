@@ -54,7 +54,10 @@ export const spreads = (seen: readonly Seen[], condition = "clean") =>
       : [];
   });
 
-export type Item = { readonly seen: Seen; readonly judged: Judged };
+export type Item = {
+  readonly seen: Omit<Seen, "numbers">;
+  readonly judged: Judged;
+};
 
 const labelsApart = (items: readonly Item[]) => {
   const held = (label: Seen["label"]) => {

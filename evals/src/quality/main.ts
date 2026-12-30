@@ -1,9 +1,21 @@
+import { QUALITY_LIMITS, qualityOf } from "@kickout-lane/core";
 import { entriesOf, everyJob, shardOf } from "../harness/choice.ts";
 import type { Entry } from "../sequences/catalogue.ts";
 import { madeAsHashed } from "../harness/looks.ts";
-import { files, host, now, readJson, writeJson } from "../sequences/system.ts";
-import { jobKey, readKey, seenIn } from "./behind.ts";
-import { reported, type Sequence } from "./fit.ts";
+import {
+  files,
+  host,
+  now,
+  readJson,
+  writeJson,
+  writeRows,
+} from "../sequences/system.ts";
+import type { Gate } from "../harness/gates.ts";
+import type { Look } from "../harness/light.ts";
+import { opaqueName } from "../harness/scenes.ts";
+import { itemMarked, jobKey, readKey, seenIn, shownIn } from "./behind.ts";
+import { reported, rowsOf, type Sequence } from "./fit.ts";
+import { gatesBehind, readingsBehind } from "./gates.ts";
 import {
   OTHER_NAMES,
   conditionOf,
@@ -11,7 +23,19 @@ import {
   sampleOf,
 } from "./otherwise.ts";
 import type { Seen } from "./rule.ts";
-import { photosInTurn, readSequence, type Read } from "./readings.ts";
+import { markOf } from "./marks.ts";
+import {
+  numbersFrom,
+  photosInTurn,
+  readSequence,
+  type Read,
+} from "./readings.ts";
+import { tablesOf, written, type Fit, type Time } from "./tables.ts";
+
+const THRESHOLDS = "evals/src/harness/thresholds.json";
+const MARKS = "data/quality-calibration.json";
+const FITTED = "evals/results/quality/calibration.json";
+const TIMED = "evals/results/quality/time.json";
 
 const [command = "", ...rest] = host.argv.slice(2);
 const option = (name: string, fallback: string) =>
@@ -106,7 +130,82 @@ const fit = () => {
   );
 };
 
-const commands: Readonly<Record<string, () => void>> = { read, fit };
+const marks = () => {
+  const out = option("out", MARKS);
+  const jobs = everyJob(entriesOf("calibration"));
+  const markOfRead = new Map(
+    paths()
+      .filter((path) => path !== out)
+      .flatMap((path) =>
+        readJson<Read[]>(path)
+          .filter(({ sha256 }) => sha256 !== null)
+          .map(
+            (read) =>
+              [
+                readKey(read),
+                read.numbers
+                  .map((row) =>
+                    markOf(qualityOf(numbersFrom(row), QUALITY_LIMITS)),
+                  )
+                  .join(""),
+              ] as const,
+          ),
+      ),
+  );
+  writeRows(out, {
+    format: 1,
+    limits: QUALITY_LIMITS,
+    sequences: jobs.map((job) => markOfRead.get(jobKey(job)) ?? ""),
+  });
+  say(`the marks of ${markOfRead.size} sequences`);
+};
+
+const judge = () => {
+  const out = option("out", "judged.json");
+  const looks = paths()
+    .filter((path) => path !== out)
+    .flatMap((path) => readJson<Look[]>(path));
+  const jobs = everyJob(entriesOf("test"));
+  const wrong = madeAsHashed(jobs, looks);
+  if (wrong.length > 0) {
+    throw new Error(`${wrong.length} faults: ${wrong.slice(0, 10).join("; ")}`);
+  }
+  const { gates } = readJson<{ gates: Gate[] }>(THRESHOLDS);
+  const lines = gatesBehind(gates, readingsBehind(jobs, looks), "nightly");
+  const marksOf = new Map(looks.map((look) => [look.sequence, look.quality]));
+  writeJson(out, {
+    run: option("name", "a run"),
+    gates: lines.map(({ says }) => says),
+    conditions: rowsOf(
+      jobs.map((job) =>
+        itemMarked(
+          shownIn(job),
+          marksOf.get(opaqueName(job.entry, job.condition)) ?? "",
+        ),
+      ),
+    ),
+  });
+  lines.forEach(({ says }) => say(says));
+  const red = lines.filter((line) => line.red);
+  if (red.length > 0) {
+    throw new Error(`${red.length} gates are red and stand on no list`);
+  }
+};
+
+const tables = () =>
+  say(
+    tablesOf(readJson<Fit>(FITTED), readJson<Time>(TIMED))
+      .map(written)
+      .join("\n\n"),
+  );
+
+const commands: Readonly<Record<string, () => void>> = {
+  read,
+  fit,
+  marks,
+  judge,
+  tables,
+};
 const chosen = commands[command];
 if (!chosen) {
   throw new Error(`say one of: ${Object.keys(commands).join(", ")}`);

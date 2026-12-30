@@ -29,6 +29,7 @@ import {
 import { tried } from "./harness/trial.ts";
 import type { Reading } from "./harness/types.ts";
 import { subsetOf } from "./sequences/catalogue.ts";
+import { BEHIND, gatesBehind, readingsBehind } from "./quality/gates.ts";
 import {
   files,
   host,
@@ -221,6 +222,19 @@ const pullRequest = async () => {
         ? []
         : [`${inspector.name} does not fail ${inspector.failsAt}`];
   });
+  const behind = gatesBehind(
+    fewer,
+    readingsBehind(
+      jobs,
+      looked.flatMap((path) => readJson<Look[]>(path)),
+    ),
+    "pullRequest",
+  );
+  say(`${BEHIND}:`);
+  behind.forEach(({ says }) => say(`  ${says}`));
+  surprises.push(
+    ...behind.flatMap(({ red, says }) => (red ? [`${BEHIND}: ${says}`] : [])),
+  );
   if (surprises.length > 0) {
     throw new Error(surprises.join("\n"));
   }
