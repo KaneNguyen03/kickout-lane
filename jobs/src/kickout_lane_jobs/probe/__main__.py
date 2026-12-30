@@ -1,4 +1,5 @@
 import argparse
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -33,6 +34,7 @@ def main(arguments: list[str]) -> int:
     take = commands.add_parser("intake", help="a folder of clips in, one page out")
     take.add_argument("clips", type=Path)
     take.add_argument("--out", type=Path, required=True)
+    take.add_argument("--only-pictures", action="store_true")
     answer = commands.add_parser("decide", help="the three answers by the rule")
     answer.add_argument("page", type=Path, help="the folder intake wrote")
     answer.add_argument("reading", type=Path, help="what the readers said, as JSON")
@@ -44,14 +46,16 @@ def main(arguments: list[str]) -> int:
     options = parser.parse_args(arguments)
     if options.command == "intake":
         try:
-            intake(options.clips, options.out)
+            intake(options.clips, options.out, options.only_pictures)
         except Misplaced as misplaced:
             print(misplaced, file=sys.stderr)
             return 2
-        print("wrote page.html, figures.json and the overlays")
+        print("wrote the pictures" if options.only_pictures else "wrote page.html")
     elif options.command == "decide":
         clips = json.loads((options.page / "figures.json").read_text(encoding="utf-8"))
-        reading = json.loads(options.reading.read_text(encoding="utf-8"))
+        written = options.reading.read_bytes()
+        reading = json.loads(written)
+        print(f"reading {hashlib.sha256(written).hexdigest()}")
         for question, said in decided(clips, reading).items():
             print(f"{question}: {said.answer} ({said.because})")
     elif options.command == "sample":

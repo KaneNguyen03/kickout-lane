@@ -22,6 +22,7 @@ from clips import (
     with_colours,
     written,
 )
+from kickout_lane_jobs.dataset.boxes import Box
 from kickout_lane_jobs.dataset.images import Image
 from kickout_lane_jobs.probe import clip as clip_module
 from kickout_lane_jobs.probe import intake as intake_module
@@ -36,6 +37,7 @@ from kickout_lane_jobs.probe.clip import (
 )
 from kickout_lane_jobs.probe.container import Facts, deeper_than_eight, read_facts
 from kickout_lane_jobs.probe.intake import Misplaced, intake, spans_of
+from kickout_lane_jobs.probe.places import Place, Shift, linked
 
 FRAMES = 40
 TICKS = CLOCK // 30
@@ -298,6 +300,19 @@ def test_a_file_that_is_no_video_is_refused(tmp_path: Path) -> None:
             open_clip(path)
 
 
+def test_a_file_that_may_not_be_opened_is_refused_without_its_name(
+    tmp_path: Path, capfd: pytest.CaptureFixture[str]
+) -> None:
+    folder = tmp_path / "clips"
+    folder.mkdir()
+    path = folder / "IMG_20261230_101112.mp4"
+    path.write_bytes(bytes(64))
+    path.chmod(0)
+    clips = intake(folder, tmp_path / "page")
+    assert clips == {"clip 1": {"refused": "unreadable"}}
+    assert "IMG_" not in "".join(capfd.readouterr())
+
+
 def test_a_small_picture_is_refused(tmp_path: Path) -> None:
     path = written(tmp_path / "one.mp4", 3, lambda index: coded(index, 960, 540))
     with pytest.raises(Refused, match="small"):
@@ -366,6 +381,48 @@ def test_nothing_is_written_into_a_repository(copy: Path, tmp_path: Path) -> Non
     link.symlink_to(here)
     with pytest.raises(Misplaced, match="outside one"):
         intake(copy.parent, link / "page")
+
+
+def test_the_movement_of_the_phone_is_handed_on_to_the_places(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    folder = tmp_path / "clips"
+    folder.mkdir()
+    still = coded(0)
+    written(folder / "one.mp4", FRAMES, lambda i: np.roll(still, 6 * i, axis=1))
+    handed: list[list[Shift]] = []
+
+    def linked_and_noted(found: list[list[Box]], at: list[Shift]) -> list[Place]:
+        handed.append(at)
+        return linked(found, at)
+
+    monkeypatch.setattr(intake_module, "linked", linked_and_noted)
+    clips = intake(folder, tmp_path / "page")
+    frames = clips["clip 1"]["spans"]["whole"]["frames"]
+    assert [across for across, _ in handed[0]] == pytest.approx(
+        [6 * frame["frame"] for frame in frames], abs=6
+    )
+    assert max(abs(down) for _, down in handed[0]) < 6
+
+
+def test_the_pictures_come_without_a_figure(
+    copy: Path, tmp_path: Path, capfd: pytest.CaptureFixture[str]
+) -> None:
+    out, drawn_on = tmp_path / "pictures", tmp_path / "page"
+    shutil.copy(copy, copy.with_name("1.mp4"))
+    intake(copy.parent, out, only_pictures=True)
+    names = sorted(path.name for path in out.iterdir())
+    assert names == [f"clip-1-whole-{slot:02}.jpg" for slot in range(1, 13)]
+    intake(copy.parent, drawn_on)
+    plain, boxed = (
+        np.asarray(cv2.imread(str(folder / names[0])), np.int16)
+        for folder in (out, drawn_on)
+    )
+    assert np.abs(boxed - plain).max() > 100
+    assert code_of(plain.astype(np.uint8)) == code_of(boxed.astype(np.uint8))
+    said = "".join(capfd.readouterr())
+    assert "The clip is shorter than its shot needs." in said
+    assert "Video ngắn quá" in said
 
 
 def test_a_used_folder_is_refused(copy: Path) -> None:

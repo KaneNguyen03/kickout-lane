@@ -145,8 +145,8 @@ def check_times(times: tuple[float, ...], stated_seconds: float) -> None:
 def open_clip(path: Path) -> Clip:
     try:
         facts = read_facts(path)
-    except (struct.error, IndexError, ZeroDivisionError) as broken:
-        raise Refused("unreadable") from broken
+    except (OSError, struct.error, IndexError, ZeroDivisionError):
+        raise Refused("unreadable") from None
     check_file(facts)
     capture = opened(path)
     width = capture.get(cv2.CAP_PROP_FRAME_WIDTH)

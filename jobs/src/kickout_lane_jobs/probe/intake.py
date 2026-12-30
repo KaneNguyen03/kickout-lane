@@ -113,6 +113,10 @@ def crops(
     return key
 
 
+def file_of(name: str, span: str, slot: int) -> str:
+    return f"{name}-{span}-{slot:02}.jpg".replace(" ", "-")
+
+
 def look(
     name: str,
     span: str,
@@ -127,7 +131,7 @@ def look(
     rows = []
     for slot, index in enumerate(frames):
         shown = [(str(p.number), p.boxes[slot]) for p in places if slot in p.boxes]
-        file = f"{name}-{span}-{slot + 1:02}.jpg".replace(" ", "-")
+        file = file_of(name, span, slot + 1)
         save(out / file, drawn(picked[index], shown))
         rows.append(
             {
@@ -146,13 +150,26 @@ def look(
     return {"frames": rows, "places": seen}, places
 
 
-def read_clip(name: str, shot: str | None, path: Path, out: Path) -> dict[str, Any]:
+def opened_at(shot: str | None, path: Path) -> tuple[Clip, dict[str, list[int]]]:
     clip = open_clip(path)
     if shot and clip.facts is None:
         raise Refused("another kind")
-    spans = {
-        span: chosen(clip.times, *ends) for span, ends in spans_of(shot, clip).items()
-    }
+    spans = spans_of(shot, clip)
+    return clip, {span: chosen(clip.times, *ends) for span, ends in spans.items()}
+
+
+def hand_over(name: str, shot: str | None, path: Path, out: Path) -> dict[str, Any]:
+    clip, spans = opened_at(shot, path)
+    looked = {index for frames in spans.values() for index in frames}
+    picked = {i: working_size(image) for i, _, image in pictures(clip, looked)}
+    for span, frames in spans.items():
+        for slot, index in enumerate(frames, 1):
+            save(out / file_of(name, span, slot), picked[index])
+    return {}
+
+
+def read_clip(name: str, shot: str | None, path: Path, out: Path) -> dict[str, Any]:
+    clip, spans = opened_at(shot, path)
     steady = evenly(clip.times)
     looked = {index for frames in spans.values() for index in frames}
     meter, readings, picked = Meter(), [], {}
@@ -207,18 +224,22 @@ def named(folder: Path) -> list[tuple[str, str | None, Path]]:
     ]
 
 
-def intake(folder: Path, out: Path) -> dict[str, Any]:
+def intake(folder: Path, out: Path, only_pictures: bool = False) -> dict[str, Any]:
     folder, out = outside_a_repository(folder), outside_a_repository(out)
     if out.exists() and any(out.iterdir()):
         raise Misplaced("The folder for the page is not empty. Name a new one.")
-    (out / "crops").mkdir(parents=True, exist_ok=True)
+    (out if only_pictures else out / "crops").mkdir(parents=True, exist_ok=True)
+    read = hand_over if only_pictures else read_clip
     clips: dict[str, Any] = {}
     for name, shot, path in named(folder):
         try:
-            clips[name] = read_clip(name, shot, path, out)
+            clips[name] = read(name, shot, path, out)
+            print(f"{name}: read", flush=True)
         except Refused as refused:
             clips[name] = {"refused": refused.reason}
-        print(f"{name}: {clips[name].get('refused') or 'read'}", flush=True)
+            print(f"{name}: {refused.english} {refused.vietnamese}", flush=True)
+    if only_pictures:
+        return clips
     figures = json.dumps(clips, indent=1) + "\n"
     (out / "figures.json").write_text(figures, encoding="utf-8")
     (out / "page.html").write_text(page_of(clips, REFUSALS), encoding="utf-8")
