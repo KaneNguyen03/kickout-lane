@@ -28,8 +28,10 @@ export type Order<P> =
   | { readonly do: "restart" }
   | { readonly do: "stop"; readonly why: Stop };
 
+export type Final = Stop | "the source is gone";
+
 export type Empty =
-  "nothing yet" | "hidden" | "too old" | "the clock" | "it failed" | Stop;
+  "nothing yet" | "hidden" | "too old" | "the clock" | "it failed" | Final;
 
 export type Screen<P, R> =
   | {
@@ -95,6 +97,7 @@ export type Scheduler<P, R> = {
   readonly show: (now: number) => Orders<P>;
   readonly change: (now: number) => Orders<P>;
   readonly end: (now: number) => Orders<P>;
+  readonly gone: (now: number) => Orders<P>;
   readonly screen: (now: number) => Screen<P, R>;
   readonly counts: () => Counts;
   readonly rung: () => Rung;
@@ -138,8 +141,7 @@ export const schedulerOf = <P, R>(
   let run = 1;
   let visible = true;
   let ended = false;
-  let stopped: Stop | null = null;
-  let warm = false;
+  let final: Final | null = null;
   let failing = false;
   let hangsInARow = 0;
   let firstMs: number | null = null;
@@ -192,12 +194,14 @@ export const schedulerOf = <P, R>(
     }
     run += 1;
     pace.forget();
+    hangsInARow = 0;
+    firstMs = null;
     traces = [];
     return [...discard(), ...clear(why)];
   };
 
   const stop = (why: Stop): Order<P>[] => {
-    stopped = why;
+    final = why;
     return [...discard(), ...clear(why), { do: "stop", why }];
   };
 
@@ -219,7 +223,7 @@ export const schedulerOf = <P, R>(
     if (took < 0 || waited < 0 || now < held.since) {
       return [];
     }
-    if (!warm) {
+    if (firstMs === null) {
       firstMs = took;
       return [];
     }
@@ -233,7 +237,7 @@ export const schedulerOf = <P, R>(
     arrive: (frame, now) => {
       const { index, at, picture } = frame;
       const old = lastIndex !== null && index <= lastIndex;
-      if (!visible || ended || stopped || old) {
+      if (!visible || ended || final || old) {
         count.turnedAway += 1;
         return [release(picture)];
       }
@@ -259,15 +263,10 @@ export const schedulerOf = <P, R>(
       working = null;
       hangsInARow = 0;
       const orders: Order<P>[] = [];
-      if ("failed" in answer) {
-        count.failed += 1;
-        failing = true;
-        if (!shown) {
-          empty = "it failed";
-        }
-      } else {
-        count.finished += 1;
-        failing = false;
+      count["failed" in answer ? "failed" : "finished"] += 1;
+      if (!held.outdated) {
+        failing = "failed" in answer;
+        empty = failing && !shown ? "it failed" : empty;
       }
       const drawable =
         "result" in answer && !held.outdated && answer.picture !== null;
@@ -277,7 +276,6 @@ export const schedulerOf = <P, R>(
       } else if (answer.picture !== null) {
         orders.push(release(answer.picture));
       }
-      warm = true;
       return [...orders, ...next(now)];
     },
     tick: (now) => {
@@ -291,10 +289,10 @@ export const schedulerOf = <P, R>(
         return [];
       }
       count.lost += 1;
-      hangsInARow += 1;
+      hangsInARow += working.outdated ? 0 : 1;
       lostTickets.add(working.ticket);
       working = null;
-      warm = false;
+      firstMs = null;
       const orders: Order<P>[] = [{ do: "restart" }];
       return hangsInARow >= limits.hangs
         ? [...orders, ...stop("it hangs")]
@@ -302,7 +300,7 @@ export const schedulerOf = <P, R>(
     },
     hide: () => {
       visible = false;
-      return ended ? [] : startAnew("hidden");
+      return startAnew("hidden");
     },
     show: (now) => {
       visible = true;
@@ -317,28 +315,32 @@ export const schedulerOf = <P, R>(
     change: () => {
       lastIndex = null;
       ended = false;
-      stopped = null;
-      hangsInARow = 0;
+      final = null;
       return startAnew("nothing yet");
     },
     end: () => {
       ended = true;
       return [];
     },
+    gone: () => {
+      final = "the source is gone";
+      return startAnew(final);
+    },
     screen: (now) => {
       if (!visible) {
         return { there: false, why: "hidden" };
       }
       if (!shown) {
-        return { there: false, why: stopped ?? empty };
+        return { there: false, why: final ?? empty };
       }
       const { picture, result, index, ticket, at } = shown;
       const age = now - at;
-      const done = ended && !working && !waiting;
+      const newer = count.captured - ticket;
+      const last = ended && newer === 0;
       if (age < 0) {
         return { there: false, why: "the clock" };
       }
-      if (age > limits.stale && !done) {
+      if (age > limits.stale && !last) {
         return { there: false, why: failing ? "it failed" : "too old" };
       }
       return {
@@ -348,8 +350,8 @@ export const schedulerOf = <P, R>(
         index,
         ticket,
         age,
-        newer: count.captured - ticket,
-        ended: done,
+        newer,
+        ended: last,
       };
     },
     counts: () => ({

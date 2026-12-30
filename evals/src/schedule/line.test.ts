@@ -233,16 +233,33 @@ describe("the virtual clock", () => {
     expect(slow.replaced).toBeGreaterThan(0);
   });
 
-  it("gives up a stage that never ends, and works the last frame of a source", async () => {
-    const { log, counts } = await play({
-      frames: pictures(200, 1000 / 30),
-      freshInspector: () => readsItsNumber,
-      cost: (stage, { index }) =>
-        index === 50 && stage === "locate" ? Infinity : 5,
+  it.each([3001, Infinity])(
+    "gives up a stage of %s ms, and works the last frame of a source",
+    async (ms) => {
+      const { log, counts } = await play({
+        frames: pictures(200, 1000 / 30),
+        freshInspector: () => readsItsNumber,
+        cost: (stage, { index }) =>
+          index === 50 && stage === "locate" ? ms : 5,
+      });
+      expect(counts).toMatchObject({ lost: 1, waiting: 0, working: 0 });
+      expect(log.at(-1)).toMatchObject({ did: "draw", index: 200 });
+      expect(log.find(({ did }) => did === "lose")).toMatchObject({
+        index: 50,
+      });
+    },
+  );
+
+  it("names the stage that threw", async () => {
+    const { log } = await play({
+      frames: pictures(1, 1),
+      freshInspector: () => (_, stage) =>
+        stage("locate", () => {
+          throw new Error("no cloth");
+        }),
+      cost: () => 1,
     });
-    expect(counts).toMatchObject({ lost: 1, waiting: 0, working: 0 });
-    expect(log.at(-1)).toMatchObject({ did: "draw", index: 200 });
-    expect(log.find(({ did }) => did === "lose")).toMatchObject({ index: 50 });
+    expect(log.at(-1)).toMatchObject({ why: "locate: no cloth" });
   });
 });
 

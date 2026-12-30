@@ -151,7 +151,7 @@ const check = (seen: Watched) => {
       "a picture on the screen was let go",
     );
     holds(
-      shown.ended ||
+      (shown.ended && shown.newer === 0) ||
         (shown.age >= 0 && shown.age <= seen.scheduler.limits.stale),
       `the screen shows a result ${shown.age} ms old`,
     );
@@ -196,7 +196,8 @@ const eventOf = (random: Random, seen: Watched, camera: { index: number }) => {
     obey(seen, seen.scheduler.change(seen.now));
     camera.index = random.integer(1000);
   } else if (dice < 0.97) {
-    obey(seen, seen.scheduler.end(seen.now));
+    const { end, gone } = seen.scheduler;
+    obey(seen, (random.uniform() < 0.5 ? end : gone)(seen.now));
   } else if (dice < 0.98) {
     seen.now -= random.between(0, 2000);
   } else {
@@ -356,14 +357,73 @@ export const properties: readonly Property[] = [
     },
   },
   {
+    name: "three hangs end the line only in a row, and not the time a page was hidden",
+    holds: (line) => {
+      const seen = watch(line);
+      let index = 0;
+      const hang = () => {
+        index += 1;
+        arrive(seen, index);
+        seen.now += 3001;
+        obey(seen, seen.scheduler.tick(seen.now));
+      };
+      for (let round = 0; round < 5; round += 1) {
+        hang();
+        hang();
+        index += 1;
+        arrive(seen, index);
+        seen.now += 40;
+        answer(seen);
+      }
+      holds(
+        seen.orders.every((order) => order.do !== "stop"),
+        "hangs that are far apart end the line",
+      );
+      const hidden = watch(line);
+      arrive(hidden, 1);
+      hidden.now += 100;
+      obey(hidden, hidden.scheduler.hide(hidden.now));
+      hidden.now += 60_000;
+      obey(hidden, hidden.scheduler.tick(hidden.now));
+      obey(hidden, hidden.scheduler.show(hidden.now));
+      hidden.now += 100;
+      obey(hidden, hidden.scheduler.tick(hidden.now));
+      holds(
+        hidden.scheduler.counts().lost === 0,
+        "the time a page was hidden counts as a hang",
+      );
+    },
+  },
+  {
+    name: "a frame with an old number is turned away",
+    holds: (line) => {
+      const seen = watch(line);
+      [5, 5, 4, 6].forEach((index) => arrive(seen, index));
+      const { captured, turnedAway, missing } = seen.scheduler.counts();
+      holds(
+        captured === 2 && turnedAway === 2 && missing === 0,
+        `${captured} taken and ${turnedAway} turned away, not two and two`,
+      );
+    },
+  },
+  {
     name: "what is on the screen says its age, and is gone after a second",
     holds: (line) => {
       const seen = watch(line);
+      arrive(seen, 0, seen.now - 20);
+      answer(seen);
       arrive(seen, 1, seen.now - 10);
       seen.now += 90;
       answer(seen);
       const fresh = seen.scheduler.screen(seen.now + 100);
       holds(fresh.there && fresh.age === 200, "the age is not the frame's");
+      arrive(seen, 2);
+      arrive(seen, 3);
+      const passed = seen.scheduler.screen(seen.now);
+      holds(
+        passed.there && passed.newer === 2,
+        "it does not say how many frames are newer",
+      );
       const old = seen.scheduler.screen(seen.now + 1000);
       holds(!old.there && old.why === "too old", "an old result stays");
     },
@@ -397,6 +457,66 @@ export const properties: readonly Property[] = [
       answer(seen);
       holds(seen.scheduler.screen(seen.now).there, "the line does not go on");
       check(seen);
+    },
+  },
+  {
+    name: "nothing of the run before reaches the next: no word, no hang, no first frame",
+    holds: (line) => {
+      const failing = watch(line);
+      arrive(failing, 1);
+      obey(failing, failing.scheduler.change(failing.now));
+      answer(failing, failing.working, false);
+      const screen = failing.scheduler.screen(failing.now);
+      holds(
+        !screen.there && screen.why === "nothing yet",
+        "the new source is said to have failed",
+      );
+      const hanging = watch(line);
+      const hang = () => {
+        hanging.now += 3001;
+        obey(hanging, hanging.scheduler.tick(hanging.now));
+      };
+      [1, 2, 3].forEach((index) => {
+        arrive(hanging, index);
+        if (index < 3) {
+          hang();
+        }
+      });
+      obey(hanging, hanging.scheduler.hide(hanging.now));
+      obey(hanging, hanging.scheduler.show(hanging.now));
+      hang();
+      [4, 5].forEach((index) => {
+        arrive(hanging, index);
+        hang();
+      });
+      holds(
+        hanging.scheduler.counts().lost === 5 &&
+          hanging.orders.every((order) => order.do !== "stop"),
+        "a hang of the run before counts against the new one",
+      );
+      const first = watch(line);
+      for (const [index, ms] of [
+        [1, 40],
+        [2, 40],
+      ] as const) {
+        arrive(first, index);
+        first.now += ms;
+        answer(first);
+      }
+      obey(first, first.scheduler.change(first.now));
+      for (const [index, ms] of [
+        [1, 800],
+        [2, 40],
+      ] as const) {
+        arrive(first, index);
+        first.now += ms;
+        answer(first);
+      }
+      const { firstMs, traces } = first.scheduler.timing();
+      holds(
+        firstMs === 800 && traces.every(({ took }) => took < 100),
+        `the new run's first frame lies among the others, and ${firstMs} ms is said to be the first`,
+      );
     },
   },
   {
@@ -443,6 +563,70 @@ export const properties: readonly Property[] = [
       );
       arrive(seen, 3);
       holds(seen.scheduler.counts().captured === 2, "a frame after the end");
+      obey(seen, seen.scheduler.hide(seen.now));
+      obey(seen, seen.scheduler.show(seen.now));
+      holds(
+        !seen.scheduler.screen(seen.now).there,
+        "the end outlives a hidden page",
+      );
+    },
+  },
+  {
+    name: "a result that was gone does not come back when the source ends",
+    holds: (line) => {
+      const failing = watch(line);
+      arrive(failing, 1);
+      answer(failing);
+      for (let index = 2; index <= 60; index += 1) {
+        failing.now += 1000;
+        arrive(failing, index);
+        answer(failing, failing.working, false);
+      }
+      obey(failing, failing.scheduler.end(failing.now));
+      const failed = failing.scheduler.screen(failing.now);
+      holds(
+        !failed.there && failed.why === "it failed",
+        "a minute-old result is back",
+      );
+      const { seen: slow } = steady(line, () => 1200, 10_000, {
+        budget: Infinity,
+      });
+      obey(slow, slow.scheduler.end(slow.now));
+      while (slow.working) {
+        holds(
+          !slow.scheduler.screen(slow.now).there,
+          "a result that is not the last is shown after its second",
+        );
+        slow.now += 1200;
+        answer(slow);
+      }
+      const last = slow.scheduler.screen(slow.now + 60_000);
+      holds(
+        last.there && last.ended && last.newer === 0,
+        "the last frame of a slow line does not stay",
+      );
+    },
+  },
+  {
+    name: "a source that is gone leaves nothing on the screen, and says so",
+    holds: (line) => {
+      const seen = watch(line);
+      [1, 2, 3].forEach((index) => arrive(seen, index));
+      answer(seen);
+      obey(seen, seen.scheduler.gone(seen.now));
+      const screen = seen.scheduler.screen(seen.now);
+      holds(
+        !screen.there && screen.why === "the source is gone",
+        "it does not say that the source is gone",
+      );
+      answer(seen);
+      holds(
+        !seen.scheduler.screen(seen.now).there,
+        "the answer of a source that is gone is drawn",
+      );
+      arrive(seen, 4);
+      holds(seen.scheduler.counts().captured === 3, "it still takes frames");
+      check(seen);
     },
   },
   {
@@ -511,6 +695,22 @@ export const properties: readonly Property[] = [
       holds(top[0] === 2 && top[1] === 1, "it did not step down first");
       const up = rungs.find(({ rung }, i) => i > 0 && rung.crops === 2);
       holds(up !== undefined, "it never goes back up");
+      const { rungs: rare } = steady(
+        line,
+        (rung) => (rung.crops === 2 ? 150 : 20),
+        60_000,
+        {},
+        250,
+      );
+      const [, down, again] = rare;
+      holds(
+        down !== undefined && again !== undefined,
+        "a camera of four a second moves no step",
+      );
+      holds(
+        (again?.at ?? 0) - (down?.at ?? 0) > 12_000,
+        "it goes up on five seconds of a window that is not full",
+      );
       const { rungs: middle } = steady(
         line,
         (rung) => (rung.crops === 2 ? 150 : 60),
