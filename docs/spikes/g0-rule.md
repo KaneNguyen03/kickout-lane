@@ -154,8 +154,8 @@ uv run --locked python -m kickout_lane_jobs.probe decide <that other folder> <re
    - a cashew touches the picture's edge (but for shot 3, whose sweep asks for it) or another cashew;
    - the number of cashews or their order is wrong, or the picture is upside down;
    - the card's dark field does not fill the picture: white shows on all four sides at once;
-   - the pictures of a shot held still are blurred;
-   - in a shot held still, the rows stand turned from one picture to the next, or have jumped by more than a cashew's width. The kit takes a shift of the phone off and not a turn, and a turn breaks a cashew's place in two.
+   - the pictures of shot 1, 4 or 5 are blurred; shot 2 is left out, because a phone always smooths a dim picture;
+   - in a shot held still, the rows stand turned by more than about 10 degrees from one picture to the next, or have jumped by more than a cashew's width. The kit takes a shift of the phone off and not a turn, and a turn breaks a cashew's place in two.
 
    **A shot with a fault from this list is filmed again. If it cannot be, it counts as refused:** its clip is taken out of the folder, and the decisions that need it are "not shown". **The last take counts,** and entry 8 says how many there were of each shot. After step 3 nothing is filmed again.
 
@@ -195,7 +195,7 @@ No command prints a file's name, because a phone writes the date into it, and no
 ## What later entries must know
 
 - **Entry 8.**
-  - Film first, limits never: this page's numbers stand in `rule.py`, a test holds the two equal, and the plan's amendment names the hashes of the six files that make up the rule. A test is red when one of them changes and the amendment does not.
+  - Film first, limits never: this page's numbers stand in `rule.py`, a test holds the two equal, and the plan's amendment names the hashes of the eight files that make up the rule. A test is red when one of them changes and the amendment does not.
   - The order of the steps above is part of the rule: pictures, faults, last take, figures, readers, hash, answers.
   - One cashew with two numbers has a broken place. It counts as it stands, and the two are not added up; what breaks one, a turn of the phone, is on the list of faults and is seen before any figure. A hand that moves through the picture is taken for the phone's movement. A phone that smooths white paper may leave the measure nothing to hold on to: on the made sheet it is right at 1, 0.7 and 0.42 of the light and lost at 0.2, which no shot asks for.
   - The sheet for Kane, [g0-shots.vi.md](g0-shots.vi.md), asks to keep the cashews until the clips are read, so do steps 1 and 2 at once. What Kane throws away by the sheet's own checks, before sending, is no take.
@@ -225,6 +225,6 @@ No clip of Kane's existed at any of them. "Strangers' clips" are the four in the
 | `07759f1`, 23:03              | the movement of the phone is taken off before boxes of two frames are compared                                                                                                                                                                                              | **yes,** the bottle caps, whose places it was made for |
 | `af63392`, 23:40              | boxes are one place by the nearness of their middles, within 0.8 of the longer side, and no longer by an overlap of 0.3                                                                                                                                                     | **yes**                                                |
 | `e9bb013`, 30 December        | after the review: the median and not the highest empty threshold; two readers for the words, and "nothing" where they differ; frames taken off; the shake from shot 1 and not from shot 3; when a shot is filmed again; how an anchor is found; what a refused shot answers | yes, by then                                           |
-| the closing look, 30 December | which readers and which hash count; that a shot with a fault must be filmed again or counts as refused; two faults more, blur and a turn; the locator and the choice of the frames under a hash of their own. No figure and no line of the kit                              | yes, by then                                           |
+| the closing look, 30 December | which readers and which hash count; that a shot with a fault must be filmed again or counts as refused; two faults more, blur and a turn; the locator, the choice of the frames and the reading of a clip under a hash of their own. No figure and no line of the kit       | yes, by then                                           |
 
 **None moved one of the limits in the tables above.** On the three made desks the floor moved one answer: without it the middling desk is "not shown", with it "stays, on a sheet of paper". Since then decisions 1 and 2 have stayed as they were through every change. Decision 3 moved with the last one: the ideal and the hopeless desk go from "they fit" to "not shown", because the sweep of shot 3 no longer passes for a shaking hand and only the dim light is left within our levels.

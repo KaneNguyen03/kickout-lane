@@ -232,6 +232,8 @@ def test_the_page_and_the_rule_hold_the_same_limits() -> None:
         "probe/places.py",
         "probe/measures.py",
         "probe/intake.py",
+        "probe/clip.py",
+        "probe/container.py",
         "dataset/boxes.py",
     ],
 )
