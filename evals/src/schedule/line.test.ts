@@ -310,7 +310,12 @@ describe("the stage clocks", () => {
 
   it("read how fine the clock is, and see one that was made coarse", () => {
     expect(smallestStep(now)).toBeLessThan(0.1);
-    expect(smallestStep(() => Math.floor(now()))).toBe(1);
+    let at = 0;
+    const coarse = () => {
+      at += 0.25;
+      return Math.floor(at);
+    };
+    expect(smallestStep(coarse)).toBe(1);
   });
 });
 
