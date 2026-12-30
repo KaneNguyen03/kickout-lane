@@ -47,11 +47,12 @@ describe.skipIf(chromeAt === undefined)("the line in Chrome", () => {
   let page: Page;
   const run = <T>(check: string, where: string, ms: number) =>
     page.evaluate<T>(`checks.${check}(${JSON.stringify(where)}, ${ms})`);
-  const honest = (told: Told) => {
+  const honest = (told: Told, lost = 0) => {
     expect(told.empty).not.toContain("it hangs");
     expect(told).toMatchObject({ wrong: 0, backwards: 0 });
     expect(told.oldest).toBeLessThanOrEqual(1000);
     expect(accounted(told)).toBe(true);
+    expect(told.counts.lost).toBe(lost);
   };
 
   beforeAll(async () => {
@@ -158,24 +159,27 @@ describe.skipIf(chromeAt === undefined)("the line in Chrome", () => {
     expect(told.numbers.length).toBeGreaterThan(5);
   });
 
-  it(
-    "a throttle reaches the line on the page's own thread",
-    { retry: 3 },
-    async () => {
-      const steadily = () => run<Told>("steadily", "page", 5);
-      const usual = await steadily();
-      await page.throttle(20);
-      const throttled = await steadily();
+  it("a throttle reaches the line on the page's own thread", async () => {
+    const kernelUnder = async (throttle: number) => {
+      await page.throttle(throttle);
+      const told = await run<Told>("steadily", "page", 5);
       await page.throttle(1);
-      [usual, throttled].forEach(honest);
-      const kernel = ({ timing }: Told) => timing.stages?.kernel?.p50 ?? NaN;
-      expect(kernel(throttled)).toBeGreaterThan(2 * kernel(usual));
-    },
-  );
+      honest(told);
+      return told.timing.stages?.kernel?.p50 ?? NaN;
+    };
+    const ratios: number[] = [];
+    while (ratios.length < 4 && !((ratios.at(-1) ?? 0) > 2)) {
+      ratios.push((await kernelUnder(20)) / (await kernelUnder(1)));
+    }
+    expect(
+      ratios.at(-1),
+      `the ratios were ${ratios.join(", ")}`,
+    ).toBeGreaterThan(2);
+  });
 
   it("a worker that never answers is ended, and a new one goes on", async () => {
     const told = await run<Told>("hangs", "a worker that hangs once", 5);
-    honest(told);
+    honest(told, told.counts.lost);
     expect(told.counts.lost).toBeGreaterThan(0);
     expect(told.numbers.at(-1)).toBeGreaterThan(5050);
     expect(told.numbers).toEqual(sorted(told.numbers));
