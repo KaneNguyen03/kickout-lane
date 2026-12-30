@@ -149,16 +149,18 @@ uv run --locked python -m kickout_lane_jobs.probe decide <that other folder> <re
 ```
 
 1. **The pictures without the figures.** `--only-pictures` writes the twelve frames of each span as they are, no box and no number, and prints what it refuses, in both languages.
-2. **Is a shot filmed again?** Only when the kit refuses it, or for a fault on this list that somebody finds on those pictures, before any figure is read:
+2. **Is a shot filmed again?** Only when the kit refuses it, or for a fault on this list, which somebody looks for on those pictures before any figure is read:
    - something other than the cashews, the desk, the paper or the card is in the picture, a hand in the empty seconds of shot 5 among them;
    - a cashew touches the picture's edge (but for shot 3, whose sweep asks for it) or another cashew;
    - the number of cashews or their order is wrong, or the picture is upside down;
-   - the card's dark field does not fill the picture: white shows on all four sides at once.
+   - the card's dark field does not fill the picture: white shows on all four sides at once;
+   - the pictures of a shot held still are blurred;
+   - in a shot held still, the rows stand turned from one picture to the next, or have jumped by more than a cashew's width. The kit takes a shift of the phone off and not a turn, and a turn breaks a cashew's place in two.
 
-   **The last take counts,** and entry 8 says how many there were of each shot. After step 3 nothing is filmed again.
+   **A shot with a fault from this list is filmed again. If it cannot be, it counts as refused:** its clip is taken out of the folder, and the decisions that need it are "not shown". **The last take counts,** and entry 8 says how many there were of each shot. After step 3 nothing is filmed again.
 
 3. **`intake` without the flag** writes `page.html`, `figures.json`, the twelve overlays of each span and, in `crops/`, the crops. The readers get the overlays or the crops, never the page.
-4. **`reading.json`** holds what the four readers said. Under `overlays`, two of them: for each shot and each numbered place a list of one word and the numbers of the overlays, 1 to 12, that are taken off. Under `crops`, the two others. **Its SHA-256 is posted in entry 8's pull request before `decide` runs;** `decide` prints it first.
+4. **`reading.json`** holds what the four readers said. Under `overlays`, two of them: for each shot and each numbered place a list of one word and the numbers of the overlays, 1 to 12, that are taken off. Under `crops`, the two others. **Its SHA-256 is posted in entry 8's pull request before `decide` runs;** `decide` prints it first. **The first four readers count, and so does the first hash that is posted.** A reader is asked again only about the line at which `decide` stopped; then the hash of the mended file is posted beside the first, and the two files differ in that line alone.
 5. **`decide`** prints the three answers by `rule.py`. It stops, and names the place or the crop, unless every place seen in three frames or more has one of the three words from both readers and each reader of the crops has named every crop.
 
 ```json
@@ -193,15 +195,15 @@ No command prints a file's name, because a phone writes the date into it, and no
 ## What later entries must know
 
 - **Entry 8.**
-  - Film first, limits never: this page's numbers stand in `rule.py`, a test holds the two equal, and the plan's amendment names the hashes of the four files that make up the rule. A test is red when one of them changes and the amendment does not.
+  - Film first, limits never: this page's numbers stand in `rule.py`, a test holds the two equal, and the plan's amendment names the hashes of the six files that make up the rule. A test is red when one of them changes and the amendment does not.
   - The order of the steps above is part of the rule: pictures, faults, last take, figures, readers, hash, answers.
-  - One cashew with two numbers has a broken place. It counts as it stands, and the two are not added up. A hand that moves through the picture is taken for the phone's movement. A phone that smooths white paper may leave the measure nothing to hold on to: on the made sheet it is right at 1, 0.7 and 0.42 of the light and lost at 0.2, which no shot asks for.
+  - One cashew with two numbers has a broken place. It counts as it stands, and the two are not added up; what breaks one, a turn of the phone, is on the list of faults and is seen before any figure. A hand that moves through the picture is taken for the phone's movement. A phone that smooths white paper may leave the measure nothing to hold on to: on the made sheet it is right at 1, 0.7 and 0.42 of the light and lost at 0.2, which no shot asks for.
   - The sheet for Kane, [g0-shots.vi.md](g0-shots.vi.md), asks to keep the cashews until the clips are read, so do steps 1 and 2 at once. What Kane throws away by the sheet's own checks, before sending, is no take.
 - **Entry 10, the quality gate.** On the 160 × 120 picture of the plan (`cashew/normal/016`, five frames a level):
   - The Laplacian variance falls with the light as well as with blur: 519 on a clean frame, 140 under mild dim light, 35 and 10 below it. Divide it by the brightness squared and the light is nearly gone.
   - It does not see noise: 519 clean, 530, 549 and 583 at the three levels. The frame difference hardly does either (6.4 clean, 6.8 to 7.7). A gate that is to hold noisy frames back needs a measure at full size, such as `noise_of`.
   - A phone lifts the exposure in a dim room, so a dim desk may arrive bright and noisy, not dark.
-- **Entry 15, the locator.** A camera does not know a photograph's share, so the smallest part here is a share of the frame, 0.002. Boxes on the picture's edge are left out. Wood grain of a cashew's own colour runs into the cashews and gives long thin boxes of its own; a page with a white edge is one part. **It has no least contrast, and a yes on paper rests on one:** on an empty sheet it draws boxes round the grain, so entry 15 has to build the floor of this page and take its height from shot 5. No shot shows an empty desk any more, so what the locator draws on one is not known.
+- **Entry 15, the locator.** **Until Kane's clips are read, `boxes.py` stays as it is:** decision 1 judges the locator in that file, and its hash is part of the rule. A change of the locator goes into another file or waits. A camera does not know a photograph's share, so the smallest part here is a share of the frame, 0.002. Boxes on the picture's edge are left out. Wood grain of a cashew's own colour runs into the cashews and gives long thin boxes of its own; a page with a white edge is one part. **It has no least contrast, and a yes on paper rests on one:** on an empty sheet it draws boxes round the grain, so entry 15 has to build the floor of this page and take its height from shot 5. No shot shows an empty desk any more, so what the locator draws on one is not known.
 - **Entry 19, live mode.** Ask the visitor to come within 40 cm of a real cashew, to let the card's dark field fill the picture, and to lay a cashew with its hollow side away, as on the card. A card printed in grey is found as well as one in colour, but the verifier will have learned colour. An iPhone changes its lens when it comes close.
 - **Entry 25, the forty clips.** The sheet's settings hold there too, and `intake` reads any number of clips in a folder.
 
@@ -223,5 +225,6 @@ No clip of Kane's existed at any of them. "Strangers' clips" are the four in the
 | `07759f1`, 23:03              | the movement of the phone is taken off before boxes of two frames are compared                                                                                                                                                                                              | **yes,** the bottle caps, whose places it was made for |
 | `af63392`, 23:40              | boxes are one place by the nearness of their middles, within 0.8 of the longer side, and no longer by an overlap of 0.3                                                                                                                                                     | **yes**                                                |
 | `e9bb013`, 30 December        | after the review: the median and not the highest empty threshold; two readers for the words, and "nothing" where they differ; frames taken off; the shake from shot 1 and not from shot 3; when a shot is filmed again; how an anchor is found; what a refused shot answers | yes, by then                                           |
+| the closing look, 30 December | which readers and which hash count; that a shot with a fault must be filmed again or counts as refused; two faults more, blur and a turn; the locator and the choice of the frames under a hash of their own. No figure and no line of the kit                              | yes, by then                                           |
 
 **None moved one of the limits in the tables above.** On the three made desks the floor moved one answer: without it the middling desk is "not shown", with it "stays, on a sheet of paper". Since then decisions 1 and 2 have stayed as they were through every change. Decision 3 moved with the last one: the ideal and the hopeless desk go from "they fit" to "not shown", because the sweep of shot 3 no longer passes for a shaking hand and only the dim light is left within our levels.
