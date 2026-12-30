@@ -1,5 +1,5 @@
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
-  test: { maxWorkers: 2, testTimeout: 120_000, hookTimeout: 120_000 },
+  test: { maxWorkers: 2, testTimeout: 300_000, hookTimeout: 300_000 },
 });

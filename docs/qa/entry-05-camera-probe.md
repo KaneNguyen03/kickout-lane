@@ -158,6 +158,8 @@ On the tree of the last commit:
 | `npm run build`     | exit 0                                                                            |
 | `npm test`          | three times, one after another: the "logs" comment of the pull request holds them |
 
+**A time limit, not a result.** On `aba19f0` the first two of three local runs were red: test 22 of `checks.test.ts` (entry 6) passed 120 s, the limit for one test, on a machine with a load of 20 to 25 that gives a build about a twentieth of a core. The third run was green, 369 and 469 tests. On GitHub's runner all of Vitest takes 21 s on the same commit. The limit is there to end a test that hangs, so it is 300 s now; no test changed.
+
 The faults planted for each new check are above: two in the harness by hand, three more and the kit's eight on every run. The page and the rule are held equal by `test_the_page_and_the_rule_hold_the_same_limits`.
 
 ## Not verified
