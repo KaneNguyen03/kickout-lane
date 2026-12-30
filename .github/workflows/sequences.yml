@@ -2,6 +2,14 @@ name: sequences
 
 on:
   workflow_dispatch:
+    inputs:
+      make:
+        description: What to make
+        type: choice
+        default: hashes
+        options:
+          - hashes
+          - quality of calibration
 
 permissions: {}
 
@@ -27,15 +35,24 @@ jobs:
         with:
           version: "0.13.13"
           enable-cache: false
-      - run: uv sync
-      - run: npm run dataset -- fetch
-      - run: npm run dataset -- calibration
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      - id: pictures
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
-          name: calibration
-          path: data/extracted/calibration/
+          path: data/extracted/calibration
+          key: calibration-${{ hashFiles('data/manifest.json') }}
+      - if: steps.pictures.outputs.cache-hit != 'true'
+        run: |
+          uv sync
+          npm run dataset -- fetch
+          npm run dataset -- calibration
+      - if: steps.pictures.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: data/extracted/calibration
+          key: calibration-${{ hashFiles('data/manifest.json') }}
 
   hash:
+    if: inputs.make == 'hashes'
     needs: calibration
     runs-on: ubuntu-24.04
     timeout-minutes: 150
@@ -55,10 +72,11 @@ jobs:
         with:
           node-version: 26.13.1
       - run: npm ci
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
-          name: calibration
-          path: data/extracted/calibration/
+          path: data/extracted/calibration
+          key: calibration-${{ hashFiles('data/manifest.json') }}
+          fail-on-cache-miss: true
       - name: hash
         run: |
           set -euo pipefail
@@ -78,4 +96,47 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: hash-${{ matrix.shard }}
+          path: out/
+
+  quality:
+    if: inputs.make != 'hashes'
+    needs: calibration
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    env:
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26.13.1
+      - run: npm ci
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: data/extracted/calibration
+          key: calibration-${{ hashFiles('data/manifest.json') }}
+          fail-on-cache-miss: true
+      - name: read the quality of every frame
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          pids=()
+          for part in 0 1 2 3; do
+            node evals/src/quality/main.ts read --set calibration --shard "$((SHARD * 4 + part))" --of 64 --out "out/quality-$SHARD-$part.json" &
+            pids+=("$!")
+          done
+          for pid in "${pids[@]}"; do
+            wait "$pid"
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: quality-${{ matrix.shard }}
           path: out/

@@ -33,7 +33,7 @@ export const looksAt = (jobs: readonly Job[]): Look[] => {
 
 export const madeAsHashed = (
   jobs: readonly Job[],
-  looks: readonly Look[],
+  looks: readonly Pick<Look, "sequence" | "id" | "condition" | "sha256">[],
 ): string[] => {
   const { sets } = readJson<Catalogue>("data/sequences.json");
   const kept = new Map<string, string>(

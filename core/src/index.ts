@@ -2,6 +2,7 @@ export const status = "not built yet";
 
 export * from "./clock.ts";
 export * from "./degrade.ts";
+export * from "./gate.ts";
 export * from "./image.ts";
 export * from "./jpeg.ts";
 export * from "./line.ts";

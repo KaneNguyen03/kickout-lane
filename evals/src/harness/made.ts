@@ -121,7 +121,7 @@ export const handedBy = (
 
 const middleOf = ([x, y, w, h]: Box) => [x + w / 2, y + h / 2] as const;
 
-const defectiveParts = ({ scene }: Sight) => {
+export const defectiveParts = ({ scene }: Sight) => {
   const marked = scene.parts.flatMap(({ defective }, i) =>
     defective ? [i] : [],
   );
@@ -149,7 +149,7 @@ const peakAt = (
     : { peak: { frame, at: sight.shownAt(frame, point), value } };
 };
 
-const truly = (sight: Sight): readonly Judged[] => {
+export const truly = (sight: Sight): readonly Judged[] => {
   const bad = defectiveParts(sight);
   return sight.scene.parts.map(({ box }, i): Judged => {
     const [x, y, w, h] = box;
