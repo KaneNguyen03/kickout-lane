@@ -31,16 +31,19 @@ const madeVideo = () => {
   return { video: video as unknown as HTMLVideoElement, shows, jumpsTo };
 };
 
-const toldBy = (play: (made: ReturnType<typeof madeVideo>) => void) => {
+const toldBy = (
+  play: (made: ReturnType<typeof madeVideo>, leave: () => void) => void,
+) => {
   const told: (number | string)[] = [];
   const made = madeVideo();
-  framesOfVideo(made.video, {
+  const leave = framesOfVideo(made.video, {
     arrive: ({ index }) => told.push(index),
     change: () => told.push("change"),
+    jump: () => told.push("jump"),
     end: () => told.push("end"),
     gone: () => told.push("gone"),
   });
-  play(made);
+  play(made, leave);
   return told;
 };
 
@@ -67,7 +70,7 @@ describe("a film whose pictures come in an order that Chrome gives now and then"
         shows(0);
         shows(0.04);
       }),
-    ).toEqual(["change", 1, "change", 3, 4]);
+    ).toEqual(["change", 1, "jump", 3, 4]);
   });
 
   it("is dragged on, and a picture of before comes first: it is left out", () => {
@@ -78,7 +81,7 @@ describe("a film whose pictures come in an order that Chrome gives now and then"
         shows(0.658);
         shows(3.49);
       }),
-    ).toEqual(["change", 1, "change", 3]);
+    ).toEqual(["change", 1, "jump", 3]);
   });
 
   it("is moved by less than a picture, and the same one comes again: it is taken", () => {
@@ -88,6 +91,49 @@ describe("a film whose pictures come in an order that Chrome gives now and then"
         jumpsTo(3.501);
         shows(3.49);
       }),
-    ).toEqual(["change", 1, "change", 2]);
+    ).toEqual(["change", 1, "jump", 2]);
+  });
+
+  it("is sent to a place before it has shown anything, and its first picture comes all the same: it is left out", () => {
+    expect(
+      toldBy(({ shows, jumpsTo }) => {
+        jumpsTo(2.5);
+        shows(0);
+        shows(2.5);
+        shows(2.54);
+      }),
+    ).toEqual(["change", "jump", 2, 3]);
+  });
+
+  it("two pictures of before come after the jump: both are left out", () => {
+    expect(
+      toldBy(({ shows, jumpsTo }) => {
+        shows(2.32);
+        jumpsTo(0);
+        shows(2.36);
+        shows(2.36);
+        shows(0);
+      }),
+    ).toEqual(["change", 1, "jump", 4]);
+  });
+
+  it("plays far behind its own clock and nobody jumps: every picture is taken", () => {
+    expect(
+      toldBy(({ shows, video }) => {
+        shows(1);
+        Object.assign(video, { currentTime: 1.5 });
+        shows(1.04);
+      }),
+    ).toEqual(["change", 1, 2]);
+  });
+
+  it("was left for another source: its jumps and its end are told to nobody", () => {
+    expect(
+      toldBy(({ shows, jumpsTo }, leave) => {
+        shows(1);
+        leave();
+        jumpsTo(0);
+      }),
+    ).toEqual(["change", 1]);
   });
 });

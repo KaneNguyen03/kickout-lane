@@ -42,6 +42,7 @@ export type Line<P, R> = Pick<
   readonly hide: () => void;
   readonly show: () => void;
   readonly change: () => void;
+  readonly jump: () => void;
   readonly end: () => void;
   readonly gone: () => void;
   readonly screen: () => ReturnType<Scheduler<P, R>["screen"]>;
@@ -97,6 +98,9 @@ export const lineOf = <P, R>({
     },
     change: () => {
       obey(scheduler.change(now()));
+    },
+    jump: () => {
+      obey(scheduler.jump(now()));
     },
     end: () => {
       obey(scheduler.end(now()));
