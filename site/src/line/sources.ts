@@ -2,7 +2,7 @@ import type { Line } from "@kickout-lane/core";
 
 export type Sink = Pick<
   Line<ImageBitmap, unknown>,
-  "arrive" | "change" | "end" | "gone"
+  "arrive" | "change" | "jump" | "end" | "gone"
 >;
 
 const LONG_SIDE = 1280;
@@ -36,11 +36,11 @@ export const framesOfVideo = (
   const grab = grabberOf();
   let request = 0;
   let ending = false;
-  let lastPlace = 0;
+  let lastPlace: number | null = null;
   const isFromBeforeTheJump = (place: number) =>
     video.seeking &&
     place !== lastPlace &&
-    Math.abs(place - lastPlace) < Math.abs(place - video.currentTime);
+    Math.abs(place - (lastPlace ?? 0)) < Math.abs(place - video.currentTime);
   const onFrame: VideoFrameRequestCallback = (
     now,
     { presentedFrames, captureTime, mediaTime },
@@ -66,7 +66,7 @@ export const framesOfVideo = (
   };
   const onJump = () => {
     ending = false;
-    sink.change();
+    sink.jump();
   };
   sink.change();
   request = video.requestVideoFrameCallback(onFrame);

@@ -96,6 +96,7 @@ export type Scheduler<P, R> = {
   readonly hide: (now: number) => Orders<P>;
   readonly show: (now: number) => Orders<P>;
   readonly change: (now: number) => Orders<P>;
+  readonly jump: (now: number) => Orders<P>;
   readonly end: (now: number) => Orders<P>;
   readonly gone: (now: number) => Orders<P>;
   readonly screen: (now: number) => Screen<P, R>;
@@ -112,6 +113,7 @@ type Working<P> = Waiting<P> & {
   readonly rung: Rung;
   readonly since: number;
   readonly outdated: boolean;
+  readonly ofAnotherSource: boolean;
 };
 type Shown<P, R> = Waiting<P> & { readonly result: R };
 
@@ -139,7 +141,7 @@ export const schedulerOf = <P, R>(
   let empty: Empty = "nothing yet";
   let lastIndex: number | null = null;
   let run = 1;
-  let visible = true;
+  let hiddenSince: number | null = null;
   let ended = false;
   let final: Final | null = null;
   let failing = false;
@@ -164,6 +166,7 @@ export const schedulerOf = <P, R>(
       rung,
       since: now,
       outdated: false,
+      ofAnotherSource: false,
     };
     return [{ do: "work", task: { ticket, index, at, picture, run, rung } }];
   };
@@ -188,15 +191,12 @@ export const schedulerOf = <P, R>(
     return [release(picture)];
   };
 
-  const startAnew = (why: Empty): Order<P>[] => {
+  const startRun = (why: Empty): Order<P>[] => {
     if (working) {
       working = { ...working, outdated: true };
     }
     run += 1;
-    pace.forget();
-    hangsInARow = 0;
     firstMs = null;
-    traces = [];
     return [...discard(), ...clear(why)];
   };
 
@@ -237,7 +237,7 @@ export const schedulerOf = <P, R>(
     arrive: (frame, now) => {
       const { index, at, picture } = frame;
       const old = lastIndex !== null && index <= lastIndex;
-      if (!visible || ended || final || old) {
+      if (hiddenSince !== null || ended || final || old) {
         count.turnedAway += 1;
         return [release(picture)];
       }
@@ -279,7 +279,7 @@ export const schedulerOf = <P, R>(
       return [...orders, ...next(now)];
     },
     tick: (now) => {
-      if (!working || !visible) {
+      if (!working || hiddenSince !== null) {
         return [];
       }
       if (now < working.since) {
@@ -289,7 +289,7 @@ export const schedulerOf = <P, R>(
         return [];
       }
       count.lost += 1;
-      hangsInARow += working.outdated ? 0 : 1;
+      hangsInARow += working.ofAnotherSource ? 0 : 1;
       lostTickets.add(working.ticket);
       working = null;
       firstMs = null;
@@ -298,12 +298,13 @@ export const schedulerOf = <P, R>(
         ? [...orders, ...stop("it hangs")]
         : [...orders, ...next(now)];
     },
-    hide: () => {
-      visible = false;
-      return startAnew("hidden");
+    hide: (now) => {
+      hiddenSince ??= now;
+      return startRun("hidden");
     },
     show: (now) => {
-      visible = true;
+      pace.rest(Math.max(0, now - (hiddenSince ?? now)));
+      hiddenSince = null;
       if (working) {
         working = { ...working, since: now };
       }
@@ -316,7 +317,18 @@ export const schedulerOf = <P, R>(
       lastIndex = null;
       ended = false;
       final = null;
-      return startAnew("nothing yet");
+      hangsInARow = 0;
+      traces = [];
+      pace.forget();
+      if (working) {
+        working = { ...working, ofAnotherSource: true };
+      }
+      return startRun("nothing yet");
+    },
+    jump: () => {
+      lastIndex = null;
+      ended = false;
+      return startRun("nothing yet");
     },
     end: () => {
       ended = true;
@@ -324,10 +336,10 @@ export const schedulerOf = <P, R>(
     },
     gone: () => {
       final = "the source is gone";
-      return startAnew(final);
+      return startRun(final);
     },
     screen: (now) => {
-      if (!visible) {
+      if (hiddenSince !== null) {
         return { there: false, why: "hidden" };
       }
       if (!shown) {

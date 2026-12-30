@@ -193,7 +193,8 @@ const eventOf = (random: Random, seen: Watched, camera: { index: number }) => {
     seen.now += random.between(0, 60_000);
     obey(seen, seen.scheduler.show(seen.now));
   } else if (dice < 0.96) {
-    obey(seen, seen.scheduler.change(seen.now));
+    const { change, jump } = seen.scheduler;
+    obey(seen, (random.uniform() < 0.5 ? change : jump)(seen.now));
     camera.index = random.integer(1000);
   } else if (dice < 0.97) {
     const { end, gone } = seen.scheduler;
@@ -225,12 +226,30 @@ const scripted = (line: Line) => {
   }
 };
 
+type Disturb = (seen: Watched) => void;
+const jumps: Disturb = (seen) => {
+  obey(seen, seen.scheduler.jump(seen.now));
+};
+const isHiddenFor =
+  (ms: number): Disturb =>
+  (seen) => {
+    obey(seen, seen.scheduler.hide(seen.now));
+    seen.now += ms;
+    obey(seen, seen.scheduler.show(seen.now));
+  };
+const stopOf = ({ orders }: Watched) =>
+  orders.find((order) => order.do === "stop")?.why ?? "it goes on";
+
 export const steady = (
   line: Line,
   ms: (rung: Rung, now: number) => number,
   forMs: number,
   limits?: Partial<Limits>,
   every = 1000 / 30,
+  disturbance: { readonly every: number; readonly does: Disturb } = {
+    every: Infinity,
+    does: () => undefined,
+  },
 ) => {
   const seen = watch(line, limits);
   const start = seen.now;
@@ -238,15 +257,22 @@ export const steady = (
   let index = 0;
   let next = start;
   let due = Infinity;
+  let disturbed = start;
   while (Math.min(next, due) < start + forMs) {
     if (due <= next) {
       seen.now = due;
       answer(seen);
     } else {
       seen.now = next;
+      if (seen.now - disturbed >= disturbance.every) {
+        disturbance.does(seen);
+        disturbed = seen.now;
+        due = Math.max(due, seen.now);
+      }
       index += 1;
+      obey(seen, seen.scheduler.tick(seen.now));
       arrive(seen, index);
-      next += every;
+      next = seen.now + every;
     }
     const task = seen.tasks[seen.tasks.length - 1];
     if (seen.working && task === seen.working) {
@@ -460,7 +486,7 @@ export const properties: readonly Property[] = [
     },
   },
   {
-    name: "nothing of the run before reaches the next: no word, no hang, no first frame",
+    name: "nothing of the old source reaches the new one: no word, no hang, no first frame",
     holds: (line) => {
       const failing = watch(line);
       arrive(failing, 1);
@@ -482,17 +508,16 @@ export const properties: readonly Property[] = [
           hang();
         }
       });
-      obey(hanging, hanging.scheduler.hide(hanging.now));
-      obey(hanging, hanging.scheduler.show(hanging.now));
+      obey(hanging, hanging.scheduler.change(hanging.now));
       hang();
-      [4, 5].forEach((index) => {
+      [1, 2].forEach((index) => {
         arrive(hanging, index);
         hang();
       });
       holds(
         hanging.scheduler.counts().lost === 5 &&
           hanging.orders.every((order) => order.do !== "stop"),
-        "a hang of the run before counts against the new one",
+        "a hang of the old source counts against the new one",
       );
       const first = watch(line);
       for (const [index, ms] of [
@@ -517,6 +542,77 @@ export const properties: readonly Property[] = [
         firstMs === 800 && traces.every(({ took }) => took < 100),
         `the new run's first frame lies among the others, and ${firstMs} ms is said to be the first`,
       );
+    },
+  },
+  {
+    name: "a film that loops and a page hidden now and then do not hide a dead worker",
+    holds: (line) => {
+      const never = () => Infinity;
+      for (const [what, every, does] of [
+        ["a film of 3.9 s that loops", 3900, jumps],
+        ["a film of 2.7 s that loops", 2700, jumps],
+        ["a film of 9 s that loops", 9000, jumps],
+        ["a page hidden every 5 s", 5000, isHiddenFor(500)],
+        ["a page hidden every 8 s", 8000, isHiddenFor(500)],
+      ] as const) {
+        const { seen } = steady(line, never, 60_000, {}, 1000 / 30, {
+          every,
+          does,
+        });
+        holds(
+          stopOf(seen) === "it hangs" && seen.scheduler.counts().lost === 3,
+          `${what}: ${stopOf(seen)} after ${seen.scheduler.counts().lost} hangs`,
+        );
+      }
+    },
+  },
+  {
+    name: "a film that loops steps down, and says that it is too slow",
+    holds: (line) => {
+      const { seen, rungs } = steady(line, () => 300, 120_000, {}, 1000 / 30, {
+        every: 3900,
+        does: jumps,
+      });
+      holds(rungs.length === 4, `${rungs.length - 1} steps down, not 3`);
+      const { length } = seen.scheduler.timing().traces;
+      holds(length > 60, `${length} frames are left to measure`);
+      holds(stopOf(seen) === "too slow", stopOf(seen));
+      jumps(seen);
+      const after = seen.scheduler.screen(seen.now);
+      holds(
+        !after.there && after.why === "too slow",
+        "a jump makes it forget that it stopped",
+      );
+      obey(seen, seen.scheduler.change(seen.now));
+      const { captured } = seen.scheduler.counts();
+      arrive(seen, 1);
+      holds(
+        seen.scheduler.counts().captured === captured + 1 &&
+          seen.working?.index === 1,
+        "a new source does not revive a line that has stopped",
+      );
+    },
+  },
+  {
+    name: "the seconds that a page is hidden are no calm ones, and those before it are kept",
+    holds: (line) => {
+      const calmBefore = (every: number, hidden: number) => {
+        const { rungs } = steady(
+          line,
+          (rung) => (rung.crops === 2 ? 150 : 20),
+          30_000,
+          {},
+          1000 / 30,
+          { every, does: isHiddenFor(hidden) },
+        );
+        const [, down, up] = rungs;
+        return (up?.at ?? Infinity) - (down?.at ?? 0);
+      };
+      const never = calmBefore(Infinity, 0);
+      const often = calmBefore(3000, 1000);
+      holds(never < 7000, `it goes up after ${never} ms`);
+      holds(often > never + 900, "the hidden seconds count as calm");
+      holds(often < never + 4000, "every hidden second begins the calm anew");
     },
   },
   {
@@ -627,6 +723,16 @@ export const properties: readonly Property[] = [
       arrive(seen, 4);
       holds(seen.scheduler.counts().captured === 3, "it still takes frames");
       check(seen);
+      const ended = watch(line);
+      arrive(ended, 1);
+      answer(ended);
+      obey(ended, ended.scheduler.end(ended.now));
+      obey(ended, ended.scheduler.gone(ended.now));
+      const after = ended.scheduler.screen(ended.now);
+      holds(
+        !after.there && after.why === "the source is gone",
+        "a source that has ended can no longer be gone",
+      );
     },
   },
   {
@@ -769,6 +875,23 @@ export const properties: readonly Property[] = [
       holds(
         traces.every(({ took }) => took < 100),
         "the first frame lies among the others",
+      );
+      const hung = watch(line);
+      for (const [index, ms] of [
+        [1, 40],
+        [2, 3001],
+        [3, 900],
+        [4, 40],
+      ] as const) {
+        arrive(hung, index);
+        hung.now += ms;
+        obey(hung, hung.scheduler.tick(hung.now));
+        answer(hung);
+      }
+      const { firstMs: again, traces: later } = hung.scheduler.timing();
+      holds(
+        again === 900 && later.every(({ took }) => took < 100),
+        "after a restart the first frame lies among the others",
       );
     },
   },

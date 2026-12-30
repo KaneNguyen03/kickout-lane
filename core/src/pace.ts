@@ -19,6 +19,7 @@ export type Pace = {
   readonly rung: () => Rung;
   readonly observe: (took: number, now: number) => Move;
   readonly forget: () => void;
+  readonly rest: (ms: number) => void;
 };
 
 export const nearestRank = (values: readonly number[], share: number) =>
@@ -52,6 +53,9 @@ export const paceOf = (
   return {
     rung: () => ladder[at] ?? ladder[0],
     forget,
+    rest: (ms) => {
+      calmSince = calmSince === null ? null : calmSince + ms;
+    },
     observe: (took, now) => {
       recent = [...recent, took].slice(-WINDOW);
       const slowest = nearestRank(recent, 0.95);
