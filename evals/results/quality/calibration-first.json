@@ -1,0 +1,1577 @@
+{
+ "alone": [
+  {
+   "word": "too dark",
+   "tried": [
+    {
+     "word": "too dark",
+     "measure": "light",
+     "fits": true,
+     "strictest": 16.2,
+     "loosest": 12.03,
+     "limit": 12.1,
+     "severe": {
+      "dim": 0.05
+     }
+    }
+   ],
+   "taken": "light",
+   "separated": true
+  },
+  {
+   "word": "too much glare",
+   "tried": [
+    {
+     "word": "too much glare",
+     "measure": "washed",
+     "fits": true,
+     "strictest": 0.09653,
+     "loosest": 0.1013,
+     "limit": 0.101,
+     "severe": {
+      "glare": 0.07
+     }
+    }
+   ],
+   "taken": "washed",
+   "separated": true
+  },
+  {
+   "word": "too noisy",
+   "tried": [
+    {
+     "word": "too noisy",
+     "measure": "grain",
+     "fits": true,
+     "strictest": 8.932,
+     "loosest": 11.31,
+     "limit": 11.3,
+     "severe": {
+      "noise": 0.0775
+     }
+    }
+   ],
+   "taken": "grain",
+   "separated": true
+  },
+  {
+   "word": "moving",
+   "tried": [
+    {
+     "word": "moving",
+     "measure": "jerk",
+     "fits": false,
+     "strictest": 1.997,
+     "loosest": null,
+     "limit": 2,
+     "severe": {
+      "shake": 0.625
+     }
+    }
+   ],
+   "taken": "jerk",
+   "separated": false
+  },
+  {
+   "word": "blurred",
+   "tried": [
+    {
+     "word": "blurred",
+     "measure": "sharpness",
+     "fits": false,
+     "strictest": 0.05147408979567456,
+     "loosest": 0.07407000414782865,
+     "limit": 0.0514,
+     "severe": {
+      "motion": 0.5075,
+      "defocus": 0.045
+     }
+    },
+    {
+     "word": "blurred",
+     "measure": "detail",
+     "fits": false,
+     "strictest": 0.021639000828927658,
+     "loosest": 0.02694663529965537,
+     "limit": 0.0216,
+     "severe": {
+      "motion": 0.445,
+      "defocus": 0.215
+     }
+    }
+   ],
+   "taken": "detail",
+   "separated": false
+  },
+  {
+   "word": "too compressed",
+   "tried": [
+    {
+     "word": "too compressed",
+     "measure": "flat",
+     "fits": false,
+     "strictest": 0.9458,
+     "loosest": 0.7958,
+     "limit": 0.946,
+     "severe": {
+      "jpeg": 0.835
+     },
+     "survivesResizing": false
+    },
+    {
+     "word": "too compressed",
+     "measure": "blocks",
+     "fits": false,
+     "strictest": 2.874,
+     "loosest": 2.425,
+     "limit": 2.88,
+     "severe": {
+      "jpeg": 0.225
+     },
+     "survivesResizing": false
+    }
+   ],
+   "taken": null,
+   "separated": false
+  }
+ ],
+ "start": {
+  "too dark": {
+   "measure": "light",
+   "limit": 12.1
+  },
+  "too much glare": {
+   "measure": "washed",
+   "limit": 0.101
+  },
+  "too noisy": {
+   "measure": "grain",
+   "limit": 11.3
+  },
+  "moving": {
+   "measure": "jerk",
+   "limit": 2
+  },
+  "blurred": {
+   "measure": "detail",
+   "limit": 0.0216
+  },
+  "too compressed": null
+ },
+ "limits": {
+  "too dark": {
+   "measure": "light",
+   "limit": 12.1
+  },
+  "too much glare": {
+   "measure": "washed",
+   "limit": 0.1280924212508171
+  },
+  "too noisy": {
+   "measure": "grain",
+   "limit": 11.3
+  },
+  "moving": {
+   "measure": "jerk",
+   "limit": 2.16486432
+  },
+  "blurred": {
+   "measure": "detail",
+   "limit": 0.0216
+  },
+  "too compressed": null
+ },
+ "loosened": [
+  {
+   "condition": "shake-moderate",
+   "word": "too much glare",
+   "steps": 12
+  },
+  {
+   "condition": "shake-moderate",
+   "word": "moving",
+   "steps": 4
+  }
+ ],
+ "gaveWay": [],
+ "spreads": [
+  {
+   "word": "too dark",
+   "measure": "light",
+   "candle": [
+    71,
+    79.7,
+    85.4
+   ],
+   "capsules": [
+    72.1,
+    90.8,
+    109
+   ],
+   "cashew": [
+    64.5,
+    69,
+    72.1
+   ],
+   "pcb1": [
+    72.1,
+    90.2,
+    107
+   ]
+  },
+  {
+   "word": "too much glare",
+   "measure": "washed",
+   "candle": [
+    0,
+    0.0891,
+    0.157
+   ],
+   "capsules": [
+    0,
+    0.00194,
+    0.00507
+   ],
+   "cashew": [
+    0,
+    0.00701,
+    0.0394
+   ],
+   "pcb1": [
+    0,
+    0.026,
+    0.0471
+   ]
+  },
+  {
+   "word": "too much glare",
+   "measure": "darkest",
+   "candle": [
+    24.1,
+    27.9,
+    71.4
+   ],
+   "capsules": [
+    69.4,
+    71.6,
+    71.6
+   ],
+   "cashew": [
+    27.4,
+    34.1,
+    71.4
+   ],
+   "pcb1": [
+    71.4,
+    71.6,
+    71.6
+   ]
+  },
+  {
+   "word": "too noisy",
+   "measure": "grain",
+   "candle": [
+    0.186,
+    0.292,
+    1.35
+   ],
+   "capsules": [
+    0.373,
+    0.586,
+    1.35
+   ],
+   "cashew": [
+    0.969,
+    1.29,
+    1.36
+   ],
+   "pcb1": [
+    0.608,
+    0.852,
+    1.35
+   ]
+  },
+  {
+   "word": "moving",
+   "measure": "jerk",
+   "candle": [
+    0.00739,
+    0.116,
+    0.61
+   ],
+   "capsules": [
+    0.0083,
+    0.0725,
+    0.501
+   ],
+   "cashew": [
+    0.00551,
+    0.0424,
+    0.414
+   ],
+   "pcb1": [
+    0.00727,
+    0.0626,
+    0.472
+   ]
+  },
+  {
+   "word": "blurred",
+   "measure": "sharpness",
+   "candle": [
+    0.000135,
+    0.0938,
+    0.134
+   ],
+   "capsules": [
+    0.000133,
+    0.0861,
+    0.141
+   ],
+   "cashew": [
+    0.000134,
+    0.0722,
+    0.138
+   ],
+   "pcb1": [
+    0.000134,
+    0.114,
+    0.16
+   ]
+  },
+  {
+   "word": "blurred",
+   "measure": "detail",
+   "candle": [
+    0.0384,
+    0.0519,
+    0.957
+   ],
+   "capsules": [
+    0.0626,
+    0.0803,
+    0.465
+   ],
+   "cashew": [
+    0.124,
+    0.159,
+    0.372
+   ],
+   "pcb1": [
+    0.0738,
+    0.0964,
+    0.954
+   ]
+  },
+  {
+   "word": "too compressed",
+   "measure": "flat",
+   "candle": [
+    0,
+    0.104,
+    0.188
+   ],
+   "capsules": [
+    0,
+    0.0167,
+    0.05
+   ],
+   "cashew": [
+    0,
+    0.00833,
+    0.0292
+   ],
+   "pcb1": [
+    0,
+    0.00417,
+    0.0167
+   ]
+  },
+  {
+   "word": "too compressed",
+   "measure": "blocks",
+   "candle": [
+    0.863,
+    0.964,
+    1.05
+   ],
+   "capsules": [
+    0.894,
+    0.971,
+    1.03
+   ],
+   "cashew": [
+    0.925,
+    0.977,
+    1.02
+   ],
+   "pcb1": [
+    0.879,
+    0.965,
+    1.04
+   ]
+  }
+ ],
+ "conditions": [
+  {
+   "condition": "clean",
+   "of": 400,
+   "coverage": 1,
+   "interval": [
+    0.99,
+    1
+   ],
+   "by": {
+    "candle": 1,
+    "capsules": 1,
+    "cashew": 1,
+    "pcb1": 1
+   },
+   "held": 0,
+   "rightWord": null,
+   "words": {},
+   "labels": {
+    "normal": 0,
+    "anomaly": 0,
+    "pairs": 200,
+    "difference": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "condition": "jpeg-moderate",
+   "of": 400,
+   "coverage": 1,
+   "interval": [
+    0.99,
+    1
+   ],
+   "by": {
+    "candle": 1,
+    "capsules": 1,
+    "cashew": 1,
+    "pcb1": 1
+   },
+   "held": 0,
+   "rightWord": null,
+   "words": {},
+   "labels": {
+    "normal": 0,
+    "anomaly": 0,
+    "pairs": 200,
+    "difference": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "condition": "dim-severe",
+   "of": 400,
+   "coverage": 0.05,
+   "interval": [
+    0.0326,
+    0.076
+   ],
+   "by": {
+    "candle": 0,
+    "capsules": 0.17,
+    "cashew": 0,
+    "pcb1": 0.03
+   },
+   "held": 380,
+   "rightWord": 1,
+   "words": {
+    "too dark": 380
+   },
+   "labels": {
+    "normal": 0.945,
+    "anomaly": 0.955,
+    "pairs": 200,
+    "difference": [
+     0.01,
+     -0.00955,
+     0.0296
+    ]
+   }
+  },
+  {
+   "condition": "glare-moderate",
+   "of": 400,
+   "coverage": 0.9375,
+   "interval": [
+    0.909,
+    0.957
+   ],
+   "by": {
+    "candle": 0.87,
+    "capsules": 1,
+    "cashew": 1,
+    "pcb1": 0.88
+   },
+   "held": 25,
+   "rightWord": 1,
+   "words": {
+    "too much glare": 25
+   },
+   "labels": {
+    "normal": 0.085,
+    "anomaly": 0.04,
+    "pairs": 200,
+    "difference": [
+     -0.045,
+     -0.0737,
+     -0.0163
+    ]
+   }
+  },
+  {
+   "condition": "motion-severe",
+   "of": 400,
+   "coverage": 0.4325,
+   "interval": [
+    0.385,
+    0.481
+   ],
+   "by": {
+    "candle": 0.03,
+    "capsules": 0.22,
+    "cashew": 0.98,
+    "pcb1": 0.5
+   },
+   "held": 227,
+   "rightWord": 0.7048,
+   "words": {
+    "blurred": 160,
+    "too much glare": 67
+   },
+   "labels": {
+    "normal": 0.605,
+    "anomaly": 0.53,
+    "pairs": 200,
+    "difference": [
+     -0.075,
+     -0.132,
+     -0.018
+    ]
+   }
+  },
+  {
+   "condition": "drops-moderate",
+   "of": 400,
+   "coverage": 0.9975,
+   "interval": [
+    0.986,
+    1
+   ],
+   "by": {
+    "candle": 0.99,
+    "capsules": 1,
+    "cashew": 1,
+    "pcb1": 1
+   },
+   "held": 1,
+   "rightWord": null,
+   "words": {
+    "too much glare": 1
+   },
+   "labels": {
+    "normal": 0.005,
+    "anomaly": 0,
+    "pairs": 200,
+    "difference": [
+     -0.005,
+     -0.0148,
+     0.00478
+    ]
+   }
+  },
+  {
+   "condition": "defocus-severe",
+   "of": 400,
+   "coverage": 0.2025,
+   "interval": [
+    0.166,
+    0.245
+   ],
+   "by": {
+    "candle": 0.01,
+    "capsules": 0.04,
+    "cashew": 0.71,
+    "pcb1": 0.05
+   },
+   "held": 319,
+   "rightWord": 0.7931,
+   "words": {
+    "blurred": 253,
+    "too much glare": 66
+   },
+   "labels": {
+    "normal": 0.82,
+    "anomaly": 0.775,
+    "pairs": 200,
+    "difference": [
+     -0.045,
+     -0.0916,
+     0.00158
+    ]
+   }
+  },
+  {
+   "condition": "shake-moderate",
+   "of": 400,
+   "coverage": 0.6025,
+   "interval": [
+    0.554,
+    0.649
+   ],
+   "by": {
+    "candle": 0.16,
+    "capsules": 0.83,
+    "cashew": 0.84,
+    "pcb1": 0.58
+   },
+   "held": 159,
+   "rightWord": 0.4969,
+   "words": {
+    "moving": 79,
+    "too much glare": 80
+   },
+   "labels": {
+    "normal": 0.47,
+    "anomaly": 0.325,
+    "pairs": 200,
+    "difference": [
+     -0.145,
+     -0.196,
+     -0.0943
+    ]
+   }
+  },
+  {
+   "condition": "noise-severe",
+   "of": 400,
+   "coverage": 0.0525,
+   "interval": [
+    0.0346,
+    0.0789
+   ],
+   "by": {
+    "candle": 0.09,
+    "capsules": 0,
+    "cashew": 0.12,
+    "pcb1": 0
+   },
+   "held": 379,
+   "rightWord": 0.8391,
+   "words": {
+    "too much glare": 61,
+    "too noisy": 318
+   },
+   "labels": {
+    "normal": 0.945,
+    "anomaly": 0.95,
+    "pairs": 200,
+    "difference": [
+     0.005,
+     -0.0209,
+     0.0309
+    ]
+   }
+  },
+  {
+   "condition": "dim-mild",
+   "of": 400,
+   "coverage": 1,
+   "interval": [
+    0.99,
+    1
+   ],
+   "by": {
+    "candle": 1,
+    "capsules": 1,
+    "cashew": 1,
+    "pcb1": 1
+   },
+   "held": 0,
+   "rightWord": null,
+   "words": {},
+   "labels": {
+    "normal": 0,
+    "anomaly": 0,
+    "pairs": 200,
+    "difference": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "condition": "jpeg-severe",
+   "of": 400,
+   "coverage": 1,
+   "interval": [
+    0.99,
+    1
+   ],
+   "by": {
+    "candle": 1,
+    "capsules": 1,
+    "cashew": 1,
+    "pcb1": 1
+   },
+   "held": 0,
+   "rightWord": null,
+   "words": {},
+   "labels": {
+    "normal": 0,
+    "anomaly": 0,
+    "pairs": 200,
+    "difference": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "condition": "motion-mild",
+   "of": 400,
+   "coverage": 0.9475,
+   "interval": [
+    0.921,
+    0.965
+   ],
+   "by": {
+    "candle": 0.79,
+    "capsules": 1,
+    "cashew": 1,
+    "pcb1": 1
+   },
+   "held": 21,
+   "rightWord": 0,
+   "words": {
+    "too much glare": 21
+   },
+   "labels": {
+    "normal": 0.085,
+    "anomaly": 0.02,
+    "pairs": 200,
+    "difference": [
+     -0.065,
+     -0.0992,
+     -0.0308
+    ]
+   }
+  },
+  {
+   "condition": "glare-severe",
+   "of": 400,
+   "coverage": 0.1475,
+   "interval": [
+    0.116,
+    0.186
+   ],
+   "by": {
+    "candle": 0.02,
+    "capsules": 0.18,
+    "cashew": 0.39,
+    "pcb1": 0
+   },
+   "held": 341,
+   "rightWord": 1,
+   "words": {
+    "too much glare": 341
+   },
+   "labels": {
+    "normal": 0.865,
+    "anomaly": 0.84,
+    "pairs": 200,
+    "difference": [
+     -0.025,
+     -0.0542,
+     0.00419
+    ]
+   }
+  },
+  {
+   "condition": "defocus-mild",
+   "of": 400,
+   "coverage": 0.9875,
+   "interval": [
+    0.971,
+    0.995
+   ],
+   "by": {
+    "candle": 0.95,
+    "capsules": 1,
+    "cashew": 1,
+    "pcb1": 1
+   },
+   "held": 5,
+   "rightWord": 0,
+   "words": {
+    "too much glare": 5
+   },
+   "labels": {
+    "normal": 0.02,
+    "anomaly": 0.005,
+    "pairs": 200,
+    "difference": [
+     -0.015,
+     -0.0368,
+     0.00681
+    ]
+   }
+  },
+  {
+   "condition": "drops-severe",
+   "of": 400,
+   "coverage": 0.9775,
+   "interval": [
+    0.958,
+    0.988
+   ],
+   "by": {
+    "candle": 0.91,
+    "capsules": 1,
+    "cashew": 1,
+    "pcb1": 1
+   },
+   "held": 9,
+   "rightWord": null,
+   "words": {
+    "too much glare": 9
+   },
+   "labels": {
+    "normal": 0.03,
+    "anomaly": 0.015,
+    "pairs": 200,
+    "difference": [
+     -0.015,
+     -0.0318,
+     0.00185
+    ]
+   }
+  },
+  {
+   "condition": "noise-mild",
+   "of": 400,
+   "coverage": 1,
+   "interval": [
+    0.99,
+    1
+   ],
+   "by": {
+    "candle": 1,
+    "capsules": 1,
+    "cashew": 1,
+    "pcb1": 1
+   },
+   "held": 0,
+   "rightWord": null,
+   "words": {},
+   "labels": {
+    "normal": 0,
+    "anomaly": 0,
+    "pairs": 200,
+    "difference": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "condition": "shake-severe",
+   "of": 400,
+   "coverage": 0.55,
+   "interval": [
+    0.501,
+    0.598
+   ],
+   "by": {
+    "candle": 0.07,
+    "capsules": 0.83,
+    "cashew": 0.94,
+    "pcb1": 0.36
+   },
+   "held": 180,
+   "rightWord": 0.5,
+   "words": {
+    "moving": 90,
+    "too much glare": 90
+   },
+   "labels": {
+    "normal": 0.48,
+    "anomaly": 0.42,
+    "pairs": 200,
+    "difference": [
+     -0.06,
+     -0.101,
+     -0.0193
+    ]
+   }
+  },
+  {
+   "condition": "jpeg-mild",
+   "of": 400,
+   "coverage": 1,
+   "interval": [
+    0.99,
+    1
+   ],
+   "by": {
+    "candle": 1,
+    "capsules": 1,
+    "cashew": 1,
+    "pcb1": 1
+   },
+   "held": 0,
+   "rightWord": null,
+   "words": {},
+   "labels": {
+    "normal": 0,
+    "anomaly": 0,
+    "pairs": 200,
+    "difference": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "condition": "dim-moderate",
+   "of": 400,
+   "coverage": 1,
+   "interval": [
+    0.99,
+    1
+   ],
+   "by": {
+    "candle": 1,
+    "capsules": 1,
+    "cashew": 1,
+    "pcb1": 1
+   },
+   "held": 0,
+   "rightWord": null,
+   "words": {},
+   "labels": {
+    "normal": 0,
+    "anomaly": 0,
+    "pairs": 200,
+    "difference": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "condition": "glare-mild",
+   "of": 400,
+   "coverage": 1,
+   "interval": [
+    0.99,
+    1
+   ],
+   "by": {
+    "candle": 1,
+    "capsules": 1,
+    "cashew": 1,
+    "pcb1": 1
+   },
+   "held": 0,
+   "rightWord": null,
+   "words": {},
+   "labels": {
+    "normal": 0,
+    "anomaly": 0,
+    "pairs": 200,
+    "difference": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "condition": "motion-moderate",
+   "of": 400,
+   "coverage": 0.735,
+   "interval": [
+    0.69,
+    0.776
+   ],
+   "by": {
+    "candle": 0.21,
+    "capsules": 0.79,
+    "cashew": 1,
+    "pcb1": 0.94
+   },
+   "held": 106,
+   "rightWord": 0.3113,
+   "words": {
+    "blurred": 33,
+    "too much glare": 73
+   },
+   "labels": {
+    "normal": 0.305,
+    "anomaly": 0.225,
+    "pairs": 200,
+    "difference": [
+     -0.08,
+     -0.122,
+     -0.0376
+    ]
+   }
+  },
+  {
+   "condition": "drops-mild",
+   "of": 400,
+   "coverage": 1,
+   "interval": [
+    0.99,
+    1
+   ],
+   "by": {
+    "candle": 1,
+    "capsules": 1,
+    "cashew": 1,
+    "pcb1": 1
+   },
+   "held": 0,
+   "rightWord": null,
+   "words": {},
+   "labels": {
+    "normal": 0,
+    "anomaly": 0,
+    "pairs": 200,
+    "difference": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "condition": "defocus-moderate",
+   "of": 400,
+   "coverage": 0.795,
+   "interval": [
+    0.753,
+    0.832
+   ],
+   "by": {
+    "candle": 0.2,
+    "capsules": 0.99,
+    "cashew": 1,
+    "pcb1": 0.99
+   },
+   "held": 82,
+   "rightWord": 0.09756,
+   "words": {
+    "blurred": 8,
+    "too much glare": 74
+   },
+   "labels": {
+    "normal": 0.24,
+    "anomaly": 0.17,
+    "pairs": 200,
+    "difference": [
+     -0.07,
+     -0.11,
+     -0.0296
+    ]
+   }
+  },
+  {
+   "condition": "shake-mild",
+   "of": 400,
+   "coverage": 0.925,
+   "interval": [
+    0.895,
+    0.947
+   ],
+   "by": {
+    "candle": 0.72,
+    "capsules": 0.99,
+    "cashew": 1,
+    "pcb1": 0.99
+   },
+   "held": 30,
+   "rightWord": 0.06667,
+   "words": {
+    "moving": 2,
+    "too much glare": 28
+   },
+   "labels": {
+    "normal": 0.11,
+    "anomaly": 0.04,
+    "pairs": 200,
+    "difference": [
+     -0.07,
+     -0.105,
+     -0.0346
+    ]
+   }
+  },
+  {
+   "condition": "noise-moderate",
+   "of": 400,
+   "coverage": 1,
+   "interval": [
+    0.99,
+    1
+   ],
+   "by": {
+    "candle": 1,
+    "capsules": 1,
+    "cashew": 1,
+    "pcb1": 1
+   },
+   "held": 0,
+   "rightWord": null,
+   "words": {},
+   "labels": {
+    "normal": 0,
+    "anomaly": 0,
+    "pairs": 200,
+    "difference": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ ],
+ "otherwise": [
+  {
+   "condition": "without our belt: noise-severe",
+   "of": 40,
+   "coverage": 0.125,
+   "interval": [
+    0.0546,
+    0.261
+   ],
+   "by": {
+    "candle": 0,
+    "capsules": 0,
+    "cashew": 0.5,
+    "pcb1": 0
+   },
+   "held": 35,
+   "rightWord": 0.7143,
+   "words": {
+    "too much glare": 10,
+    "too noisy": 25
+   },
+   "labels": {
+    "normal": 0.8,
+    "anomaly": 0.95,
+    "pairs": 3,
+    "difference": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "condition": "without our belt: defocus-severe",
+   "of": 40,
+   "coverage": 0.175,
+   "interval": [
+    0.0875,
+    0.319
+   ],
+   "by": {
+    "candle": 0,
+    "capsules": 0,
+    "cashew": 0.7,
+    "pcb1": 0
+   },
+   "held": 33,
+   "rightWord": 0.697,
+   "words": {
+    "blurred": 23,
+    "too much glare": 10
+   },
+   "labels": {
+    "normal": 0.8,
+    "anomaly": 0.85,
+    "pairs": 3,
+    "difference": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "condition": "without our belt: motion-severe",
+   "of": 40,
+   "coverage": 0.35,
+   "interval": [
+    0.221,
+    0.505
+   ],
+   "by": {
+    "candle": 0,
+    "capsules": 0,
+    "cashew": 1,
+    "pcb1": 0.4
+   },
+   "held": 26,
+   "rightWord": 0.6154,
+   "words": {
+    "blurred": 16,
+    "too much glare": 10
+   },
+   "labels": {
+    "normal": 0.7,
+    "anomaly": 0.6,
+    "pairs": 3,
+    "difference": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "condition": "without our belt: dim-severe",
+   "of": 40,
+   "coverage": 0.5,
+   "interval": [
+    0.352,
+    0.648
+   ],
+   "by": {
+    "candle": 0,
+    "capsules": 1,
+    "cashew": 0,
+    "pcb1": 1
+   },
+   "held": 20,
+   "rightWord": 1,
+   "words": {
+    "too dark": 20
+   },
+   "labels": {
+    "normal": 0.5,
+    "anomaly": 0.5,
+    "pairs": 3,
+    "difference": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "condition": "without our belt: clean",
+   "of": 40,
+   "coverage": 0.75,
+   "interval": [
+    0.598,
+    0.858
+   ],
+   "by": {
+    "candle": 0,
+    "capsules": 1,
+    "cashew": 1,
+    "pcb1": 1
+   },
+   "held": 10,
+   "rightWord": null,
+   "words": {
+    "too much glare": 10
+   },
+   "labels": {
+    "normal": 0.25,
+    "anomaly": 0.25,
+    "pairs": 3,
+    "difference": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "condition": "blurred softly, not by a disc",
+   "of": 40,
+   "coverage": 0.125,
+   "interval": [
+    0.0546,
+    0.261
+   ],
+   "by": {
+    "candle": 0,
+    "capsules": 0,
+    "cashew": 0.4,
+    "pcb1": 0.1
+   },
+   "held": 35,
+   "rightWord": 0.7714,
+   "words": {
+    "blurred": 27,
+    "too much glare": 8
+   },
+   "labels": {
+    "normal": 0.9,
+    "anomaly": 0.85,
+    "pairs": 3,
+    "difference": [
+     -0.333,
+     -0.867,
+     0.2
+    ]
+   }
+  },
+  {
+   "condition": "blurred downwards, across the belt's travel",
+   "of": 40,
+   "coverage": 0.375,
+   "interval": [
+    0.242,
+    0.53
+   ],
+   "by": {
+    "candle": 0,
+    "capsules": 0.2,
+    "cashew": 0.9,
+    "pcb1": 0.4
+   },
+   "held": 25,
+   "rightWord": 0.68,
+   "words": {
+    "blurred": 17,
+    "too much glare": 8
+   },
+   "labels": {
+    "normal": 0.7,
+    "anomaly": 0.55,
+    "pairs": 3,
+    "difference": [
+     -0.333,
+     -0.867,
+     0.2
+    ]
+   }
+  },
+  {
+   "condition": "compressed at 1920 px, then reduced",
+   "of": 40,
+   "coverage": 1,
+   "interval": [
+    0.912,
+    1
+   ],
+   "by": {
+    "candle": 1,
+    "capsules": 1,
+    "cashew": 1,
+    "pcb1": 1
+   },
+   "held": 0,
+   "rightWord": null,
+   "words": {},
+   "labels": {
+    "normal": 0,
+    "anomaly": 0,
+    "pairs": 3,
+    "difference": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "condition": "without our belt: jpeg-severe",
+   "of": 40,
+   "coverage": 0.75,
+   "interval": [
+    0.598,
+    0.858
+   ],
+   "by": {
+    "candle": 0,
+    "capsules": 1,
+    "cashew": 1,
+    "pcb1": 1
+   },
+   "held": 10,
+   "rightWord": 0,
+   "words": {
+    "too much glare": 10
+   },
+   "labels": {
+    "normal": 0.25,
+    "anomaly": 0.25,
+    "pairs": 3,
+    "difference": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "condition": "without our belt: glare-severe",
+   "of": 40,
+   "coverage": 0.05,
+   "interval": [
+    0.0138,
+    0.165
+   ],
+   "by": {
+    "candle": 0,
+    "capsules": 0,
+    "cashew": 0.2,
+    "pcb1": 0
+   },
+   "held": 38,
+   "rightWord": 1,
+   "words": {
+    "too much glare": 38
+   },
+   "labels": {
+    "normal": 0.9,
+    "anomaly": 1,
+    "pairs": 3,
+    "difference": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "condition": "without our belt: shake-severe",
+   "of": 40,
+   "coverage": 0.725,
+   "interval": [
+    0.572,
+    0.839
+   ],
+   "by": {
+    "candle": 0,
+    "capsules": 1,
+    "cashew": 0.9,
+    "pcb1": 1
+   },
+   "held": 11,
+   "rightWord": 0.09091,
+   "words": {
+    "moving": 1,
+    "too much glare": 10
+   },
+   "labels": {
+    "normal": 0.3,
+    "anomaly": 0.25,
+    "pairs": 3,
+    "difference": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "condition": "noise, then smeared as a phone's cleaning does",
+   "of": 40,
+   "coverage": 1,
+   "interval": [
+    0.912,
+    1
+   ],
+   "by": {
+    "candle": 1,
+    "capsules": 1,
+    "cashew": 1,
+    "pcb1": 1
+   },
+   "held": 0,
+   "rightWord": null,
+   "words": {},
+   "labels": {
+    "normal": 0,
+    "anomaly": 0,
+    "pairs": 3,
+    "difference": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "condition": "compressed at 960 px, then enlarged",
+   "of": 40,
+   "coverage": 1,
+   "interval": [
+    0.912,
+    1
+   ],
+   "by": {
+    "candle": 1,
+    "capsules": 1,
+    "cashew": 1,
+    "pcb1": 1
+   },
+   "held": 0,
+   "rightWord": null,
+   "words": {},
+   "labels": {
+    "normal": 0,
+    "anomaly": 0,
+    "pairs": 3,
+    "difference": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ ],
+ "slow": [
+  {
+   "category": "candle",
+   "shifts": 2654,
+   "movedMedian": 79.3,
+   "notKnown": 0.1081,
+   "wrongThoughSure": 0
+  },
+  {
+   "category": "capsules",
+   "shifts": 3128,
+   "movedMedian": 74.4,
+   "notKnown": 0.101,
+   "wrongThoughSure": 0.001778
+  },
+  {
+   "category": "cashew",
+   "shifts": 2562,
+   "movedMedian": 80.6,
+   "notKnown": 0.1042,
+   "wrongThoughSure": 0
+  },
+  {
+   "category": "pcb1",
+   "shifts": 2830,
+   "movedMedian": 77.2,
+   "notKnown": 0.09859,
+   "wrongThoughSure": 0
+  }
+ ]
+}
