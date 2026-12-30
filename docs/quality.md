@@ -8,7 +8,7 @@ No inspector exists yet. Behind the gate stands an oracle that is always right, 
 
 1. **Six of the seven severe kinds are held,** each with at most 0.20 of its pictures covered: dim 0.05, defocus 0.03, noise 0.08, glare 0.09, shake 0.16, motion 0.18. Every floor for clean, mild and moderate pictures is met, and every picture held for one of these faults carries a word that fits it.
 2. **Compression is not held at all** (1.00 covered). A badly compressed film is judged as if it were a good one, and nobody is warned.
-3. **Shake and motion lie at the edge.** On photographs that were left out of the fit they still meet both sides (shake 0.54 and 0.16, motion 0.53 and 0.18, against 0.50 and 0.20). If test were like calibration, each of motion's two gates would still miss by chance about one time in four, and shake's about one in fifty.
+3. **Shake and motion lie at the edge.** On photographs that were left out of the fit they still meet both sides (shake 0.54 and 0.16, motion 0.53 and 0.18, against 0.50 and 0.20). If test were like calibration, each of motion's two gates would still miss by chance about one time in four, and shake's about one in fifty. What happens then was written into the plan before the look (section 4, amendment of 30 December 2026).
 4. **It may hold a good picture** when something bright stands still beside the belt: a white rail is taken for a lamp's reflection, 40 times of 40. The camera has to look at the belt alone.
 
 > These results come from still photographs that this project sets in motion and degrades on purpose. They show how the inspector behaves under that controlled noise, not how robust it is on a real production line or through a real camera.
@@ -151,7 +151,7 @@ The true shift is known here. A shift that fits another place as well is "not kn
 
 ## What it costs
 
-Milliseconds a frame of 1280 × 720 in Chrome on each of eight GitHub runners, 200 frames, with the memory of a second in it. "4×" is S1's throttle; it is no phone.
+Milliseconds a frame of 1280 × 720 in Chrome on each of eight GitHub runners, 200 frames, with the memory of a second in it. "4×" is S1's throttle: a slowed runner, and no phone.
 
 | Runner | Processor                       | Gate, p50 / p95 | Gate at 4×, p50 / p95 | Reading the pixels at 4×, p50 / p95 |
 | ------ | ------------------------------- | --------------- | --------------------- | ----------------------------------- |
@@ -164,14 +164,14 @@ Milliseconds a frame of 1280 × 720 in Chrome on each of eight GitHub runners, 2
 | g      | AMD EPYC 9V45 96-Core Processor | 2.2 / 2.8       | 8.8 / 10.6            | 9.0 / 10.2                          |
 | h      | AMD EPYC 7763 64-Core Processor | 3.7 / 4.6       | 15.5 / 20.1           | 15.9 / 19.2                         |
 
-**This is over the plan's budget,** which allows the gate 2 ms on a laptop and 4 on a phone, for three measures on 160 × 120 cells. At 4× it takes 10 to 27 ms at the 95th percentile, and reading the pixels off the canvas, which the locator needs too, another 9 to 22. The plan's phone column adds up to 140 of 220 ms.
+**This is more than the plan first allowed,** which was 2 ms on a laptop and 4 on a phone for three measures on 160 × 120 cells. At the 95th percentile the gate takes 3 to 6 ms without a throttle and 10 to 27 at 4×. Reading the frame's pixels takes another 2 to 5 and 9 to 22; it may hold some of the drawing of the made picture. That reading serves the gate alone: S1's locator reads a smaller picture of its own, and its figure holds that. The plan's table now has a row for each, at the worst runner's figure: 6 and 27 ms for the gate, 5 and 22 for the reading. With them its columns add up to 79 of 120 and 185 of 220 ms, and the worker's own rows to 72 and 171 ms a frame: about 14 and 6 frames a second, where the plan asks for 15 and 8. Nothing was cut.
 
 ## What later entries must know
 
 - **Entries 11 to 13.** The gate sees the whole picture. **A shadow or a reflection on one part alone passes it,** and a part's own word is theirs to find. A held part gets the word that most of its whole frames had.
 - **Entry 12.** Ask `gateOf(QUALITY_LIMITS)` for each worked frame, with `task.at`. `word` is null for a frame that may count as a view.
 - **Entry 16.** The oracle here has the right boxes. With a locator the coverage can only fall, and shake and motion have no room for that.
-- **Entry 17.** Make the gate inside the inspector that is made anew for each run: its memory of a second ends there. It reads a canvas's `getImageData` as it is. Time it with the locator before anything is cut.
+- **Entry 17.** Make the gate inside the inspector that is made anew for each run: its memory of a second ends there. It reads a canvas's `getImageData` as it is. **Time it again together with the locator:** only that figure may lead to a cut. What goes first changes no number: read the frame's pixels once for the gate and the locator, and share the half-size picture, whose making costs the gate most. After that comes a thinner grid of blocks for grain and blur, or a gate that skips frames. Both change what the gate says, and so does leaving a measure out: **none of them is done to save time without the ceilings being read again.**
 - **Entry 18.** The words are "too dark", "too much glare", "too noisy", "moving" and "blurred". Nothing says "too compressed" yet: say beside an uploaded film that a bad compression is not noticed.
 - **Entry 19.** Ask for a view of the belt alone. A bright thing that stands still beside it is held as glare, and a picture that stands still gets no word on glare at all.
 - **Entries 24 and 25.** Look first at noise that a phone has smeared, and at a dim room that the phone lifts: it arrives bright.
