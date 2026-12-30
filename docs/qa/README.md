@@ -10,5 +10,6 @@ Test logs, one per plan entry. Each entry adds `entry-NN-<name>.md` with the com
 - [entry-05-camera-probe.md](entry-05-camera-probe.md): plan entry 5, the camera probe kit: the closing review of entry 7, the rule before any video, our levels in the kit's units, what OpenCV reads of a phone's file, the eight broken intakes, three made desks, strangers' clips, the sheet read by people who knew nothing.
 - [entry-06-sequences.md](entry-06-sequences.md): plan entry 6, the sequences and the noise suite: the closing review of entry 4, the decoder, the sheets and the readers, the runs, the hashes on each machine, the trivial reader, OpenCV beside them, the broken generators, the gates.
 - [entry-07-harness.md](entry-07-harness.md): plan entry 7, the evaluation: the closing review of entry 6, the order of the work, every look at test and calibration, the other hand, the cheat that got through, the sixty overlays, the runs, the gates.
+- [entry-09-scheduler.md](entry-09-scheduler.md): plan entry 9, the frame scheduler: the properties written first, the broken schedulers, the line in Chrome, the bends, the attacks, what it rests on.
 
 `privacy-signoff.md` does not exist yet. Kane creates it before the first frame, clip or photograph that he or a visitor took is committed, listing each file he signs off by its path and SHA-256 (`AGENTS.md` rule 6).
