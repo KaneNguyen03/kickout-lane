@@ -62,12 +62,12 @@ const busyFor = (ms: number) => {
 export const HANGS_AT = 5000;
 
 export const readsNumbers =
-  (ms: number): (() => Inspect<ImageBitmap, Read>) =>
+  (ms: number, hangs = false): (() => Inspect<ImageBitmap, Read>) =>
   () => {
     let looks = 0;
     return async ({ picture }, stage) => {
       const number = await stage("locate", () => numberOn(picture));
-      if (number >= HANGS_AT && number < HANGS_AT + 10) {
+      if (hangs && number >= HANGS_AT) {
         for (;;) {
           fixedKernel();
         }

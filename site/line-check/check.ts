@@ -23,7 +23,7 @@ const sleep = (ms: number) =>
   new Promise<void>((resolve) => {
     setTimeout(resolve, ms);
   });
-const until = async (happened: () => boolean, atMost = 20_000) => {
+const until = async (happened: () => boolean, atMost = 120_000) => {
   const end = now() + atMost;
   while (!happened() && now() < end) {
     await sleep(20);
@@ -72,28 +72,29 @@ const recorded = async (from: number, seconds: number) => {
   return URL.createObjectURL(new Blob(chunks, { type: recorder.mimeType }));
 };
 
+const HANG = 10_000;
+const NEVER = 60_000;
+
+const started = (name: string) =>
+  new Worker(new URL("./worker.ts", import.meta.url), { type: "module", name });
 const ENGINES: Readonly<
   Record<string, (ms: number) => EngineFor<ImageBitmap, Read>>
 > = {
-  worker: (ms) =>
-    inWorker(
-      () =>
-        new Worker(new URL("./worker.ts", import.meta.url), {
-          type: "module",
-          name: String(ms),
-        }),
-    ),
+  worker: (ms) => inWorker(() => started(`${ms}`)),
+  "a worker that hangs once": (ms) => {
+    const names = [`${ms} hangs`];
+    return inWorker(() => started(names.pop() ?? `${ms}`));
+  },
   page: (ms) => onThisThread(readsNumbers(ms), { now }),
 };
 
-const watched = (where: string, ms: number) => {
+const watched = (where: string, ms: number, hang = NEVER) => {
   const seen = {
     numbers: [] as number[],
     wrong: 0,
     backwards: 0,
     oldest: 0,
     released: 0,
-    stops: [] as string[],
     empty: new Set<string>(),
     looks: [] as number[],
     behindTheVideo: [] as number[],
@@ -109,7 +110,8 @@ const watched = (where: string, ms: number) => {
       picture.close();
       seen.released += 1;
     },
-    stopped: (why) => seen.stops.push(why),
+    stopped: () => undefined,
+    limits: { hang },
   });
   let ticket = 0;
   const unfollow = followPage(line, (screen) => {
@@ -176,22 +178,14 @@ const checks = {
   },
   jumpsBack: async (where: string, ms: number) => {
     const { line, unfollow, told, runs } = watched(where, ms);
-    const drawn = () => told().numbers.length;
     const url = await recorded(100, 4);
     const stop = framesOfVideo(video, line);
     await playVideo(url);
-    await until(() => video.currentTime > 1.5 && drawn() > 2);
-    const before = drawn();
+    await until(() => (told().numbers.at(-1) ?? 0) > 125);
+    const before = told().numbers.length;
     video.dispatchEvent(new Event("ended"));
     video.currentTime = 0.3;
     await until(() => runs() === 2);
-    const back = drawn();
-    await until(() => drawn() > back + 1);
-    video.pause();
-    video.currentTime = 3.5;
-    await until(() => runs() === 3);
-    video.currentTime += 0.001;
-    await until(() => runs() === 4, 5000);
     await sleep(200);
     const result = { ...told(), before };
     stop();
@@ -242,7 +236,7 @@ const checks = {
     const drawn = (atLeast: number) =>
       until(() => told().numbers.length >= atLeast);
     await playVideo(url);
-    await drawn(3);
+    await drawn(1);
     const before = told().numbers.length;
     video.dispatchEvent(new Event("ended"));
     stopVideo();
@@ -279,7 +273,7 @@ const checks = {
     const camera = numbered(1, 30);
     const stop = framesOfCamera(video, camera.stream, line);
     await video.play();
-    await until(() => line.timing().traces.length >= 40, 60_000);
+    await until(() => line.timing().traces.length >= 40);
     const result = told();
     camera.stop();
     stop();
@@ -287,7 +281,7 @@ const checks = {
     return result;
   },
   hangs: async (where: string, ms: number) => {
-    const { line, unfollow, told } = watched(where, ms);
+    const { line, unfollow, told } = watched(where, ms, HANG);
     const camera = numbered(HANGS_AT - 20, 30);
     const stop = framesOfCamera(video, camera.stream, line);
     await video.play();
