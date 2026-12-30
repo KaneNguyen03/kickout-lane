@@ -1,6 +1,6 @@
 # Entry 5: the camera probe kit
 
-Plan entry 5 (`docs/plan.md`, section 7), built on 29 December 2026 (UTC) on Linux aarch64 with Node 26, uv 0.13.13, CPython 3.12.16 and OpenCV 5.1.0, after entries 6 and 7. The question: will Kane's ten minutes answer the three decisions, whatever the clips show? The rule, the shots and the limits are in [../spikes/g0-rule.md](../spikes/g0-rule.md), the sheet for the filming in [../spikes/g0-shots.vi.md](../spikes/g0-shots.vi.md).
+Plan entry 5 (`docs/plan.md`, section 7), built on 29 December 2026 (UTC) on Linux aarch64 with Node 26, uv 0.13.13, CPython 3.12.16 and OpenCV 5.1.0, after entries 6 and 7. The question: will Kane's one session answer the three decisions, whatever the clips show? It was mended on 30 December after the review of the pull request (last section but three). The rule, the shots and the limits are in [../spikes/g0-rule.md](../spikes/g0-rule.md), the sheet for the filming in [../spikes/g0-shots.vi.md](../spikes/g0-shots.vi.md).
 
 No clip of Kane's exists. No frame of any clip, made or found, is in the repository.
 
@@ -12,6 +12,15 @@ No clip of Kane's exists. No frame of any clip, made or found, is in the reposit
 | `a3e2b2e` | the three decisions with their figures, limits and in-between answers, as a page and as code with a test for every answer. The kit had read no video, not even its own |
 | `59cfb7c` | the kit, the card, the sheet. The kit had read only clips it made itself. One change of the rule: the floor (below)                                                    |
 | `c112d16` | when a box is no cashew's: more than twice as large as the cashew needs. Still no clip that anybody else filmed                                                        |
+| `d89b6c3` | a real phone file may end half a second early; the sheet after its second cold reading. No limit and no figure of the rule                                             |
+| `07759f1` | **after the first stranger's clip:** the phone's movement is taken off before boxes are compared; the shake is read on the path itself                                 |
+| `af63392` | **after four strangers' clips:** boxes are one place by the nearness of their middles, not by their overlap                                                            |
+| `aba19f0` | a shot whose turn and HDR cannot be checked is refused                                                                                                                 |
+| `eb8d595` | 300 s before a test counts as hanging. The head that was reviewed                                                                                                      |
+| `e9bb013` | **after the review:** the rule of S21 to S25, and fresh grain in the kit's own sample                                                                                  |
+| `7fffba5` | the pictures without the figures; a file that may not be opened                                                                                                        |
+
+The pull request's body said until 30 December that the rule had changed once and before any stranger's clip. That was wrong: `07759f1` and `af63392` changed what a place is, and "kept" and "ghosts" count places. The table of the changes stands on the rule's page now.
 
 ## What the closing review of entry 7 left
 
@@ -96,17 +105,21 @@ A page or a clip folder inside any git repository is refused, through a link too
 
 ## The rule against itself: three desks made from VisA stills
 
-`python -m kickout_lane_jobs.probe sample <desk> --out <folder>` makes five clips of eight to twelve seconds: cashews of the pack cut out by the locator's own mask and laid on a painted ground, with a swaying hand, dim light and a moving phone. Cutting by the locator's mask flatters the locator, so these clips prove that the kit runs and that the rule can say different things, and nothing about a desk. Two agents who knew neither the rows nor the rule read the 22 crops of the first two desks; each named every cashew rightly, and they differed on one crop that is mostly wood.
+`python -m kickout_lane_jobs.probe sample <desk> --out <folder>` makes five clips of eight to twelve seconds: cashews of the pack cut out by the locator's own mask and laid on a painted ground, with a swaying hand, dim light and a moving phone. Cutting by the locator's mask flatters the locator, so these clips prove that the kit runs and that the rule can say different things, and nothing about a desk. The table is of 30 December, with fresh grain and the rule as it stands after the review.
 
-| Made desk                                                 | Shot 1, kept and ghosts | Shot 5, kept and ghosts           | Card   | Decision 1                 | Decision 2 | Decision 3                                 |
-| --------------------------------------------------------- | ----------------------- | --------------------------------- | ------ | -------------------------- | ---------- | ------------------------------------------ |
-| **ideal:** plain and dark, white paper                    | 6 of 6, 0               | 3 of 3, 0; empty 2, a floor does  | 6 of 6 | stays                      | cashews    | they fit (dim and shake within, two short) |
-| **middling:** wood of a cashew's colour, white paper      | 5 of 6, 2               | 3 of 3, 0; empty 2, a floor does  | 6 of 6 | stays, on a sheet of paper | cashews    | they fit (dim, blur and shake within)      |
-| **hopeless:** a yellow pattern on red, on the "paper" too | 0 of 6, 7               | 0 of 3, 8; empty 9, no floor does | 6 of 6 | entry 26 moves forward     | the card   | they fit (dim and shake within, two short) |
+| Made desk                                                 | Shot 1, kept and ghosts | Shot 5, kept and ghosts           | Card   | Decision 1                 | Decision 2 | Decision 3                                |
+| --------------------------------------------------------- | ----------------------- | --------------------------------- | ------ | -------------------------- | ---------- | ----------------------------------------- |
+| **ideal:** plain and dark, white paper                    | 6 of 6, 0               | 3 of 3, 0; empty 6, a floor does  | 6 of 6 | stays                      | cashews    | not shown (dim within, three short)       |
+| **middling:** wood of a cashew's colour, white paper      | 5 of 6, 2               | 3 of 3, 0; empty 6, a floor does  | 6 of 6 | stays, on a sheet of paper | cashews    | they fit (dim and blur within, two short) |
+| **hopeless:** a yellow pattern on red, on the "paper" too | 0 of 6, 7               | 0 of 3, 8; empty 9, no floor does | 6 of 6 | entry 26 moves forward     | the card   | not shown (dim within, three short)       |
 
-The hand and the light are the same on all three, so the third decision is the same; `jobs/tests/test_probe_rule.py` holds a phone for each of its answers, and for "not shown" and "neither, until entry 26" of the first two.
+**What moved since the first run on 29 December:** nothing in the first two decisions. In the third, the ideal and the hopeless desk said "they fit" until the shake came from shot 1 (0.8 px there, 12.4 in the sweep of shot 3). The grain (1.1 to 1.7 in shot 2) and the shake of the reviewed head came out the same with fresh grain.
 
-**The rule was wrong in one place, and this run showed it.** On the empty white sheet the locator's threshold was 0 and it drew up to eleven boxes in a frame, two of them in the same place three times. As first pushed, two such ghosts made the sheet a "no", so the middling desk would have moved the GPU slot forward, for a fault that a least contrast mends. The rule now asks whether a floor would remove them (0 against 61 here). It was changed in `59cfb7c`, before the kit had read a clip that anybody else filmed.
+**The words for the middling desk came from four agents,** who had the texts of the rule's page and the pictures, and nothing else. The two readers of the 36 overlays gave the same word for all 16 places, "nothing" for the strip of grain and for the box 282 px wide round one cashew among them, and took no frame off. The two readers of the 16 crops agreed on every one and named every cashew rightly. For the two other desks the words were written from the layout.
+
+`jobs/tests/test_probe_rule.py` holds a phone for each of its answers, and for "not shown" and "neither, until entry 26" of the first two.
+
+**The rule was wrong in one place, and this run showed it.** On the empty white sheet the locator's threshold was 0 and it drew up to eleven boxes in a frame, two of them in the same place three times (five by the boxes' middles, on the reviewed head). As first pushed, two such ghosts made the sheet a "no": the middling desk would have been "not shown", and a desk that fails would have moved the GPU slot forward, for a fault that a least contrast mends. (Until 30 December this line said that the middling desk itself would have moved it; by the rule it would not.) The rule now asks whether a floor would remove them (0 against 61 here). It was changed in `59cfb7c`, before the kit had read a clip that anybody else filmed.
 
 **The card further away.** The card's picture laid on two of the made grounds at 30, 40 and 60 cm: no cashew found in any of the six, because the page's white edge makes the whole card one part. At 22 cm, its dark field filling the picture, six of six, in grey as in colour.
 
@@ -136,20 +149,73 @@ What these clips changed in the kit:
 
 ## The sheet, read by people who knew nothing
 
-Two agents, one after the other, each with the sheet alone, said back what they would do.
+Six agents, one after the other, each with the sheet alone, said back what they would do: two on 29 December, four on 30 December. After the last one nothing was changed.
 
-| Read               | What it changed                                                                                                                                                                                                                                                                              |
-| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| the first version  | what not to film moved before the filming; the check of clips 1 to 3 comes before the cashews are put away; where the light should stand; a dry pan instead of a flame; the three cashews of clip 5 lie ready beside the paper; which file the card is; the word "úp", which means face down |
-| the second version | the phone is turned sideways while upright and then tipped, and the check asks that the whole ones lie in the upper row, so that a clip upside down is noticed; the paper lies sideways; clip 2 need not look darker, because a phone brightens it; clip 3 says when to turn back            |
+| Read                          | What it changed                                                                                                                                                                                                                                                                                                                               |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| the first version             | what not to film moved before the filming; the check of clips 1 to 3 comes before the cashews are put away; where the light should stand; a dry pan instead of a flame; the three cashews of clip 5 lie ready beside the paper; which file the card is; the word "úp", which means face down                                                  |
+| the second version            | the phone is turned sideways while upright and then tipped, and the check asks that the whole ones lie in the upper row, so that a clip upside down is noticed; the paper lies sideways; clip 2 need not look darker, because a phone brightens it; clip 3 says when to turn back                                                             |
+| the third, after the review   | "hạt" for the grain of a picture, which reads as a cashew; the height may differ in clips 1 to 3 and not in clip 4; the phone is set up again each time it is picked up                                                                                                                                                                       |
+| the fourth                    | white on one or two sides is allowed and on all four is not; a lamp on the ceiling is the usual one; both the lamp and the curtain in clip 2; the hollow side in clip 5                                                                                                                                                                       |
+| the fifth                     | clip 5 asks to see the damage too                                                                                                                                                                                                                                                                                                             |
+| the sixth, the sheet as it is | nothing. What still cost a moment: how dim is dim, whether three white sides are allowed, that the check of clip 5 speaks of 5 seconds after a count to 8. What could still go wrong: a lone ceiling lamp shades the cashews (the check of clip 1 sees it), and the card could lie upside down (the list of faults on the rule's page has it) |
 
-Both could say back all five clips with their lengths, the settings and how to send. **Their time is longer than the plan's ten minutes:** 15 to 20 minutes from the first clip to the last with the checks, and 30 to 40 for the preparation, with the cashews and a printer at home. The filming itself is 75 seconds. The version in the repository has not been read by a third.
+All six could say back the five clips with their lengths, the settings and how to send. **Their time is longer than the plan's ten minutes:** the first two reckoned 15 to 20 minutes from the first clip to the last with the checks, and 30 to 40 for the preparation, with the cashews and a printer at home; those are the times on the sheet. The later four reckoned more, 20 to 30 minutes with one or two takes again, and 35 to 50 for the preparation. The filming itself is 80 seconds. The sheet has the 920 words it had before the review.
 
 The Vietnamese names of the iPhone's settings were read in Apple's own guide ([video](https://support.apple.com/vi-vn/guide/iphone/iphc1827d32f/ios), [HDR](https://support.apple.com/vi-vn/guide/iphone/iph2cafe2ebc/ios), [macro](https://support.apple.com/vi-vn/guide/iphone/iphfaacf2eb0/ios)). Those for Android are not from any one maker's page.
 
+## The review of the pull request, 30 December 2026
+
+[Pass with conditions](https://github.com/KaneNguyen03/kickout-lane/pull/7#pullrequestreview-6554241569) at `eb8d595`: S20 to S25, N41 to N47. Each was reproduced on that head first.
+
+| Finding                                                  | On `eb8d595`                                                                                                                                                                                        | Now                                                                                                                                                                            |
+| -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| S20, the rule changed four times and not once            | the page and the body said once                                                                                                                                                                     | the table of the changes on the page, the body, and the order of the work above                                                                                                |
+| S21, a hand in the last empty frame                      | thresholds of eleven times 0 and once 35: the middling desk goes from "stays, on a sheet of paper; cashews" to "not shown; not shown", a desk of three in six to "entry 26 moves forward; the card" | the median: both stay as they were. A sheet that is not empty, a median of 31 against 61, stays a "no"                                                                         |
+| S22, slips in `reading.json`                             | no words, "Whole" for "whole", "shot1" for "shot 1": each "entry 26 moves forward; neither, until entry 26". One forgotten line and one missing crop pass without a word                            | each stops and names the place or the crop, and so do a bare word, a frame 13 and a missing reader: eight tests                                                                |
+| S23, who gives the words, and which shot is filmed again | one reader's word; a place held in 8 frames counts 12                                                                                                                                               | two readers a place, "nothing" where they differ, frames taken off; a short list of faults, looked for on pictures without figures; the hash of the reading before the answers |
+| S24, the shake reads the sweep                           | the reviewer's row to the digit: 5.9, 8.5, 12.7, 22.4, 31.2, 46.1 px with no tremble at all                                                                                                         | shot 1 alone (below)                                                                                                                                                           |
+| S25, bends that stay green                               | one kind within is enough; a "no" on the paper alone; the brightness not squared; the widest place: 58 of 58 green on each                                                                          | every pair of both tables, none to four kinds within, each kind alone worse than severe, a shot twice as bright, the median width: each of the four red, and six bends more    |
+| N41                                                      | "any" beside a refused shot                                                                                                                                                                         | the page says that a refused shot answers nothing, for all three; a test for each shot                                                                                         |
+| N42, N46                                                 | not said                                                                                                                                                                                            | in entry 15's list; how entry 8 finds an anchor, and whether shot 2 came out dim stands beside the answer                                                                      |
+| N43, N44                                                 |                                                                                                                                                                                                     | on the sheet and the page                                                                                                                                                      |
+| N45                                                      | a traceback with the file's name                                                                                                                                                                    | refused in words, with a test; the three other holes named on the page                                                                                                         |
+| N47                                                      | 2 places on the empty sheet                                                                                                                                                                         | the table of the desks above                                                                                                                                                   |
+
+The bends of this round, each on the tests of the rule without the one that compares the hashes:
+
+| Bend                                                | Red                                                                      |
+| --------------------------------------------------- | ------------------------------------------------------------------------ |
+| one kind within our levels is enough                | `test_how_many_kinds_within_our_levels_make_them_fit[1]`                 |
+| a "no" on the paper alone moves entry 26            | `test_every_pair_of_the_first_table[not shown-no]`                       |
+| the blur divided by the brightness once             | `test_the_blur_is_freed_from_the_light`                                  |
+| the widest place                                    | `test_the_width_is_the_median_of_the_kept_places_without_the_frames_off` |
+| the highest empty threshold                         | `test_a_hand_in_one_empty_frame_leaves_the_sheet_a_yes`, twice           |
+| the first reader wins                               | `test_two_readers_who_differ_have_seen_nothing`                          |
+| frames taken off are counted                        | `test_a_frame_that_either_reader_takes_off_is_not_counted`               |
+| the better reader of the crops                      | `test_the_worse_reader_counts`                                           |
+| the shake of the sweep                              | `test_each_kind_is_read_in_its_own_shot` and one more                    |
+| a slip is let through                               | `test_a_slip_in_the_reading_stops_and_is_named`, all but two             |
+| the phone's movement is not handed on to the places | `test_the_movement_of_the_phone_is_handed_on_to_the_places`              |
+
+**An error of mine, and what followed.** The decision for S24 was first the worse of shots 1 and 2. I reported that this fails in the dark, with false steps of 47 to 72 px and a shake of 145 px for a tremble of one. The steps were not false: the grain of my trial, and of the kit's own sample, was one noise picture moved by the same step in every frame, and the measure followed it. With fresh grain in each frame, raw and through the codec, 24 steps a case:
+
+| Held still, true tremble 1 px | Light        | Largest step read                                   |
+| ----------------------------- | ------------ | --------------------------------------------------- |
+| dark plain desk               | 1 to 0.05    | 1.3 px                                              |
+| wood-coloured desk            | 1 to 0.05    | 2.9 px, at 0.05                                     |
+| empty sheet of paper          | 1, 0.7, 0.42 | 1.5 px                                              |
+| the sheet with three cashews  | 1 to 0.2     | 1.2 px                                              |
+| empty sheet of paper          | 0.2          | **lost:** 9 to 13 of 24 steps over 10 px, up to 564 |
+
+The coordinator chose shot 1 alone all the same: it is the same hand in shot 2, and a real phone smooths and brightens that shot the most. For the places nothing changes: on the made sheet the three cashews are in 12 of 12 frames with the movement taken off and with the boxes left alone.
+
+- **The sample** has fresh grain in every frame now, with a test, and what was read off it was read again. The empty sheet: thresholds of 0 in all twelve frames as before, up to ten boxes in a frame instead of eleven, and six places from three frames up instead of five on the reviewed head; the laid sheet 61 as before. So the floor rests on what it rested on. The desks are in the table above.
+- **Our own sequences** were looked at for the same fault. Noise and dim light are drawn from a stream of their own for each frame. Between frames 10, 11 and 12 of a grey picture the largest correlation over all 921,600 shifts is 0.0054 for the noise and 0.0058 for dim light, and a picture against itself, but for no shift, gives 0.0049. Nothing repeats, and no hash changes.
+
 ## Gates
 
-On the tree of the last commit:
+On the tree of the last commit, before the log's own last lines:
 
 | Command             | Result                                                                            |
 | ------------------- | --------------------------------------------------------------------------------- |

@@ -314,7 +314,7 @@ Decided from them, in entry 8: whether the classical locator survives a real des
   - `places.py` `54fa53c20c786705bfcd719a263ae73c646d30a03fb0445cf08ca6af9320312b`
   - `measures.py` `7e71309f153bc2dff13f7a9b9b5c5671210e57b2f918a29a186fb50089c635f3`
 - **Who may choose what once the clips exist** (decided by the coordinator on 30 December 2026, after the review of entry 5). A shot is filmed again only when the kit refuses it, or for a fault on a short list found on its pictures before any figure is read; the last take counts. Four readers who do not know the rule give the words, and the hash of what they said is posted before the answers are read.
-- Two who read the sheet cold reckoned 15 to 20 minutes for the filming with its checks and 30 to 40 for the preparation, not about ten.
+- Two agents who read the sheet cold reckoned 15 to 20 minutes for the filming with its checks and 30 to 40 for the preparation, not about ten.
 - The cashews lie in two rows, whole and spoiled, the hollow side away from the phone as in VisA's pictures, all at the height where the printed card's dark field just fills the picture, about 22 cm. At arm's length a real cashew is about 42 px wide, under the 64 that section 2 asks for.
 
 Entries 9–18 and 20–22 need nothing from these clips and continue beside G0.
