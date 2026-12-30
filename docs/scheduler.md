@@ -22,10 +22,11 @@ source ─▶ arrive ─▶ one frame waits ─▶ one frame at work ─▶ answ
 - **The scheduler is a plain function of what happened and when** (`core/src/schedule.ts`). It has no clock, no timer and no thread. The caller tells it that a frame arrived, that an answer came, that the page is hidden, that the source changed or ended, or only what time it is; it returns orders: work on this, let this picture go, restart the inspector, stop.
 - **The same line runs in three places:** beside the page's own code (`onThisThread` in `core/src/line.ts`), in a worker (`site/src/line/worker.ts`), and on the evaluation's virtual clock (`play` in `core/src/virtual.ts`).
 - **The answer carries the ticket of its frame.** Only the answer to the frame at work is taken. A second answer, a late one or one out of order is counted as a stray and changes nothing.
-- **A new run starts** when the source changes, when somebody jumps inside a film or the film begins again, and when the page is hidden, after the end too. The screen is cleared at once, the frame that waits is let go, the answer to the frame at work is not drawn, and the inspector is made anew, so that no track and no evidence of before meets a part of after. The word of a failure and the count of hangs do not pass over either, and the first frame of the new run stands apart from the others.
+- **A new run starts** when the source changes, when somebody jumps inside a film or the film begins again, and when the page is hidden, after the end too. The screen is cleared at once, the frame that waits is let go, the answer to the frame at work is not drawn, and the inspector is made anew, so that no track and no evidence of before meets a part of after. The first frame of the new run stands apart from the others.
+- **Two calls start one, and they forget different things.** `change()` says that the source is another: the line then forgets the count of hangs, the window of the steps and the measured times too, and a line that has stopped goes on. `jump()` says that the same film goes on from another place, and `hide()` that nobody looks. After these two the line keeps what it knows of the **device,** which has not changed: hangs count on, a hang of a frame from before the jump among them, slow frames count on, and a line that has stopped stays stopped. Our own sequences last 2.7 to 5.5 s, less than three hangs, so a film that loops would otherwise never say "it hangs" or "too slow".
 - **When a film ends,** the frame at work and the one that waits are still worked, and the result of the last frame stays, marked `ended`. No other does: if the last frame fails, the result before it goes after its second like any other.
-- **When a camera is gone,** pulled out or taken away by the browser, nothing stays. The screen is cleared and the word is "the source is gone", until `change()`.
-- **A stage that throws** costs its frame; the reason is kept. **A stage that hangs** is given up after 3 s and the inspector is restarted; in a worker that ends the worker, which is the only cure for a loop without end. After three in a row the line stops and says "it hangs"; any answer between them begins the count anew. The time that a page is hidden is no part of the 3 s, which begin anew when it comes back.
+- **When a camera is gone,** pulled out or taken away by the browser, nothing stays. The screen is cleared and the word is "the source is gone", until `change()`, even when the source had ended before.
+- **A stage that throws** costs its frame; the reason is kept. **A stage that hangs** is given up after 3 s and the inspector is restarted; in a worker that ends the worker, which is the only cure for a loop without end. After three in a row the line stops and says "it hangs"; any answer between them begins the count anew, and so does a new source. The time that a page is hidden is no part of the 3 s, which begin anew when it comes back.
 - **The clock may step back.** A result whose age would be negative is not shown, and a time that ran backwards is not counted. The 3 s of a hang begin anew.
 - **The word on an empty screen is the latest news:** when a frame after the one shown has failed, it is "it failed" and not "too old".
 
@@ -53,7 +54,7 @@ A frame that never arrived and a frame that came too late are two things. On the
 
 - The same frames on the virtual clock give the same decisions, however long the machine takes over a stage: time passes only by the cost that the caller sets.
 - **A `<video>` says "ended" before its last picture has been handed over.** The first version turned that picture away. The end now waits for the browser's next two draws.
-- **A jump inside a film starts a new run,** and so does a film that loops: Chrome then says "seeking" and never "ended". One picture of before may still come after that word. It is told by its place in the film, which is nearer to the last picture than to the place jumped to, and is left out. In a film whose pictures come at uneven times that rule can err by a picture. Until 30 December 2026 nobody told the line, and the evidence of one part met another.
+- **A jump inside a film starts a new run,** and so does a film that loops: Chrome then says "seeking" and never "ended", and `framesOfVideo` calls `jump()`. One picture of before may still come after that word. It is told by its place in the film, which is nearer to the last picture than to the place jumped to, and is left out. A film that is sent to a place before it has shown anything counts as standing at its beginning. In a film whose pictures come at uneven times that rule can err by a picture. Until 30 December 2026 nobody told the line, and the evidence of one part met another.
 - Asking a visitor for the camera, and stopping it, is entry 19's.
 
 ## The order of the steps
@@ -79,7 +80,7 @@ p95 of locator and crops on each of S1's eight runners, in ms, at 4× throttle o
 
 **The verifier every second frame is left out.** After the second step it takes a crop from every other frame, but the frames that still have one set the p95. It takes 2 to 8 ms off the p95, less than the locator at 320 px on seven of the eight runners. The mean falls by 30 to 34 %, so a line that cannot keep up works more frames, but not twice as many: 24 to 29 % of the looks are lost. The plan had it as the second of three steps.
 
-**Going back up.** When the p95 stays under 60 % of the budget for five seconds, the line goes one step up. If that step then fails, it is tried again only after ten calm seconds, then twenty, and so on. A device that is over the budget at the first step and calm at the second tries the first again after 10, 25, 50, 95, 180 and 344 s of a ten-minute session, and not every ten seconds. Two slow frames in forty move nothing.
+**Going back up.** When the p95 stays under 60 % of the budget for five seconds, the line goes one step up. If that step then fails, it is tried again only after ten calm seconds, then twenty, and so on. The seconds that a page is hidden are not calm ones; those before it still count. A device that is over the budget at the first step and calm at the second tries the first again after 10, 25, 50, 95, 180 and 344 s of a ten-minute session, and not every ten seconds. Two slow frames in forty move nothing.
 
 The budget is the caller's: 120 ms by default, the laptop's; the plan gives a phone 220.
 
@@ -88,7 +89,7 @@ The budget is the caller's: 120 ms by default, the laptop's; the plan gives a ph
 - **Each stage is timed on its own** (`stage(name, run)` in `core/src/clock.ts`), by the clock that the caller hands in.
 - **A run that cannot be measured is refused in words:** a clock that moves in steps above 0.1 ms, a hidden page, fewer than 30 frames, a stage with a negative time. Chrome's clock moves in steps of 0.1 ms on an ordinary page and of 0.005 ms on one that is isolated from other origins.
 - **The first frame of each run stands apart** (`firstMs`), after a restart too. In Chrome it holds the start of the worker.
-- The last 300 frames are kept, of the present run only.
+- The last 300 frames are kept, of the present source only.
 
 ## What somebody at the line might believe
 
@@ -146,7 +147,7 @@ The five tables come from `node evals/src/schedule/main.ts`, and a test holds th
 
 ## How to use it
 
-On the virtual clock, `play` takes a maker of inspectors, not an inspector: it makes a new one for each run. The cost of a stage is a function of its name and its frame. `takeTurns` reads a map that the inspector keeps. A stage that throws is in the log as "fail", with the stage's name.
+On the virtual clock, `play` takes a maker of inspectors, not an inspector: it makes a new one for each run. It gives back `log`, one entry for each frame that was begun, drawn, failed or lost, and `counts`. The `Plan` below comes from `planFor(entry, condition)` in `evals/src/sequences/make.ts`, and the entries from `entriesOf(set)` in `evals/src/harness/choice.ts`. The cost of a stage is a function of its name and its frame. `takeTurns` reads a map that the inspector keeps. A stage that throws is in the log as "fail", with the stage's name.
 
 ```ts
 import {
@@ -178,7 +179,7 @@ export const lookedAt = (plan: Plan) =>
   });
 ```
 
-In the browser the worker's file says `answerIn(self, freshInspector)`, and the page joins the line to the source and to its own drawing:
+In the browser the worker's file says `answerIn(self, freshInspector)`, from `site/src/line/worker.ts`, and the page joins the line to the source and to its own drawing:
 
 ```ts
 import { lineOf } from "@kickout-lane/core";
@@ -223,7 +224,7 @@ Call `framesOfVideo` or `framesOfCamera` anew for each source, and what it retur
 - **Entry 10, the quality gate.** It is the first stage: `stage("gate", …)`. The frame before is the last one _worked_, not the last one captured; at 200 ms a stage it lies six frames back, so a frame difference has to be read against `task.at`. What it remembers belongs in the inspector that is made anew for each run. A page on its own thread can lose frames that no count of the camera shows.
 - **Entry 11, the tracker.** `index` and `at` say how long the gap is. Coast by the clock and not by worked frames: ten of those are 0.33 s at 30 a second and 2 s at 5. Nothing is carried from one `run` to the next. `takeTurns` staggers the tracks; the table above says why fair turns are not enough for many parts.
   - **Who gets the crops is decided in the plan's entry 11** (N50 of the review): the part nearest to a verdict among those that can still reach one, ties to the one that leaves first and then by lot. `takeTurns` breaks its ties by the track's number, which serves one side of the belt; do not carry that over.
-  - "Can still reach one" needs a forecast of how long a part stays whole.
+  - "Can still reach one" needs a forecast of how long a part stays whole, in frames that will be worked and not in the camera's (N56 of the closing review).
   - The harness refuses a HOLD whose reason it does not know: "not enough looks" needs its line in `HOLD_REASONS` (`evals/src/harness/types.ts`) first, and the plan's section 2 names the reasons.
   - The gates are read at no cost, so print the coverage at the phone's cost beside them.
 - **Entries 12 and 13.** A verdict needs three or four looks, so who gets the crops decides who can get a verdict at all.
