@@ -1,8 +1,10 @@
+import hashlib
 from pathlib import Path
 
 import pytest
 from kickout_lane_jobs.probe.places import GHOST, KEPT, SLOTS
 from kickout_lane_jobs.probe.rule import (
+    FALLING,
     KINDS,
     NARROWEST,
     Subject,
@@ -75,6 +77,86 @@ def test_the_third_rule_can_give_each_of_its_answers(
     assert noise_ranges(phone).answer == answer
 
 
+DESK = {"yes": six(6), "not shown": six(4), "no": six(3)}
+PAPER = {"yes": three(3), "not shown": three(2), "no": three(1)}
+ON_PAPER = "stays, on a sheet of paper"
+
+
+@pytest.mark.parametrize(
+    ("desk", "paper", "answer"),
+    [
+        ("yes", "yes", "stays"),
+        ("yes", "not shown", "stays"),
+        ("yes", "no", "stays"),
+        ("not shown", "yes", ON_PAPER),
+        ("not shown", "not shown", "not shown"),
+        ("not shown", "no", "not shown"),
+        ("no", "yes", ON_PAPER),
+        ("no", "not shown", "not shown"),
+        ("no", "no", "entry 26 moves forward"),
+    ],
+)
+def test_every_pair_of_the_first_table(desk: str, paper: str, answer: str) -> None:
+    assert (found(DESK[desk]), found(PAPER[paper])) == (desk, paper)
+    assert locator(DESK[desk], PAPER[paper]).answer == answer
+
+
+@pytest.mark.parametrize(
+    ("cashews", "card", "answer"),
+    [
+        ("yes", "yes", "cashews"),
+        ("yes", "not shown", "cashews"),
+        ("yes", "no", "cashews"),
+        ("not shown", "yes", "not shown"),
+        ("not shown", "not shown", "not shown"),
+        ("not shown", "no", "not shown"),
+        ("no", "yes", "the card"),
+        ("no", "not shown", "not shown"),
+        ("no", "no", "neither, until entry 26"),
+    ],
+)
+def test_every_pair_of_the_second_table(cashews: str, card: str, answer: str) -> None:
+    for better, other in ((cashews, "no"), (cashews, cashews)):
+        assert live_subject(DESK[better], PAPER[other], DESK[card]).answer == answer
+        assert live_subject(DESK[other], PAPER[better], DESK[card]).answer == answer
+
+
+@pytest.mark.parametrize(
+    ("within", "answer"),
+    [
+        (0, "not shown"),
+        (1, "not shown"),
+        (2, "they fit"),
+        (3, "they fit"),
+        (4, "they fit"),
+    ],
+)
+def test_how_many_kinds_within_our_levels_make_them_fit(
+    within: int, answer: str
+) -> None:
+    for start in range(len(KINDS)):
+        order = [*KINDS][start:] + [*KINDS][:start]
+        phone = {
+            kind: KINDS[kind][0] if place < within else STEADY_HAND[kind]
+            for place, kind in enumerate(order)
+        }
+        assert noise_ranges(phone).answer == answer
+
+
+@pytest.mark.parametrize("kind", KINDS)
+def test_one_kind_worse_than_our_severe_is_enough(kind: str) -> None:
+    worse = KINDS[kind][1] * (0.9 if kind in FALLING else 1.1)
+    assert noise_ranges(USUAL_PHONE | {kind: worse}).answer == "too narrow"
+
+
+@pytest.mark.parametrize(("dim", "said"), [(0.51, "no"), (0.5, "yes"), (0.1, "yes")])
+def test_the_answer_says_whether_the_dim_shot_came_out_dim(
+    dim: float, said: str
+) -> None:
+    because = noise_ranges(USUAL_PHONE | {"dim": dim}).because
+    assert because.endswith(f"did shot 2 come out dim: {said}")
+
+
 @pytest.mark.parametrize(
     ("subject", "shown"),
     [
@@ -140,3 +222,10 @@ def test_the_page_and_the_rule_hold_the_same_limits() -> None:
     assert f"at least {KEPT} of the {SLOTS} frames" in page
     assert f"at least {GHOST} of the {SLOTS} frames" in page
     assert f"the width is at least {NARROWEST} px" in page
+
+
+@pytest.mark.parametrize("name", ["rule", "decide", "places", "measures"])
+def test_the_plan_names_the_hash_of_each_file_of_the_rule(name: str) -> None:
+    source = Path(f"jobs/src/kickout_lane_jobs/probe/{name}.py").read_bytes()
+    plan = Path("docs/plan.md").read_text(encoding="utf-8")
+    assert f"`{name}.py` `{hashlib.sha256(source).hexdigest()}`" in plan

@@ -136,10 +136,12 @@ def through(
         frame = np.asarray(
             cv2.addWeighted(frame, 0.5, at(seconds + 0.5 / RATE), 0.5, 0), np.uint8
         )
-    start = int(seconds * 1000) % EDGE
-    fresh = grain[start : start + HEIGHT, start : start + WIDTH]
-    lit = frame.astype(np.float32) * light + fresh
+    lit = frame.astype(np.float32) * light + grain
     return np.clip(lit, 0, 255).astype(np.uint8)
+
+
+def fresh_grain(random: np.random.Generator, spread: float) -> Canvas:
+    return random.normal(0, spread, (HEIGHT, WIDTH, 1)).astype(np.float32)
 
 
 def make(desk: str, folder: Path) -> list[Path]:
@@ -155,7 +157,7 @@ def make(desk: str, folder: Path) -> list[Path]:
         name: np.clip(ground, 0, 255).astype(np.uint8)
         for name, ground in grounds.items()
     }
-    grain = np.random.default_rng(5).normal(0, 1, (*ready["1"].shape[:2], 1))
+    random = np.random.default_rng(5)
     made = []
     for shot, seconds in SECONDS.items():
         path = folder / f"{shot}.mp4"
@@ -163,12 +165,12 @@ def make(desk: str, folder: Path) -> list[Path]:
         writer = cv2.VideoWriter(
             str(path), cv2.CAP_FFMPEG, fourcc, RATE, (WIDTH, HEIGHT)
         )
-        noise = (grain * (4 if shot == "2" else 1.5)).astype(np.float32)
         for index in range(math.ceil(seconds * RATE)):
             now = index / RATE
             laid = "laid" if now > LAID_AT else "empty"
             ground = ready[{"2": "1", "3": "1", "5": laid}.get(shot, shot)]
-            writer.write(through(ground, noise, now, HELD.get(shot, STEADY)))
+            grain = fresh_grain(random, 4 if shot == "2" else 1.5)
+            writer.write(through(ground, grain, now, HELD.get(shot, STEADY)))
         writer.release()
         made.append(path)
     return made

@@ -92,8 +92,10 @@ def placed(kind: str, value: float) -> str:
 
 def noise_ranges(phone: dict[str, float]) -> Answer:
     places = {kind: placed(kind, phone[kind]) for kind in KINDS}
-    because = "; ".join(f"{kind}: {place}" for kind, place in places.items())
     said = list(places.values())
+    dark = "no" if places["dim"] == "short of our mild" else "yes"
+    because = "; ".join(f"{kind}: {place}" for kind, place in places.items())
+    because += f"; did shot 2 come out dim: {dark}"
     if "worse than our severe" in said:
         return Answer("too narrow", because)
     if said.count("within our levels") >= 2:

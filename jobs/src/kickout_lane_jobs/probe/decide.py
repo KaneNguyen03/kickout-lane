@@ -2,7 +2,7 @@ from typing import Any
 
 import numpy as np
 
-from kickout_lane_jobs.probe.places import GHOST, KEPT
+from kickout_lane_jobs.probe.places import KEPT, SLOTS
 from kickout_lane_jobs.probe.rule import (
     Answer,
     Subject,
@@ -12,7 +12,7 @@ from kickout_lane_jobs.probe.rule import (
 )
 
 THINGS = {"shot 1": 6, "shot 4": 6, "shot 5": 3}
-ROWS = {"whole", "defective"}
+WORDS = ("whole", "defective", "nothing")
 
 
 def noise_of_phone(clips: dict[str, Any]) -> dict[str, float] | None:
@@ -28,44 +28,86 @@ def noise_of_phone(clips: dict[str, Any]) -> dict[str, float] | None:
         "dim": dim["brightness"] / steady["brightness"],
         "blur": sharpness(moving) / sharpness(steady),
         "noise": dim["noise"],
-        "shake": moving["shake"],
+        "shake": steady["shake"],
     }
 
 
 def a_floor_would_do(empty: dict[str, Any], laid: dict[str, Any]) -> bool:
-    highest = max(frame["threshold"] for frame in empty["frames"])
+    usual = np.median([frame["threshold"] for frame in empty["frames"]])
     lowest = min(frame["threshold"] for frame in laid["frames"])
-    return bool(2 * highest <= lowest)
+    return bool(2 * usual <= lowest)
+
+
+def two(reading: dict[str, Any], what: str) -> list[tuple[int, dict[str, Any]]]:
+    readers = reading.get(what, [])
+    if len(readers) != 2:
+        raise SystemExit(f"{what}: two readers are needed, and {len(readers)} are here")
+    return list(enumerate(readers, 1))
+
+
+def word_for(reading: dict[str, Any], name: str, number: int) -> tuple[str, set[int]]:
+    words: set[str] = set()
+    off: set[int] = set()
+    for which, reader in two(reading, "overlays"):
+        said = reader.get(name, {}).get(str(number))
+        listed: list[Any] = said if isinstance(said, list) else []
+        word, frames = (listed or [""])[0], listed[1:]
+        if word not in WORDS or any(f not in range(1, SLOTS + 1) for f in frames):
+            raise SystemExit(
+                f"{name}, place {number}: reader {which} of the overlays gives no "
+                f"list of one word ({', '.join(WORDS)}) and frames from 1 to {SLOTS}"
+            )
+        words.add(word)
+        off.update(frames)
+    return (words.pop() if len(words) == 1 else "nothing"), off
+
+
+def told_by_the_worse(
+    name: str, crops: dict[str, Any], word: dict[int, str], reading: dict[str, Any]
+) -> int:
+    right = []
+    for which, reader in two(reading, "crops"):
+        for crop in crops:
+            if reader.get(crop) not in WORDS:
+                raise SystemExit(
+                    f"{name}, crop {crop}: reader {which} of the crops gives none "
+                    f"of the words {', '.join(WORDS)}"
+                )
+        right.append(
+            sum(
+                reader[crop] == word[number] != "nothing"
+                for crop, (_, number) in crops.items()
+            )
+        )
+    return min(right)
 
 
 def subject_of(name: str, clip: dict[str, Any], reading: dict[str, Any]) -> Subject:
-    rows = reading["rows"].get(name, {})
     span = clip["spans"]["laid" if name == "shot 5" else "whole"]
-    word = {place["number"]: rows.get(str(place["number"])) for place in span["places"]}
-    kept = [
-        place
-        for place in span["places"]
-        if word[place["number"]] in ROWS and place["seen"] >= KEPT
-    ]
-    if len(kept) > THINGS[name]:
+    word: dict[int, str] = {}
+    widths: list[float] = []
+    for place in span["places"]:
+        number = place["number"]
+        word[number], off = word_for(reading, name, number)
+        boxes = [
+            frame["boxes"][str(number)]
+            for slot, frame in enumerate(span["frames"], 1)
+            if str(number) in frame["boxes"] and slot not in off
+        ]
+        if word[number] != "nothing" and len(boxes) >= KEPT:
+            widths.append(float(np.median([box[2] for box in boxes])))
+    if len(widths) > THINGS[name]:
         raise SystemExit(f"{name}: more cashews are named than lie there")
-    ghosts = sum(
-        place["seen"] >= GHOST and word[place["number"]] not in ROWS
-        for place in span["places"]
-    )
+    ghosts = list(word.values()).count("nothing")
     if name == "shot 5" and not a_floor_would_do(clip["spans"]["empty"], span):
         ghosts = max(ghosts, len(clip["spans"]["empty"]["places"]))
-    truth = {
-        crop: word[number]
-        for crop, (_, number) in clip["crops"].items()
-        if word[number] in ROWS
-    }
-    told = min(
-        sum(reader.get(crop) == said for crop, said in truth.items())
-        for reader in reading["readers"]
+    return Subject(
+        THINGS[name],
+        len(widths),
+        ghosts,
+        float(np.median(widths)) if widths else 0.0,
+        told_by_the_worse(name, clip["crops"], word, reading),
     )
-    width = float(np.median([place["width"] for place in kept])) if kept else 0.0
-    return Subject(THINGS[name], len(kept), ghosts, width, told)
 
 
 def decided(clips: dict[str, Any], reading: dict[str, Any]) -> dict[str, Answer]:

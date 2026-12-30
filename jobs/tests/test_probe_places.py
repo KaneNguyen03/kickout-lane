@@ -1,6 +1,5 @@
 import json
 from pathlib import Path
-from typing import Any
 
 import cv2
 import numpy as np
@@ -8,7 +7,6 @@ import pytest
 from kickout_lane_jobs.dataset.boxes import Box
 from kickout_lane_jobs.dataset.images import Image
 from kickout_lane_jobs.probe import sample
-from kickout_lane_jobs.probe.decide import decided, noise_of_phone
 from kickout_lane_jobs.probe.measures import (
     LONG_SIDE,
     laplacian_variance,
@@ -19,7 +17,7 @@ from kickout_lane_jobs.probe.measures import (
 )
 from kickout_lane_jobs.probe.places import SLOTS, boxes_on, chosen, linked
 
-GRAIN = np.zeros((960, 1520, 1), np.float32)
+GRAIN = np.zeros((720, 1280, 1), np.float32)
 
 
 def still(ground: sample.Canvas) -> Image:
@@ -131,107 +129,13 @@ def test_shake_is_what_is_left_of_a_smooth_path() -> None:
     assert shake_of(straight) == pytest.approx(0, abs=1e-6)
 
 
-def seen(
-    count: int, frames: int = 12, width: float = 115, threshold: int = 60
-) -> dict[str, Any]:
-    places = [
-        {"number": number, "seen": frames, "width": width}
-        for number in range(1, count + 1)
-    ]
-    return {"frames": [{"threshold": threshold}] * SLOTS, "places": places}
-
-
-def shot(count: int, **figures: float) -> dict[str, Any]:
-    crops = {f"c{number}": ["", number] for number in range(1, count + 1)}
-    return {"spans": {"whole": seen(count)}, "crops": crops, **figures}
-
-
-def rows(count: int) -> dict[str, str]:
-    return {
-        str(number): "whole" if number <= count / 2 else "defective"
-        for number in range(1, count + 1)
-    }
-
-
-def five() -> dict[str, Any]:
-    sheet = {"empty": seen(0), "laid": seen(3)}
-    crops = {f"c{number}": ["", number] for number in range(1, 4)}
-    return {
-        "shot 1": shot(6, brightness=100, gate_sharpness=400),
-        "shot 2": shot(6, brightness=40, gate_sharpness=60, noise=6.0),
-        "shot 3": shot(6, brightness=100, gate_sharpness=200, shake=8.0),
-        "shot 4": shot(6),
-        "shot 5": {"spans": sheet, "crops": crops},
-    }
-
-
-def reading() -> dict[str, Any]:
-    said = {"shot 1": rows(6), "shot 4": rows(6), "shot 5": rows(3)}
-    names = {f"c{number}": word for number, word in rows(6).items()}
-    return {"rows": said, "readers": [dict(names), dict(names)]}
-
-
-def answers(clips: dict[str, Any], said: dict[str, Any]) -> list[str]:
-    return [answer.answer for answer in decided(clips, said).values()]
-
-
-def test_figures_and_readers_become_the_three_answers() -> None:
-    said = reading()
-    said["readers"] = [
-        {f"c{number}": rows(6)[str(number)] for number in range(1, 7)} for _ in "ab"
-    ]
-    clips = five()
-    del clips["shot 5"]["crops"]["c2"], clips["shot 5"]["crops"]["c3"]
-    clips["shot 5"]["crops"] |= {"d2": ["", 2], "d3": ["", 3]}
-    for reader in said["readers"]:
-        reader |= {"d2": "defective", "d3": "defective"}
-    assert answers(clips, said) == ["stays", "cashews", "they fit"]
-    said["rows"]["shot 1"]["6"] = "nothing"
-    assert answers(clips, said) == ["stays, on a sheet of paper", "cashews", "they fit"]
-    clips["shot 5"]["spans"]["empty"] = seen(1, frames=3, threshold=31)
-    assert answers(clips, said)[:2] == ["not shown", "not shown"]
-    clips["shot 5"]["spans"]["empty"] = seen(1, frames=3, threshold=30)
-    assert answers(clips, said)[0] == "stays, on a sheet of paper"
-
-
-def test_a_place_seen_too_seldom_is_no_cashew() -> None:
-    clips, said = five(), reading()
-    clips["shot 1"]["spans"]["whole"]["places"][0]["seen"] = 8
-    clips["shot 5"]["spans"]["laid"]["places"][0]["seen"] = 8
-    assert answers(clips, said)[0] == "not shown"
-
-
-def test_the_worse_reader_counts() -> None:
-    clips, said = five(), reading()
-    clips["shot 5"] = {"spans": {"empty": seen(0), "laid": seen(0)}, "crops": {}}
-    said["readers"][1] |= {"c5": "whole", "c6": "whole"}
-    assert answers(clips, said)[1] == "not shown"
-    said["readers"][1] = {}
-    assert answers(clips, said)[1] == "neither, until entry 26"
-
-
-def test_a_missing_shot_answers_nothing() -> None:
-    for name in ("shot 1", "shot 4", "shot 5"):
-        clips = five()
-        clips[name] = {"refused": "hdr"}
-        assert answers(clips, reading())[1] == "not shown"
-    assert noise_of_phone({}) is None
-    clips = five()
-    del clips["shot 2"]
-    assert answers(clips, reading())[2] == "not shown"
-
-
-def test_more_cashews_than_lie_there_is_a_slip_of_the_reader() -> None:
-    clips, said = five(), reading()
-    clips["shot 1"]["spans"]["whole"] = seen(7)
-    said["rows"]["shot 1"]["7"] = "whole"
-    with pytest.raises(SystemExit, match="more cashews"):
-        decided(clips, said)
-
-
-def test_the_phone_beside_our_levels() -> None:
-    phone = noise_of_phone(json.loads(json.dumps(five())))
-    assert phone == {"dim": 0.4, "blur": 0.5, "noise": 6.0, "shake": 8.0}
+def test_the_grain_of_the_sample_is_new_in_every_frame() -> None:
+    random = np.random.default_rng(5)
+    first, second = (
+        np.fft.rfft2(sample.fresh_grain(random, 4)[..., 0]) for _ in range(2)
+    )
+    alike = np.fft.irfft2(first * np.conj(second)) / (4 * 4 * 720 * 1280)
+    assert np.abs(alike).max() < 0.01
 
 
 def test_the_sample_is_made_of_pictures_of_the_pack() -> None:

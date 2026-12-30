@@ -308,6 +308,13 @@ Decided from them, in entry 8: whether the classical locator survives a real des
 **Amendment of 29 December 2026: the rule and shot 5** (entry 5, before any clip exists).
 - `docs/spikes/g0-rule.md` holds each decision's figures, limits and in-between, and entry 8 may not move a limit after it has seen a clip. "Not shown" is an answer; it changes nothing here.
 - Shot 5 was "the desk empty for 5 s, then a hand placing a cashew". It fed no decision that shot 1 does not feed. The list had no shot for the answer between "it works on a desk" and "it needs a learned model", which is that it works on a sheet of paper; that answer costs a line of text instead of the GPU slot. The empty seconds and the hand stay, on the paper.
+- **The rule is four files,** and entry 8 may change none of them after it has seen a clip. A test is red when one changes and this amendment does not name its new hash:
+  - `rule.py` `63f465b0512fbd1ec6c76e2061c6a3ff19d7dea7abb26553e0113288a4bd4da8`
+  - `decide.py` `c7e510e523fc03a021788574f293486cfe6fcbcbfe391f1161c864dd000b0452`
+  - `places.py` `54fa53c20c786705bfcd719a263ae73c646d30a03fb0445cf08ca6af9320312b`
+  - `measures.py` `7e71309f153bc2dff13f7a9b9b5c5671210e57b2f918a29a186fb50089c635f3`
+- **Who may choose what once the clips exist** (decided by the coordinator on 30 December 2026, after the review of entry 5). A shot is filmed again only when the kit refuses it, or for a fault on a short list found on its pictures before any figure is read; the last take counts. Four readers who do not know the rule give the words, and the hash of what they said is posted before the answers are read.
+- Two who read the sheet cold reckoned 15 to 20 minutes for the filming with its checks and 30 to 40 for the preparation, not about ten.
 - The cashews lie in two rows, whole and spoiled, the hollow side away from the phone as in VisA's pictures, all at the height where the printed card's dark field just fills the picture, about 22 cm. At arm's length a real cashew is about 42 px wide, under the 64 that section 2 asks for.
 
 Entries 9–18 and 20–22 need nothing from these clips and continue beside G0.
