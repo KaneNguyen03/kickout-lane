@@ -57,6 +57,7 @@ Bent once by hand, and red:
 
 - **A `<video>`** (a canvas recorded in the page) to its end, worked in a worker and on the page's own thread; **a visitor who changes from the video to a camera** (a canvas at 60 a second), hides the page and comes back; **Chrome's own made camera** through `getUserMedia`; **a worker in a loop without end;** a throttle of 4 on the page's thread.
 - **The fault it found.** The video's `ended` came before its last picture, which the line then turned away: 82 pictures let go where 81 were expected. `framesOfVideo` now waits for the browser's next two draws.
+- **The first run on GitHub's runner was red** (52688819681), and rightly: the stand-in counted loops instead of time, so on a faster processor its 60 ms were 20, and no frame came too late. It waits by the clock now, and a fixed kernel of its own shows the throttle.
 - **Two expectations of mine were wrong, not the line.** On the page's own thread nothing is ever "replaced", because the browser cannot hand frames over while a stage runs; they are "missing". And two frames in a row may carry the same number, when the canvas is captured twice before it changes.
 - **Seen once and not asserted:** with a stage of 60 ms in the worker the live video ran up to 5 frames ahead of the result, with 150 ms up to 15. The clock moved in steps of 0.005 ms on the isolated page and 0.1 ms on an ordinary one. At a throttle of 4 the stage's median went from 1.6 to 6.4 ms on the page's thread.
 - Without `CHROME`, and outside CI, the six tests are skipped, and Vitest says so.

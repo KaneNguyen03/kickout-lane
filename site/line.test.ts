@@ -120,8 +120,8 @@ describe.skipIf(chromeAt === undefined)("the line in Chrome", () => {
     const throttled = await run<Told>("steadily", "page", 5);
     await page.throttle(1);
     [usual, throttled].forEach(honest);
-    const verify = ({ timing }: Told) => timing.stages?.verify?.p50 ?? NaN;
-    expect(verify(throttled)).toBeGreaterThan(2 * verify(usual));
+    const kernel = ({ timing }: Told) => timing.stages?.kernel?.p50 ?? NaN;
+    expect(kernel(throttled)).toBeGreaterThan(2 * kernel(usual));
   });
 
   it("a worker that never answers is ended, and a new one goes on", async () => {

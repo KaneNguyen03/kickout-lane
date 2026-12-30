@@ -44,13 +44,18 @@ export const numberOn = (() => {
 
 export type Read = { readonly number: number; readonly looks: number };
 
-const LOOPS_A_MS = 20_000;
-const work = (ms: number) => {
+const KERNEL = 100_000;
+const fixedKernel = () => {
   let total = 0;
-  for (let i = 1; i < ms * LOOPS_A_MS; i += 1) {
+  for (let i = 1; i < KERNEL; i += 1) {
     total += Math.sqrt(i) % 7;
   }
   return total;
+};
+const busyFor = (ms: number) => {
+  for (const end = performance.now() + ms; performance.now() < end;) {
+    fixedKernel();
+  }
 };
 
 export const HANGS_AT = 5000;
@@ -63,11 +68,12 @@ export const readsNumbers =
       const number = await stage("locate", () => numberOn(picture));
       if (number >= HANGS_AT && number < HANGS_AT + 10) {
         for (;;) {
-          work(1);
+          fixedKernel();
         }
       }
+      await stage("kernel", fixedKernel);
       return stage("verify", () => {
-        work(ms);
+        busyFor(ms);
         looks += 1;
         return { number, looks };
       });
