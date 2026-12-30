@@ -1,7 +1,16 @@
 import { entriesOf, everyJob, shardOf } from "../harness/choice.ts";
 import type { Entry } from "../sequences/catalogue.ts";
-import { files, host, now } from "../sequences/system.ts";
-import { OTHER_NAMES, readOtherwise, sampleOf } from "./otherwise.ts";
+import { madeAsHashed } from "../harness/looks.ts";
+import { files, host, now, readJson, writeJson } from "../sequences/system.ts";
+import { jobKey, readKey, seenIn } from "./behind.ts";
+import { fitted } from "./fit.ts";
+import {
+  OTHER_NAMES,
+  conditionOf,
+  readOtherwise,
+  sampleOf,
+} from "./otherwise.ts";
+import type { Seen } from "./rule.ts";
 import { photosInTurn, readSequence, type Read } from "./readings.ts";
 
 const [command = "", ...rest] = host.argv.slice(2);
@@ -40,7 +49,59 @@ const read = () => {
   );
 };
 
-const commands: Readonly<Record<string, () => void>> = { read };
+const paths = () => rest.filter((value) => value.endsWith(".json"));
+
+const readings = (set: Entry["set"], from: readonly string[]) => {
+  const entries = entriesOf(set);
+  const jobs = everyJob(entries);
+  const jobOf = new Map(jobs.map((job) => [jobKey(job), job]));
+  const entryOf = new Map(entries.map((entry) => [entry.id, entry]));
+  const others = new Map<string, Seen[]>();
+  const sequences = from.flatMap((path) =>
+    readJson<Read[]>(path).flatMap((read) => {
+      const job = jobOf.get(readKey(read));
+      if (job) {
+        return [
+          { job, read: { ...read, numbers: [] }, seen: seenIn(job, read) },
+        ];
+      }
+      const entry = entryOf.get(read.id);
+      if (!entry || !OTHER_NAMES.includes(read.condition)) {
+        throw new Error(`nobody asked for ${readKey(read)}`);
+      }
+      const condition = conditionOf(read.condition);
+      others.set(read.condition, [
+        ...(others.get(read.condition) ?? []),
+        seenIn({ entry, condition }, read),
+      ]);
+      return [];
+    }),
+  );
+  const wrong = madeAsHashed(
+    jobs,
+    sequences.map(({ read }) => ({ ...read, sha256: read.sha256 ?? "" })),
+  );
+  if (wrong.length > 0) {
+    throw new Error(
+      `${wrong.length} faults:\n${wrong.slice(0, 10).join("\n")}`,
+    );
+  }
+  return { sequences, others };
+};
+
+const fit = () => {
+  const out = option("out", "fit.json");
+  const { sequences, others } = readings(
+    "calibration",
+    paths().filter((path) => path !== out),
+  );
+  writeJson(out, fitted(sequences, others));
+  say(
+    `fitted on ${sequences.length} sequences and ${others.size} other faults`,
+  );
+};
+
+const commands: Readonly<Record<string, () => void>> = { read, fit };
 const chosen = commands[command];
 if (!chosen) {
   throw new Error(`say one of: ${Object.keys(commands).join(", ")}`);

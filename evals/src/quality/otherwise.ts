@@ -166,10 +166,12 @@ export const OTHER_NAMES = [
   ...beltless.map(({ name }) => name),
 ];
 
+export const conditionOf = (name: string): Condition =>
+  beltless.find((item) => item.name === name)?.condition ?? CLEAN;
+
 export const readOtherwise = (entry: Entry, name: string, photo: Rgb): Read => {
   const fault = OTHER_FAULTS.find((item) => item.name === name);
-  const condition =
-    beltless.find((item) => item.name === name)?.condition ?? CLEAN;
+  const condition = conditionOf(name);
   const plan = planFor(entry, condition);
   const scaled = prepare(photo, plan);
   const shown = fault ? scaled : onToTheEdge(scaled);
