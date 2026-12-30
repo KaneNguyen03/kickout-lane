@@ -153,7 +153,7 @@ uv run --locked python -m kickout_lane_jobs.probe decide <that folder> <reading.
 
 **What it refuses, in English for the log and in Vietnamese for Kane:** a file that does not open; one with no picture; one that ends more than half a second before the length it states; HDR (HLG, PQ, Dolby Vision, or ten bits a colour); a mirrored picture; a longer side under 1,280 px; more than 65 or fewer than 20 pictures a second; times that do not rise; a clip too short for its shot. It never shows a refused clip's figures.
 
-**What it reads:** MP4 and MOV with a turn written in the file; 24 to 60 pictures a second and a rate that wavers, by the time stamped on each picture; 1080p and 4K; H.264 and HEVC as far as OpenCV's build decodes them. For a file of another kind (WebM, MKV) the turn and HDR cannot be checked, and the page says "not checked".
+**What it reads:** MP4 and MOV with a turn written in the file; 24 to 60 pictures a second and a rate that wavers, by the time stamped on each picture; 1080p and 4K; H.264 and HEVC as far as OpenCV's build decodes them. For a file of another kind (WebM, MKV) the turn and HDR cannot be checked: named after a shot it is refused, under any other name it is read and the page says "not checked".
 
 ## What later entries must know
 

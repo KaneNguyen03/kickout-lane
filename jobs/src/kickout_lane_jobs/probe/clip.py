@@ -65,6 +65,10 @@ REFUSALS = {
         "The times of the pictures do not rise from one to the next.",
         "Tệp ghi sai thời gian của các hình. Hãy gửi lại tệp gốc, chưa cắt, chưa sửa.",
     ),
+    "another kind": (
+        "The file is neither MP4 nor MOV, so its turn and HDR cannot be checked.",
+        "Đây không phải tệp gốc của điện thoại. Hãy gửi tệp gốc, chưa đổi định dạng.",
+    ),
     "short": (
         "The clip is shorter than its shot needs.",
         "Video ngắn quá. Hãy quay lại cảnh này cho đủ số giây ghi trên tờ hướng dẫn.",

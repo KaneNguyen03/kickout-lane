@@ -148,6 +148,8 @@ def look(
 
 def read_clip(name: str, shot: str | None, path: Path, out: Path) -> dict[str, Any]:
     clip = open_clip(path)
+    if shot and clip.facts is None:
+        raise Refused("another kind")
     spans = {
         span: chosen(clip.times, *ends) for span, ends in spans_of(shot, clip).items()
     }

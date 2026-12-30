@@ -380,6 +380,18 @@ def test_one_shot_filmed_twice_is_refused(copy: Path, tmp_path: Path) -> None:
         intake(copy.parent, tmp_path / "page")
 
 
+def test_a_shot_that_no_phone_wrote_is_refused_and_another_clip_says_so(
+    tmp_path: Path,
+) -> None:
+    folder = tmp_path / "clips"
+    folder.mkdir()
+    shutil.copy(written(folder / "1.mkv", 13), folder / "other.mkv")
+    clips = intake(folder, tmp_path / "page")
+    assert clips["shot 1"] == {"refused": "another kind"}
+    assert clips["clip 1"]["checked"] is False
+    assert "not checked" in (tmp_path / "page" / "page.html").read_text("utf-8")
+
+
 def test_the_page_names_what_was_refused(copy: Path, tmp_path: Path) -> None:
     copy.rename(copy.with_name("1.mp4"))
     intake(copy.parent, tmp_path / "page")

@@ -146,3 +146,25 @@ Two agents, one after the other, each with the sheet alone, said back what they 
 Both could say back all five clips with their lengths, the settings and how to send. **Their time is longer than the plan's ten minutes:** 15 to 20 minutes from the first clip to the last with the checks, and 30 to 40 for the preparation, with the cashews and a printer at home. The filming itself is 75 seconds. The version in the repository has not been read by a third.
 
 The Vietnamese names of the iPhone's settings were read in Apple's own guide ([video](https://support.apple.com/vi-vn/guide/iphone/iphc1827d32f/ios), [HDR](https://support.apple.com/vi-vn/guide/iphone/iph2cafe2ebc/ios), [macro](https://support.apple.com/vi-vn/guide/iphone/iphfaacf2eb0/ios)). Those for Android are not from any one maker's page.
+
+## Gates
+
+On the tree of the last commit:
+
+| Command             | Result                                                                            |
+| ------------------- | --------------------------------------------------------------------------------- |
+| `npm run lint`      | exit 0                                                                            |
+| `npm run typecheck` | exit 0                                                                            |
+| `npm run build`     | exit 0                                                                            |
+| `npm test`          | three times, one after another: the "logs" comment of the pull request holds them |
+
+The faults planted for each new check are above: two in the harness by hand, three more and the kit's eight on every run. The page and the rule are held equal by `test_the_page_and_the_rule_hold_the_same_limits`.
+
+## Not verified
+
+- **No real cashew, desk or printer.** The card was printed to a file only; on paper its dark field may come out striped or shiny.
+- **No untouched phone film of small things on a table.** The two phone files show other things, and no iPhone file was at hand, so Dolby Vision is refused by the name of its box and not tried on a real file.
+- **H.264 as a phone writes it** was read only in the dataset's files. OpenCV cannot write it here.
+- **The readers are agents.** So are the two who read the sheet. Whether a person sees a defect in the crops of real cashews is what shot 1 will show.
+- **How noisy a phone is.** Every clip here has been smoothed by its codec, and the kit reads almost no noise in any of them (0.0 to 1.7, against 5.2 at our mild level). A phone's clip will probably read the same, so decision 3 will probably rest on light, blur and shake.
+- **Display P3.** An iPhone's ordinary clips use it; OpenCV reads them as BT.709, a few units less colour. Not measured.
