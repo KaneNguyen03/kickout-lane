@@ -23,6 +23,12 @@ const sleep = (ms: number) =>
   new Promise<void>((resolve) => {
     setTimeout(resolve, ms);
   });
+const until = async (happened: () => boolean, atMost = 20_000) => {
+  const end = now() + atMost;
+  while (!happened() && now() < end) {
+    await sleep(20);
+  }
+};
 const video =
   document.querySelector("video") ?? document.createElement("video");
 
@@ -132,7 +138,10 @@ const watched = (where: string, ms: number) => {
     timing: measured(line.timing().traces, smallestStep(now), true),
     first: line.timing().firstMs,
   });
-  return { line, unfollow, told };
+  const runs = () =>
+    seen.looks.filter((looks, i) => looks <= (seen.looks[i - 1] ?? Infinity))
+      .length;
+  return { line, unfollow, told, runs };
 };
 
 const playVideo = async (url: string) => {
@@ -151,39 +160,103 @@ const setHidden = (hidden: boolean) => {
 
 const checks = {
   videoToTheEnd: async (where: string, ms: number) => {
-    const url = await recorded(100, 3);
     const { line, unfollow, told } = watched(where, ms);
+    const url = await recorded(100, 3);
     const stop = framesOfVideo(video, line);
     const ended = new Promise((resolve) => {
       video.addEventListener("ended", resolve, { once: true });
     });
     await playVideo(url);
     await ended;
+    await until(() => line.counts().working + line.counts().waiting === 0);
     await sleep(1500);
     stop();
     unfollow();
     return told();
   },
-  videoThenCamera: async (where: string, ms: number) => {
+  jumpsBack: async (where: string, ms: number) => {
+    const { line, unfollow, told, runs } = watched(where, ms);
+    const drawn = () => told().numbers.length;
     const url = await recorded(100, 4);
-    const { line, unfollow, told } = watched(where, ms);
-    const stopVideo = framesOfVideo(video, line);
+    const stop = framesOfVideo(video, line);
     await playVideo(url);
-    await sleep(1500);
+    await until(() => video.currentTime > 1.5 && drawn() > 2);
+    const before = drawn();
+    video.dispatchEvent(new Event("ended"));
+    video.currentTime = 0.3;
+    await until(() => runs() === 2);
+    const back = drawn();
+    await until(() => drawn() > back + 1);
+    video.pause();
+    video.currentTime = 3.5;
+    await until(() => runs() === 3);
+    video.currentTime += 0.001;
+    await until(() => runs() === 4, 5000);
+    await sleep(200);
+    const result = { ...told(), before };
+    stop();
+    unfollow();
+    return result;
+  },
+  loops: async (where: string, ms: number) => {
+    const { line, unfollow, told, runs } = watched(where, ms);
+    const url = await recorded(100, 1.5);
+    const stop = framesOfVideo(video, line);
+    let jumps = 0;
+    const onJump = () => {
+      jumps += 1;
+    };
+    video.addEventListener("seeking", onJump);
+    video.loop = true;
+    await playVideo(url);
+    await until(() => runs() > 3);
+    video.loop = false;
+    video.removeEventListener("seeking", onJump);
+    const result = { ...told(), jumps };
+    stop();
+    unfollow();
+    return result;
+  },
+  cameraPulledOut: async (where: string, ms: number) => {
+    const { line, unfollow, told } = watched(where, ms);
+    const camera = numbered(1, 30);
+    const stop = framesOfCamera(video, camera.stream, line);
+    await video.play();
+    await until(() => told().numbers.length > 5);
+    camera.stream.getVideoTracks().forEach((track) => {
+      track.stop();
+      track.dispatchEvent(new Event("ended"));
+    });
+    const gone = line.screen();
+    await sleep(500);
+    const result = { ...told(), gone, later: line.screen() };
+    camera.stop();
+    stop();
+    unfollow();
+    return result;
+  },
+  videoThenCamera: async (where: string, ms: number) => {
+    const { line, unfollow, told } = watched(where, ms);
+    const url = await recorded(100, 4);
+    const stopVideo = framesOfVideo(video, line);
+    const drawn = (atLeast: number) =>
+      until(() => told().numbers.length >= atLeast);
+    await playVideo(url);
+    await drawn(3);
     const before = told().numbers.length;
     video.dispatchEvent(new Event("ended"));
     stopVideo();
     const camera = numbered(8000, 60);
     const stopCamera = framesOfCamera(video, camera.stream, line);
     await video.play();
-    await sleep(1500);
+    await drawn(before + 5);
     setHidden(true);
     const hidden = line.screen();
     await sleep(500);
     const worked = line.counts().captured;
     setHidden(false);
     const back = line.screen();
-    await sleep(1000);
+    await drawn(told().numbers.length + 5);
     const { counts, ...rest } = told();
     camera.stop();
     stopCamera();
@@ -195,7 +268,7 @@ const checks = {
     const stream = await navigator.mediaDevices.getUserMedia({ video: true });
     const stop = framesOfCamera(video, stream, line);
     await video.play();
-    await sleep(2500);
+    await until(() => told().numbers.length > 5);
     const result = told();
     stop();
     unfollow();
@@ -206,7 +279,7 @@ const checks = {
     const camera = numbered(1, 30);
     const stop = framesOfCamera(video, camera.stream, line);
     await video.play();
-    await sleep(3500);
+    await until(() => line.timing().traces.length >= 40, 60_000);
     const result = told();
     camera.stop();
     stop();
@@ -218,7 +291,7 @@ const checks = {
     const camera = numbered(HANGS_AT - 20, 30);
     const stop = framesOfCamera(video, camera.stream, line);
     await video.play();
-    await sleep(6500);
+    await until(() => (told().numbers.at(-1) ?? 0) > HANGS_AT + 50);
     const result = told();
     camera.stop();
     stop();

@@ -2,7 +2,7 @@ import type { Line } from "@kickout-lane/core";
 
 export type Sink = Pick<
   Line<ImageBitmap, unknown>,
-  "arrive" | "change" | "end"
+  "arrive" | "change" | "end" | "gone"
 >;
 
 const LONG_SIDE = 1280;
@@ -35,12 +35,21 @@ export const framesOfVideo = (
 ): (() => void) => {
   const grab = grabberOf();
   let request = 0;
-  let listening = true;
+  let ending = false;
+  let lastPlace = 0;
+  const isFromBeforeTheJump = (place: number) =>
+    video.seeking &&
+    place !== lastPlace &&
+    Math.abs(place - lastPlace) < Math.abs(place - video.currentTime);
   const onFrame: VideoFrameRequestCallback = (
     now,
-    { presentedFrames, captureTime },
+    { presentedFrames, captureTime, mediaTime },
   ) => {
     request = video.requestVideoFrameCallback(onFrame);
+    if (isFromBeforeTheJump(mediaTime)) {
+      return;
+    }
+    lastPlace = mediaTime;
     sink.arrive({
       index: presentedFrames,
       at: captureTime ?? now,
@@ -48,19 +57,26 @@ export const framesOfVideo = (
     });
   };
   const onEnd = () => {
+    ending = true;
     afterTheLastPicture(() => {
-      if (listening) {
+      if (ending) {
         sink.end();
       }
     });
   };
+  const onJump = () => {
+    ending = false;
+    sink.change();
+  };
   sink.change();
   request = video.requestVideoFrameCallback(onFrame);
   video.addEventListener("ended", onEnd);
+  video.addEventListener("seeking", onJump);
   return () => {
-    listening = false;
+    ending = false;
     video.cancelVideoFrameCallback(request);
     video.removeEventListener("ended", onEnd);
+    video.removeEventListener("seeking", onJump);
   };
 };
 
@@ -72,16 +88,16 @@ export const framesOfCamera = (
   video.srcObject = stream;
   const stopFrames = framesOfVideo(video, sink);
   const tracks = stream.getVideoTracks();
-  const onEnd = () => {
-    sink.end();
+  const onGone = () => {
+    sink.gone();
   };
   tracks.forEach((track) => {
-    track.addEventListener("ended", onEnd);
+    track.addEventListener("ended", onGone);
   });
   return () => {
     stopFrames();
     tracks.forEach((track) => {
-      track.removeEventListener("ended", onEnd);
+      track.removeEventListener("ended", onGone);
       track.stop();
     });
     video.srcObject = null;

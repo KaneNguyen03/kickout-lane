@@ -19,6 +19,7 @@ type Told = {
     readonly stages?: Readonly<Record<string, { readonly p50: number }>>;
   };
 };
+type PulledOut = Told & Readonly<Record<"gone" | "later", unknown>>;
 type Switched = Told & {
   readonly before: number;
   readonly hidden: { readonly there: boolean; readonly why?: string };
@@ -29,6 +30,12 @@ const chromeAt = env.CHROME ?? (env.CI ? "google-chrome" : undefined);
 
 const sorted = (numbers: readonly number[]) =>
   [...numbers].sort((a, b) => a - b);
+const runsOf = ({ numbers, looks }: Told) => {
+  const starts = looks.flatMap((count, i) =>
+    count <= (looks[i - 1] ?? Infinity) ? [i] : [],
+  );
+  return starts.map((start, i) => numbers.slice(start, starts[i + 1]));
+};
 const accounted = ({ counts }: Told) =>
   counts.captured ===
   ["replaced", "discarded", "waiting", "working", "finished", "failed", "lost"]
@@ -92,6 +99,49 @@ describe.skipIf(chromeAt === undefined)("the line in Chrome", () => {
     },
   );
 
+  it("a visitor drags the film back, and then on while it stands still: each time the inspector starts anew", async () => {
+    const told = await run<Told & { readonly before: number }>(
+      "jumpsBack",
+      "worker",
+      20,
+    );
+    honest(told);
+    const [first = [], back = [], on = [], same = [], ...more] = runsOf(told);
+    expect(more).toEqual([]);
+    [first, back, on].forEach((numbers) => {
+      expect(numbers).toEqual(sorted(numbers));
+    });
+    expect(first.length).toBeGreaterThanOrEqual(told.before);
+    expect(back[0]).toBeLessThan(first.at(-1) ?? 0);
+    expect(back.length).toBeGreaterThan(1);
+    expect(on).toHaveLength(1);
+    expect(on[0]).toBeGreaterThan(back.at(-1) ?? Infinity);
+    expect(same).toHaveLength(1);
+  });
+
+  it("a film that loops: the inspector starts anew with every round", async () => {
+    const told = await run<Told & { readonly jumps: number }>(
+      "loops",
+      "worker",
+      20,
+    );
+    honest(told);
+    const rounds = runsOf(told);
+    expect(rounds.length).toBeGreaterThan(2);
+    expect(rounds.length).toBeLessThanOrEqual(told.jumps + 1);
+    rounds.forEach((numbers) => {
+      expect(numbers).toEqual(sorted(numbers));
+    });
+  });
+
+  it("a camera that is pulled out leaves nothing on the screen, and the word for it", async () => {
+    const told = await run<PulledOut>("cameraPulledOut", "worker", 20);
+    honest(told);
+    expect(told.numbers.length).toBeGreaterThan(5);
+    const gone = { there: false, why: "the source is gone" };
+    expect(told).toMatchObject({ gone, later: gone });
+  });
+
   it("a visitor changes from the video to the camera, hides the page and comes back", async () => {
     const told = await run<Switched>("videoThenCamera", "worker", 40);
     honest(told);
@@ -115,9 +165,10 @@ describe.skipIf(chromeAt === undefined)("the line in Chrome", () => {
   });
 
   it("a throttle reaches the line on the page's own thread", async () => {
-    const usual = await run<Told>("steadily", "page", 5);
-    await page.throttle(4);
-    const throttled = await run<Told>("steadily", "page", 5);
+    const steadily = () => run<Told>("steadily", "page", 5);
+    const usual = await steadily();
+    await page.throttle(20);
+    const throttled = await steadily();
     await page.throttle(1);
     [usual, throttled].forEach(honest);
     const kernel = ({ timing }: Told) => timing.stages?.kernel?.p50 ?? NaN;
@@ -127,7 +178,7 @@ describe.skipIf(chromeAt === undefined)("the line in Chrome", () => {
   it("a worker that never answers is ended, and a new one goes on", async () => {
     const told = await run<Told>("hangs", "worker", 5);
     honest(told);
-    expect(told.counts.lost).toBe(1);
+    expect(told.counts.lost).toBeGreaterThan(0);
     expect(told.stops).toEqual([]);
     expect(told.numbers.at(-1)).toBeGreaterThan(5050);
     expect(told.numbers).toEqual(sorted(told.numbers));

@@ -44,10 +44,11 @@ export const numberOn = (() => {
 
 export type Read = { readonly number: number; readonly looks: number };
 
-const KERNEL = 100_000;
-const fixedKernel = () => {
+const SHORT = 100_000;
+const LONG = 300_000;
+const fixedKernel = (turns = SHORT) => {
   let total = 0;
-  for (let i = 1; i < KERNEL; i += 1) {
+  for (let i = 1; i < turns; i += 1) {
     total += Math.sqrt(i) % 7;
   }
   return total;
@@ -71,7 +72,7 @@ export const readsNumbers =
           fixedKernel();
         }
       }
-      await stage("kernel", fixedKernel);
+      await stage("kernel", () => fixedKernel(LONG));
       return stage("verify", () => {
         busyFor(ms);
         looks += 1;
