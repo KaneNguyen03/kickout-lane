@@ -1,5 +1,10 @@
 import copy
+import hashlib
+import json
+import subprocess
+import sys
 from collections.abc import Callable
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -202,6 +207,28 @@ def test_a_place_seen_too_seldom_is_neither_cashew_nor_ghost() -> None:
     clips["shot 1"]["spans"]["whole"] = seen(6, 8)
     subject = subject_of("shot 1", clips["shot 1"], reading())
     assert (subject.kept, subject.ghosts) == (0, 0)
+
+
+def test_the_command_prints_the_hash_of_the_reading_it_used(tmp_path: Path) -> None:
+    (tmp_path / "figures.json").write_text(json.dumps(five()), encoding="utf-8")
+    written = json.dumps(reading(), indent=3).encode() + b"\n\n"
+    said = tmp_path / "said.json"
+    said.write_bytes(written)
+    command = ["-m", "kickout_lane_jobs.probe", "decide", str(tmp_path), str(said)]
+    run = subprocess.run(
+        [sys.executable, *command],
+        env={"PYTHONPATH": "jobs/src"},
+        capture_output=True,
+        check=True,
+        text=True,
+    )
+    first, *answered = run.stdout.splitlines()
+    assert first == f"reading {hashlib.sha256(written).hexdigest()}"
+    assert [line.split(" (")[0] for line in answered] == [
+        "the classical locator: stays",
+        "live mode aims at: cashews",
+        "our noise ranges: they fit",
+    ]
 
 
 def test_a_refused_shot_answers_nothing_whatever_the_others_say() -> None:

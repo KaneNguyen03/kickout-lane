@@ -224,8 +224,22 @@ def test_the_page_and_the_rule_hold_the_same_limits() -> None:
     assert f"the width is at least {NARROWEST} px" in page
 
 
-@pytest.mark.parametrize("name", ["rule", "decide", "places", "measures"])
-def test_the_plan_names_the_hash_of_each_file_of_the_rule(name: str) -> None:
-    source = Path(f"jobs/src/kickout_lane_jobs/probe/{name}.py").read_bytes()
+@pytest.mark.parametrize(
+    "path",
+    [
+        "probe/rule.py",
+        "probe/decide.py",
+        "probe/places.py",
+        "probe/measures.py",
+        "probe/intake.py",
+        "probe/clip.py",
+        "probe/container.py",
+        "dataset/boxes.py",
+    ],
+)
+def test_the_plan_names_the_hash_of_each_file_of_the_rule(path: str) -> None:
+    source = Path("jobs/src/kickout_lane_jobs", path)
     plan = Path("docs/plan.md").read_text(encoding="utf-8")
-    assert f"`{name}.py` `{hashlib.sha256(source).hexdigest()}`" in plan
+    assert (
+        f"`{source.name}` `{hashlib.sha256(source.read_bytes()).hexdigest()}`" in plan
+    )
