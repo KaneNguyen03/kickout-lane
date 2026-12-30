@@ -1,5 +1,4 @@
-import type { Rgb } from "./image.ts";
-import { meterOf, type Numbers, type Steps } from "./quality.ts";
+import { meterOf, type Numbers, type Pixels, type Steps } from "./quality.ts";
 
 export const QUALITY_WORDS = [
   "too dark",
@@ -45,6 +44,7 @@ export const MEASURES: Readonly<Record<QualityWord, Measure | null>> = {
 export type QualityLimits = Readonly<Record<QualityWord, number | null>>;
 
 export type Quality = {
+  readonly over: readonly QualityWord[];
   readonly word: QualityWord | null;
   readonly notKnown: readonly QualityWord[];
 };
@@ -62,15 +62,20 @@ export const qualityOf = (numbers: Numbers, limits: QualityLimits): Quality => {
       (measure.worse === "low" ? value < limit : value > limit);
     return [{ word, over, known: value !== null }];
   });
+  const held = read.filter(({ over }) => over).map(({ word }) => word);
   return {
-    word: read.find(({ over }) => over)?.word ?? null,
+    over: held,
+    word: held[0] ?? null,
     notKnown: read.filter(({ known }) => !known).map(({ word }) => word),
   };
 };
 
 export const gateOf = (limits: QualityLimits) => {
   const meter = meterOf();
-  return (image: Rgb, at: number): Quality & { readonly numbers: Numbers } => {
+  return (
+    image: Pixels,
+    at: number,
+  ): Quality & { readonly numbers: Numbers } => {
     const numbers = meter(image, at);
     return { ...qualityOf(numbers, limits), numbers };
   };

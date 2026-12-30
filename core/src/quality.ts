@@ -1,5 +1,10 @@
-import type { Rgb } from "./image.ts";
 import { nearestRank } from "./pace.ts";
+
+export type Pixels = {
+  readonly width: number;
+  readonly height: number;
+  readonly data: Uint8Array | Uint8ClampedArray;
+};
 
 export type Steps = readonly [three: number, eight: number];
 
@@ -56,7 +61,7 @@ export const SURE = 1.2;
 const GRAIN_OF_FINE = Math.sqrt(Math.PI / 2) / 6;
 
 const lumaInto = (
-  { data, width }: Rgb,
+  { data, width, height }: Pixels,
   out: Float32Array,
   left: number,
   top: number,
@@ -64,26 +69,19 @@ const lumaInto = (
   rows: number,
   step: number,
 ) => {
+  const channels = data.length / (width * height);
   let to = 0;
   for (let y = 0; y < rows; y += 1) {
-    let at = ((top + y * step) * width + left) * 3;
+    let at = ((top + y * step) * width + left) * channels;
     for (let x = 0; x < columns; x += 1) {
       out[to] =
         0.299 * (data[at] ?? 0) +
         0.587 * (data[at + 1] ?? 0) +
         0.114 * (data[at + 2] ?? 0);
       to += 1;
-      at += 3 * step;
+      at += channels * step;
     }
   }
-};
-
-const halfOf = (image: Rgb): Plane => {
-  const width = Math.floor(image.width / HALF);
-  const height = Math.floor(image.height / HALF);
-  const luma = new Float32Array(width * height);
-  lumaInto(image, luma, 0, 0, width, height, HALF);
-  return { width, height, luma };
 };
 
 const shrunk = (half: Plane, cell: number): Plane => {
@@ -104,25 +102,49 @@ const shrunk = (half: Plane, cell: number): Plane => {
   return { width, height, luma };
 };
 
-const smallOf = (half: Plane) =>
-  shrunk(
-    half,
-    Math.max(1, Math.round(Math.max(half.width, half.height) / SMALL)),
-  );
-
-const profilesOf = ({ width, height, luma }: Plane): Profiles => {
-  const along = new Float32Array(width);
-  const down = new Float32Array(height);
-  for (let y = 0; y < height; y += 1) {
+const coarseOf = ({ data, width, height }: Pixels) => {
+  const channels = data.length / (width * height);
+  const columns = Math.floor(width / HALF);
+  const rows = Math.floor(height / HALF);
+  const cell = Math.max(1, Math.round(Math.max(columns, rows) / SMALL));
+  const small = {
+    width: Math.floor(columns / cell),
+    height: Math.floor(rows / cell),
+  };
+  const luma = new Float32Array(small.width * small.height);
+  const along = new Float32Array(columns);
+  const down = new Float32Array(rows);
+  const step = HALF * channels;
+  for (let y = 0; y < rows; y += 1) {
+    const inCells = y < small.height * cell;
+    let at = y * HALF * width * channels;
+    let to = Math.floor(y / cell) * small.width;
+    let left = cell;
     let total = 0;
-    for (let x = 0; x < width; x += 1) {
-      const value = luma[y * width + x] ?? 0;
-      along[x] = (along[x] ?? 0) + value / height;
+    for (let x = 0; x < columns; x += 1) {
+      const value = Math.fround(
+        0.299 * (data[at] ?? 0) +
+          0.587 * (data[at + 1] ?? 0) +
+          0.114 * (data[at + 2] ?? 0),
+      );
+      at += step;
+      along[x] = (along[x] ?? 0) + value / rows;
       total += value;
+      if (inCells && x < small.width * cell) {
+        luma[to] = (luma[to] ?? 0) + value;
+        left -= 1;
+        if (left === 0) {
+          to += 1;
+          left = cell;
+        }
+      }
     }
-    down[y] = total / width;
+    down[y] = total / columns;
   }
-  return { along, down };
+  for (let i = 0; i < luma.length; i += 1) {
+    luma[i] = (luma[i] ?? 0) / (cell * cell);
+  }
+  return { small: { ...small, luma }, profiles: { along, down } };
 };
 
 const meanOf = ({ luma }: Plane) =>
@@ -162,7 +184,7 @@ const shiftOf = (before: Float32Array, after: Float32Array) => {
   };
 };
 
-const texturesOf = (image: Rgb) => {
+const texturesOf = (image: Pixels) => {
   const block = new Float32Array(BLOCK * BLOCK);
   const grains: number[] = [];
   const across = [0, 0];
@@ -279,10 +301,9 @@ export const meterOf = () => {
       },
     };
   };
-  return (image: Rgb, at: number): Numbers => {
-    const half = halfOf(image);
-    const small = smallOf(half);
-    const now = { at, small, profiles: profilesOf(half) };
+  return (image: Pixels, at: number): Numbers => {
+    const { small, profiles } = coarseOf(image);
+    const now = { at, small, profiles };
     const { moved, speed } = movedSince(before, now);
     before = { ...now, speed };
     const moment: Moment = {

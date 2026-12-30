@@ -1,10 +1,10 @@
-import { conditionName, type QualityLimits } from "@kickout-lane/core";
+import { conditionName, type Quality } from "@kickout-lane/core";
 import type { Job } from "../harness/choice.ts";
 import { defectiveParts, truly, type Made } from "../harness/made.ts";
 import { sceneOf } from "../harness/scenes.ts";
 import { sightOf, type Sight } from "../harness/sight.ts";
 import { numbersFrom, type Read } from "./readings.ts";
-import { NEEDED, mostSaid, wordsOf, type Seen } from "./rule.ts";
+import { NEEDED, mostSaid, type Seen } from "./rule.ts";
 
 const partsThatDecide = (sight: Sight) =>
   sight.scene.label === "anomaly"
@@ -33,20 +33,22 @@ export const seenIn = ({ entry, condition }: Job, read: Read): Seen => {
 export const oracleBehind = (
   name: string,
   what: string,
-  limits: QualityLimits | "shut",
-  readOf: (sequence: string) => Read,
+  qualityIn: (sequence: string) => readonly Quality[],
 ): Made => ({
   name,
   what,
   failsAt: null,
   looks: false,
   judge: (sight) => {
-    const read = readOf(sight.scene.sequence);
-    const words =
-      limits === "shut"
-        ? read.frames.map(() => "blurred" as const)
-        : wordsOf(read.numbers.map(numbersFrom), limits);
-    const wordIn = new Map(read.frames.map((frame, i) => [frame, words[i]]));
+    const quality = qualityIn(sight.scene.sequence);
+    if (quality.length !== sight.placed.length) {
+      throw new Error(
+        `${quality.length} frames judged of ${sight.placed.length}`,
+      );
+    }
+    const wordIn = new Map(
+      sight.placed.map(({ frame }, i) => [frame, quality[i]?.word ?? null]),
+    );
     return truly(sight).map((part, i) => {
       const whole = sight.wholeIn[i] ?? [];
       const usable = whole.filter((frame) => wordIn.get(frame) === null);

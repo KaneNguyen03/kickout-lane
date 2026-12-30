@@ -1,5 +1,6 @@
 import {
   QUALITY_WORDS,
+  qualityOf,
   streamOf,
   type Numbers,
   type QualityLimits,
@@ -336,13 +337,11 @@ describe("the rule and entry 7's scorer", () => {
     });
     expect(jobs.map(jobKey)).toEqual(reads.map(readKey));
     const bySequence = new Map(reads.map((read) => [read.sequence, read]));
-    const behind = oracleBehind("behind", "", limits, (sequence) => {
-      const read = bySequence.get(sequence);
-      if (!read) {
-        throw new Error("no reading");
-      }
-      return read;
-    });
+    const behind = oracleBehind("behind", "", (sequence) =>
+      (bySequence.get(sequence)?.numbers ?? []).map((row) =>
+        qualityOf(numbersFrom(row), limits),
+      ),
+    );
     const readings = tried(jobs, [behind], new Map(), {}).get("behind") ?? [];
     const covered = jobs.map((job, i) => {
       const read = reads[i];

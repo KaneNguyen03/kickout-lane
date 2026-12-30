@@ -31,6 +31,7 @@ type Socket = {
 type Runtime = {
   readonly process: {
     readonly env: Readonly<Record<string, string | undefined>>;
+    readonly stdout: { readonly write: (text: string) => unknown };
   };
   readonly setTimeout: (run: () => void, ms: number) => unknown;
   readonly WebSocket: new (url: string) => Socket;
@@ -54,6 +55,9 @@ const { tmpdir }: { readonly tmpdir: () => string } = await import(
 const runtime = globalThis as unknown as Runtime;
 
 export const { env } = runtime.process;
+export const say = (text: string) => {
+  runtime.process.stdout.write(`${text}\n`);
+};
 const sleep = (ms: number) =>
   new Promise<void>((resolve) => {
     runtime.setTimeout(resolve, ms);

@@ -1,6 +1,7 @@
-import { createServer, type ViteDevServer } from "vite";
+import type { ViteDevServer } from "vite";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { env, startChrome, type Chrome, type Page } from "./chrome.ts";
+import { serveChecks } from "./serve-checks.ts";
 
 type Counts = Readonly<Record<string, number>>;
 type Told = {
@@ -56,26 +57,10 @@ describe.skipIf(chromeAt === undefined)("the line in Chrome", () => {
   };
 
   beforeAll(async () => {
-    server = await createServer({
-      root: "site/line-check",
-      configFile: false,
-      logLevel: "silent",
-      cacheDir: "../../node_modules/.vite-line-check",
-      optimizeDeps: { noDiscovery: true },
-      server: {
-        host: "127.0.0.1",
-        port: 0,
-        hmr: false,
-        headers: {
-          "Cross-Origin-Opener-Policy": "same-origin",
-          "Cross-Origin-Embedder-Policy": "require-corp",
-        },
-      },
-    });
-    await server.listen();
-    const [address = ""] = server.resolvedUrls?.local ?? [];
+    const served = await serveChecks();
+    server = served.server;
     chrome = await startChrome(chromeAt ?? "");
-    page = await chrome.open(address);
+    page = await chrome.open(served.address);
     await page.until("globalThis.checks");
   });
   afterAll(async () => {

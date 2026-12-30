@@ -228,12 +228,6 @@ export type Judged = {
   readonly notKnown: readonly QualityWord[];
 };
 
-export const wordsOf = (
-  numbers: readonly Numbers[],
-  limits: QualityLimits,
-): (QualityWord | null)[] =>
-  numbers.map((item) => qualityOf(item, limits).word);
-
 export const mostSaid = (words: readonly (QualityWord | null)[]) => {
   const counts = QUALITY_WORDS.map(
     (word) => words.filter((other) => other === word).length,

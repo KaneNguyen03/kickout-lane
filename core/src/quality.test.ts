@@ -71,6 +71,17 @@ describe("the numbers of a frame", () => {
   });
 });
 
+it("a canvas gives four bytes a pixel, and the numbers are the same", () => {
+  const data = new Uint8ClampedArray(WIDTH * HEIGHT * 4);
+  for (let i = 0; i < WIDTH * HEIGHT; i += 1) {
+    data.set(clean.data.subarray(i * 3, i * 3 + 3), i * 4);
+    data[i * 4 + 3] = 255;
+  }
+  expect(meterOf()({ width: WIDTH, height: HEIGHT, data }, 0)).toEqual(
+    read(clean),
+  );
+});
+
 describe("the movement between two frames", () => {
   it.each([
     [0, 0],

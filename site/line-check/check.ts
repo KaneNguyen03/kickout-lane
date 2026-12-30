@@ -1,8 +1,11 @@
 import {
+  gateOf,
   lineOf,
   measured,
+  nearestRank,
   onThisThread,
   smallestStep,
+  streamOf,
   type EngineFor,
   type Line,
 } from "@kickout-lane/core";
@@ -160,7 +163,60 @@ const setHidden = (hidden: boolean) => {
   document.dispatchEvent(new Event("visibilitychange"));
 };
 
+const spreadOf = (times: readonly number[]) => ({
+  p50: nearestRank(times, 0.5),
+  p95: nearestRank(times, 0.95),
+});
+
 const checks = {
+  timeOfTheGate: async (frames: number) => {
+    const canvas = new OffscreenCanvas(1280, 720);
+    const context = canvas.getContext("2d", { willReadFrequently: true });
+    if (!context) {
+      throw new Error("no canvas to time the gate on");
+    }
+    const random = streamOf("the time of the gate");
+    const cells = Array.from({ length: 1500 }, () => [
+      random.integer(1700),
+      random.integer(720),
+      random.between(4, 60),
+      random.integer(256),
+    ]);
+    const gate = gateOf({
+      "too dark": 1,
+      "too much glare": 1,
+      "too noisy": 99,
+      moving: 99,
+      blurred: 0,
+      "too compressed": null,
+    });
+    const reading: number[] = [];
+    const judging: number[] = [];
+    for (let frame = -30; frame < frames; frame += 1) {
+      context.fillStyle = "rgb(90 90 90)";
+      context.fillRect(0, 0, 1280, 720);
+      cells.forEach(([x = 0, y = 0, side = 0, light = 0]) => {
+        context.fillStyle = `rgb(${light} ${light} ${light})`;
+        context.fillRect(((x + 20 * (frame + 30)) % 1700) - 200, y, side, side);
+      });
+      const start = now();
+      const pixels = context.getImageData(0, 0, 1280, 720);
+      const read = now();
+      gate(pixels, (frame * 1000) / 30);
+      const judged = now();
+      if (frame >= 0) {
+        reading.push(read - start);
+        judging.push(judged - read);
+      }
+      await sleep(0);
+    }
+    return {
+      frames,
+      clockStep: smallestStep(now),
+      pixels: spreadOf(reading),
+      gate: spreadOf(judging),
+    };
+  },
   videoToTheEnd: async (where: string, ms: number) => {
     const { line, unfollow, told } = watched(where, ms);
     const url = await recorded(100, 3);

@@ -10,11 +10,12 @@ on:
         options:
           - hashes
           - quality of calibration
+          - time of the quality gate
 
 permissions: {}
 
 concurrency:
-  group: sequences
+  group: sequences ${{ inputs.make }}
   cancel-in-progress: false
 
 env:
@@ -23,6 +24,7 @@ env:
 
 jobs:
   calibration:
+    if: inputs.make != 'time of the quality gate'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     permissions:
@@ -99,7 +101,7 @@ jobs:
           path: out/
 
   quality:
-    if: inputs.make != 'hashes'
+    if: inputs.make == 'quality of calibration'
     needs: calibration
     runs-on: ubuntu-24.04
     timeout-minutes: 150
@@ -140,3 +142,24 @@ jobs:
         with:
           name: quality-${{ matrix.shard }}
           path: out/
+
+  time:
+    if: inputs.make == 'time of the quality gate'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [a, b, c, d, e, f, g, h]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26.13.1
+      - run: npm ci
+      - run: lscpu | grep "Model name"
+      - run: node site/gate-time.ts

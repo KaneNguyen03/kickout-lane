@@ -39,7 +39,11 @@ const faults: readonly (readonly [string, Partial<Numbers>])[] = [
 
 describe("the word for a frame", () => {
   it("a good frame has none", () => {
-    expect(qualityOf(good, limits)).toEqual({ word: null, notKnown: [] });
+    expect(qualityOf(good, limits)).toEqual({
+      over: [],
+      word: null,
+      notKnown: [],
+    });
   });
 
   it.each(faults)("%s, for its own fault", (word, fault) => {
@@ -82,6 +86,7 @@ describe("what the gate does not know", () => {
   it("neither holds nor passes, and is named", () => {
     const unsure = { ...good, shaken: null, lifted: null };
     expect(qualityOf(unsure, limits)).toEqual({
+      over: [],
       word: null,
       notKnown: ["too much glare", "moving"],
     });
