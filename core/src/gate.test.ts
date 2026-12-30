@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
+  MEASURES,
   QUALITY_WORDS,
   gateOf,
-  measureNamed,
   qualityOf,
   type QualityLimits,
 } from "./gate.ts";
@@ -11,38 +11,30 @@ import type { Numbers } from "./quality.ts";
 
 const good: Numbers = {
   light: 110,
-  dark: 60,
-  middle: 110,
-  bright: 170,
-  washed: 0.01,
-  burnt: 0,
-  laplacian: 500,
-  difference: 6,
   dx: 20,
   dy: 0,
   jerk: 0.5,
   sure: 3,
+  shaken: 1,
+  lifted: 0.1,
   grain: 1.3,
-  flat: 0.05,
-  block: 1,
-  across: [40, 150, 400],
-  down: [40, 150, 400],
+  across: [150, 400],
+  down: [150, 400],
 };
 const limits: QualityLimits = {
-  "too dark": { measure: "light", limit: 50 },
-  "too much glare": { measure: "washed", limit: 0.2 },
-  "too noisy": { measure: "grain", limit: 9 },
-  moving: { measure: "jerk", limit: 8 },
-  blurred: { measure: "sharpness", limit: 0.01 },
-  "too compressed": { measure: "flat", limit: 0.6 },
+  "too dark": 50,
+  "too much glare": 0.8,
+  "too noisy": 9,
+  moving: 8,
+  blurred: 0.2,
+  "too compressed": null,
 };
 const faults: readonly (readonly [string, Partial<Numbers>])[] = [
-  ["too dark", { light: 20, laplacian: 16 }],
-  ["too much glare", { washed: 0.4 }],
-  ["too noisy", { grain: 14 }],
-  ["moving", { jerk: 12 }],
-  ["blurred", { laplacian: 60 }],
-  ["too compressed", { flat: 0.8 }],
+  ["too dark", { light: 20 }],
+  ["too much glare", { lifted: 0.9 }],
+  ["too noisy", { grain: 14, across: [540, 790], down: [540, 790] }],
+  ["moving", { shaken: 12 }],
+  ["blurred", { across: [40, 400] }],
 ];
 
 describe("the word for a frame", () => {
@@ -60,13 +52,20 @@ describe("the word for a frame", () => {
         expect(qualityOf({ ...good, ...b, ...a }, limits).word).toBe(first);
       });
     });
-    expect(faults.map(([word]) => word)).toEqual([...QUALITY_WORDS]);
+    expect([...faults.map(([word]) => word), "too compressed"]).toEqual([
+      ...QUALITY_WORDS,
+    ]);
   });
 
-  it("the noise that a lamp or a sensor lays on is not taken for sharpness", () => {
-    const { of } = measureNamed("blurred", "sharpness");
-    const blurredAndNoisy = { ...good, laplacian: 60 + 1.25 * 64, grain: 8 };
-    expect(of(blurredAndNoisy)).toBeCloseTo(60 / 110 ** 2, 5);
+  it("the grain that a lamp or a sensor lays on is not taken for detail", () => {
+    const steps = MEASURES.blurred;
+    const noisy = {
+      ...good,
+      across: [40 + 128, 400 + 128],
+      down: [150 + 128, 400 + 128],
+      grain: 8,
+    } as const;
+    expect(steps?.of(noisy)).toBeCloseTo(0.1, 5);
   });
 });
 
@@ -80,12 +79,13 @@ describe("what the gate does not know", () => {
     expect(gate(grey, 66).word).not.toBe("moving");
   });
 
-  it("a shift that fits another place as well is no movement", () => {
-    const unsure = { ...good, jerk: 40, sure: 1.05 };
+  it("neither holds nor passes, and is named", () => {
+    const unsure = { ...good, shaken: null, lifted: null };
     expect(qualityOf(unsure, limits)).toEqual({
       word: null,
-      notKnown: ["moving"],
+      notKnown: ["too much glare", "moving"],
     });
+    expect(qualityOf({ ...unsure, light: 20 }, limits).word).toBe("too dark");
   });
 
   it("a measure without a limit says nothing", () => {

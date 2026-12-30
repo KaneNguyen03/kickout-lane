@@ -1,13 +1,7 @@
 import { describe, expect, it } from "vitest";
-import {
-  defocus,
-  dim,
-  glare,
-  jpegRoundTrip,
-  motionBlur,
-  sensorNoise,
-} from "./degrade.ts";
+import { defocus, dim, glare, motionBlur, sensorNoise } from "./degrade.ts";
 import { blank, type Rgb } from "./image.ts";
+import { MEASURES } from "./gate.ts";
 import { meterOf, type Numbers } from "./quality.ts";
 import { streamOf } from "./random.ts";
 
@@ -32,8 +26,8 @@ const cloth = (shiftX = 0, shiftY = 0): Rgb => {
   return image;
 };
 const read = (image: Rgb) => meterOf()(image, 0);
-const detail = ({ across, down }: Numbers) =>
-  Math.min(across[0] / across[1], down[0] / down[1]);
+const steps = MEASURES.blurred?.of ?? (() => null);
+const detail = (numbers: Numbers) => steps(numbers) ?? NaN;
 const clean = cloth();
 const noise = (level: number) =>
   sensorNoise(clean, level, streamOf("grain", level));
@@ -56,9 +50,9 @@ describe("the numbers of a frame", () => {
 
   it("detail falls with a lens out of focus and with a blur in one direction, and not with the light", () => {
     const sharp = detail(read(clean));
-    expect(detail(read(defocus(clean, 4)))).toBeLessThan(0.5 * sharp);
-    expect(detail(read(motionBlur(clean, 12, 0)))).toBeLessThan(0.5 * sharp);
-    expect(detail(read(motionBlur(clean, 0, 12)))).toBeLessThan(0.5 * sharp);
+    expect(detail(read(defocus(clean, 4)))).toBeLessThan(0.75 * sharp);
+    expect(detail(read(motionBlur(clean, 12, 0)))).toBeLessThan(0.75 * sharp);
+    expect(detail(read(motionBlur(clean, 0, 12)))).toBeLessThan(0.75 * sharp);
     const dark = blank(WIDTH, HEIGHT);
     clean.data.forEach((value, i) => {
       dark.data[i] = Math.round(value / 2);
@@ -74,24 +68,6 @@ describe("the numbers of a frame", () => {
     expect(some).toBeGreaterThan(3);
     expect(more).toBeGreaterThan(1.4 * some);
     expect(most).toBeGreaterThan(1.4 * more);
-  });
-
-  it("blocks show after a hard compression, and not in the clean picture or in noise", () => {
-    expect(read(clean).block).toBeLessThan(1.3);
-    expect(read(noise(18)).block).toBeLessThan(1.3);
-    expect(read(jpegRoundTrip(noise(10), 6)).block).toBeGreaterThan(1.5);
-  });
-
-  it("a hard compression leaves whole patches without any detail, and noise none", () => {
-    expect(read(noise(10)).flat).toBe(0);
-    expect(read(jpegRoundTrip(noise(10), 6)).flat).toBeGreaterThan(0.2);
-  });
-
-  it("glare lifts the darkest part of the picture", () => {
-    const spot = { x: 320, y: 180, radius: 110 };
-    expect(read(glare(clean, spot, 0.85)).dark).toBeGreaterThan(
-      read(clean).dark + 20,
-    );
   });
 });
 
@@ -142,5 +118,99 @@ describe("the movement between two frames", () => {
     const other = meterOf();
     other(clean, 0);
     expect(other(cloth(30), 1000 / 30).sure).toBeGreaterThan(1.5);
+  });
+});
+
+describe("the shake of the last half second", () => {
+  const at = (frame: number) => (frame * 1000) / 30;
+  const shaken = (
+    frames: readonly (readonly [x: number, y: number])[],
+    every = 1,
+  ) => {
+    const read = meterOf();
+    return frames.map(([x, y], i) => read(cloth(x, y), at(i * every)).shaken);
+  };
+
+  it("is not known until there are two shifts, and stays for half a second", () => {
+    const still = Array.from({ length: 24 }, (_, i) => [4 * i, 0] as const);
+    const once = still.map(([x], i) => [x, i === 5 ? 20 : 0] as const);
+    const seen = shaken(once);
+    expect(seen.slice(0, 2)).toEqual([null, null]);
+    expect(seen[4] ?? NaN).toBeLessThan(3);
+    expect(seen[5] ?? NaN).toBeGreaterThan(15);
+    expect(seen[19] ?? NaN).toBeGreaterThan(15);
+    expect(seen[23] ?? NaN).toBeLessThan(3);
+  });
+
+  it("counts half a second by the clock, so that at eight frames a second it holds four", () => {
+    const once = Array.from(
+      { length: 9 },
+      (_, i) => [8 * i, i === 3 ? 30 : 0] as const,
+    );
+    const seen = shaken(once, 4);
+    expect(seen[3] ?? NaN).toBeGreaterThan(5);
+    expect(seen[7] ?? NaN).toBeGreaterThan(5);
+    expect(seen[8] ?? NaN).toBeGreaterThan(5);
+    expect(shaken([...once, [72, 0], [80, 0]], 4).at(-1) ?? NaN).toBeLessThan(
+      2,
+    );
+  });
+});
+
+describe("a lamp stays where it is while the picture moves on", () => {
+  const LAMP = { x: 320, y: 180, radius: 110 };
+  const lifted = (
+    pictureAt: (frame: number) => Rgb,
+    frames = 24,
+  ): number | null => {
+    const read = meterOf();
+    return (
+      Array.from({ length: frames }, (_, i) =>
+        read(pictureAt(i), (i * 1000) / 30),
+      ).at(-1)?.lifted ?? null
+    );
+  };
+  const withPatch = (image: Rgb, left: number, value: number, width = 130) => {
+    for (let y = 100; y < 230; y += 1) {
+      const from = Math.max(0, left);
+      const to = Math.min(WIDTH, left + width);
+      if (to > from) {
+        image.data.fill(value, (y * WIDTH + from) * 3, (y * WIDTH + to) * 3);
+      }
+    }
+    return image;
+  };
+
+  it("a white part that travels is no lamp, and a lamp is one", () => {
+    const part = lifted((i) => withPatch(cloth(20 * i), 20 * i, 240));
+    expect(part ?? NaN).toBeLessThan(0.25);
+    const [some, much] = [0.35, 0.85].map((strength) =>
+      lifted((i) => glare(cloth(20 * i), LAMP, strength)),
+    );
+    expect(much ?? NaN).toBeGreaterThan(0.75);
+    expect(some ?? NaN).toBeLessThan(0.6);
+  });
+
+  it("a white sheet under everything is no lamp", () => {
+    const sheet = lifted((i) => {
+      const image = blank(WIDTH, HEIGHT);
+      image.data.fill(225);
+      return withPatch(image, 20 * i, 90, 40);
+    });
+    expect(sheet ?? NaN).toBeLessThan(0.1);
+  });
+
+  it("a white rail that stands beside the belt is taken for one", () => {
+    const rail = lifted((i) => {
+      const image = cloth(20 * i);
+      image.data.fill(236, 0, 40 * WIDTH * 3);
+      return image;
+    });
+    expect(rail ?? NaN).toBeGreaterThan(0.75);
+  });
+
+  it("nothing is known of a lamp while the picture stands still", () => {
+    expect(lifted(() => glare(clean, LAMP, 0.85))).toBeNull();
+    expect(lifted((i) => glare(cloth(20 * i), LAMP, 0.85), 4)).toBeNull();
   });
 });

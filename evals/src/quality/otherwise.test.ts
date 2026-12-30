@@ -1,6 +1,14 @@
-import { blank, meterOf, streamOf, type Rgb } from "@kickout-lane/core";
+import {
+  MEASURES,
+  blank,
+  frameAt,
+  meterOf,
+  streamOf,
+  type Rgb,
+} from "@kickout-lane/core";
 import { describe, expect, it } from "vitest";
 import { entriesOf } from "../harness/choice.ts";
+import { planFor } from "../sequences/make.ts";
 import {
   OTHER_FAULTS,
   OTHER_NAMES,
@@ -27,8 +35,14 @@ describe("the same faults made in another way", () => {
   it("each changes the picture and keeps its size", () => {
     const image = cloth();
     const clean = meterOf()(image, 0);
+    const [entry] = entriesOf("calibration");
+    if (!entry) {
+      throw new Error("no picture");
+    }
+    const plan = planFor(entry, { kind: "clean" });
+    const frame = frameAt(plan, null, { parts: [], defects: [] }, 7);
     for (const { made } of OTHER_FAULTS) {
-      const spoiled = made(image, 20, "a seed");
+      const spoiled = made(image, frame, plan);
       expect([spoiled.width, spoiled.height]).toEqual([1280, 720]);
       expect(meterOf()(spoiled, 0)).not.toEqual(clean);
     }
@@ -38,7 +52,10 @@ describe("the same faults made in another way", () => {
     const image = cloth();
     const clean = meterOf()(image, 0);
     const soft = meterOf()(convolved(image, bell(4)), 0);
-    expect(soft.laplacian).toBeLessThan(0.6 * clean.laplacian);
+    const steps = MEASURES.blurred;
+    expect(steps?.of(soft) ?? NaN).toBeLessThan(
+      0.75 * (steps?.of(clean) ?? NaN),
+    );
     expect(soft.light / clean.light).toBeCloseTo(1, 1);
     expect(bell(4).reduce((a, b) => a + b, 0)).toBeCloseTo(1, 9);
   });
@@ -60,6 +77,6 @@ describe("the same faults made in another way", () => {
     const sample = sampleOf(entriesOf("calibration"));
     expect(sample).toHaveLength(40);
     expect(new Set(sample.map(({ id }) => id)).size).toBe(40);
-    expect(OTHER_NAMES).toHaveLength(13);
+    expect(OTHER_NAMES).toHaveLength(15);
   });
 });

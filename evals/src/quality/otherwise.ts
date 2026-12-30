@@ -3,6 +3,8 @@ import {
   KINDS,
   blank,
   clampByte,
+  copyOf,
+  glare,
   frameAt,
   jpegRoundTrip,
   levelValue,
@@ -12,6 +14,8 @@ import {
   sensorNoise,
   streamOf,
   type Condition,
+  type Frame,
+  type Plan,
   type QualityWord,
   type Rgb,
 } from "@kickout-lane/core";
@@ -71,16 +75,23 @@ const compressedAt = (image: Rgb, scale: number) =>
 type Fault = {
   readonly name: string;
   readonly right: readonly QualityWord[];
-  readonly made: (image: Rgb, speed: number, seed: string) => Rgb;
+  readonly made: (image: Rgb, frame: Frame, plan: Plan) => Rgb;
 };
+
+const RAIL = { top: 24, bottom: 64, light: 236 } as const;
+const WANDERS = { across: 60, down: 25, frames: 40 } as const;
 
 export const OTHER_FAULTS: readonly Fault[] = [
   {
     name: "noise, then smeared as a phone's cleaning does",
     right: ["too noisy"],
-    made: (image, _, seed) =>
+    made: (image, { index }, { seed }) =>
       convolved(
-        sensorNoise(image, levelValue("noise", "severe"), streamOf(seed)),
+        sensorNoise(
+          image,
+          levelValue("noise", "severe"),
+          streamOf("otherwise", seed, index),
+        ),
         [0.25, 0.5, 0.25],
       ),
   },
@@ -97,14 +108,43 @@ export const OTHER_FAULTS: readonly Fault[] = [
   {
     name: "blurred downwards, across the belt's travel",
     right: ["blurred", "moving"],
-    made: (image, speed) =>
-      motionBlur(image, 0, speed * levelValue("motion", "severe")),
+    made: (image, _, { path }) =>
+      motionBlur(image, 0, path.speed * levelValue("motion", "severe")),
   },
   {
     name: "blurred softly, not by a disc",
     right: ["blurred"],
     made: (image) =>
       convolved(image, bell(levelValue("defocus", "severe") / 2)),
+  },
+  {
+    name: "a lamp's reflection that wanders a little",
+    right: ["too much glare"],
+    made: (image, { index }, { spot }) => {
+      const turn = (2 * Math.PI * index) / WANDERS.frames;
+      return glare(
+        image,
+        {
+          ...spot,
+          x: spot.x + WANDERS.across * Math.sin(turn),
+          y: spot.y + WANDERS.down * Math.cos(turn),
+        },
+        levelValue("glare", "severe"),
+      );
+    },
+  },
+  {
+    name: "clean, with a white rail beside the belt",
+    right: [],
+    made: (image) => {
+      const out = copyOf(image);
+      out.data.fill(
+        RAIL.light,
+        RAIL.top * image.width * 3,
+        RAIL.bottom * image.width * 3,
+      );
+      return out;
+    },
   },
 ];
 
@@ -183,24 +223,17 @@ export const readOtherwise = (entry: Entry, name: string, photo: Rgb): Read => {
       frame.image && fault
         ? {
             ...frame,
-            image: fault.made(
-              frame.image,
-              plan.path.speed,
-              `otherwise/${entry.key}/${t}`,
-            ),
+            image: fault.made(frame.image, frame, plan),
           }
         : frame,
     );
   }
-  const { frames, numbers } = reader.read();
   return {
     sequence: opaqueName(entry, condition),
     set: entry.set,
     id: entry.id,
     condition: name,
     sha256: null,
-    frames,
-    numbers,
-    slow: [],
+    ...reader.read(),
   };
 };

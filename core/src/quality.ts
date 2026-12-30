@@ -1,26 +1,19 @@
 import type { Rgb } from "./image.ts";
 import { nearestRank } from "./pace.ts";
 
-export type Lags = readonly [one: number, three: number, eight: number];
+export type Steps = readonly [three: number, eight: number];
 
 export type Numbers = {
   readonly light: number;
-  readonly dark: number;
-  readonly middle: number;
-  readonly bright: number;
-  readonly washed: number;
-  readonly burnt: number;
-  readonly laplacian: number;
-  readonly difference: number | null;
   readonly dx: number | null;
   readonly dy: number | null;
   readonly jerk: number | null;
   readonly sure: number | null;
+  readonly shaken: number | null;
+  readonly lifted: number | null;
   readonly grain: number;
-  readonly flat: number;
-  readonly block: number;
-  readonly across: Lags;
-  readonly down: Lags;
+  readonly across: Steps;
+  readonly down: Steps;
 };
 
 type Plane = {
@@ -36,22 +29,30 @@ type Before = {
   readonly profiles: Profiles;
   readonly speed: Speed | null;
 };
+type Moment = {
+  readonly at: number;
+  readonly places: Plane;
+  readonly shift: Speed;
+  readonly jerk: number | null;
+};
 
 const HALF = 2;
 const SMALL = 160;
 const BLOCK = 16;
 const EVERY = 4;
-const JPEG = 8;
-const LAGS = [1, 3, 8] as const;
+const LAGS = [3, 8] as const;
 const QUIET = 0.1;
 const FARTHEST = 1 / 8;
 const ANOTHER_PLACE = 8;
 const SUREST = 99;
-const WASHED = 200;
-const BURNT = 240;
-const NO_DETAIL = 0.3;
-const BINS = 1024;
 const FRAME_MS = 1000 / 30;
+const SHAKE_MS = 500;
+const LAMP_MS = 1000;
+const PLACE = 4;
+const BRIGHTEST = 0.99;
+const TRAVELLED = 1 / 5;
+const WHITE = 255;
+export const SURE = 1.2;
 const GRAIN_OF_FINE = Math.sqrt(Math.PI / 2) / 6;
 
 const lumaInto = (
@@ -85,11 +86,7 @@ const halfOf = (image: Rgb): Plane => {
   return { width, height, luma };
 };
 
-const smallOf = (half: Plane): Plane => {
-  const cell = Math.max(
-    1,
-    Math.round(Math.max(half.width, half.height) / SMALL),
-  );
+const shrunk = (half: Plane, cell: number): Plane => {
   const width = Math.floor(half.width / cell);
   const height = Math.floor(half.height / cell);
   const luma = new Float32Array(width * height);
@@ -107,6 +104,12 @@ const smallOf = (half: Plane): Plane => {
   return { width, height, luma };
 };
 
+const smallOf = (half: Plane) =>
+  shrunk(
+    half,
+    Math.max(1, Math.round(Math.max(half.width, half.height) / SMALL)),
+  );
+
 const profilesOf = ({ width, height, luma }: Plane): Profiles => {
   const along = new Float32Array(width);
   const down = new Float32Array(height);
@@ -122,57 +125,8 @@ const profilesOf = ({ width, height, luma }: Plane): Profiles => {
   return { along, down };
 };
 
-const lightsOf = ({ luma }: Plane) => {
-  const bins = new Uint32Array(BINS);
-  let total = 0;
-  for (let i = 0; i < luma.length; i += 1) {
-    const value = luma[i] ?? 0;
-    const bin = Math.min(BINS - 1, Math.floor((value * BINS) / 256));
-    bins[bin] = (bins[bin] ?? 0) + 1;
-    total += value;
-  }
-  const rank = (share: number) => {
-    const wanted = Math.max(1, Math.ceil(share * luma.length));
-    let seen = 0;
-    const bin = bins.findIndex((count) => {
-      seen += count;
-      return seen >= wanted;
-    });
-    return ((bin + 0.5) * 256) / BINS;
-  };
-  const shareFrom = (least: number) =>
-    bins
-      .subarray(Math.floor((least * BINS) / 256))
-      .reduce((sum, count) => sum + count, 0) / luma.length;
-  return {
-    light: total / luma.length,
-    dark: rank(0.05),
-    middle: rank(0.5),
-    bright: rank(0.95),
-    washed: shareFrom(WASHED),
-    burnt: shareFrom(BURNT),
-  };
-};
-
-const laplacianOf = ({ width, height, luma }: Plane) => {
-  let total = 0;
-  let squares = 0;
-  let count = 0;
-  for (let y = 1; y < height - 1; y += 1) {
-    for (let i = y * width + 1; i < (y + 1) * width - 1; i += 1) {
-      const value =
-        (luma[i - 1] ?? 0) +
-        (luma[i + 1] ?? 0) +
-        (luma[i - width] ?? 0) +
-        (luma[i + width] ?? 0) -
-        4 * (luma[i] ?? 0);
-      total += value;
-      squares += value * value;
-      count += 1;
-    }
-  }
-  return squares / count - (total / count) ** 2;
-};
+const meanOf = ({ luma }: Plane) =>
+  luma.reduce((total, value) => total + value, 0) / luma.length;
 
 const slopesOf = (profile: Float32Array) =>
   profile.map((value, i) => value - (profile[i - 1] ?? value));
@@ -211,9 +165,8 @@ const shiftOf = (before: Float32Array, after: Float32Array) => {
 const texturesOf = (image: Rgb) => {
   const block = new Float32Array(BLOCK * BLOCK);
   const grains: number[] = [];
-  const across = [0, 0, 0];
-  const down = [0, 0, 0];
-  const phases = Array.from({ length: JPEG }, () => 0);
+  const across = [0, 0];
+  const down = [0, 0];
   const at = (i: number) => block[i] ?? 0;
   for (let top = 0; top + BLOCK <= image.height; top += BLOCK * EVERY) {
     for (let left = 0; left + BLOCK <= image.width; left += BLOCK * EVERY) {
@@ -242,9 +195,6 @@ const texturesOf = (image: Rgb) => {
             const drop = at(j * BLOCK + i) - at((j - lag) * BLOCK + i);
             along += step * step;
             below += drop * drop;
-            if (lag === 1) {
-              phases[j % JPEG] = (phases[j % JPEG] ?? 0) + Math.abs(step);
-            }
           }
         }
         const pairs = BLOCK * (BLOCK - lag);
@@ -253,28 +203,45 @@ const texturesOf = (image: Rgb) => {
       }
     }
   }
-  const lags = (sums: readonly number[]) =>
-    sums.map((sum) => sum / grains.length) as unknown as Lags;
-  const [onGrid = 0, ...offGrid] = phases;
+  const steps = (sums: readonly number[]) =>
+    sums.map((sum) => sum / grains.length) as unknown as Steps;
   return {
     grain: nearestRank(grains, QUIET),
-    flat: grains.filter((value) => value < NO_DETAIL).length / grains.length,
-    block: onGrid / Math.max(1e-9, ...offGrid.map((value) => value / 2)),
-    across: lags(across),
-    down: lags(down),
+    across: steps(across),
+    down: steps(down),
   };
 };
 
-const differenceOf = (a: Plane, b: Plane) => {
-  let total = 0;
-  for (let i = 0; i < a.luma.length; i += 1) {
-    total += Math.abs((a.luma[i] ?? 0) - (b.luma[i] ?? 0));
+const shakenIn = (moments: readonly Moment[], now: number) => {
+  const known = moments.flatMap(({ at, jerk }) =>
+    now - at <= SHAKE_MS && jerk !== null ? [jerk] : [],
+  );
+  return known.length > 0 ? Math.max(...known) : null;
+};
+
+const liftedIn = (moments: readonly Moment[], width: number) => {
+  const travelled = Math.hypot(
+    ...[0, 1].map((axis) =>
+      moments.slice(1).reduce((sum, { shift }) => sum + (shift[axis] ?? 0), 0),
+    ),
+  );
+  const latest = moments.at(-1);
+  if (!latest || travelled < width * TRAVELLED) {
+    return null;
   }
-  return total / a.luma.length;
+  const darkest = Array.from(latest.places.luma, (_, i) =>
+    moments.reduce(
+      (least, { places }) => Math.min(least, places.luma[i] ?? WHITE),
+      WHITE,
+    ),
+  );
+  const middle = nearestRank(darkest, 0.5);
+  return (
+    (nearestRank(darkest, BRIGHTEST) - middle) / Math.max(1, WHITE - middle)
+  );
 };
 
 const NOT_MOVED = {
-  difference: null,
   dx: null,
   dy: null,
   jerk: null,
@@ -283,6 +250,7 @@ const NOT_MOVED = {
 
 export const meterOf = () => {
   let before: Before | null = null;
+  let moments: readonly Moment[] = [];
   const movedSince = (last: Before | null, now: Omit<Before, "speed">) => {
     const lasted = last ? now.at - last.at : 0;
     if (
@@ -302,7 +270,6 @@ export const meterOf = () => {
     return {
       speed,
       moved: {
-        difference: differenceOf(last.small, now.small),
         dx: across.shift,
         dy: down.shift,
         jerk: last.speed
@@ -318,10 +285,21 @@ export const meterOf = () => {
     const now = { at, small, profiles: profilesOf(half) };
     const { moved, speed } = movedSince(before, now);
     before = { ...now, speed };
+    const moment: Moment = {
+      at,
+      places: shrunk(small, PLACE),
+      shift: [moved.dx ?? 0, moved.dy ?? 0],
+      jerk: moved.sure !== null && moved.sure >= SURE ? moved.jerk : null,
+    };
+    moments = [
+      ...(speed ? moments.filter((past) => at - past.at <= LAMP_MS) : []),
+      moment,
+    ];
     return {
-      ...lightsOf(small),
-      laplacian: laplacianOf(small),
+      light: meanOf(small),
       ...moved,
+      shaken: shakenIn(moments, at),
+      lifted: liftedIn(moments, image.width),
       ...texturesOf(image),
     };
   };

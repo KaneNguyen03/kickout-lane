@@ -1,6 +1,7 @@
 import {
   MEASURES,
   QUALITY_WORDS,
+  SURE,
   conditionName,
   planPose,
   type QualityLimits,
@@ -10,7 +11,7 @@ import type { Job } from "../harness/choice.ts";
 import { nearestRank, paired, wilson } from "../harness/statistics.ts";
 import { planFor } from "../sequences/make.ts";
 import { RIGHT_WORDS } from "./otherwise.ts";
-import type { Read } from "./readings.ts";
+import { numbersFrom, type Read } from "./readings.ts";
 import { judged, type Judged, type Seen } from "./rule.ts";
 
 export const CATEGORIES = ["candle", "capsules", "cashew", "pcb1"] as const;
@@ -23,29 +24,37 @@ const share = (held: number, of: number) =>
   of === 0 ? null : digits(held / of, 4);
 
 export const spreads = (seen: readonly Seen[], condition = "clean") =>
-  QUALITY_WORDS.flatMap((word) =>
-    MEASURES[word].map(({ name, of }) => ({
-      word,
-      measure: name,
-      ...Object.fromEntries(
-        CATEGORIES.map((category) => {
-          const values = seen
-            .filter(
-              (item) =>
-                item.condition === condition && item.category === category,
-            )
-            .flatMap(({ numbers }) => numbers.map(of))
-            .filter((value) => value !== null);
-          return [
-            category,
-            [0.05, 0.5, 0.95].map((rank) => digits(nearestRank(values, rank))),
-          ];
-        }),
-      ),
-    })),
-  );
+  QUALITY_WORDS.flatMap((word) => {
+    const measure = MEASURES[word];
+    return measure
+      ? [
+          {
+            word,
+            measure: measure.name,
+            ...Object.fromEntries(
+              CATEGORIES.map((category) => {
+                const values = seen
+                  .filter(
+                    (item) =>
+                      item.condition === condition &&
+                      item.category === category,
+                  )
+                  .flatMap(({ numbers }) => numbers.map(measure.of))
+                  .filter((value) => value !== null);
+                return [
+                  category,
+                  [0.05, 0.5, 0.95].map((rank) =>
+                    digits(nearestRank(values, rank)),
+                  ),
+                ];
+              }),
+            ),
+          },
+        ]
+      : [];
+  });
 
-type Item = { readonly seen: Seen; readonly judged: Judged };
+export type Item = { readonly seen: Seen; readonly judged: Judged };
 
 const labelsApart = (items: readonly Item[]) => {
   const held = (label: Seen["label"]) => {
@@ -88,15 +97,10 @@ export const wordsIn = (items: readonly Item[]) => {
 
 export const conditionRow = (
   condition: string,
-  seen: readonly Seen[],
-  limits: QualityLimits,
+  items: readonly Item[],
   right: readonly QualityWord[] = RIGHT_WORDS[condition.split("-")[0] ?? ""] ??
     [],
 ) => {
-  const items = seen.map((item) => ({
-    seen: item,
-    judged: judged(item, limits),
-  }));
   const covered = items.filter((item) => item.judged.covered).length;
   const held = items.filter((item) => !item.judged.covered);
   const fitting = held.filter(({ judged: { word } }) =>
@@ -117,11 +121,19 @@ export const conditionRow = (
       }),
     ),
     held: held.length,
+    withoutAWordOnGlare: share(
+      items.filter((item) => item.judged.notKnown.includes("too much glare"))
+        .length,
+      covered,
+    ),
     rightWord: right.length === 0 ? null : share(fitting, held.length),
     words: wordsIn(items),
     labels: labelsApart(items),
   };
 };
+export const itemsOf = (seen: readonly Seen[], limits: QualityLimits): Item[] =>
+  seen.map((item) => ({ seen: item, judged: judged(item, limits) }));
+
 export type ConditionRow = ReturnType<typeof conditionRow>;
 
 export const grouped = <T>(
@@ -144,33 +156,33 @@ export const grouped = <T>(
 const WRONG_BY = 8;
 
 export const slowShifts = (
-  pairs: readonly { readonly job: Job; readonly read: Read }[],
+  pairs: readonly { readonly job: Job; readonly read: Pick<Read, "slow"> }[],
 ) => {
-  const rows = pairs.flatMap(({ job, read }) => {
+  const rows = pairs.flatMap(({ job, read: { slow } }) => {
     if (conditionName(job.condition) !== "clean") {
       return [];
     }
     const plan = planFor(job.entry, job.condition);
-    return read.slow.flatMap(([frame, dx, dy, , sure], i) => {
-      const before = read.slow[i - 1]?.[0];
+    return slow.numbers.flatMap((row, i) => {
+      const { dx, dy, sure } = numbersFrom(row);
+      const [before, frame] = [slow.frames[i - 1], slow.frames[i]];
       if (
         before === undefined ||
+        frame === undefined ||
         dx === null ||
-        dx === undefined ||
-        sure === null ||
-        sure === undefined
+        dy === null ||
+        sure === null
       ) {
         return [];
       }
       const [from, to] = [planPose(plan, before), planPose(plan, frame)];
+      const [across, down] = [to.x - from.x, to.y - from.y];
       return [
         {
           category: job.entry.category,
-          moved: Math.abs(to.x - from.x),
-          wrong:
-            Math.hypot(to.x - from.x - dx, to.y - from.y - (dy ?? 0)) >
-            WRONG_BY,
-          sure: sure >= 1.2,
+          moved: Math.abs(across),
+          wrong: Math.hypot(across - dx, down - dy) > WRONG_BY,
+          sure: sure >= SURE,
         },
       ];
     });

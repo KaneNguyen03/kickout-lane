@@ -1,10 +1,10 @@
 import {
   MEASURES,
   QUALITY_WORDS,
-  measureNamed,
   qualityOf,
   type Measure,
   type Numbers,
+  type Quality,
   type QualityLimits,
   type QualityWord,
 } from "@kickout-lane/core";
@@ -95,6 +95,8 @@ type Row = {
 type Asked = {
   readonly rows: readonly Row[];
   readonly bound: number;
+  readonly gate: number;
+  readonly whole: boolean;
   readonly covers: boolean;
 };
 
@@ -111,18 +113,17 @@ const askedOf = (rows: readonly Row[], own: readonly string[]): Asked[] => {
     const covers = wantsCover(condition);
     const there = rows.filter((row) => row.condition === condition);
     return [
-      { rows: there, bound: target, covers },
+      { rows: there, bound: target, gate, whole: true, covers },
       ...categories.map((category) => ({
         rows: there.filter((row) => row.category === category),
         bound: gate,
+        gate,
+        whole: false,
         covers,
       })),
     ];
   });
 };
-
-const coveredAt = (rows: readonly Row[], limit: number) =>
-  shareOf(rows, ({ at }) => at <= limit);
 
 const loosestUnder = ({ rows, bound }: Asked) => {
   const sorted = rows.map(({ at }) => at).sort((a, b) => a - b);
@@ -139,22 +140,47 @@ const strictestOver = ({ rows, bound }: Asked) => {
   );
 };
 
+export type Meets = "the wanted lines" | "entry 7's lines" | "coverage alone";
 export type Alone = {
   readonly word: QualityWord;
   readonly measure: string;
-  readonly fits: boolean;
+  readonly meets: Meets;
   readonly strictest: number;
   readonly loosest: number;
   readonly limit: number;
-  readonly severe: Readonly<Record<string, number>>;
+};
+
+const marginAt = (asked: readonly Asked[], limit: number) =>
+  Math.min(
+    ...asked.map(({ rows, gate, covers }) => {
+      const coverage = shareOf(rows, ({ at }) => at <= limit);
+      return covers ? coverage - gate : gate - coverage;
+    }),
+  );
+
+const widestMargin = (asked: readonly Asked[]) => {
+  const limits = [...new Set(asked.flatMap(({ rows }) => rows))]
+    .map(({ at }) => at)
+    .filter(Number.isFinite)
+    .sort((a, b) => a - b);
+  let best = { limit: NaN, margin: -Infinity };
+  for (const limit of new Set(limits)) {
+    const margin = marginAt(asked, limit);
+    if (margin >= best.margin) {
+      best = { limit, margin };
+    }
+  }
+  return best;
 };
 
 export const alone = (
   seen: readonly Seen[],
   word: QualityWord,
-  name: string,
-): Alone => {
-  const measure = measureNamed(word, name);
+): Alone | null => {
+  const measure = MEASURES[word];
+  if (!measure) {
+    return null;
+  }
   const wanted = new Set([
     "clean",
     ...OWN[word].flatMap((kind) => [
@@ -178,49 +204,28 @@ export const alone = (
     ...asked.filter(({ covers }) => !covers).map(loosestUnder),
   );
   const rounded = towardsHolding(loosest);
-  const fits = rounded >= strictest;
-  const limit = fits ? rounded : -towardsHolding(-strictest);
+  const widest = widestMargin(asked.filter(({ whole }) => whole));
+  const [meets, limit]: readonly [Meets, number] =
+    rounded >= strictest
+      ? ["the wanted lines", rounded]
+      : widest.margin >= 0
+        ? ["entry 7's lines", widest.limit]
+        : ["coverage alone", -towardsHolding(-strictest)];
   const sign = measure.worse === "high" ? 1 : -1;
   return {
     word,
-    measure: name,
-    fits,
+    measure: measure.name,
+    meets,
     strictest: sign * strictest,
     loosest: sign * loosest,
     limit: sign * limit,
-    severe: Object.fromEntries(
-      OWN[word].map((kind) => [
-        kind,
-        coveredAt(
-          rows.filter(({ condition }) => condition === `${kind}-severe`),
-          limit,
-        ),
-      ]),
-    ),
   };
-};
-
-export const chosenFor = (
-  seen: readonly Seen[],
-  word: QualityWord,
-  allowed: (candidate: Alone) => boolean = () => true,
-): { readonly tried: readonly Alone[]; readonly taken: Alone | null } => {
-  const tried: Alone[] = [];
-  for (const { name } of MEASURES[word]) {
-    const candidate = alone(seen, word, name);
-    tried.push(candidate);
-    if (candidate.fits && allowed(candidate)) {
-      return { tried, taken: candidate };
-    }
-  }
-  const worst = ({ severe }: Alone) => Math.max(...Object.values(severe));
-  const [least] = tried.filter(allowed).sort((a, b) => worst(a) - worst(b));
-  return { tried, taken: least ?? null };
 };
 
 export type Judged = {
   readonly covered: boolean;
   readonly word: QualityWord | null;
+  readonly notKnown: readonly QualityWord[];
 };
 
 export const wordsOf = (
@@ -237,29 +242,43 @@ export const mostSaid = (words: readonly (QualityWord | null)[]) => {
   return most > 0 ? (QUALITY_WORDS[counts.indexOf(most)] ?? null) : null;
 };
 
-export const judged = (seen: Seen, limits: QualityLimits): Judged => {
-  const words = wordsOf(seen.numbers, limits);
+export const judgedBy = (
+  seen: Pick<Seen, "label" | "wholeIn" | "decides">,
+  read: readonly Quality[],
+): Judged => {
   const needed = NEEDED[seen.label];
   const reached = seen.decides.map((part) => {
-    const whole = (seen.wholeIn[part] ?? []).map((i) => words[i] ?? null);
-    return {
-      whole,
-      enough: whole.filter((word) => word === null).length >= needed,
-    };
+    const whole = (seen.wholeIn[part] ?? []).flatMap((i) => read[i] ?? []);
+    const used = whole.filter(({ word }) => word === null).slice(0, needed);
+    return { whole, used, enough: used.length >= needed };
   });
+  const done = reached.filter(({ enough }) => enough);
   const covered =
-    seen.label === "anomaly"
-      ? reached.some(({ enough }) => enough)
-      : reached.every(({ enough }) => enough);
+    seen.label === "anomaly" ? done.length > 0 : done.length === reached.length;
   return {
     covered,
     word: covered
       ? null
       : mostSaid(
-          reached.filter(({ enough }) => !enough).flatMap(({ whole }) => whole),
+          reached
+            .filter(({ enough }) => !enough)
+            .flatMap(({ whole }) => whole.map(({ word }) => word)),
         ),
+    notKnown: covered
+      ? QUALITY_WORDS.filter((word) =>
+          done.some(({ used }) =>
+            used.every(({ notKnown }) => notKnown.includes(word)),
+          ),
+        )
+      : [],
   };
 };
+
+export const judged = (seen: Seen, limits: QualityLimits) =>
+  judgedBy(
+    seen,
+    seen.numbers.map((numbers) => qualityOf(numbers, limits)),
+  );
 
 export type Loosened = {
   readonly condition: string;
@@ -277,6 +296,7 @@ const SIDES: readonly Side[] = ["clean", "mild", "moderate", "severe drops"];
 export const together = (
   seen: readonly Seen[],
   start: QualityLimits,
+  atTheGates: readonly QualityWord[] = [],
 ): Together => {
   const byCondition = new Map<string, Seen[]>();
   for (const item of seen) {
@@ -289,7 +309,13 @@ export const together = (
     .filter(wantsCover)
     .sort((a, b) => SIDES.indexOf(sideOf(a)) - SIDES.indexOf(sideOf(b)));
   const floors = new Map(
-    order.map((condition) => [condition, BOUNDS[sideOf(condition)].target]),
+    order.map((condition) => {
+      const { target, gate } = BOUNDS[sideOf(condition)];
+      const only = atTheGates.some((word) =>
+        OWN[word].some((kind) => condition.startsWith(`${kind}-`)),
+      );
+      return [condition, only ? gate : target];
+    }),
   );
   const steps = new Map<string, Loosened>();
   const gaveWay = new Set<string>();
@@ -297,18 +323,14 @@ export const together = (
   const judgedIn = (condition: string, by: QualityLimits) =>
     (byCondition.get(condition) ?? []).map((item) => judged(item, by));
   const loosened = (word: QualityWord): QualityLimits => {
-    const set = limits[word];
-    if (!set) {
-      return limits;
-    }
-    const { worse } = measureNamed(word, set.measure);
-    return {
-      ...limits,
-      [word]: {
-        ...set,
-        limit: worse === "high" ? set.limit * STEP : set.limit / STEP,
-      },
-    };
+    const limit = limits[word];
+    return limit === null
+      ? limits
+      : {
+          ...limits,
+          [word]:
+            MEASURES[word]?.worse === "high" ? limit * STEP : limit / STEP,
+        };
   };
   const overCeiling = (word: QualityWord, by: QualityLimits) =>
     OWN[word].filter(
@@ -352,3 +374,55 @@ export const together = (
     });
   }
 };
+
+export type Fitted = Together & { readonly alone: readonly Alone[] };
+
+export const fitted = (seen: readonly Seen[]): Fitted => {
+  const each = QUALITY_WORDS.flatMap((word) => alone(seen, word) ?? []);
+  const start = Object.fromEntries(
+    QUALITY_WORDS.map((word) => [
+      word,
+      each.find((item) => item.word === word)?.limit ?? null,
+    ]),
+  ) as QualityLimits;
+  return {
+    alone: each,
+    ...together(
+      seen,
+      start,
+      each.flatMap(({ word, meets }) =>
+        meets === "entry 7's lines" ? [word] : [],
+      ),
+    ),
+  };
+};
+
+export const FOLDS = 5;
+
+export const inFolds = <T extends { readonly seen: Seen }>(
+  items: readonly T[],
+  foldOf: (item: T) => number,
+) =>
+  Array.from({ length: FOLDS }, (_, fold) => {
+    const { limits } = fitted(
+      items.filter((item) => foldOf(item) !== fold).map(({ seen }) => seen),
+    );
+    return {
+      limits,
+      left: items
+        .filter((item) => foldOf(item) === fold)
+        .map(({ seen }) => ({ seen, judged: judged(seen, limits) })),
+    };
+  });
+
+export const meetsItsSides = (
+  coverage: (condition: string) => number,
+  kind: string,
+) =>
+  ["mild", "moderate", "severe"].every((level) => {
+    const condition = `${kind}-${level}`;
+    const { gate } = BOUNDS[sideOf(condition)];
+    return wantsCover(condition)
+      ? coverage(condition) >= gate
+      : coverage(condition) <= gate;
+  });

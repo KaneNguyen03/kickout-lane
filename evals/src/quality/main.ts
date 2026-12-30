@@ -3,7 +3,7 @@ import type { Entry } from "../sequences/catalogue.ts";
 import { madeAsHashed } from "../harness/looks.ts";
 import { files, host, now, readJson, writeJson } from "../sequences/system.ts";
 import { jobKey, readKey, seenIn } from "./behind.ts";
-import { fitted } from "./fit.ts";
+import { reported, type Sequence } from "./fit.ts";
 import {
   OTHER_NAMES,
   conditionOf,
@@ -57,12 +57,20 @@ const readings = (set: Entry["set"], from: readonly string[]) => {
   const jobOf = new Map(jobs.map((job) => [jobKey(job), job]));
   const entryOf = new Map(entries.map((entry) => [entry.id, entry]));
   const others = new Map<string, Seen[]>();
-  const sequences = from.flatMap((path) =>
+  const found: Parameters<typeof madeAsHashed>[1][number][] = [];
+  const sequences: Sequence[] = from.flatMap((path) =>
     readJson<Read[]>(path).flatMap((read) => {
       const job = jobOf.get(readKey(read));
       if (job) {
+        const { sequence, id, condition, sha256, slow } = read;
+        found.push({ sequence, id, condition, sha256: sha256 ?? "" });
         return [
-          { job, read: { ...read, numbers: [] }, seen: seenIn(job, read) },
+          {
+            job,
+            read: { slow },
+            seen: seenIn(job, read),
+            slowly: seenIn(job, { ...read, ...slow }),
+          },
         ];
       }
       const entry = entryOf.get(read.id);
@@ -77,10 +85,7 @@ const readings = (set: Entry["set"], from: readonly string[]) => {
       return [];
     }),
   );
-  const wrong = madeAsHashed(
-    jobs,
-    sequences.map(({ read }) => ({ ...read, sha256: read.sha256 ?? "" })),
-  );
+  const wrong = madeAsHashed(jobs, found);
   if (wrong.length > 0) {
     throw new Error(
       `${wrong.length} faults:\n${wrong.slice(0, 10).join("\n")}`,
@@ -95,7 +100,7 @@ const fit = () => {
     "calibration",
     paths().filter((path) => path !== out),
   );
-  writeJson(out, fitted(sequences, others));
+  writeJson(out, reported(sequences, others));
   say(
     `fitted on ${sequences.length} sequences and ${others.size} other faults`,
   );
