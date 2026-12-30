@@ -172,7 +172,7 @@ export const turnsSlow = async (): Promise<Table> => {
       "Oldest on the screen meanwhile",
     ],
   ];
-  for (const ms of [100, 130, 200, 300]) {
+  for (const ms of [95, 130, 190, 300]) {
     const { log, draws } = await lineAt(
       120,
       30,
