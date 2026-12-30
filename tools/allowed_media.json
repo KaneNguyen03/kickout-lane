@@ -3815,6 +3815,20 @@
     ]
   },
   {
+    "path": "docs/design/screenshots/21-card-1123-light.jpg",
+    "sha256": "46f6c9d2c22370cc0f227a98ca5d8c296deeb89224b9b7eb6f64267988223832",
+    "source": "this project",
+    "licence": "MIT",
+    "shows": [
+      "data/pack/cashew/anomaly-012.jpg",
+      "data/pack/cashew/anomaly-026.jpg",
+      "data/pack/cashew/anomaly-032.jpg",
+      "data/pack/cashew/normal-016.jpg",
+      "data/pack/cashew/normal-060.jpg",
+      "data/pack/cashew/normal-074.jpg"
+    ]
+  },
+  {
     "path": "docs/design/loop.png",
     "sha256": "119c3e59934ae31dcd272cfb759265a0169944075cb4fe316c83a425c3abaed5",
     "source": "this project",

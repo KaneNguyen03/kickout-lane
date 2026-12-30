@@ -4,7 +4,7 @@ Kickout Lane will be a visual inspection line that runs entirely in the visitor'
 
 ## Status
 
-The scoreboard is built and the inspector is not. So far: the dataset, four categories of the public VisA photographs with part and defect boxes; the design; a spike that timed a locator and a backbone in a browser; the moving pictures, 20,000 sequences in which those photographs slide past and are spoiled in eight ways at three levels; and the evaluation, with its gates frozen before there is anything to evaluate. There is no locator, tracker, verifier or page yet.
+The scoreboard is built and the inspector is not. So far: the dataset, four categories of the public VisA photographs with part and defect boxes; the design; a spike that timed a locator and a backbone in a browser; the moving pictures, 20,000 sequences in which those photographs slide past and are spoiled in eight ways at three levels; and the evaluation, with its gates frozen before there is anything to evaluate. The kit that will read the first five phone clips is ready too, with what they decide [written down](docs/spikes/g0-rule.md) before one was filmed. There is no locator, tracker, verifier or page yet.
 
 <!-- results: made by node evals/src/run.ts page -->
 

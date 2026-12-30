@@ -43,6 +43,7 @@ SHOTS_LIST = [
     ("18-camera", "camera.html", 390, 2, "light"),
     ("19-states", "states.html", 1440, 1, "light"),
     ("20-states", "states.html", 390, 2, "light"),
+    ("21-card", "card.html", 1123, 1, "light"),
 ]
 
 
