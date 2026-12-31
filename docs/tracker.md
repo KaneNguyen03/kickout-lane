@@ -2,7 +2,341 @@
 
 Plan entry 11. The question: **does a part keep its number from the first frame it is seen in until it leaves, and do the crops go to the parts that can still get a verdict?** Entry 12 builds its evidence on these numbers. A part that is lost and found again needs three or four new views; two parts under one number give a verdict on a part that nobody saw.
 
-**This page holds only the rule so far.** It was committed and pushed before there was a tracker and before any figure of one existed. What comes out will stand above it, and the rule stays as it is.
+No locator and no verifier exist yet. The boxes come from the truth, as they are and bent on purpose, and the eye behind the crops is always right. Every figure is from **calibration** unless it says that it is drawn, 400 photographs: 400 candles, 1,837 capsules, 100 cashews and 100 boards. **Test has not been looked at.** [The rule](#the-rule) below was pushed before there was a tracker. It was changed after that, eleven times in what a tracker does and twice in how one is chosen; each change stands there with what had been seen by then.
+
+## The answer
+
+1. **On an evenly running belt with right boxes every one of the 2,437 parts keeps its number,** at 30, 7.5 and 6 frames a second. With boxes bent in four ways it is 0.87 (capsules at 6 frames a second) to 0.99 of a category's parts. The two simple trackers beside it, IoU without prediction and the nearest centre, keep 0.01 and 0.05 of the capsules at 6 frames a second on right boxes, and 0.00 and 0.01 on bent ones.
+2. **Under severe shake at a phone's rate it does not hold for capsules.** Of 1,837 capsules 0.55 keep their number at 7.5 frames a second with right boxes and 0.53 at 6; with bent boxes 0.23 and 0.21. **0.33 to 0.58 of them then share a number with another part.** The quality gate does not stop such a film: at 7.5 frames a second it lets 0.74 of the pictures under severe shake through ([quality.md](quality.md)). Entry 12 has to.
+3. **A phone does not inspect capsules.** At its sum of 173 ms a frame and one crop, 0.24 of the capsules get enough looks for a verdict. Shared out in fours, the crops would do for 0.24 of them, so no other choice does much better. With a second crop it is 0.35 of 0.38. Of the candles 0.79 get enough with one crop and 1.00 with two; cashews and boards all do. The plan's 35 % for capsules at 8 frames a second is 0.34 here.
+4. **By fair turns a phone would inspect no capsule at all** (0 of 1,837). The rule stays within 0.04 of what the crops would do for, in every category and at every rate.
+5. **A part laid in the place of another within about a third of a second takes over its number,** and nothing here can tell. From half a second on it gets its own.
+6. **It takes 0.94 ms a frame with 18 parts on the belt and 1.23 at 4× throttle,** the crops included, at the 95th percentile on the slowest of eight runners; the plan allows 1 and 2. With 40 parts it is 1.99 and 5.00, over both.
+
+> These results come from still photographs that this project sets in motion and degrades on purpose. They show how the inspector behaves under that controlled noise, not how robust it is on a real production line or through a real camera.
+
+## How it works
+
+For each worked frame (`core/src/track.ts`, numbers in `core/src/tracking.ts`):
+
+1. **Where each track should be:** its last box, moved on by its own speed for the time that has passed; a new track takes the median of the others' speeds.
+2. **An election:** do all parts together lie elsewhere than expected, because the camera shook or because nobody has a speed yet? The boxes propose shifts, and so does the picture's own shift where the quality gate is sure of it. Each track that should be in view votes for a shift by how well a box fits there; boxes out of nowhere vote against it.
+3. **The best pair first:** the track and the box with the greatest IoU, then the next, down to 0.2.
+4. **What is left over:** a box without a track begins one, at once. A track without a box coasts for 500 ms, then ends; it ends at once when less than an eighth of its place is still in the frame.
+
+| Chosen                        | Value                                                                        | What was tied with it                     |
+| ----------------------------- | ---------------------------------------------------------------------------- | ----------------------------------------- |
+| the form                      | "always by both": an election in every frame, from the boxes and the picture | nothing                                   |
+| the least IoU                 | 0.2                                                                          | 0.1, 0.2, 0.3, 0.4 with 500 ms and longer |
+| how long a track coasts       | 500 ms                                                                       | the same                                  |
+| when a track begins           | at its first box                                                             | nothing                                   |
+| over how long a speed is read | the last 267 ms                                                              | the same                                  |
+| the pairing                   | the best pair first                                                          | the greatest sum of IoU                   |
+
+## What it was chosen over
+
+The cost of the rule, a lost part 1 and a shared part 3, the mean over four categories, four conditions, three rates, and boxes true and bent. All 400 photographs.
+
+| Form, at its own best numbers                                     | Cost  | More than the best     |         |
+| ----------------------------------------------------------------- | ----- | ---------------------- | ------- |
+| centre, reach 150, coast 200, begins 2                            | 1.013 | 0.843 (0.819 to 0.869) | dropped |
+| still, least 0.4, coast 200, begins 2                             | 0.733 | 0.563 (0.540 to 0.586) | dropped |
+| own, least 0.1, coast 500, begins 2, speed over 533               | 0.425 | 0.255 (0.235 to 0.274) | dropped |
+| others, least 0.1, coast 500, begins 2, speed over 267            | 0.394 | 0.224 (0.200 to 0.246) | dropped |
+| first by boxes, least 0.1, coast 500, begins 1, speed over 267    | 0.251 | 0.081 (0.069 to 0.093) |         |
+| always by boxes, least 0.2, coast 500, begins 1, speed over 267   | 0.175 | 0.005 (0.004 to 0.007) |         |
+| first by picture, least 0.1, coast 500, begins 1, speed over 267  | 0.265 | 0.094 (0.080 to 0.109) | dropped |
+| always by picture, least 0.1, coast 500, begins 1, speed over 267 | 0.227 | 0.057 (0.046 to 0.068) | dropped |
+| always by both, least 0.2, coast 500, begins 1, speed over 267    | 0.170 | –                      | taken   |
+
+- **What the picture adds is small:** 0.005 of a part's cost, against the same election by the boxes alone. By itself the picture is worse than the boxes: under severe shake at 6 frames a second it is sure of its shift in 0.38 of the frames (0.88 on clean belts), so it is silent where it would be needed most.
+- **The two simple trackers were not beaten everywhere.** Before change 5 of the rule both kept more boards and cashews than every form that looks ahead, on bent boxes at 30 frames a second. Where a part is much larger than its way between two frames, a prediction adds little, and under severe shake "centre" keeps 0.98 of the boards there where the chosen one keeps 0.93. They were dropped for what they break: on drawn belts they give a part a second number without any gap, and a new part the number of the one that has just left.
+- **The pairing by the greatest sum was a tie,** and so the simpler one was taken. At first it had won by 0.001, with other numbers.
+
+## Who keeps their number
+
+**Kept:** every whole view of the part carries one number, and that number never was another part's or nothing's. **Shared:** it was. **Lost:** the rest. Intervals by pairs of photographs, 2,000 draws. Two figures in a cell are right boxes and bent ones; "still" and "centre" are the two simple trackers.
+
+| Part, condition, frames a second | Parts       | Kept, true boxes       | Kept, bent boxes       | Shared     | Lost      | Exchanged | Found again | Two under one number | Tracks on nothing | Still, kept | Centre, kept |
+| -------------------------------- | ----------- | ---------------------- | ---------------------- | ---------- | --------- | --------- | ----------- | -------------------- | ----------------- | ----------- | ------------ |
+| candle, clean, 30                | 400 / 400   | 1.000 (1.000 to 1.000) | 0.980 (0.965 to 0.993) | 0 / 7      | 0 / 1     | 0 / 0     | 0 / 6       | 0 / 0                | 238 of 643        | 0.93 / 0.90 | 1.00 / 0.96  |
+| candle, clean, 7.5               | 400 / 400   | 1.000 (1.000 to 1.000) | 0.973 (0.955 to 0.988) | 0 / 8      | 0 / 3     | 0 / 0     | 0 / 11      | 0 / 0                | 189 of 600        | 0.89 / 0.14 | 1.00 / 0.20  |
+| candle, clean, 6                 | 400 / 400   | 1.000 (1.000 to 1.000) | 0.968 (0.948 to 0.985) | 0 / 6      | 0 / 7     | 0 / 0     | 0 / 9       | 0 / 0                | 187 of 596        | 0.36 / 0.09 | 0.91 / 0.25  |
+| candle, severe drops, 30         | 400 / 400   | 1.000 (1.000 to 1.000) | 0.960 (0.932 to 0.983) | 0 / 12     | 0 / 4     | 0 / 3     | 0 / 17      | 0 / 3                | 215 of 630        | 0.13 / 0.10 | 0.35 / 0.27  |
+| candle, severe drops, 7.5        | 400 / 400   | 0.963 (0.905 to 1.000) | 0.828 (0.757 to 0.887) | 0 / 31     | 15 / 38   | 0 / 13    | 16 / 81     | 0 / 13               | 171 of 640        | 0.02 / 0.01 | 0.11 / 0.03  |
+| candle, severe drops, 6          | 400 / 400   | 0.955 (0.897 to 1.000) | 0.745 (0.667 to 0.810) | 0 / 57     | 18 / 45   | 0 / 44    | 20 / 125    | 0 / 44               | 158 of 684        | 0.01 / 0.00 | 0.07 / 0.03  |
+| candle, severe shake, 30         | 400 / 400   | 1.000 (1.000 to 1.000) | 0.960 (0.938 to 0.980) | 0 / 15     | 0 / 1     | 0 / 1     | 2 / 16      | 0 / 1                | 231 of 643        | 0.88 / 0.57 | 1.00 / 0.92  |
+| candle, severe shake, 7.5        | 400 / 400   | 1.000 (1.000 to 1.000) | 0.835 (0.785 to 0.880) | 0 / 30     | 0 / 36    | 0 / 10    | 15 / 94     | 0 / 11               | 183 of 673        | 0.00 / 0.00 | 0.54 / 0.10  |
+| candle, severe shake, 6          | 400 / 400   | 0.973 (0.940 to 0.998) | 0.615 (0.547 to 0.675) | 5 / 85     | 6 / 69    | 5 / 59    | 53 / 184    | 5 / 62               | 167 of 762        | 0.00 / 0.00 | 0.22 / 0.06  |
+| candle, severe motion, 30        | 400 / 400   | 1.000 (1.000 to 1.000) | 0.980 (0.965 to 0.993) | 0 / 7      | 0 / 1     | 0 / 0     | 0 / 6       | 0 / 0                | 238 of 643        | 0.93 / 0.90 | 1.00 / 0.96  |
+| candle, severe motion, 7.5       | 400 / 400   | 1.000 (1.000 to 1.000) | 0.973 (0.955 to 0.988) | 0 / 8      | 0 / 3     | 0 / 0     | 0 / 11      | 0 / 0                | 189 of 600        | 0.89 / 0.14 | 1.00 / 0.20  |
+| candle, severe motion, 6         | 400 / 400   | 1.000 (1.000 to 1.000) | 0.968 (0.948 to 0.985) | 0 / 6      | 0 / 7     | 0 / 0     | 0 / 9       | 0 / 0                | 187 of 596        | 0.36 / 0.09 | 0.91 / 0.25  |
+| capsules, clean, 30              | 1837 / 1833 | 1.000 (1.000 to 1.000) | 0.913 (0.900 to 0.925) | 0 / 117    | 0 / 43    | 0 / 61    | 0 / 144     | 0 / 79               | 240 of 2154       | 0.66 / 0.31 | 0.90 / 0.49  |
+| capsules, clean, 7.5             | 1837 / 1833 | 1.000 (1.000 to 1.000) | 0.875 (0.848 to 0.899) | 0 / 152    | 0 / 77    | 0 / 93    | 0 / 232     | 0 / 105              | 225 of 2230       | 0.05 / 0.00 | 0.16 / 0.02  |
+| capsules, clean, 6               | 1837 / 1833 | 1.000 (1.000 to 1.000) | 0.872 (0.849 to 0.893) | 0 / 165    | 0 / 70    | 0 / 118   | 0 / 250     | 0 / 117              | 192 of 2172       | 0.01 / 0.00 | 0.05 / 0.01  |
+| capsules, severe drops, 30       | 1837 / 1833 | 0.969 (0.930 to 1.000) | 0.884 (0.852 to 0.911) | 0 / 110    | 57 / 102  | 0 / 57    | 64 / 215    | 0 / 72               | 212 of 2209       | 0.01 / 0.00 | 0.04 / 0.02  |
+| capsules, severe drops, 7.5      | 1837 / 1831 | 0.968 (0.930 to 0.997) | 0.814 (0.779 to 0.844) | 0 / 146    | 59 / 195  | 0 / 97    | 71 / 372    | 0 / 103              | 195 of 2343       | 0.00 / 0.00 | 0.00 / 0.00  |
+| capsules, severe drops, 6        | 1837 / 1832 | 0.960 (0.921 to 0.992) | 0.752 (0.712 to 0.786) | 0 / 138    | 73 / 317  | 0 / 88    | 90 / 512    | 0 / 92               | 177 of 2507       | 0.00 / 0.00 | 0.00 / 0.00  |
+| capsules, severe shake, 30       | 1837 / 1834 | 0.990 (0.983 to 0.996) | 0.727 (0.699 to 0.755) | 3 / 328    | 15 / 172  | 2 / 212   | 43 / 530    | 3 / 232              | 222 of 2513       | 0.18 / 0.01 | 0.67 / 0.30  |
+| capsules, severe shake, 7.5      | 1837 / 1833 | 0.549 (0.506 to 0.593) | 0.228 (0.201 to 0.256) | 606 / 993  | 223 / 422 | 534 / 925 | 868 / 1456  | 432 / 774            | 190 of 3844       | 0.00 / 0.00 | 0.00 / 0.00  |
+| capsules, severe shake, 6        | 1837 / 1832 | 0.526 (0.484 to 0.567) | 0.214 (0.182 to 0.245) | 654 / 1055 | 216 / 385 | 567 / 980 | 919 / 1489  | 479 / 840            | 170 of 3760       | 0.00 / 0.00 | 0.00 / 0.00  |
+| capsules, severe motion, 30      | 1837 / 1833 | 1.000 (1.000 to 1.000) | 0.913 (0.900 to 0.925) | 0 / 117    | 0 / 43    | 0 / 61    | 0 / 144     | 0 / 79               | 240 of 2154       | 0.66 / 0.31 | 0.90 / 0.49  |
+| capsules, severe motion, 7.5     | 1837 / 1833 | 1.000 (1.000 to 1.000) | 0.876 (0.849 to 0.900) | 0 / 151    | 0 / 76    | 0 / 93    | 0 / 231     | 0 / 104              | 225 of 2229       | 0.05 / 0.00 | 0.16 / 0.02  |
+| capsules, severe motion, 6       | 1837 / 1833 | 1.000 (1.000 to 1.000) | 0.872 (0.850 to 0.894) | 0 / 166    | 0 / 68    | 0 / 120   | 0 / 248     | 0 / 118              | 192 of 2170       | 0.01 / 0.00 | 0.05 / 0.01  |
+| cashew, clean, 30                | 100 / 100   | 1.000 (1.000 to 1.000) | 0.970 (0.930 to 1.000) | 0 / 1      | 0 / 2     | 0 / 0     | 0 / 1       | 0 / 0                | 203 of 304        | 1.00 / 0.96 | 1.00 / 0.96  |
+| cashew, clean, 7.5               | 100 / 100   | 1.000 (1.000 to 1.000) | 0.990 (0.970 to 1.000) | 0 / 0      | 0 / 1     | 0 / 0     | 0 / 2       | 0 / 0                | 171 of 273        | 1.00 / 0.34 | 1.00 / 0.31  |
+| cashew, clean, 6                 | 100 / 100   | 1.000 (1.000 to 1.000) | 0.960 (0.920 to 0.990) | 0 / 4      | 0 / 0     | 0 / 0     | 0 / 5       | 0 / 0                | 153 of 258        | 1.00 / 0.35 | 1.00 / 0.35  |
+| cashew, severe drops, 30         | 100 / 100   | 1.000 (1.000 to 1.000) | 0.960 (0.920 to 0.990) | 0 / 2      | 0 / 2     | 0 / 0     | 0 / 2       | 0 / 0                | 172 of 274        | 0.30 / 0.20 | 0.30 / 0.20  |
+| cashew, severe drops, 7.5        | 100 / 100   | 1.000 (1.000 to 1.000) | 0.900 (0.840 to 0.950) | 0 / 5      | 0 / 5     | 0 / 0     | 0 / 13      | 0 / 0                | 139 of 258        | 0.09 / 0.02 | 0.09 / 0.02  |
+| cashew, severe drops, 6          | 100 / 100   | 1.000 (1.000 to 1.000) | 0.810 (0.730 to 0.880) | 0 / 8      | 0 / 11    | 0 / 0     | 4 / 28      | 0 / 0                | 126 of 257        | 0.04 / 0.02 | 0.06 / 0.03  |
+| cashew, severe shake, 30         | 100 / 100   | 1.000 (1.000 to 1.000) | 0.890 (0.830 to 0.950) | 0 / 6      | 0 / 5     | 0 / 0     | 0 / 10      | 0 / 0                | 198 of 306        | 1.00 / 0.88 | 1.00 / 0.94  |
+| cashew, severe shake, 7.5        | 100 / 100   | 1.000 (1.000 to 1.000) | 0.830 (0.760 to 0.900) | 0 / 10     | 0 / 7     | 0 / 0     | 2 / 27      | 0 / 0                | 161 of 286        | 0.23 / 0.10 | 0.68 / 0.21  |
+| cashew, severe shake, 6          | 100 / 100   | 0.970 (0.920 to 1.000) | 0.840 (0.750 to 0.910) | 0 / 11     | 3 / 5     | 0 / 0     | 12 / 23     | 0 / 0                | 149 of 279        | 0.02 / 0.01 | 0.24 / 0.08  |
+| cashew, severe motion, 30        | 100 / 100   | 1.000 (1.000 to 1.000) | 0.970 (0.930 to 1.000) | 0 / 1      | 0 / 2     | 0 / 0     | 0 / 1       | 0 / 0                | 203 of 304        | 1.00 / 0.96 | 1.00 / 0.96  |
+| cashew, severe motion, 7.5       | 100 / 100   | 1.000 (1.000 to 1.000) | 0.990 (0.970 to 1.000) | 0 / 0      | 0 / 1     | 0 / 0     | 0 / 2       | 0 / 0                | 171 of 273        | 1.00 / 0.34 | 1.00 / 0.31  |
+| cashew, severe motion, 6         | 100 / 100   | 1.000 (1.000 to 1.000) | 0.960 (0.920 to 0.990) | 0 / 4      | 0 / 0     | 0 / 0     | 0 / 5       | 0 / 0                | 153 of 258        | 1.00 / 0.35 | 1.00 / 0.35  |
+| pcb1, clean, 30                  | 100 / 100   | 1.000 (1.000 to 1.000) | 0.960 (0.920 to 0.990) | 0 / 3      | 0 / 1     | 0 / 0     | 0 / 4       | 0 / 0                | 218 of 322        | 1.00 / 1.00 | 1.00 / 0.98  |
+| pcb1, clean, 7.5                 | 100 / 100   | 1.000 (1.000 to 1.000) | 0.970 (0.930 to 1.000) | 0 / 2      | 0 / 1     | 0 / 0     | 0 / 4       | 0 / 0                | 175 of 279        | 1.00 / 0.30 | 1.00 / 0.29  |
+| pcb1, clean, 6                   | 100 / 100   | 1.000 (1.000 to 1.000) | 0.930 (0.880 to 0.970) | 0 / 6      | 0 / 1     | 0 / 0     | 0 / 8       | 0 / 0                | 166 of 274        | 1.00 / 0.36 | 1.00 / 0.33  |
+| pcb1, severe drops, 30           | 100 / 100   | 1.000 (1.000 to 1.000) | 0.930 (0.880 to 0.970) | 0 / 7      | 0 / 0     | 0 / 0     | 2 / 13      | 0 / 0                | 198 of 309        | 0.51 / 0.43 | 0.51 / 0.40  |
+| pcb1, severe drops, 7.5          | 100 / 100   | 1.000 (1.000 to 1.000) | 0.900 (0.830 to 0.960) | 0 / 9      | 0 / 1     | 0 / 0     | 6 / 20      | 0 / 0                | 163 of 287        | 0.22 / 0.10 | 0.19 / 0.07  |
+| pcb1, severe drops, 6            | 100 / 100   | 1.000 (1.000 to 1.000) | 0.910 (0.850 to 0.960) | 0 / 6      | 0 / 3     | 0 / 0     | 8 / 27      | 0 / 0                | 147 of 275        | 0.12 / 0.05 | 0.12 / 0.05  |
+| pcb1, severe shake, 30           | 100 / 100   | 1.000 (1.000 to 1.000) | 0.930 (0.880 to 0.970) | 0 / 6      | 0 / 1     | 0 / 0     | 0 / 8       | 0 / 0                | 218 of 325        | 1.00 / 0.94 | 1.00 / 0.98  |
+| pcb1, severe shake, 7.5          | 100 / 100   | 1.000 (1.000 to 1.000) | 0.930 (0.880 to 0.970) | 0 / 6      | 0 / 1     | 0 / 0     | 1 / 9       | 0 / 0                | 172 of 279        | 0.99 / 0.28 | 0.75 / 0.22  |
+| pcb1, severe shake, 6            | 100 / 100   | 1.000 (1.000 to 1.000) | 0.870 (0.800 to 0.940) | 0 / 12     | 0 / 1     | 0 / 0     | 1 / 19      | 0 / 0                | 159 of 276        | 0.94 / 0.32 | 0.54 / 0.17  |
+| pcb1, severe motion, 30          | 100 / 100   | 1.000 (1.000 to 1.000) | 0.960 (0.920 to 0.990) | 0 / 3      | 0 / 1     | 0 / 0     | 0 / 4       | 0 / 0                | 218 of 322        | 1.00 / 1.00 | 1.00 / 0.98  |
+| pcb1, severe motion, 7.5         | 100 / 100   | 1.000 (1.000 to 1.000) | 0.970 (0.930 to 1.000) | 0 / 2      | 0 / 1     | 0 / 0     | 0 / 4       | 0 / 0                | 175 of 279        | 1.00 / 0.30 | 1.00 / 0.29  |
+| pcb1, severe motion, 6           | 100 / 100   | 1.000 (1.000 to 1.000) | 0.930 (0.880 to 0.970) | 0 / 6      | 0 / 1     | 0 / 0     | 0 / 8       | 0 / 0                | 166 of 274        | 1.00 / 0.36 | 1.00 / 0.33  |
+
+- **What costs the numbers on bent boxes is two parts under one box.** Each bend alone, on clean belts: edges that breathe by 5 px cost nothing; one box in ten missing costs capsules 0.04 at 6 frames a second; boxes on nothing cost boards 0.03; two capsules under one box cost 0.07 to 0.08 of all capsules at every rate.
+- **Most tracks on a belt with one part on it are on nothing** when boxes appear out of nowhere once in fifty frames: about two of three with cashews and boards. They take no crop from anybody there, but each ends with a word, and a track on nothing that says FAIL is a false alarm.
+- **Severe motion is as clean here,** for blur moves no box; only the picture's shift is read worse.
+
+## Who gets enough looks
+
+One look is a crop of a part that is wholly in view, under a number that is its own. "Enough" is three for a defective part and four for a good one, as the harness asks. "No choice passes" shares out every crop of every frame in fours and forgets that parts leave.
+
+| Part, worked frames and crops, clean                        | Enough for its verdict | Three looks | Four looks | On bent boxes, enough | With the true numbers | Fair turns | No choice passes |
+| ----------------------------------------------------------- | ---------------------- | ----------- | ---------- | --------------------- | --------------------- | ---------- | ---------------- |
+| candle, 30 a second, one crop, clean                        | 1.00 (1.00 to 1.00)    | 1.00        | 0.86       | 0.99                  | 1.00                  | 1.00       | 1.00             |
+| candle, 30 a second, two crops, clean                       | 1.00 (1.00 to 1.00)    | 1.00        | 0.86       | 0.99                  | 1.00                  | 1.00       | 1.00             |
+| candle, 74 ms, two crops: the laptop's sum, clean           | 1.00 (1.00 to 1.00)    | 1.00        | 0.86       | 0.99                  | 1.00                  | 1.00       | 1.00             |
+| candle, 125 ms, one crop: as the plan counted, clean        | 0.98 (0.97 to 0.99)    | 0.99        | 0.84       | 0.95                  | 0.98                  | 0.95       | 0.99             |
+| candle, 173 ms, one crop: the phone's sum, clean            | 0.79 (0.76 to 0.83)    | 0.84        | 0.69       | 0.74                  | 0.80                  | 0.52       | 0.79             |
+| candle, 223 ms, two crops: the phone with a second, clean   | 1.00 (1.00 to 1.00)    | 1.00        | 0.86       | 0.81                  | 1.00                  | 1.00       | 1.00             |
+| capsules, 30 a second, one crop, clean                      | 0.96 (0.95 to 0.97)    | 0.96        | 0.94       | 0.91                  | 0.96                  | 0.94       | 1.00             |
+| capsules, 30 a second, two crops, clean                     | 0.97 (0.95 to 0.98)    | 0.97        | 0.94       | 0.93                  | 0.97                  | 0.97       | 1.00             |
+| capsules, 74 ms, two crops: the laptop's sum, clean         | 0.95 (0.93 to 0.96)    | 0.95        | 0.92       | 0.87                  | 0.95                  | 0.87       | 0.98             |
+| capsules, 125 ms, one crop: as the plan counted, clean      | 0.34 (0.32 to 0.36)    | 0.34        | 0.33       | 0.28                  | 0.34                  | 0.00       | 0.35             |
+| capsules, 173 ms, one crop: the phone's sum, clean          | 0.24 (0.22 to 0.25)    | 0.24        | 0.23       | 0.19                  | 0.24                  | 0.00       | 0.24             |
+| capsules, 223 ms, two crops: the phone with a second, clean | 0.35 (0.33 to 0.38)    | 0.36        | 0.35       | 0.28                  | 0.35                  | 0.00       | 0.38             |
+| cashew, 30 a second, one crop, clean                        | 1.00 (1.00 to 1.00)    | 1.00        | 0.50       | 0.99                  | 1.00                  | 1.00       | 1.00             |
+| cashew, 30 a second, two crops, clean                       | 1.00 (1.00 to 1.00)    | 1.00        | 0.50       | 0.99                  | 1.00                  | 1.00       | 1.00             |
+| cashew, 74 ms, two crops: the laptop's sum, clean           | 1.00 (1.00 to 1.00)    | 1.00        | 0.50       | 0.99                  | 1.00                  | 1.00       | 1.00             |
+| cashew, 125 ms, one crop: as the plan counted, clean        | 1.00 (1.00 to 1.00)    | 1.00        | 0.50       | 0.96                  | 1.00                  | 1.00       | 1.00             |
+| cashew, 173 ms, one crop: the phone's sum, clean            | 1.00 (1.00 to 1.00)    | 1.00        | 0.50       | 0.97                  | 1.00                  | 1.00       | 1.00             |
+| cashew, 223 ms, two crops: the phone with a second, clean   | 1.00 (1.00 to 1.00)    | 1.00        | 0.50       | 0.94                  | 1.00                  | 1.00       | 1.00             |
+| pcb1, 30 a second, one crop, clean                          | 1.00 (1.00 to 1.00)    | 1.00        | 0.51       | 0.99                  | 1.00                  | 1.00       | 1.00             |
+| pcb1, 30 a second, two crops, clean                         | 1.00 (1.00 to 1.00)    | 1.00        | 0.51       | 0.99                  | 1.00                  | 1.00       | 1.00             |
+| pcb1, 74 ms, two crops: the laptop's sum, clean             | 1.00 (1.00 to 1.00)    | 1.00        | 0.51       | 1.00                  | 1.00                  | 1.00       | 1.00             |
+| pcb1, 125 ms, one crop: as the plan counted, clean          | 1.00 (1.00 to 1.00)    | 1.00        | 0.51       | 0.99                  | 1.00                  | 1.00       | 1.00             |
+| pcb1, 173 ms, one crop: the phone's sum, clean              | 1.00 (1.00 to 1.00)    | 1.00        | 0.51       | 0.98                  | 1.00                  | 1.00       | 1.00             |
+| pcb1, 223 ms, two crops: the phone with a second, clean     | 1.00 (1.00 to 1.00)    | 1.00        | 0.51       | 0.86                  | 1.00                  | 1.00       | 1.00             |
+
+**A phone does not inspect capsules: fewer than half of them get enough looks at its sum,** with one crop or with two, and so they go by as HOLD with the words "not enough looks". The laptop's sum gives 0.95 of them enough.
+
+Under severe drops:
+
+| Part, worked frames and crops, severe drops                        | Enough for its verdict | Three looks | Four looks | On bent boxes, enough | With the true numbers | Fair turns | No choice passes |
+| ------------------------------------------------------------------ | ---------------------- | ----------- | ---------- | --------------------- | --------------------- | ---------- | ---------------- |
+| candle, 30 a second, one crop, severe drops                        | 1.00 (1.00 to 1.00)    | 1.00        | 0.86       | 0.99                  | 1.00                  | 1.00       | 1.00             |
+| candle, 30 a second, two crops, severe drops                       | 1.00 (1.00 to 1.00)    | 1.00        | 0.86       | 0.99                  | 1.00                  | 1.00       | 1.00             |
+| candle, 74 ms, two crops: the laptop's sum, severe drops           | 1.00 (1.00 to 1.00)    | 1.00        | 0.86       | 0.99                  | 1.00                  | 1.00       | 1.00             |
+| candle, 125 ms, one crop: as the plan counted, severe drops        | 0.94 (0.92 to 0.97)    | 0.98        | 0.81       | 0.89                  | 0.94                  | 0.88       | 0.94             |
+| candle, 173 ms, one crop: the phone's sum, severe drops            | 0.76 (0.72 to 0.80)    | 0.81        | 0.65       | 0.67                  | 0.76                  | 0.46       | 0.77             |
+| candle, 223 ms, two crops: the phone with a second, severe drops   | 0.99 (0.98 to 1.00)    | 1.00        | 0.85       | 0.79                  | 0.99                  | 0.99       | 1.00             |
+| capsules, 30 a second, one crop, severe drops                      | 0.80 (0.76 to 0.84)    | 0.81        | 0.78       | 0.72                  | 0.80                  | 0.50       | 0.84             |
+| capsules, 30 a second, two crops, severe drops                     | 0.96 (0.95 to 0.98)    | 0.96        | 0.94       | 0.92                  | 0.96                  | 0.95       | 1.00             |
+| capsules, 74 ms, two crops: the laptop's sum, severe drops         | 0.86 (0.82 to 0.90)    | 0.88        | 0.84       | 0.77                  | 0.86                  | 0.65       | 0.91             |
+| capsules, 125 ms, one crop: as the plan counted, severe drops      | 0.29 (0.27 to 0.32)    | 0.31        | 0.29       | 0.24                  | 0.30                  | 0.00       | 0.32             |
+| capsules, 173 ms, one crop: the phone's sum, severe drops          | 0.22 (0.20 to 0.23)    | 0.23        | 0.21       | 0.18                  | 0.22                  | 0.00       | 0.24             |
+| capsules, 223 ms, two crops: the phone with a second, severe drops | 0.34 (0.31 to 0.36)    | 0.35        | 0.33       | 0.27                  | 0.33                  | 0.00       | 0.38             |
+| cashew, 30 a second, one crop, severe drops                        | 1.00 (1.00 to 1.00)    | 1.00        | 0.50       | 1.00                  | 1.00                  | 1.00       | 1.00             |
+| cashew, 30 a second, two crops, severe drops                       | 1.00 (1.00 to 1.00)    | 1.00        | 0.50       | 1.00                  | 1.00                  | 1.00       | 1.00             |
+| cashew, 74 ms, two crops: the laptop's sum, severe drops           | 1.00 (1.00 to 1.00)    | 1.00        | 0.50       | 1.00                  | 1.00                  | 1.00       | 1.00             |
+| cashew, 125 ms, one crop: as the plan counted, severe drops        | 1.00 (1.00 to 1.00)    | 1.00        | 0.50       | 0.98                  | 1.00                  | 1.00       | 1.00             |
+| cashew, 173 ms, one crop: the phone's sum, severe drops            | 1.00 (1.00 to 1.00)    | 1.00        | 0.50       | 0.92                  | 1.00                  | 1.00       | 1.00             |
+| cashew, 223 ms, two crops: the phone with a second, severe drops   | 1.00 (1.00 to 1.00)    | 1.00        | 0.50       | 0.88                  | 1.00                  | 1.00       | 1.00             |
+| pcb1, 30 a second, one crop, severe drops                          | 1.00 (1.00 to 1.00)    | 1.00        | 0.51       | 0.98                  | 1.00                  | 1.00       | 1.00             |
+| pcb1, 30 a second, two crops, severe drops                         | 1.00 (1.00 to 1.00)    | 1.00        | 0.51       | 0.98                  | 1.00                  | 1.00       | 1.00             |
+| pcb1, 74 ms, two crops: the laptop's sum, severe drops             | 1.00 (1.00 to 1.00)    | 1.00        | 0.51       | 0.98                  | 1.00                  | 1.00       | 1.00             |
+| pcb1, 125 ms, one crop: as the plan counted, severe drops          | 1.00 (1.00 to 1.00)    | 1.00        | 0.51       | 0.94                  | 1.00                  | 1.00       | 1.00             |
+| pcb1, 173 ms, one crop: the phone's sum, severe drops              | 1.00 (1.00 to 1.00)    | 1.00        | 0.51       | 0.93                  | 1.00                  | 1.00       | 1.00             |
+| pcb1, 223 ms, two crops: the phone with a second, severe drops     | 0.99 (0.97 to 1.00)    | 1.00        | 0.50       | 0.81                  | 0.99                  | 0.99       | 1.00             |
+
+By the readings of the plan that were not taken:
+
+| Enough looks, clean, by the other readings                   | As above | Narrow parts too | A look only after a quarter of the width |
+| ------------------------------------------------------------ | -------- | ---------------- | ---------------------------------------- |
+| candle, 30 a second, one crop, read otherwise                | 1.00     | –                | 1.00                                     |
+| candle, 30 a second, two crops, read otherwise               | 1.00     | –                | 1.00                                     |
+| candle, 74 ms, two crops: the laptop's sum, read otherwise   | 1.00     | 1.00             | 1.00                                     |
+| candle, 173 ms, one crop: the phone's sum, read otherwise    | 0.79     | 0.79             | 0.79                                     |
+| capsules, 30 a second, one crop, read otherwise              | 0.96     | –                | 0.96                                     |
+| capsules, 30 a second, two crops, read otherwise             | 0.97     | –                | 0.97                                     |
+| capsules, 74 ms, two crops: the laptop's sum, read otherwise | 0.95     | 0.97             | 0.95                                     |
+| capsules, 173 ms, one crop: the phone's sum, read otherwise  | 0.24     | 0.24             | 0.24                                     |
+| cashew, 30 a second, one crop, read otherwise                | 1.00     | –                | 1.00                                     |
+| cashew, 30 a second, two crops, read otherwise               | 1.00     | –                | 1.00                                     |
+| cashew, 74 ms, two crops: the laptop's sum, read otherwise   | 1.00     | 1.00             | 1.00                                     |
+| cashew, 173 ms, one crop: the phone's sum, read otherwise    | 1.00     | 1.00             | 1.00                                     |
+| pcb1, 30 a second, one crop, read otherwise                  | 1.00     | –                | 1.00                                     |
+| pcb1, 30 a second, two crops, read otherwise                 | 1.00     | –                | 1.00                                     |
+| pcb1, 74 ms, two crops: the laptop's sum, read otherwise     | 1.00     | 1.00             | 1.00                                     |
+| pcb1, 173 ms, one crop: the phone's sum, read otherwise      | 1.00     | 1.00             | 0.85                                     |
+
+A part under 64 px gets no crop here, which costs capsules 0.03 at the laptop's sum. **Asking for a quarter of the width between two looks costs boards 0.15 at the phone's sum** and nobody else anything: a board is 552 px wide and crosses in few frames.
+
+### What the forecast gets wrong
+
+"Can still reach a verdict" is a forecast from a part's own speed and the mean time between the last five worked frames.
+
+| The forecast, clean                                            | Crops, true / bent | Spent on parts that then left without enough | Spent on nothing or on two parts | Parts given up that could have made it |
+| -------------------------------------------------------------- | ------------------ | -------------------------------------------- | -------------------------------- | -------------------------------------- |
+| candle, 30 a second, one crop, forecast                        | 1544 / 2283        | 0.00 / 0.01                                  | 0.00 / 0.32                      | 0 of 400 / 0 of 400                    |
+| candle, 30 a second, two crops, forecast                       | 1544 / 2329        | 0.00 / 0.00                                  | 0.00 / 0.33                      | 0 of 400 / 0 of 400                    |
+| candle, 74 ms, two crops: the laptop's sum, forecast           | 1544 / 2056        | 0.00 / 0.01                                  | 0.00 / 0.24                      | 0 of 400 / 0 of 400                    |
+| candle, 125 ms, one crop: as the plan counted, forecast        | 1535 / 1692        | 0.01 / 0.03                                  | 0.00 / 0.10                      | 0 of 400 / 0 of 400                    |
+| candle, 173 ms, one crop: the phone's sum, forecast            | 1324 / 1404        | 0.07 / 0.10                                  | 0.00 / 0.08                      | 1 of 400 / 4 of 400                    |
+| candle, 223 ms, two crops: the phone with a second, forecast   | 1544 / 1688        | 0.00 / 0.18                                  | 0.00 / 0.07                      | 0 of 400 / 12 of 400                   |
+| capsules, 30 a second, one crop, forecast                      | 7028 / 7677        | 0.00 / 0.03                                  | 0.00 / 0.10                      | 0 of 1837 / 3 of 1837                  |
+| capsules, 30 a second, two crops, forecast                     | 7052 / 8120        | 0.00 / 0.02                                  | 0.00 / 0.12                      | 0 of 1837 / 0 of 1837                  |
+| capsules, 74 ms, two crops: the laptop's sum, forecast         | 6943 / 7288        | 0.01 / 0.05                                  | 0.00 / 0.07                      | 9 of 1837 / 7 of 1837                  |
+| capsules, 125 ms, one crop: as the plan counted, forecast      | 2653 / 2698        | 0.06 / 0.17                                  | 0.00 / 0.06                      | 118 of 1837 / 108 of 1837              |
+| capsules, 173 ms, one crop: the phone's sum, forecast          | 1912 / 1953        | 0.09 / 0.24                                  | 0.00 / 0.06                      | 96 of 1837 / 113 of 1837               |
+| capsules, 223 ms, two crops: the phone with a second, forecast | 2906 / 2922        | 0.11 / 0.25                                  | 0.00 / 0.05                      | 61 of 1837 / 87 of 1837                |
+| cashew, 30 a second, one crop, forecast                        | 350 / 986          | 0.00 / 0.00                                  | 0.00 / 0.65                      | 0 of 100 / 0 of 100                    |
+| cashew, 30 a second, two crops, forecast                       | 350 / 1003         | 0.00 / 0.00                                  | 0.00 / 0.65                      | 0 of 100 / 0 of 100                    |
+| cashew, 74 ms, two crops: the laptop's sum, forecast           | 350 / 800          | 0.00 / 0.00                                  | 0.00 / 0.56                      | 0 of 100 / 0 of 100                    |
+| cashew, 125 ms, one crop: as the plan counted, forecast        | 350 / 601          | 0.00 / 0.02                                  | 0.00 / 0.41                      | 0 of 100 / 0 of 100                    |
+| cashew, 173 ms, one crop: the phone's sum, forecast            | 350 / 525          | 0.00 / 0.02                                  | 0.00 / 0.32                      | 0 of 100 / 0 of 100                    |
+| cashew, 223 ms, two crops: the phone with a second, forecast   | 350 / 518          | 0.00 / 0.03                                  | 0.00 / 0.33                      | 0 of 100 / 0 of 100                    |
+| pcb1, 30 a second, one crop, forecast                          | 351 / 1057         | 0.00 / 0.00                                  | 0.00 / 0.67                      | 0 of 100 / 0 of 100                    |
+| pcb1, 30 a second, two crops, forecast                         | 351 / 1066         | 0.00 / 0.00                                  | 0.00 / 0.67                      | 0 of 100 / 0 of 100                    |
+| pcb1, 74 ms, two crops: the laptop's sum, forecast             | 351 / 869          | 0.00 / 0.00                                  | 0.00 / 0.60                      | 0 of 100 / 0 of 100                    |
+| pcb1, 125 ms, one crop: as the plan counted, forecast          | 351 / 636          | 0.00 / 0.00                                  | 0.00 / 0.45                      | 0 of 100 / 0 of 100                    |
+| pcb1, 173 ms, one crop: the phone's sum, forecast              | 351 / 538          | 0.00 / 0.01                                  | 0.00 / 0.35                      | 0 of 100 / 0 of 100                    |
+| pcb1, 223 ms, two crops: the phone with a second, forecast     | 351 / 529          | 0.00 / 0.08                                  | 0.00 / 0.35                      | 0 of 100 / 0 of 100                    |
+
+- **In one direction** it gives crops to parts that then leave without enough: 0.09 of the crops at the phone's sum with capsules. With right boxes 171 of these 179 crops went to parts that had fewer frames left than the forecast had said; 8 went to parts that a neighbour overtook. That is the price of "the one that leaves first": among the parts that can just still make it, it takes the one for which an error of one frame is enough. With bent boxes it is 261 of 408, 92 were overtaken, and 55 lost their number or their box.
+- **In the other** it passes over parts that could have made it. A part counts here when it was passed over once as too late, had as many frames left by the truth, and never got enough. With so many more parts than crops no choice could have served them all.
+
+## What it costs
+
+Milliseconds a frame in Chrome on each of eight GitHub runners, 200 frames at 6 a second, the tracker and the choice of crops together, on a drawn belt with a tenth of the boxes missing and edges that breathe. The slowest runner in each cell. "4×" is S1's throttle, and no phone.
+
+| Parts on the belt | p50 / p95, ms   | At 4×, p50 / p95, ms | The runners' p95 at 4×                                         |
+| ----------------- | --------------- | -------------------- | -------------------------------------------------------------- |
+| 1 on the belt     | 0.04 / 0.46     | 0.02 / 0.66          | 0.66, 0.47, 0.35, 0.39, 0.04, 0.46, 0.06, 0.18                 |
+| 4 on the belt     | 0.10 / 0.27     | 0.03 / 0.80          | 0.79, 0.66, 0.80, 0.68, 0.62, 0.67, 0.70, 0.65                 |
+| 18 on the belt    | 0.30 / 0.94     | 0.80 / 1.23          | 1.23, 1.21, 1.21, 0.99, 0.96, 1.18, 1.05, 0.99                 |
+| 40 on the belt    | 1.03 / 1.99     | 2.79 / 5.00          | 4.67, 3.87, 3.91, 3.38, 3.16, 4.21, 5.00, 3.30                 |
+| 80 on the belt    | 3.52 / 4.70     | 16.39 / 20.72        | 20.72, 16.11, 16.39, 14.10, 13.61, 16.71, 13.95, 14.46         |
+| 160 on the belt   | 17.08 / 21.32   | 78.45 / 96.66        | 96.66, 83.63, 84.22, 66.42, 65.48, 84.92, 68.61, 67.16         |
+| 320 on the belt   | 110.48 / 138.87 | 521.28 / 661.53      | 661.53, 578.23, 577.53, 480.26, 496.69, 586.60, 504.92, 484.00 |
+
+**The number of parts at which it leaves the budget lies between 18 and 40,** on a laptop and on a phone. The time grows with the square of the parts and faster, because every box may propose a shift and every track votes on it. At 80 parts a phone would spend an eighth of its 173 ms on it, at 160 more than half. VisA's fullest photograph here holds 20 parts.
+
+## Belts that do not run evenly
+
+Every photograph here runs evenly on a straight path. These films do not. They are made of boxes alone and were chosen by nobody's figure; the picture's shift is the belt's, or none where a hand moves the part.
+
+| Drawn film                                                                       | Parts | Kept at 30, 7.5 and 6 a second | Kept, without the picture's shift | Numbers given | Parts that share a number |
+| -------------------------------------------------------------------------------- | ----- | ------------------------------ | --------------------------------- | ------------- | ------------------------- |
+| a hand that brings one part, turns back and stops                                | 1     | 1, 1, 1                        | 1, 1, 0                           | 1, 1, 1       | 0, 0, 0                   |
+| a hand that waves one part about, up to 40 px a frame                            | 1     | 1, 1, 1                        | 1, 1, 1                           | 1, 1, 1       | 0, 0, 0                   |
+| a belt that stops for a second and runs on                                       | 8     | 8, 8, 8                        | 8, 8, 8                           | 8, 8, 8       | 0, 0, 0                   |
+| a belt that goes by steps, ten frames on and ten off                             | 8     | 8, 1, 0                        | 8, 1, 0                           | 8, 8, 17      | 0, 7, 8                   |
+| two parts at 12 and 26 px a frame, one overtaking the other beside it            | 2     | 2, 2, 1                        | 2, 2, 1                           | 2, 2, 3       | 0, 0, 0                   |
+| the same two, one passing over the other                                         | 2     | 2, 2, 1                        | 2, 2, 1                           | 2, 2, 3       | 0, 0, 0                   |
+| a part taken away, another on its place after 100 ms                             | 2     | 0, 0, 0                        | 0, 0, 0                           | 1, 1, 1       | 2, 2, 2                   |
+| a part taken away, another on its place after 300 ms                             | 2     | 0, 2, 0                        | 0, 2, 0                           | 1, 2, 1       | 2, 0, 2                   |
+| a part taken away, another on its place after 500 ms                             | 2     | 2, 2, 2                        | 2, 2, 2                           | 2, 2, 2       | 0, 0, 0                   |
+| a part taken away, another on its place after 900 ms                             | 2     | 2, 2, 2                        | 2, 2, 2                           | 2, 2, 2       | 0, 0, 0                   |
+| a row of like parts whose shift the picture reads one place wrong and calls sure | 9     | 9, 9, 9                        | 9, 9, 9                           | 9, 9, 9       | 0, 0, 0                   |
+
+- **A hand** keeps its part's number, up to 40 px a frame, turning and stopping. Without the picture's shift it does not at 6 frames a second.
+- **A belt that stops** costs nothing. **A belt that goes by steps** costs nearly every number at a phone's rate: its parts are alike and 190 px apart, and ten frames on and ten off are too quick for a speed to be learned.
+- **Two parts at different speeds** keep their numbers at 30 and 7.5 frames a second. At 6 one of them loses its own once: the election expects all parts to move alike.
+- **A part laid in the place of another** takes over its number when the gap is shorter than the coasting time. At 300 ms it rests on which frames were worked.
+
+## What later entries must know
+
+- **Entry 12, evidence and the state machine.**
+  - Evidence belongs to a number, so **a number that two parts share is the one mistake that this entry cannot see from inside.** With right boxes there is none on an even belt (0 of 2,437 parts); with bent ones 0.06 to 0.09 of the capsules share theirs even there, mostly after two came under one box. It is common for capsules under severe shake at a phone's rate. Hold when the gate says "moving"; where movement is not known, which is most of the frames that pass there, a verdict on capsules rests on numbers of which a third to more than half are shared.
+  - `found` is false for a track that coasts, and its box is then a guess. A box that holds two tracks makes both coast: no view of either.
+  - `looksOf` keeps who needs how many looks. Say after each crop how many the part needs in all (`looked(number, needed)`): four until you know better.
+  - Each track ends with one word (`leave`). "enough looks" is no reason to hold; the others are.
+  - No part here is whole for longer than 2.9 s, so the three seconds of the plan's section 2 end nothing on these belts.
+- **Entry 15, the locator.** Do not hand two parts in as one box; that costs more numbers than everything else together. Edges that breathe by 5 px cost nothing, and a missing box costs little. A box on nothing gets a number, coasts for half a second and takes crops that nobody else wants. Boxes come in any order, cut to the frame, from a quarter in view on.
+- **Entry 16, end to end.** Print the share of parts with enough looks at the phone's cost beside the coverage: the gates are read at no cost, where all of this is nearly invisible. By category; the average hides the capsules.
+- **Entry 17, the browser runtime.** The tracker reckons speeds and coasting from `at`, as the gate does. A film needs its own time there and not in the line's `at` ([quality.md](quality.md), entry 17). Make tracker, looks and gate inside the inspector that is made anew for each run.
+- **Entries 18 and 20.** Say on a phone that it does not inspect capsules. A part that leaves with "not enough looks" was not judged.
+- **Entry 19, the live camera.** A visitor who takes one part away and lays another in its place within half a second gets the old number, and with it the old part's looks. Ask for a hand's breadth of time between two parts, or begin a new run.
+- **Entry 25.** One cashew a clip: every one keeps its number and gets its looks at the phone's sum, if the locator finds it.
+
+The inspector's stages in order, as a file that the type check reads (`evals/src/tracker/example.ts`):
+
+```ts
+import {
+  QUALITY_LIMITS,
+  TRACKING,
+  gateOf,
+  looksOf,
+  trackerOf,
+  type Box,
+  type Inspect,
+  type Left,
+  type Pixels,
+} from "@kickout-lane/core";
+
+export const inspecting =
+  (
+    locate: (picture: Pixels) => readonly Box[],
+    needsAfter: (number: number, box: Box, picture: Pixels) => number,
+  ) =>
+  (): Inspect<Pixels, readonly Left[]> => {
+    const gate = gateOf(QUALITY_LIMITS);
+    const tracker = trackerOf(TRACKING);
+    const looks = looksOf();
+    return async ({ picture, at, rung }, stage) => {
+      const { word, numbers } = await stage("gate", () => gate(picture, at));
+      const boxes = await stage("locate", () => locate(picture));
+      const tracked = await stage("track", () =>
+        tracker.step(at, boxes, numbers),
+      );
+      const chosen = looks.choose(tracked, word, rung.crops);
+      await stage("verify", () => {
+        tracked.tracks.forEach(({ number, box }) => {
+          if (chosen.includes(number)) {
+            looks.looked(number, needsAfter(number, box, picture));
+          }
+        });
+      });
+      return looks.leave(tracked.ended);
+    };
+  };
+```
+
+The tables come from `node evals/src/tracker/main.ts tables`, and a test holds this page to them.
+
+## What was not tried
+
+- **A real locator.** The four bends are ours. S1's locator also splits what the truth holds as one, which only a pair that comes and goes stands for here.
+- **A real camera, a real belt, a hand.** The films are drawn.
+- **Parts that turn, overlap or lie on each other,** and a belt that runs up or down the picture.
+- **More than 20 parts from a photograph;** the times beyond that are of a drawn belt.
+- **The 24 cells weighed otherwise.** Clean belts count as much as severe shake in the cost.
 
 ## The rule
 
