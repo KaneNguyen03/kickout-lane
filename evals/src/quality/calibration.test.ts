@@ -13,7 +13,7 @@ import { itemMarked, shownIn } from "./behind.ts";
 import { rowsOf } from "./fit.ts";
 import { FROZEN, amendmentIn, hashesNow, notThePlans } from "./frozen.ts";
 import { oddsOf } from "./odds.ts";
-import { lineOf, nameOf, type Excused, type Open } from "./open.ts";
+import { nameOf, type Excused, type Open } from "./open.ts";
 import type { ConditionRow } from "./report.ts";
 import { OWN } from "./rule.ts";
 import { ON_TEST, tablesOf, type Fit, type OnTest } from "./tables.ts";
@@ -106,27 +106,6 @@ describe("the frozen gate on calibration, from the marks that every frame left",
       });
     expect(beyond(open.nightly)).toEqual([]);
     expect(beyond([{ name: SHAKE, worst: 0.2 }])).toHaveLength(1);
-  });
-
-  it("a pull request is red when the gate holds nothing, and not at calibration's figures", () => {
-    const { pullRequest } = readJson<{ pullRequest: Gate[] }>(
-      "evals/src/harness/thresholds.json",
-    );
-    const [pool] = pullRequest.filter(({ gate }) => gate.includes("severe"));
-    const severe = mine.filter(({ condition }) =>
-      CEILINGS.some((name) => name.endsWith(`: ${condition}`)),
-    );
-    const pooled =
-      severe.reduce((sum, { coverage }) => sum + (coverage ?? NaN), 0) /
-      severe.length;
-    const redAt = (value: number) =>
-      pool &&
-      lineOf(
-        { ...pool, value, low: null, of: pool.over, met: value <= 0.2 },
-        open.pullRequest,
-      ).red;
-    expect(severe).toHaveLength(7);
-    expect([pooled, 1].map(redAt)).toEqual([false, true]);
   });
 
   it("the odds of a miss are those that the marks give, and shake's worst value is the upper end of its interval", () => {

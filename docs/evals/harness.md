@@ -256,7 +256,7 @@ Making frames is what costs; reading a hand-in costs nothing beside it. Four pro
 
 ## Commands
 
-- `npm run evals`: the pull request's run, as CI runs it.
+- `npm run evals`: the pull request's run, as CI runs it. It ends with `node evals/src/run.ts behind`, which reads the looks just made and puts the oracle behind the quality gate to the pull request's gates; with paths it reads those looks instead.
 - `node evals/src/run.ts look --run nightly|calibration|pull-request --shard <i> --of <n> --out <file>`: make a share of the sequences, with their hashes and what a cheat can see of them.
 - `node evals/src/run.ts nightly --name <run> --out evals/results/nightly.json <looks…>`: check every hash, read every made inspector and write the results. The looks of a nightly run are its artefacts, kept by GitHub for 90 days, so a change of the scorer does not need another night: download them and run this again. A test is red until that is done, because the results carry the hash of `score.ts`, `statistics.ts` and `gates.ts`.
 - `node evals/src/run.ts page`: [results.md](results.md) and the README's table, from the results.

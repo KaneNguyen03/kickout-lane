@@ -4,7 +4,5 @@
     { "name": "committed, severe: jpeg-severe", "worst": null },
     { "name": "committed, severe: shake-severe", "worst": 0.3725 }
   ],
-  "pullRequest": [
-    { "name": "committed, severe: every severe but drops", "worst": 0.5 }
-  ]
+  "pullRequest": []
 }
