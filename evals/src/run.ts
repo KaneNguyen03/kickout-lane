@@ -235,9 +235,13 @@ const pullRequest = async () => {
 
 const behind = () => {
   const given = paths();
-  const looks = (
-    given.length > 0 ? given : partsOf(option("folder", FOLDER), "looks")
-  ).flatMap((path) => readJson<Marked[]>(path));
+  const from =
+    given.length > 0 ? given : partsOf(option("folder", FOLDER), "looks");
+  const looks = from.flatMap((path) => readJson<Marked[]>(path));
+  say(`the ${looks.length} looks read here:`);
+  from.forEach((path) =>
+    say(`  ${path}, written ${files.statSync(path).mtime.toISOString()}`),
+  );
   const lines = gatesBehind(
     thresholds().pullRequest,
     readingsBehind(jobsOf("pull-request"), looks),

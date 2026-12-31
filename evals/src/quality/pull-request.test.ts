@@ -14,12 +14,14 @@ import { nameOf } from "./open.ts";
 
 const LETTERS = "data/quality-pull-request.json";
 const FOLDER = "data/extracted/evals";
+const PARTS = [0, 1, 2, 3];
 const POOL = "committed, severe: every severe but drops";
 const looks = readJson<Marked[]>(LETTERS);
 const { pullRequest } = readJson<{ pullRequest: Gate[] }>(
   "evals/src/harness/thresholds.json",
 );
-const severe = jobsOf("pull-request").filter(({ condition }) =>
+const jobs = jobsOf("pull-request");
+const severe = jobs.filter(({ condition }) =>
   /^(?!drops).*-severe$/.test(conditionName(condition)),
 );
 const poolWithout = (word: QualityWord | null) =>
@@ -42,19 +44,37 @@ describe("the pull request's gate, on the letters that its own pictures left whe
     },
   );
 
-  it("the command that npm run evals ends with fails when a gate is red, and only then", async () => {
-    const open = `${FOLDER}/a-gate-that-holds-nothing.json`;
-    files.mkdirSync(FOLDER, { recursive: true });
-    writeJson(
-      open,
-      looks.map(({ sequence, quality }) => ({
-        sequence,
-        quality: "A".repeat(quality.length),
-      })),
-    );
+  it("the command that npm run evals ends with is green on those letters", async () => {
     await runNode(["evals/src/run.ts", "behind", LETTERS]);
-    await expect(runNode(["evals/src/run.ts", "behind", open])).rejects.toThrow(
-      "ended with 1",
-    );
   });
+
+  it.each([
+    ["never holds, by its ceiling", "A", /./],
+    ["holds all that is moderate, by one floor", "B", /-moderate$/],
+  ])(
+    "without a path it reads the looks of its folder, and fails for a gate that %s",
+    async (_, letter, spoiled) => {
+      const folder = `${FOLDER}/instead-${letter}`;
+      files.mkdirSync(folder, { recursive: true });
+      const bent = looks.map(({ sequence, quality }, i) => {
+        const job = jobs[i];
+        return {
+          sequence,
+          quality:
+            job && spoiled.test(conditionName(job.condition))
+              ? letter.repeat(quality.length)
+              : quality,
+        };
+      });
+      PARTS.forEach((part) => {
+        writeJson(
+          `${folder}/looks-${part}.json`,
+          bent.filter((_look, i) => i % PARTS.length === part),
+        );
+      });
+      await expect(
+        runNode(["evals/src/run.ts", "behind", "--folder", folder]),
+      ).rejects.toThrow("ended with 1");
+    },
+  );
 });
