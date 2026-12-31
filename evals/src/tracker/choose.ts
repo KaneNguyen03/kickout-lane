@@ -242,20 +242,19 @@ export const chosen = async (counting: Counting, breaking: Breaking) => {
   const memoryOf = async (
     step: string,
     form: string,
-    from: Numbers,
     field: "least" | "reach",
   ) => {
     const { tied, note } = await ranked(
       step,
       crossed(GRID[field], GRID.coast).map(([value, coast]) =>
-        withNumbers(form, { [field]: value, coast }, from),
+        withNumbers(form, { [field]: value, coast }, START),
       ),
     );
     const values = distinct(tied.map(({ numbers }) => numbers[field]));
     const value = field === "least" ? middleOne(values) : (values[0] ?? 0);
     const own = tied.filter(({ numbers }) => numbers[field] === value);
     const coast = Math.min(...own.map(({ numbers }) => numbers.coast));
-    return note(withNumbers(form, { [field]: value, coast }, from));
+    return note(withNumbers(form, { [field]: value, coast }, START));
   };
   const beginningOf = async (step: string, form: string, from: Numbers) => {
     const simple = form === CENTRE || form === STILL;
@@ -271,27 +270,8 @@ export const chosen = async (counting: Counting, breaking: Breaking) => {
     return note(withNumbers(form, { begins, speedOver }, from));
   };
 
-  const centre = await beginningOf(
-    "centre, its beginning",
-    CENTRE,
-    (await memoryOf("centre, its reach and coasting", CENTRE, START, "reach"))
-      .numbers,
-  );
-  const still = await beginningOf(
-    "still, its beginning",
-    STILL,
-    (await memoryOf("still, its least IoU and coasting", STILL, START, "least"))
-      .numbers,
-  );
-  const formBy = async (step: string, numbers: Numbers) => {
-    const candidates = SIMPLEST_FIRST.map((form) =>
-      form === CENTRE
-        ? centre
-        : form === STILL
-          ? still
-          : withNumbers(form, {}, numbers),
-    );
-    const { pool, note } = await ranked(step, candidates);
+  const formOf = async (candidates: readonly Candidate[]) => {
+    const { pool, note } = await ranked("the form", candidates);
     const dropped = new Map(
       candidates.flatMap((candidate, i) => {
         const under = i < 2 ? [] : underTheSimple(pool, i, [0, 1]);
@@ -321,35 +301,23 @@ export const chosen = async (counting: Counting, breaking: Breaking) => {
       }
     }
     throw new Error(
-      `${step}: every candidate is dropped\n${[...dropped].map(([name, why]) => `${name}\n  ${why.join("\n  ")}`).join("\n")}`,
-    );
-  };
-  const numbersFor = async (form: string, from: Numbers, again = "") => {
-    const memory = await memoryOf(
-      `${form}, its least IoU and coasting${again}`,
-      form,
-      from,
-      "least",
-    );
-    return beginningOf(
-      `${form}, its beginning and speed${again}`,
-      form,
-      memory.numbers,
+      `every candidate is dropped\n${[...dropped].map(([name, why]) => `${name}\n  ${why.join("\n  ")}`).join("\n")}`,
     );
   };
 
-  const first = await formBy("the form", START);
-  let taken =
-    first.form === CENTRE || first.form === STILL
-      ? first
-      : await numbersFor(first.form, START);
-  const second = await formBy("the form once more", taken.numbers);
-  if (second.form !== taken.form) {
-    taken =
-      second.form === CENTRE || second.form === STILL
-        ? second
-        : await numbersFor(second.form, taken.numbers, ", once more");
+  const own: Candidate[] = [];
+  for (const form of SIMPLEST_FIRST) {
+    const field = form === CENTRE ? "reach" : "least";
+    const { numbers } = await memoryOf(
+      `${form}, its ${form === CENTRE ? "reach" : "least IoU"} and coasting`,
+      form,
+      field,
+    );
+    own.push(
+      await beginningOf(`${form}, its beginning and speed`, form, numbers),
+    );
   }
+  let taken = await formOf(own);
   if (taken.form !== CENTRE) {
     const both: readonly Candidate[] = [
       taken,
@@ -363,5 +331,5 @@ export const chosen = async (counting: Counting, breaking: Breaking) => {
   if (broken.length > 0) {
     throw new Error(`what is taken breaks a property: ${broken.join("; ")}`);
   }
-  return { rounds, centre, still, taken };
+  return { rounds, own, taken };
 };

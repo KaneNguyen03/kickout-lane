@@ -547,8 +547,8 @@ export const properties: readonly {
       const upper = belts("the lot", 400, (random) =>
         beltOfParts(random, { lanes: 2, gap: [20, 40], rows: 2 }),
       ).flatMap(({ film }) => {
-        const [seen] = shown(line.trackerOf(), film, [30]);
-        const tracks = seen?.tracked.tracks ?? [];
+        const tracks =
+          shown(line.trackerOf(), film, [30, 31]).at(-1)?.tracked.tracks ?? [];
         const [a, b] = tracks;
         return a && b && a.box[1] !== b.box[1]
           ? [a.lot < b.lot === a.box[1] < b.box[1]]

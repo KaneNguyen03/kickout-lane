@@ -157,6 +157,12 @@ Each gets a test on drawn belts, and at least one broken tracker that it catches
 3. **A box that holds two tracks' places belongs to neither for that frame.** When another track without a box has three quarters of its place inside, as has the one that the box fits best, that one stays where it was looked for and learns no speed from it. It counts as not found, so no crop shows two parts under one number. The other coasts.
 4. **In the election a track gives as many points as the IoU of the box it finds,** not one: a lucky touch outvoted an exact fit. **A box that the frame's border cuts needs no explanation,** as the rule says and the first code did not do. **A shift costs up to half a point, at the farthest one allowed:** with a single track in view the noise chose between a near box and a far one, and a belt that starts with a wrong speed keeps it.
 
+### What the first count on calibration changed
+
+31 December 2026, 17:30 UTC, after runs 53005003010 and 53007740782 had ended without a choice. Step 1 above compares the two simple trackers at their own best numbers with every other form at the starting numbers. "Still" and "centre" had been given a beginning at the second box and 200 ms, all others began at the first and coasted 333 ms, and each of the seven was dropped for keeping fewer parts than a simple one in two to six of the 96 cells and categories. The two simple ones then fell for the properties, and nothing was left.
+
+**So every form now gets its own best numbers first,** by the grids and ties of step 2, as the simple ones did; then the forms are compared, with the same cost, the same ties and the same two reasons to drop one; then the pairing. "The form once more" has no work left and goes. Nothing else changes: no figure, no weight, no grid, no candidate. **What had been seen by then:** for each dropped form the cells and the differences (0.06 to 0.18 fewer parts kept), and the numbers of the two simple trackers. No cost of any form had been seen.
+
 ### Films that are drawn and not guessed
 
 A photograph on a belt runs evenly on a straight path. These do not, and are made of boxes alone: a hand that brings one part, turns back and stops; a belt that stops for a second and runs on; a belt that goes by steps; two parts at different speeds, one overtaking the other; a part taken away and another laid on its place after 100 to 900 ms; a row of like parts whose shift the picture reads one place wrong and calls sure. No candidate is chosen by them. What they show stands on the page.
