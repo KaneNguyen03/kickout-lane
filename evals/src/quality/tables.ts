@@ -2,6 +2,8 @@ import { QUALITY_WORDS, type QualityLimits } from "@kickout-lane/core";
 import { readJson } from "../sequences/system.ts";
 import type { reported } from "./fit.ts";
 import type { Hashes } from "./frozen.ts";
+import type { Gate } from "../harness/gates.ts";
+import { EVERY, overAllStarts, rowsAtRates } from "./rates.ts";
 import { CATEGORIES, type ConditionRow } from "./report.ts";
 
 export type Fit = ReturnType<typeof reported>;
@@ -121,7 +123,7 @@ const coverageTable = ({
 
 const phoneTable = ({ atThePhonesRate, movementNotKnown }: Fit): Table => [
   [
-    "Condition, at 8 frames a second",
+    "Condition, at 7.5 frames a second",
     "Covered",
     ...CATEGORIES,
     "Judged, glare not known",
@@ -130,12 +132,41 @@ const phoneTable = ({ atThePhonesRate, movementNotKnown }: Fit): Table => [
   ...inOrder(atThePhonesRate)
     .filter(({ by }) => CATEGORIES.some((category) => by[category] !== 1))
     .map((row) => [
-      `${row.condition}, at 8 a second`,
+      `${row.condition}, at 7.5 a second`,
       two(row.coverage),
       ...CATEGORIES.map((category) => two(row.by[category])),
       two(row.withoutAWordOnGlare),
       two(movementNotKnown.atThePhonesRate[row.condition]),
     ]),
+];
+
+const CAMERA = 30;
+const ratesTable = (
+  rows: ReturnType<typeof rowsAtRates>,
+  gates: readonly Gate[],
+): Table => [
+  [
+    "Condition, by frames a second",
+    ...EVERY.map((every) => String(CAMERA / every)),
+    `Candles alone, at ${CAMERA / 5}`,
+    "Asked",
+  ],
+  ...inOrder(rows.get(1)?.[0] ?? []).map(({ condition }) => {
+    const { atLeast, atMost } =
+      gates.find(
+        (gate) => gate.figure === "coverage" && gate.condition === condition,
+      ) ?? {};
+    return [
+      `${condition}, by rate`,
+      ...EVERY.map((every) =>
+        two(overAllStarts(rows, every, condition, ({ coverage }) => coverage)),
+      ),
+      two(overAllStarts(rows, 5, condition, ({ by }) => by["candle"])),
+      atMost === undefined
+        ? `at least ${two(atLeast)}`
+        : `at most ${two(atMost)}`,
+    ];
+  }),
 ];
 
 const testTable = (
@@ -225,7 +256,7 @@ const otherwiseTable = ({ otherwise }: Fit): Table => [
 
 const shiftsTable = ({ shifts }: Fit): Table => [
   [
-    "At 8 frames a second, clean",
+    "At 7.5 frames a second, clean",
     "Shifts",
     "Moved, median px",
     "Not known",
@@ -261,18 +292,21 @@ const timeTable = ({ runners }: Time): Table => [
 
 const FITTED = "evals/results/quality/calibration.json";
 const TIMED = "evals/results/quality/time.json";
+const ASKED = "evals/src/harness/thresholds.json";
 export const ON_TEST = "evals/results/quality/test.json";
 
 export const tablesOf = (
   fit = readJson<Fit>(FITTED),
   time = readJson<Time>(TIMED),
   test = readJson<OnTest>(ON_TEST),
+  { gates } = readJson<{ gates: Gate[] }>(ASKED),
 ): readonly Table[] => [
   limitsTable(fit),
   spreadTable(fit),
   testTable(test, fit),
   coverageTable(fit),
   phoneTable(fit),
+  ratesTable(rowsAtRates(), gates),
   labelsTable(fit, test),
   otherwiseTable(fit),
   shiftsTable(fit),
