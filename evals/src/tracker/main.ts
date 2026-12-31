@@ -1,5 +1,5 @@
-import type { Shift } from "@kickout-lane/core";
-import { conditionName } from "@kickout-lane/core";
+import * as core from "@kickout-lane/core";
+import { conditionName, type Shift } from "@kickout-lane/core";
 import { entriesOf, shardOf } from "../harness/choice.ts";
 import { opaqueName } from "../harness/scenes.ts";
 import {
@@ -11,9 +11,10 @@ import {
   writeJson,
 } from "../sequences/system.ts";
 import { beltOf } from "./boxes.ts";
-import { trackerFor, type Candidate } from "./candidates.ts";
+import { nameOf, trackerFor, type Candidate } from "./candidates.ts";
 import { chosen, type Counted } from "./choose.ts";
 import { countsOf, followed } from "./count.ts";
+import { brokenBy } from "./properties.ts";
 import { jobsHere, shiftsIn, type Shifts } from "./shifts.ts";
 import { RATES } from "./worked.ts";
 
@@ -112,6 +113,20 @@ const countedBy = async (candidates: readonly Candidate[]) => {
   return outs.flatMap((out) => readJson<Counted[]>(out));
 };
 
+const broken = new Map<string, readonly string[]>();
+const breaking = (candidate: Candidate) => {
+  const name = nameOf(candidate);
+  const found =
+    broken.get(name) ??
+    brokenBy({
+      ...core,
+      coast: candidate.numbers.coast,
+      trackerOf: () => trackerFor(candidate),
+    });
+  broken.set(name, found);
+  return found;
+};
+
 const choose = async () => {
   if (paths().length === 0) {
     throw new Error("give the files of the picture's shifts");
@@ -121,7 +136,7 @@ const choose = async () => {
     const counted = await countedBy(candidates);
     say(`${candidates.length} candidates counted, ${minutes(start)} minutes`);
     return counted;
-  });
+  }, breaking);
   writeJson(option("out", "evals/results/tracker/choice.json"), found);
   for (const { step, rows, dropped, taken } of found.rounds) {
     say(`${step}: ${taken}`);

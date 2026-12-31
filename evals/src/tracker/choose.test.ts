@@ -1,0 +1,164 @@
+import { describe, expect, it } from "vitest";
+import { CATEGORIES } from "../quality/report.ts";
+import type { Candidate } from "./candidates.ts";
+import {
+  chosen,
+  type Breaking,
+  type Counted,
+  type Counting,
+} from "./choose.ts";
+import type { Counts } from "./count.ts";
+
+const PAIRS = 12;
+const PARTS = 40;
+const RATES = ["30", "6"];
+
+const counts = (lost: number, shared: number): Counts => ({
+  parts: PARTS,
+  kept: PARTS - lost - shared,
+  shared,
+  lost,
+  exchanged: 0,
+  foundAgain: 0,
+  twoUnderOne: 0,
+  onNothing: 0,
+  tracks: PARTS,
+});
+
+type Broken = (
+  candidate: Candidate,
+  where: Pick<Counted, "category" | "rate"> & { readonly noise: number },
+) => readonly [lost: number, shared: number];
+
+const countingBy =
+  (broken: Broken): Counting =>
+  (candidates) =>
+    Promise.resolve(
+      CATEGORIES.flatMap((category) =>
+        RATES.flatMap((rate) =>
+          Array.from({ length: PAIRS }, (_, i) => ({
+            condition: "clean",
+            rate,
+            boxes: "true",
+            category,
+            pair: `${category}-${i}`,
+            by: candidates.map((candidate) =>
+              counts(...broken(candidate, { category, rate, noise: i % 3 })),
+            ),
+          })),
+        ),
+      ),
+    );
+
+const choice = (counting: Counting, breaking: Breaking = () => []) =>
+  chosen(counting, breaking);
+
+const order = [
+  "centre",
+  "still",
+  "own",
+  "others",
+  "first by boxes",
+  "always by boxes",
+];
+const place = ({ form }: Candidate) => {
+  const at = order.indexOf(form);
+  return at < 0 ? order.length : at;
+};
+
+describe("the choice, on counts whose answer is known", () => {
+  it("takes the simplest of the forms that are as good as the best", async () => {
+    const { taken } = await choice(
+      countingBy((candidate, { noise }) => [
+        place(candidate) >= 4 ? noise : 10 + noise,
+        0,
+      ]),
+    );
+    expect(taken.form).toBe("first by boxes");
+    expect(taken.pairing).toBe("best first");
+  });
+
+  it("among tied numbers takes the middle IoU and the shortest memory, and the first box", async () => {
+    const { taken } = await choice(
+      countingBy((candidate, { noise }) => {
+        const { least, coast } = candidate.numbers;
+        const good = least >= 0.2 && least <= 0.4 && coast >= 500;
+        return [place(candidate) === 3 ? (good ? noise : 6) : 20, 0];
+      }),
+    );
+    expect(taken).toMatchObject({
+      form: "others",
+      numbers: { least: 0.3, coast: 500, begins: 1, speedOver: 133 },
+    });
+  });
+
+  it("counts a shared number three times a lost one", async () => {
+    const { taken } = await choice(
+      countingBy((candidate) =>
+        place(candidate) === 2
+          ? [0, 5]
+          : place(candidate) === 3
+            ? [14, 0]
+            : [30, 0],
+      ),
+    );
+    expect(taken.form).toBe("others");
+  });
+
+  it("drops a form that loses to a simple one in a single category at one rate", async () => {
+    const { taken, rounds } = await choice(
+      countingBy((candidate, { category, rate, noise }) =>
+        place(candidate) < 2
+          ? [20 + noise, 0]
+          : place(candidate) === 5
+            ? [category === "pcb1" && rate === "30" ? 34 : noise, 0]
+            : place(candidate) === 4
+              ? [9 + noise, 0]
+              : [18 + noise, 0],
+      ),
+    );
+    const [form] = rounds.filter(({ step }) => step === "the form");
+    expect(Object.keys(form?.dropped ?? {})).toHaveLength(1);
+    expect(
+      Object.values(form?.dropped ?? {})
+        .flat()
+        .join(),
+    ).toContain("pcb1");
+    expect(taken.form).not.toBe("always by boxes");
+  });
+
+  it("drops a form that breaks a property, however cheap it is", async () => {
+    const { taken, rounds } = await choice(
+      countingBy((candidate, { noise }) => [
+        place(candidate) === 3 ? noise : 9 + noise,
+        0,
+      ]),
+      (candidate) => (place(candidate) === 3 ? ["it exchanges numbers"] : []),
+    );
+    expect(taken.form).toBe("centre");
+    expect(Object.values(rounds.at(-1)?.dropped ?? {})).toEqual([
+      ["it exchanges numbers"],
+    ]);
+  });
+
+  it("takes the greatest sum only when it is better", async () => {
+    const better = await choice(
+      countingBy(({ pairing }, { noise }) => [
+        pairing === "greatest sum" ? noise : 8 + noise,
+        0,
+      ]),
+    );
+    expect(better.rounds.map(({ step }) => step)).not.toContain("the pairing");
+    const own = await choice(
+      countingBy((candidate, { noise }) => [
+        candidate.form !== "own"
+          ? 20
+          : candidate.pairing === "greatest sum"
+            ? noise
+            : 8 + noise,
+        0,
+      ]),
+    );
+    expect(own.taken).toMatchObject({ form: "own", pairing: "greatest sum" });
+  });
+});

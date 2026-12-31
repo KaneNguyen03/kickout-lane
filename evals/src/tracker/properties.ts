@@ -606,3 +606,13 @@ export const properties: readonly {
     },
   },
 ];
+
+export const brokenBy = (line: Line): readonly string[] =>
+  properties.flatMap(({ name, holds: ask }) => {
+    try {
+      ask(line);
+      return [];
+    } catch (error) {
+      return [`${name}: ${error instanceof Error ? error.message : "?"}`];
+    }
+  });

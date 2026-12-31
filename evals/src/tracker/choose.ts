@@ -129,10 +129,13 @@ export type Compared = {
 export const comparedToBest = (
   pool: Pooled,
   names: readonly string[],
+  out: ReadonlySet<string> = new Set(),
 ): readonly Compared[] => {
   const all = everyPair(pool);
   const costs = pool.sums.map((cells) => meanCost(cells, all));
-  const best = costs.indexOf(Math.min(...costs));
+  const best = costs.indexOf(
+    Math.min(...costs.filter((_, i) => !out.has(names[i] ?? ""))),
+  );
   const draws = drawsOf(pool);
   const bestDrawn = draws.map((drawn) =>
     meanCost(pool.sums[best] ?? [], drawn),
@@ -152,7 +155,7 @@ export const comparedToBest = (
       more: (costs[i] ?? NaN) - (costs[best] ?? NaN),
       low,
       high,
-      tied: low <= 0 && high >= 0,
+      tied: low <= 0 && high >= 0 && !out.has(names[i] ?? ""),
     };
   });
 };
@@ -189,6 +192,7 @@ export const underTheSimple = (
 export type Counting = (
   candidates: readonly Candidate[],
 ) => Promise<readonly Counted[]>;
+export type Breaking = (candidate: Candidate) => readonly string[];
 export type Round = {
   readonly step: string;
   readonly rows: readonly Compared[];
@@ -215,7 +219,7 @@ const middleOne = <T>(values: readonly T[]) =>
 const distinct = (values: readonly number[]) =>
   [...new Set(values)].sort((a, b) => a - b);
 
-export const chosen = async (counting: Counting) => {
+export const chosen = async (counting: Counting, breaking: Breaking) => {
   const rounds: Round[] = [];
   const ranked = async (step: string, candidates: readonly Candidate[]) => {
     const pool = pooled(await counting(candidates), candidates.length);
@@ -224,8 +228,12 @@ export const chosen = async (counting: Counting) => {
       pool,
       rows,
       tied: candidates.filter((_, i) => rows[i]?.tied === true),
-      note: (taken: Candidate, dropped: Round["dropped"] = {}): Candidate => {
-        rounds.push({ step, rows, dropped, taken: nameOf(taken) });
+      note: (
+        taken: Candidate,
+        dropped: Round["dropped"] = {},
+        among = rows,
+      ): Candidate => {
+        rounds.push({ step, rows: among, dropped, taken: nameOf(taken) });
         return taken;
       },
     };
@@ -283,19 +291,36 @@ export const chosen = async (counting: Counting) => {
           ? still
           : withNumbers(form, {}, numbers),
     );
-    const { pool, tied, note } = await ranked(step, candidates);
-    const dropped = Object.fromEntries(
+    const { pool, note } = await ranked(step, candidates);
+    const dropped = new Map(
       candidates.flatMap((candidate, i) => {
         const under = i < 2 ? [] : underTheSimple(pool, i, [0, 1]);
         return under.length > 0 ? [[nameOf(candidate), under]] : [];
       }),
     );
-    const left = tied.filter((candidate) => !(nameOf(candidate) in dropped));
-    const taken = left[0];
-    if (!taken) {
-      throw new Error(`${step}: every candidate that is best is dropped`);
+    while (dropped.size < candidates.length) {
+      const rows = comparedToBest(
+        pool,
+        candidates.map(nameOf),
+        new Set(dropped.keys()),
+      );
+      const best = candidates.filter(
+        (one, i) => rows[i]?.more === 0 && !dropped.has(nameOf(one)),
+      );
+      const wrong = best.find((one) => breaking(one).length > 0);
+      if (wrong) {
+        dropped.set(nameOf(wrong), breaking(wrong));
+        continue;
+      }
+      for (const candidate of candidates.filter((_, i) => rows[i]?.tied)) {
+        const broken = breaking(candidate);
+        if (broken.length === 0) {
+          return note(candidate, Object.fromEntries(dropped), rows);
+        }
+        dropped.set(nameOf(candidate), broken);
+      }
     }
-    return note(taken, dropped);
+    throw new Error(`${step}: every candidate is dropped`);
   };
   const numbersFor = async (form: string, from: Numbers, again = "") => {
     const memory = await memoryOf(
@@ -331,6 +356,10 @@ export const chosen = async (counting: Counting) => {
     const { rows, note } = await ranked("the pairing", both);
     const better = rows[0]?.tied === false && rows[0].more > 0;
     taken = note((better ? both[1] : both[0]) ?? taken);
+  }
+  const broken = breaking(taken);
+  if (broken.length > 0) {
+    throw new Error(`what is taken breaks a property: ${broken.join("; ")}`);
   }
   return { rounds, centre, still, taken };
 };
