@@ -163,6 +163,17 @@ Each gets a test on drawn belts, and at least one broken tracker that it catches
 
 **So every form now gets its own best numbers first,** by the grids and ties of step 2, as the simple ones did; then the forms are compared, with the same cost, the same ties and the same two reasons to drop one; then the pairing. "The form once more" has no work left and goes. Nothing else changes: no figure, no weight, no grid, no candidate. **What had been seen by then:** for each dropped form the cells and the differences (0.06 to 0.18 fewer parts kept), and the numbers of the two simple trackers. No cost of any form had been seen.
 
+### What the second count on calibration changed
+
+31 December 2026, after run 53009181229. With its own best numbers every form that looks ahead was dropped again, now for a cause of its own: at 30 frames a second on bent boxes it kept 7 to 13 fewer of 100 boards and cashews than the simple tracker. No cost had been printed. Looking at how those parts were lost, on calibration's 200 clean boards and cashews, showed that most of them had views with no number at all, and that change 3 above was to blame: a track begun on a false box coasted inside the real part's box, and the box was taken for one that holds two. Looking further on drawn belts, at every coasting time of the grid, showed five more places where the code did not do what the words say. All of it holds for every candidate alike.
+
+5. **A box holds two only if it fits the outline of both places better than the one place alone.** A real box round two parts does; a part's own box with a ghost inside does not.
+6. **A hidden side is reckoned from the size, once the part has been seen whole.** Until then it may lie wherever change 1 allows, and in the question of change 3 as well.
+7. **A lone free side that has moved more than 20 px from what is expected tells no speed.** Before, it was believed when the other side was hidden.
+8. **In the election a track explains only the box that it fits best;** it can take no other. A box "would have been in view" when at least half of it would have been, since boxes are handed in from a quarter on. And a track that finds no box costs no point: a missed part is common, one in ten here, and a box out of nowhere is rare.
+9. **No pair may lie farther apart than a shift may reach:** 45 px for a thirtieth of a second, and 100 px however short the time. An IoU of 0.1 let a board 552 px wide jump 300 px to a box on nothing.
+10. **A gap exactly as long as the coasting time is not longer than it.** The last bit of a floating number used to decide.
+
 ### Films that are drawn and not guessed
 
 A photograph on a belt runs evenly on a straight path. These do not, and are made of boxes alone: a hand that brings one part, turns back and stops; a belt that stops for a second and runs on; a belt that goes by steps; two parts at different speeds, one overtaking the other; a part taken away and another laid on its place after 100 to 900 ms; a row of like parts whose shift the picture reads one place wrong and calls sure. No candidate is chosen by them. What they show stands on the page.

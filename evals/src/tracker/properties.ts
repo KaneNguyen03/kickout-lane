@@ -344,8 +344,12 @@ export const properties: readonly {
             `every ${apart}, breathing`,
           );
           const under = gapsOf(line.coast, apart) - 1;
-          const together = new Set(frames.slice(10, 10 + under));
           const [a, b] = [2, 3];
+          const inViewOfBoth = frames.filter((frame) => {
+            const there = boxesAt(film, frame).map(({ of: [part] }) => part);
+            return there.includes(a) && there.includes(b);
+          });
+          const together = new Set(inViewOfBoth.slice(2, 2 + under));
           oneNumberEach(
             shown(line.trackerOf(), film, frames, (frame) => {
               const all = boxesAt(film, frame);
