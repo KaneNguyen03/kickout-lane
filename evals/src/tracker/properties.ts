@@ -58,8 +58,9 @@ const onBentBelts = (
     handedAt: (frame: number) => readonly Handed[],
     random: Random,
   ) => void,
+  make: typeof beltOfParts = beltOfParts,
 ) => {
-  belts(name, BELTS).forEach(({ film, random }, i) => {
+  belts(name, BELTS, make).forEach(({ film, random }, i) => {
     const apart = APART[i % APART.length] ?? 1;
     check(
       film,
@@ -143,7 +144,11 @@ export const properties: readonly {
   {
     name: "a box belongs to one track at most, and a track takes one box a frame",
     holds: (line) => {
-      onBentBelts("one box", (film, frames, handedAt) => {
+      const check: Parameters<typeof onBentBelts>[1] = (
+        film,
+        frames,
+        handedAt,
+      ) => {
         const seen = shown(line.trackerOf(), film, frames, handedAt);
         for (const { frame, handed, tracked } of seen) {
           const found = tracked.tracks.filter((track) => track.found);
@@ -162,7 +167,11 @@ export const properties: readonly {
             `a number stands twice in ${frame}`,
           );
         }
-      });
+      };
+      onBentBelts("one box", check);
+      onBentBelts("one box, crowded", check, (random) =>
+        beltOfParts(random, { gap: [-90, -20] }),
+      );
     },
   },
   {

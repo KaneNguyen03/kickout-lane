@@ -320,7 +320,9 @@ export const chosen = async (counting: Counting, breaking: Breaking) => {
         dropped.set(nameOf(candidate), broken);
       }
     }
-    throw new Error(`${step}: every candidate is dropped`);
+    throw new Error(
+      `${step}: every candidate is dropped\n${[...dropped].map(([name, why]) => `${name}\n  ${why.join("\n  ")}`).join("\n")}`,
+    );
   };
   const numbersFor = async (form: string, from: Numbers, again = "") => {
     const memory = await memoryOf(

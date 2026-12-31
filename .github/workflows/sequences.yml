@@ -12,6 +12,10 @@ on:
           - quality of calibration
           - time of the quality gate
           - the tracker on calibration
+      shifts:
+        description: For the tracker, a run whose shifts are taken instead of read again
+        type: string
+        default: ""
 
 permissions: {}
 
@@ -145,7 +149,7 @@ jobs:
           path: out/
 
   shifts:
-    if: inputs.make == 'the tracker on calibration'
+    if: inputs.make == 'the tracker on calibration' && inputs.shifts == ''
     needs: calibration
     runs-on: ubuntu-24.04
     timeout-minutes: 150
@@ -188,10 +192,12 @@ jobs:
           path: out/
 
   choice:
+    if: always() && inputs.make == 'the tracker on calibration' && (inputs.shifts != '' || needs.shifts.result == 'success')
     needs: shifts
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     permissions:
+      actions: read
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -206,6 +212,8 @@ jobs:
           pattern: shifts-*
           path: shifts/
           merge-multiple: true
+          run-id: ${{ inputs.shifts || github.run_id }}
+          github-token: ${{ github.token }}
       - run: mkdir -p out
       - name: choose the tracker by the rule
         run: |

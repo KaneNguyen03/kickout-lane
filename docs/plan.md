@@ -132,7 +132,7 @@ What S1 measured on its proxy, headless Chromium on eight GitHub runners with no
 - **Distinct view:** a usable frame adds evidence only if the part has moved at least a quarter of its width since the last counted frame, or its crop differs from every counted crop (SSIM below 0.95). Each frame's log-likelihood ratio is clipped to ±1.5.
 - **FAIL:** total ratio ≥ log 19, and the defect box agrees (IoU ≥ 0.3, in part coordinates) on 3 distinct views.
 - **PASS:** total ratio ≤ −log 19 with at least 4 distinct views.
-- **HOLD:** the part leaves the view first, or 3 s pass. The verdict names the main reason: too dark, blurred, moving, too small, partly out of view, or not a known part; since entry 10 also too noisy, too much glare or too compressed (its amendments). Entry 11 adds "not enough looks" (its amendment).
+- **HOLD:** the part leaves the view first, or 3 s pass. The verdict names the main reason: too dark, blurred, moving, too small, partly out of view, or not a known part; since entry 10 also too noisy, too much glare or too compressed (its amendments). Since entry 11 also not enough looks, for a part that went by while the crops went to others (its amendment).
 - **Sticky verdicts:** reversing one needs the opposite threshold, and the ledger shows "verdict revised".
 
 **A device that cannot run it.** On load, a probe checks WASM SIMD, threads, JSPI and WebGPU, times 20 frames of a bundled clip and picks a tier: A (WebGPU through `jspi`, if S1 and entry 24 keep it), B (WASM threads, as many as the runtime chooses), C (WASM, 1 thread, 416 px, one crop a frame, 8 fps; S1 measured it on its proxy) or D (too slow). Tier D gets the **Recorded trace**, labelled plainly.
