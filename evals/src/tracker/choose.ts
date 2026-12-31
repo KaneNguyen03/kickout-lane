@@ -273,36 +273,34 @@ export const chosen = async (counting: Counting, breaking: Breaking) => {
   const formOf = async (candidates: readonly Candidate[]) => {
     const { pool, note } = await ranked("the form", candidates);
     const dropped = new Map(
-      candidates.flatMap((candidate, i) => {
-        const under = i < 2 ? [] : underTheSimple(pool, i, [0, 1]);
-        return under.length > 0 ? [[nameOf(candidate), under]] : [];
+      candidates.flatMap((candidate) => {
+        const broken = breaking(candidate);
+        return broken.length > 0 ? [[nameOf(candidate), broken]] : [];
       }),
     );
-    while (dropped.size < candidates.length) {
-      const rows = comparedToBest(
-        pool,
-        candidates.map(nameOf),
-        new Set(dropped.keys()),
-      );
-      const best = candidates.filter(
-        (one, i) => rows[i]?.more === 0 && !dropped.has(nameOf(one)),
-      );
-      const wrong = best.find((one) => breaking(one).length > 0);
-      if (wrong) {
-        dropped.set(nameOf(wrong), breaking(wrong));
-        continue;
-      }
-      for (const candidate of candidates.filter((_, i) => rows[i]?.tied)) {
-        const broken = breaking(candidate);
-        if (broken.length === 0) {
-          return note(candidate, Object.fromEntries(dropped), rows);
-        }
-        dropped.set(nameOf(candidate), broken);
-      }
-    }
-    throw new Error(
-      `every candidate is dropped\n${[...dropped].map(([name, why]) => `${name}\n  ${why.join("\n  ")}`).join("\n")}`,
+    const isLeft = (candidate: Candidate) => !dropped.has(nameOf(candidate));
+    const simple = [0, 1].filter((i) =>
+      candidates.slice(i, i + 1).some(isLeft),
     );
+    candidates.forEach((candidate, i) => {
+      const under =
+        i < 2 || !isLeft(candidate) ? [] : underTheSimple(pool, i, simple);
+      if (under.length > 0) {
+        dropped.set(nameOf(candidate), under);
+      }
+    });
+    const rows = comparedToBest(
+      pool,
+      candidates.map(nameOf),
+      new Set(dropped.keys()),
+    );
+    const [simplest] = candidates.filter((_, i) => rows[i]?.tied);
+    if (!simplest) {
+      throw new Error(
+        `every candidate is dropped\n${[...dropped].map(([name, why]) => `${name}\n  ${why.join("\n  ")}`).join("\n")}`,
+      );
+    }
+    return note(simplest, Object.fromEntries(dropped), rows);
   };
 
   const own: Candidate[] = [];

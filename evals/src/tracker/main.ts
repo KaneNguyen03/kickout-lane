@@ -10,11 +10,19 @@ import {
   readJson,
   runNode,
   writeJson,
+  writeRows,
 } from "../sequences/system.ts";
 import { beltOf } from "./boxes.ts";
-import { nameOf, trackerFor, type Candidate } from "./candidates.ts";
+import {
+  CENTRE,
+  STILL,
+  nameOf,
+  trackerFor,
+  type Candidate,
+} from "./candidates.ts";
 import { chosen, type Counted } from "./choose.ts";
 import { countsOf, followed } from "./count.ts";
+import { reportOn } from "./figures.ts";
 import { brokenBy } from "./properties.ts";
 import { jobsHere, shiftsIn, type Shifts } from "./shifts.ts";
 import { RATES } from "./worked.ts";
@@ -23,6 +31,8 @@ const [command = "", ...rest] = host.argv.slice(2);
 const option = (name: string, fallback: string) =>
   rest[rest.indexOf(`--${name}`) + 1 || rest.length] ?? fallback;
 const say = (text: string) => files.writeFileSync(1, `${text}\n`);
+const CHOICE = "evals/results/tracker/choice.json";
+const CALIBRATION = "evals/results/tracker/calibration.json";
 const paths = () =>
   rest.filter(
     (value, i) =>
@@ -145,7 +155,7 @@ const choose = async () => {
     say(`${candidates.length} candidates counted, ${minutes(start)} minutes`);
     return counted;
   }, breaking);
-  writeJson(option("out", "evals/results/tracker/choice.json"), found);
+  writeJson(option("out", CHOICE), found);
   for (const { step, rows, dropped, taken } of found.rounds) {
     say(`${step}: ${taken}`);
     for (const { name, cost, low, high, tied } of rows) {
@@ -156,10 +166,32 @@ const choose = async () => {
   }
 };
 
+const report = async () => {
+  const { own, taken } = readJson<Awaited<ReturnType<typeof chosen>>>(
+    option("choice", CHOICE),
+  );
+  const called = (form: string) => {
+    const found = own.find((one) => one.form === form);
+    if (!found) {
+      throw new Error(`no numbers were found for ${form}`);
+    }
+    return found;
+  };
+  writeRows(
+    option("out", CALIBRATION),
+    await reportOn(entriesOf("calibration"), {
+      chosen: taken,
+      still: called(STILL),
+      centre: called(CENTRE),
+    }),
+  );
+};
+
 const commands: Readonly<Record<string, () => void | Promise<void>>> = {
   shifts,
   count,
   choose,
+  report,
 };
 const chosenCommand = commands[command];
 if (!chosenCommand) {

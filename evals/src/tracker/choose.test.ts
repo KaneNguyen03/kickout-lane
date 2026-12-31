@@ -105,18 +105,17 @@ describe("the choice, on counts whose answer is known", () => {
     expect(taken.form).toBe("others");
   });
 
+  const oneBadCell: Broken = (candidate, { category, rate, noise }) =>
+    place(candidate) < 2
+      ? [20 + noise, 0]
+      : place(candidate) === 5
+        ? [category === "pcb1" && rate === "30" ? 34 : noise, 0]
+        : place(candidate) === 4
+          ? [9 + noise, 0]
+          : [18 + noise, 0];
+
   it("drops a form that loses to a simple one in a single category at one rate", async () => {
-    const { taken, rounds } = await choice(
-      countingBy((candidate, { category, rate, noise }) =>
-        place(candidate) < 2
-          ? [20 + noise, 0]
-          : place(candidate) === 5
-            ? [category === "pcb1" && rate === "30" ? 34 : noise, 0]
-            : place(candidate) === 4
-              ? [9 + noise, 0]
-              : [18 + noise, 0],
-      ),
-    );
+    const { taken, rounds } = await choice(countingBy(oneBadCell));
     const [form] = rounds.filter(({ step }) => step === "the form");
     expect(Object.keys(form?.dropped ?? {})).toHaveLength(1);
     expect(
@@ -124,7 +123,17 @@ describe("the choice, on counts whose answer is known", () => {
         .flat()
         .join(),
     ).toContain("pcb1");
-    expect(taken.form).not.toBe("always by boxes");
+    expect(taken.form).toBe("first by boxes");
+  });
+
+  it("but not to one that breaks a property itself", async () => {
+    const { taken, rounds } = await choice(
+      countingBy(oneBadCell),
+      (candidate) => (place(candidate) < 2 ? ["it exchanges numbers"] : []),
+    );
+    const [form] = rounds.filter(({ step }) => step === "the form");
+    expect(Object.keys(form?.dropped ?? {})).toHaveLength(2);
+    expect(taken.form).toBe("always by boxes");
   });
 
   it("drops a form that breaks a property, however cheap it is", async () => {
@@ -136,7 +145,8 @@ describe("the choice, on counts whose answer is known", () => {
       (candidate) => (place(candidate) === 3 ? ["it exchanges numbers"] : []),
     );
     expect(taken.form).toBe("centre");
-    expect(Object.values(rounds.at(-1)?.dropped ?? {})).toEqual([
+    const [form] = rounds.filter(({ step }) => step === "the form");
+    expect(Object.values(form?.dropped ?? {})).toEqual([
       ["it exchanges numbers"],
     ]);
   });
