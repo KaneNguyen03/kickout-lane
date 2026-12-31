@@ -9,7 +9,6 @@ export * from "./jpeg.ts";
 export * from "./limits.ts";
 export * from "./line.ts";
 export * from "./pace.ts";
-export * from "./pairing.ts";
 export * from "./quality.ts";
 export * from "./random.ts";
 export * from "./scene.ts";

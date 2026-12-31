@@ -89,10 +89,10 @@ export const looksIn = (
   const steps: Step[] = [];
   const looked: { part: number | null; number: number; whole: boolean }[] = [];
   const passedOver = new Set<number>();
-  const wholeAfter = Array.from({ length: belt.parts }, () => 0);
+  const lookableAfter = Array.from({ length: belt.parts }, () => 0);
   worked.forEach((frame) => {
-    belt.frames.get(frame)?.whole.forEach((part) => {
-      wholeAfter[part] = (wholeAfter[part] ?? 0) + 1;
+    belt.frames.get(frame)?.inside.forEach((part) => {
+      lookableAfter[part] = (lookableAfter[part] ?? 0) + 1;
     });
   });
   let mostCrops = 0;
@@ -157,7 +157,7 @@ export const looksIn = (
         part !== undefined &&
         !chosen.includes(track.number) &&
         framesLeft(track, between) < track.needs &&
-        (wholeAfter[part] ?? 0) >= track.needs
+        (lookableAfter[part] ?? 0) >= track.needs
       ) {
         passedOver.add(part);
       }
@@ -179,8 +179,8 @@ export const looksIn = (
         whole: alone !== null && whole.has(alone),
       });
     }
-    whole.forEach((part) => {
-      wholeAfter[part] = (wholeAfter[part] ?? 0) - 1;
+    shown.inside.forEach((part) => {
+      lookableAfter[part] = (lookableAfter[part] ?? 0) - 1;
     });
   }
 

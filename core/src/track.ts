@@ -1,4 +1,3 @@
-import { paired, type Pair, type Pairing } from "./pairing.ts";
 import { SURE } from "./quality.ts";
 import { seedOf } from "./random.ts";
 import { FRAME, type Box } from "./scene.ts";
@@ -27,7 +26,6 @@ export type Form = {
 
 export type Tracking = {
   readonly form: Form;
-  readonly pairing: Pairing;
   readonly least: number;
   readonly coast: number;
   readonly begins: 1 | 2;
@@ -49,6 +47,13 @@ export type Tracker = {
   readonly end: () => readonly number[];
 };
 
+export type Pair = {
+  readonly track: number;
+  readonly box: number;
+  readonly score: number;
+};
+export type Pairing = (pairs: readonly Pair[]) => readonly Pair[];
+
 type Axis = 0 | 1;
 type Size = readonly [width: number | null, height: number | null];
 type Sight = { readonly at: number; readonly box: Box };
@@ -65,11 +70,11 @@ type Known = {
   size: Size;
 };
 type Reach = {
-  readonly lowFrom: number;
-  readonly lowTo: number;
-  readonly highFrom: number;
-  readonly highTo: number;
-  readonly inView: number;
+  lowFrom: number;
+  lowTo: number;
+  highFrom: number;
+  highTo: number;
+  inView: number;
 };
 type Place = readonly [across: Reach, down: Reach];
 
@@ -154,46 +159,60 @@ const movedAlong = (
   return Math.abs(low - expected) <= Math.abs(high - expected) ? low : high;
 };
 
-const reachAfter = (
+const nowhere = (): Place => [
+  { lowFrom: 0, lowTo: 0, highFrom: 0, highTo: 0, inView: 0 },
+  { lowFrom: 0, lowTo: 0, highFrom: 0, highTo: 0, inView: 0 },
+];
+
+const reachInto = (
+  reach: Reach,
   box: Box,
   axis: Axis,
   moved: number,
   size: number | null,
-): Reach => {
+) => {
   const end = ENDS[axis];
-  const [low, high] = [lowOf(box, axis), highOf(box, axis)];
-  const [lowFree, highFree] = [isFree(low, axis), isFree(high, axis)];
-  const [lowFrom, lowTo] = lowFree
-    ? [low + moved, low + moved]
-    : highFree && size !== null
-      ? [high + moved - size, high + moved - size]
-      : [0, Math.max(0, moved)];
-  const [highFrom, highTo] = highFree
-    ? [high + moved, high + moved]
-    : lowFree && size !== null
-      ? [low + moved + size, low + moved + size]
-      : [Math.min(end, end + moved), end];
+  const low = lowOf(box, axis);
+  const high = highOf(box, axis);
+  const lowFree = isFree(low, axis);
+  const highFree = isFree(high, axis);
+  let lowFrom = low + moved;
+  let lowTo = lowFrom;
+  let highFrom = high + moved;
+  let highTo = highFrom;
+  if (!lowFree && highFree && size !== null) {
+    lowFrom = lowTo = highFrom - size;
+  } else if (!lowFree) {
+    lowFrom = 0;
+    lowTo = Math.max(0, moved);
+  }
+  if (!highFree && lowFree && size !== null) {
+    highFrom = highTo = low + moved + size;
+  } else if (!highFree) {
+    highFrom = Math.min(end, end + moved);
+    highTo = end;
+  }
   const wholeLow = lowFree || size === null ? lowFrom : highFrom - size;
   const wholeHigh = highFree || size === null ? highTo : lowTo + size;
   const length = wholeHigh - wholeLow;
-  return {
-    lowFrom: nearestIn(0, end, lowFrom),
-    lowTo: nearestIn(0, end, lowTo),
-    highFrom: nearestIn(0, end, highFrom),
-    highTo: nearestIn(0, end, highTo),
-    inView: length > 0 ? lengthIn(wholeLow, wholeHigh, end) / length : 0,
-  };
+  reach.lowFrom = nearestIn(0, end, lowFrom);
+  reach.lowTo = nearestIn(0, end, lowTo);
+  reach.highFrom = nearestIn(0, end, highFrom);
+  reach.highTo = nearestIn(0, end, highTo);
+  reach.inView = length > 0 ? lengthIn(wholeLow, wholeHigh, end) / length : 0;
 };
 
-const placeAfter = (
+const placeInto = (
+  place: Place,
   box: Box,
   across: number,
   down: number,
   [width, height]: Size,
-): Place => [
-  reachAfter(box, 0, across, width),
-  reachAfter(box, 1, down, height),
-];
+): Place => {
+  reachInto(place[0], box, 0, across, width);
+  reachInto(place[1], box, 1, down, height);
+  return place;
+};
 
 const inViewAt = ([across, down]: Place) => across.inView * down.inView;
 
@@ -282,34 +301,37 @@ const atLeastAt = ([across, down]: Place): Box => [
 type Lined = {
   readonly boxes: readonly Box[];
   readonly order: readonly number[];
+  readonly lefts: readonly number[];
   readonly widest: number;
 };
 
-const linedUp = (boxes: readonly Box[]): Lined => ({
-  boxes,
-  order: boxes
-    .map((_, i) => i)
-    .sort((a, b) => (boxes[a]?.[0] ?? 0) - (boxes[b]?.[0] ?? 0)),
-  widest: Math.max(0, ...boxes.map(([, , w]) => w)),
-});
+const linedUp = (boxes: readonly Box[]): Lined => {
+  const leftOf = (i: number) => boxes[i]?.[0] ?? Infinity;
+  const order = boxes.map((_, i) => i).sort((a, b) => leftOf(a) - leftOf(b));
+  return {
+    boxes,
+    order,
+    lefts: order.map(leftOf),
+    widest: Math.max(0, ...boxes.map(([, , w]) => w)),
+  };
+};
 
 const acrossFrom = (
   [{ lowFrom, highTo }]: Place,
-  { boxes, order, widest }: Lined,
+  { boxes, order, lefts, widest }: Lined,
   meet: (box: Box, index: number) => void,
 ) => {
-  const leftOf = (at: number) => boxes[order[at] ?? -1]?.[0] ?? Infinity;
   let from = 0;
   let to = order.length;
   while (from < to) {
     const half = (from + to) >> 1;
-    if (leftOf(half) <= lowFrom - widest) {
+    if ((lefts[half] ?? Infinity) <= lowFrom - widest) {
       from = half + 1;
     } else {
       to = half;
     }
   }
-  for (let at = from; leftOf(at) < highTo; at += 1) {
+  for (let at = from; (lefts[at] ?? Infinity) < highTo; at += 1) {
     const index = order[at] ?? -1;
     const box = boxes[index];
     if (box) {
@@ -318,17 +340,29 @@ const acrossFrom = (
   }
 };
 
-export const trackerOf = ({
-  form,
-  pairing,
-  least,
-  coast,
-  begins,
-  speedOver,
-}: Tracking): Tracker => {
+export const bestFirst: Pairing = (pairs) => {
+  const tracks = new Set<number>();
+  const boxes = new Set<number>();
+  return [...pairs]
+    .sort((a, b) => b.score - a.score || a.track - b.track || a.box - b.box)
+    .filter(({ track, box }) => {
+      if (tracks.has(track) || boxes.has(box)) {
+        return false;
+      }
+      tracks.add(track);
+      boxes.add(box);
+      return true;
+    });
+};
+
+export const trackerOf = (
+  { form, least, coast, begins, speedOver }: Tracking,
+  pairing: Pairing = bestFirst,
+): Tracker => {
   let known: readonly Known[] = [];
   let numbers = 0;
   let times: readonly number[] = [];
+  const voting = nowhere();
 
   const commonSpeed = (): Speed | null => {
     const speeds = known.flatMap(({ speed }) => (speed ? [speed] : []));
@@ -345,13 +379,15 @@ export const trackerOf = ({
     at: number,
     common: Speed | null,
     [across, down]: Speed,
+    into = nowhere(),
   ) => {
     const own =
       form.guess === "still"
         ? NOWHERE
         : (speed ?? (form.guess === "others" ? common : null) ?? NOWHERE);
     const passed = at - last.at;
-    return placeAfter(
+    return placeInto(
+      into,
       last.box,
       own[0] * passed + across,
       own[1] * passed + down,
@@ -394,7 +430,7 @@ export const trackerOf = ({
         return -Infinity;
       }
       left -= 1;
-      const place = placeOf(track, at, common, shift);
+      const place = placeOf(track, at, common, shift, voting);
       let closest = -1;
       let most = 0;
       acrossFrom(place, lined, (box, index) => {
@@ -597,18 +633,17 @@ export const trackerOf = ({
       );
       const places = placesAt(at, common, extra);
       const met = new Map(
-        paired(pairsAt(at, places, lined), pairing).map(({ track, box }) => [
+        pairing(pairsAt(at, places, lined)).map(({ track, box }) => [
           track,
           box,
         ]),
       );
       if (extra !== NOWHERE) {
         const taken = new Set(met.values());
-        paired(
+        pairing(
           pairsAt(at, placesAt(at, common, NOWHERE), lined).filter(
             ({ track, box }) => !met.has(track) && !taken.has(box),
           ),
-          pairing,
         ).forEach(({ track, box }) => met.set(track, box));
       }
       const found = new Set<Known>();

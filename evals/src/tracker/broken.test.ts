@@ -24,9 +24,9 @@ const broken: readonly (Bend & {
 })[] = [
   {
     fault: "one box given to two tracks",
-    file: "pairing.ts",
-    from: "rowAt[boxes.indexOf(box) + 1] === tracks.indexOf(track) + 1,",
-    to: "rowAt[boxes.indexOf(box) + 1] !== -1 || track < 0,",
+    file: "track.ts",
+    from: "if (tracks.has(track) || boxes.has(box)) {",
+    to: "if (tracks.has(track)) {",
     caughtBy: "a box belongs to one track",
     says: "a box has two tracks",
   },
@@ -73,16 +73,16 @@ const broken: readonly (Bend & {
   {
     fault: "a speed for each worked frame and not for the time that has passed",
     file: "track.ts",
-    from: "    const passed = at - last.at;\n    return placeAfter(",
-    to: "    const passed = FRAME_MS;\n    return placeAfter(",
+    from: "    const passed = at - last.at;\n    return placeInto(",
+    to: "    const passed = FRAME_MS;\n    return placeInto(",
     caughtBy: "a part that runs evenly keeps its number",
     says: "has had",
   },
   {
     fault: "a side that the frame cuts taken to stay at the border",
     file: "track.ts",
-    from: ": [0, Math.max(0, moved)];",
-    to: ": [0, 0];",
+    from: "    lowTo = Math.max(0, moved);",
+    to: "    lowTo = 0;",
     caughtBy: "a part that runs evenly keeps its number",
     says: "has had",
   },

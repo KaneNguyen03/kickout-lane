@@ -15,6 +15,7 @@ export type Handed = { readonly box: Box; readonly of: readonly number[] };
 export type Shown = {
   readonly handed: readonly Handed[];
   readonly whole: readonly number[];
+  readonly inside: readonly number[];
   readonly inView: readonly number[];
 };
 export type Kind = "true" | "bent";
@@ -169,6 +170,7 @@ export const beltOf = (job: Job, kind: Kind): Belt => {
         whole: parts.flatMap(({ visible }, i) =>
           visible >= SHOWN_WHOLE ? [i] : [],
         ),
+        inside: parts.flatMap(({ visible }, i) => (visible === 1 ? [i] : [])),
         inView: parts.flatMap((_, i) => (found[i] ? [i] : [])),
       },
     ] as const;

@@ -16,6 +16,7 @@ const read = (
   const shown = frames.map((frame): Shown => ({
     handed: frame.map(([handed]) => handed),
     whole: [0, 1].slice(0, parts),
+    inside: [0, 1].slice(0, parts),
     inView: [0, 1].slice(0, parts),
   }));
   const belt = {

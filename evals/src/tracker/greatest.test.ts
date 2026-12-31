@@ -1,6 +1,6 @@
+import { bestFirst, streamOf, type Pair } from "@kickout-lane/core";
 import { describe, expect, it } from "vitest";
-import { paired, type Pair } from "./pairing.ts";
-import { streamOf } from "./random.ts";
+import { greatestSum } from "./greatest.ts";
 
 const sumOf = (pairs: readonly Pair[]) =>
   pairs.reduce((sum, { score }) => sum + score, 0);
@@ -36,25 +36,20 @@ const drawn = Array.from({ length: 300 }, (_, i) => {
 });
 
 describe("which box goes to which track", () => {
-  it.each(["best first", "greatest sum"] as const)(
-    "%s: nobody and nothing twice",
-    (pairing) => {
-      for (const pairs of drawn) {
-        const taken = paired(pairs, pairing);
-        expect(new Set(taken.map(({ track }) => track)).size).toBe(
-          taken.length,
-        );
-        expect(new Set(taken.map(({ box }) => box)).size).toBe(taken.length);
-      }
-    },
-  );
+  it.each([
+    ["best first", bestFirst],
+    ["greatest sum", greatestSum],
+  ])("%s: nobody and nothing twice", (_, pairing) => {
+    for (const pairs of drawn) {
+      const taken = pairing(pairs);
+      expect(new Set(taken.map(({ track }) => track)).size).toBe(taken.length);
+      expect(new Set(taken.map(({ box }) => box)).size).toBe(taken.length);
+    }
+  });
 
   it("the greatest sum is the greatest there is", () => {
     for (const pairs of drawn) {
-      expect(sumOf(paired(pairs, "greatest sum"))).toBeCloseTo(
-        greatestByTrying(pairs),
-        9,
-      );
+      expect(sumOf(greatestSum(pairs))).toBeCloseTo(greatestByTrying(pairs), 9);
     }
   });
 
@@ -64,7 +59,7 @@ describe("which box goes to which track", () => {
       { track: 0, box: 1, score: 0.9 },
       { track: 1, box: 1, score: 0.7 },
     ];
-    expect(paired(pairs, "best first")).toEqual([pairs[1]]);
-    expect(paired(pairs, "greatest sum")).toEqual([pairs[0], pairs[2]]);
+    expect(bestFirst(pairs)).toEqual([pairs[1]]);
+    expect(greatestSum(pairs)).toEqual([pairs[0], pairs[2]]);
   });
 });

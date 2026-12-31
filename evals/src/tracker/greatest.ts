@@ -1,24 +1,4 @@
-export type Pair = {
-  readonly track: number;
-  readonly box: number;
-  readonly score: number;
-};
-export type Pairing = "best first" | "greatest sum";
-
-const bestFirst = (pairs: readonly Pair[]): readonly Pair[] => {
-  const tracks = new Set<number>();
-  const boxes = new Set<number>();
-  return [...pairs]
-    .sort((a, b) => b.score - a.score || a.track - b.track || a.box - b.box)
-    .filter(({ track, box }) => {
-      if (tracks.has(track) || boxes.has(box)) {
-        return false;
-      }
-      tracks.add(track);
-      boxes.add(box);
-      return true;
-    });
-};
+import type { Pair, Pairing } from "@kickout-lane/core";
 
 const alike = (pairs: readonly Pair[], side: "track" | "box") => {
   const own = new Map<number, Pair[]>();
@@ -124,10 +104,4 @@ const greatestOf = (pairs: readonly Pair[]): readonly Pair[] => {
   );
 };
 
-export const paired = (
-  pairs: readonly Pair[],
-  pairing: Pairing,
-): readonly Pair[] =>
-  pairing === "best first"
-    ? bestFirst(pairs)
-    : apart(pairs).flatMap(greatestOf);
+export const greatestSum: Pairing = (pairs) => apart(pairs).flatMap(greatestOf);

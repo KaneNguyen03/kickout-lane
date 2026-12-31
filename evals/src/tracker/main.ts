@@ -26,6 +26,7 @@ import { reportOn } from "./figures.ts";
 import { amendmentIn, hashesNow, notThePlans } from "./frozen.ts";
 import { brokenBy } from "./properties.ts";
 import { jobsHere, pictureFrom, shiftsIn, type Shifts } from "./shifts.ts";
+import { tablesOf, written } from "./tables.ts";
 import { RATES } from "./worked.ts";
 
 const [command = "", ...rest] = host.argv.slice(2);
@@ -205,6 +206,9 @@ const commands: Readonly<Record<string, () => void | Promise<void>>> = {
   count,
   choose,
   report,
+  tables: () => {
+    say(tablesOf().map(written).join("\n\n"));
+  },
 };
 const chosenCommand = commands[command];
 if (!chosenCommand) {
