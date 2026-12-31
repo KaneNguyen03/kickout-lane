@@ -54,11 +54,12 @@ export const cropsFor = (
   asking: readonly Asking[],
   crops: number,
   between: number | null,
+  narrowest: number = NARROWEST,
 ): readonly number[] =>
   asking
     .filter(
       ({ found, box, needs }) =>
-        found && needs > 0 && box[2] >= NARROWEST && liesInside(box),
+        found && needs > 0 && box[2] >= narrowest && liesInside(box),
     )
     .map((track) => {
       const left = framesLeft(track, between);

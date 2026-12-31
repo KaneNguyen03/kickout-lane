@@ -1,6 +1,7 @@
 import * as core from "@kickout-lane/core";
 import { conditionName, type Shift } from "@kickout-lane/core";
 import { entriesOf, shardOf } from "../harness/choice.ts";
+import { madeAsHashed } from "../harness/looks.ts";
 import { opaqueName } from "../harness/scenes.ts";
 import {
   files,
@@ -28,7 +29,6 @@ const paths = () =>
       !value.startsWith("--") && !(rest[i - 1] ?? "").startsWith("--"),
   );
 const minutes = (since: number) => ((now() - since) / 60_000).toFixed(1);
-const WORKERS = 2;
 
 const shardHere = () =>
   shardOf(
@@ -89,8 +89,9 @@ const countedBy = async (candidates: readonly Candidate[]) => {
   files.mkdirSync(folder, { recursive: true });
   const asked = `${folder}/candidates.json`;
   writeJson(asked, candidates);
+  const workers = Number(option("workers", "2"));
   const outs = Array.from(
-    { length: WORKERS },
+    { length: workers },
     (_, i) => `${folder}/counted-${i}.json`,
   );
   await Promise.all(
@@ -103,7 +104,7 @@ const countedBy = async (candidates: readonly Candidate[]) => {
         "--shard",
         String(i),
         "--of",
-        String(WORKERS),
+        String(workers),
         "--out",
         out,
         ...paths(),
@@ -130,6 +131,13 @@ const breaking = (candidate: Candidate) => {
 const choose = async () => {
   if (paths().length === 0) {
     throw new Error("give the files of the picture's shifts");
+  }
+  const wrong = madeAsHashed(
+    jobsHere(entriesOf("calibration")),
+    paths().flatMap((path) => readJson<Shifts[]>(path)),
+  );
+  if (wrong.length > 0) {
+    throw new Error(`${wrong.length} faults: ${wrong.slice(0, 5).join("; ")}`);
   }
   const start = now();
   const found = await chosen(async (candidates) => {

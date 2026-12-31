@@ -11,7 +11,7 @@ on:
           - hashes
           - quality of calibration
           - time of the quality gate
-          - shifts of calibration
+          - the tracker on calibration
 
 permissions: {}
 
@@ -145,7 +145,7 @@ jobs:
           path: out/
 
   shifts:
-    if: inputs.make == 'shifts of calibration'
+    if: inputs.make == 'the tracker on calibration'
     needs: calibration
     runs-on: ubuntu-24.04
     timeout-minutes: 150
@@ -185,6 +185,36 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: shifts-${{ matrix.shard }}
+          path: out/
+
+  choice:
+    needs: shifts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26.13.1
+      - run: npm ci
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: shifts-*
+          path: shifts/
+          merge-multiple: true
+      - run: mkdir -p out
+      - name: choose the tracker by the rule
+        run: |
+          set -euo pipefail
+          node evals/src/tracker/main.ts choose --workers 4 --out out/choice.json shifts/*.json | tee out/choice.txt
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: choice
           path: out/
 
   time:
