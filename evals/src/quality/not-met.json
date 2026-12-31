@@ -1,0 +1,8 @@
+{
+  "amendment": "Amendment of 31 December 2026: the quality gate is frozen",
+  "nightly": [
+    { "name": "committed, severe: jpeg-severe", "worst": null },
+    { "name": "committed, severe: shake-severe", "worst": 0.3725 }
+  ],
+  "pullRequest": []
+}

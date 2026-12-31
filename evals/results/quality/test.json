@@ -1,0 +1,918 @@
+{
+ "run": "run 52928802480",
+ "commit": "b98f82e52f1146e9178ce36680c4dc5b32bdecdb",
+ "limits": {
+  "too dark": 12.1,
+  "too much glare": 0.721,
+  "too noisy": 11.3,
+  "moving": 10.8,
+  "blurred": 0.18932613221300884,
+  "too compressed": null
+ },
+ "frozen": {
+  "core/src/quality.ts": "54accd0a7902253a239c6da330ca3ecaf48f51e80364d0fbcc5e5196cd1b0b70",
+  "core/src/gate.ts": "faf3b021089c05ac058e4a80f41f64bea0d783439302eab889795c5bad1e8c1d",
+  "core/src/limits.ts": "fdc8933216de475c1a51aed229aaec15af5530b3a747a32041f55f8c38a5cc70",
+  "core/src/pace.ts": "5926a1bf5e4f01766a936076264c3f762aabba922cb4b938fbc8eddb39d71c9c",
+  "evals/src/harness/light.ts": "28a59e8dcb18a7339a6739394c0459c24f1c3d9b2048bde752b8c4956a102ab0",
+  "evals/src/quality/marks.ts": "7a77eddd66989e7085963c7607c81e5aad4999fd908bd53761275224e645a992",
+  "evals/src/quality/behind.ts": "973b9f75f092ac91895182aac2eb70fe1959f382af124332accf1bc86cf9e9fe",
+  "evals/src/quality/rule.ts": "7634c5e5cf8c61330b493b42d95b26ccd9fd320238eabe2bdd12fa3b06be270e",
+  "evals/src/quality/report.ts": "ad0592baa623c258ad3ebf1a36d1e469939a691a98c2272fd10ad675101ebcd8",
+  "evals/src/quality/fit.ts": "338cd627f3f650ff83ac9c28a7ba51fab7f6f7d6a2d356962dddeb8ebcc19450",
+  "evals/src/quality/gates.ts": "988e5de6e2fd33f45c7d827a244b16648d9dae63cc114147ff92553ad38057c4",
+  "evals/src/quality/open.ts": "21c250e961f95f7572fc384047351ff372ffb982aa59cc12ddbb5d6ca29b93d0",
+  "evals/src/quality/odds.ts": "441a7284e480aac3589c2070e830a4cbcc47d4ec5e5d1c896f2de2b822496f7a",
+  "evals/src/quality/frozen.ts": "7eb4362b0445ebd12fc9f8cd58de51b4a07e114c7222369fa7397ec986a53383",
+  "evals/src/quality/main.ts": "90b87a96bcd3d8201ea6f1ffa91afe17616ae365ddbd22a24b29cc32275d9ce4",
+  "evals/src/quality/not-met.json": "7e063f9c1ac0613f7ec9837f0700c865cb23a4706ed66b0da55abdd22f2c7d5f"
+ },
+ "gates": [
+  "met: coverage, clean: clean, 1.000 of 400; asked: at least 0.9 of 400",
+  "met: coverage, mild: dim-mild, 1.000 of 400; asked: at least 0.75 of 400",
+  "met: coverage, mild: motion-mild, 0.980 of 400; asked: at least 0.75 of 400",
+  "met: coverage, mild: defocus-mild, 1.000 of 400; asked: at least 0.75 of 400",
+  "met: coverage, mild: noise-mild, 1.000 of 400; asked: at least 0.75 of 400",
+  "met: coverage, mild: jpeg-mild, 1.000 of 400; asked: at least 0.75 of 400",
+  "met: coverage, mild: glare-mild, 1.000 of 400; asked: at least 0.75 of 400",
+  "met: coverage, mild: drops-mild, 1.000 of 400; asked: at least 0.75 of 400",
+  "met: coverage, mild: shake-mild, 1.000 of 400; asked: at least 0.75 of 400",
+  "met: coverage, moderate: dim-moderate, 1.000 of 400; asked: at least 0.5 of 400",
+  "met: coverage, moderate: motion-moderate, 0.588 of 400; asked: at least 0.5 of 400",
+  "met: coverage, moderate: defocus-moderate, 0.810 of 400; asked: at least 0.5 of 400",
+  "met: coverage, moderate: noise-moderate, 1.000 of 400; asked: at least 0.5 of 400",
+  "met: coverage, moderate: jpeg-moderate, 1.000 of 400; asked: at least 0.5 of 400",
+  "met: coverage, moderate: glare-moderate, 0.995 of 400; asked: at least 0.5 of 400",
+  "met: coverage, moderate: drops-moderate, 1.000 of 400; asked: at least 0.5 of 400",
+  "met: coverage, moderate: shake-moderate, 0.682 of 400; asked: at least 0.5 of 400",
+  "met: committed, severe: dim-severe, 0.043 of 400; asked: at most 0.2 of 400",
+  "met: committed, severe: motion-severe, 0.177 of 400; asked: at most 0.2 of 400",
+  "met: committed, severe: defocus-severe, 0.037 of 400; asked: at most 0.2 of 400",
+  "met: committed, severe: noise-severe, 0.090 of 400; asked: at most 0.2 of 400",
+  "NOT MET, as the plan says: committed, severe: jpeg-severe, 1.000 of 400; asked: at most 0.2 of 400; excused whatever it is",
+  "met: committed, severe: glare-severe, 0.122 of 400; asked: at most 0.2 of 400",
+  "NOT MET, as the plan says: committed, severe: shake-severe, 0.340 of 400; asked: at most 0.2 of 400; excused as far as 0.3725",
+  "met: coverage, severe drops: drops-severe, 1.000 of 400; asked: at least 0.5 of 400",
+  "met: early verdicts, clean: clean, 0.000 of 400; asked: at most 0.05 of 400",
+  "met: early verdicts, severe drops: drops-severe, 0.000 of 400; asked: at most 0.05 of 400",
+  "met: time to verdict p50: clean, 5.000 of 400; asked: at most 15 of 360",
+  "met: time to verdict p95: clean, 7.000 of 400; asked: at most 45 of 360",
+  "met: same photograph: clean, candle, 1.000 of 50, low end 1.000; asked: low end above 0.85 of 50",
+  "met: same photograph: clean, capsules, 1.000 of 44, low end 1.000; asked: low end above 0.85 of 44",
+  "met: peak on the defect: clean, candle, 1.000 of 50, low end 0.929; asked: low end above 0.3 of 50",
+  "met: peak on the defect: clean, capsules, 1.000 of 50, low end 0.929; asked: low end above 0.3 of 50",
+  "met: peak on the defect: clean, cashew, 1.000 of 50, low end 0.929; asked: low end above 0.3 of 50",
+  "met: peak on the defect: clean, pcb1, 1.000 of 50, low end 0.929; asked: low end above 0.3 of 50"
+ ],
+ "intervalsByPairs": {
+  "coverage, clean: clean": [
+   0.9925,
+   1.0075
+  ],
+  "coverage, mild: dim-mild": [
+   0.9925,
+   1.0075
+  ],
+  "coverage, mild: motion-mild": [
+   0.9625,
+   0.995
+  ],
+  "coverage, mild: defocus-mild": [
+   0.9925,
+   1.0075
+  ],
+  "coverage, mild: noise-mild": [
+   0.9925,
+   1.0075
+  ],
+  "coverage, mild: jpeg-mild": [
+   0.9925,
+   1.0075
+  ],
+  "coverage, mild: glare-mild": [
+   0.9925,
+   1.0075
+  ],
+  "coverage, mild: drops-mild": [
+   0.9925,
+   1.0075
+  ],
+  "coverage, mild: shake-mild": [
+   0.9925,
+   1.0075
+  ],
+  "coverage, moderate: dim-moderate": [
+   0.9925,
+   1.0075
+  ],
+  "coverage, moderate: motion-moderate": [
+   0.54,
+   0.6325
+  ],
+  "coverage, moderate: defocus-moderate": [
+   0.7825,
+   0.8375
+  ],
+  "coverage, moderate: noise-moderate": [
+   0.9925,
+   1.0075
+  ],
+  "coverage, moderate: jpeg-moderate": [
+   0.9925,
+   1.0075
+  ],
+  "coverage, moderate: glare-moderate": [
+   0.9825,
+   1.005
+  ],
+  "coverage, moderate: drops-moderate": [
+   0.9925,
+   1.0075
+  ],
+  "coverage, moderate: shake-moderate": [
+   0.6175,
+   0.745
+  ],
+  "committed, severe: dim-severe": [
+   0.02,
+   0.07
+  ],
+  "committed, severe: motion-severe": [
+   0.1475,
+   0.2075
+  ],
+  "committed, severe: defocus-severe": [
+   0.02,
+   0.0575
+  ],
+  "committed, severe: noise-severe": [
+   0.055,
+   0.1275
+  ],
+  "committed, severe: jpeg-severe": [
+   0.9925,
+   1.0075
+  ],
+  "committed, severe: glare-severe": [
+   0.08,
+   0.165
+  ],
+  "committed, severe: shake-severe": [
+   0.2775,
+   0.4025
+  ],
+  "coverage, severe drops: drops-severe": [
+   0.9925,
+   1.0075
+  ]
+ },
+ "conditions": [
+  {
+   "condition": "clean",
+   "of": 400,
+   "coverage": 1,
+   "interval": [
+    0.99,
+    1
+   ],
+   "by": {
+    "candle": 1,
+    "capsules": 1,
+    "cashew": 1,
+    "pcb1": 1
+   },
+   "held": 0,
+   "withoutAWordOnGlare": 0.1375,
+   "rightWord": null,
+   "words": {},
+   "labels": {
+    "normal": 0,
+    "anomaly": 0,
+    "pairs": 199,
+    "difference": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "condition": "dim-mild",
+   "of": 400,
+   "coverage": 1,
+   "interval": [
+    0.99,
+    1
+   ],
+   "by": {
+    "candle": 1,
+    "capsules": 1,
+    "cashew": 1,
+    "pcb1": 1
+   },
+   "held": 0,
+   "withoutAWordOnGlare": 0.45,
+   "rightWord": null,
+   "words": {},
+   "labels": {
+    "normal": 0,
+    "anomaly": 0,
+    "pairs": 199,
+    "difference": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "condition": "dim-moderate",
+   "of": 400,
+   "coverage": 1,
+   "interval": [
+    0.99,
+    1
+   ],
+   "by": {
+    "candle": 1,
+    "capsules": 1,
+    "cashew": 1,
+    "pcb1": 1
+   },
+   "held": 0,
+   "withoutAWordOnGlare": 0.8,
+   "rightWord": null,
+   "words": {},
+   "labels": {
+    "normal": 0,
+    "anomaly": 0,
+    "pairs": 199,
+    "difference": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "condition": "dim-severe",
+   "of": 400,
+   "coverage": 0.0425,
+   "interval": [
+    0.0267,
+    0.067
+   ],
+   "by": {
+    "candle": 0,
+    "capsules": 0.13,
+    "cashew": 0,
+    "pcb1": 0.04
+   },
+   "held": 383,
+   "withoutAWordOnGlare": 0.9412,
+   "rightWord": 1,
+   "words": {
+    "too dark": 383
+   },
+   "labels": {
+    "normal": 0.965,
+    "anomaly": 0.95,
+    "pairs": 199,
+    "difference": [
+     -0.0151,
+     -0.032,
+     0.00185
+    ]
+   }
+  },
+  {
+   "condition": "motion-mild",
+   "of": 400,
+   "coverage": 0.98,
+   "interval": [
+    0.961,
+    0.99
+   ],
+   "by": {
+    "candle": 0.92,
+    "capsules": 1,
+    "cashew": 1,
+    "pcb1": 1
+   },
+   "held": 8,
+   "withoutAWordOnGlare": 0.06122,
+   "rightWord": 1,
+   "words": {
+    "blurred": 8
+   },
+   "labels": {
+    "normal": 0.025,
+    "anomaly": 0.015,
+    "pairs": 199,
+    "difference": [
+     -0.0101,
+     -0.0341,
+     0.014
+    ]
+   }
+  },
+  {
+   "condition": "motion-moderate",
+   "of": 400,
+   "coverage": 0.5875,
+   "interval": [
+    0.539,
+    0.635
+   ],
+   "by": {
+    "candle": 0.17,
+    "capsules": 0.45,
+    "cashew": 0.99,
+    "pcb1": 0.74
+   },
+   "held": 165,
+   "withoutAWordOnGlare": 0.004255,
+   "rightWord": 1,
+   "words": {
+    "blurred": 165
+   },
+   "labels": {
+    "normal": 0.455,
+    "anomaly": 0.37,
+    "pairs": 199,
+    "difference": [
+     -0.0804,
+     -0.133,
+     -0.0276
+    ]
+   }
+  },
+  {
+   "condition": "motion-severe",
+   "of": 400,
+   "coverage": 0.1775,
+   "interval": [
+    0.143,
+    0.218
+   ],
+   "by": {
+    "candle": 0.04,
+    "capsules": 0.02,
+    "cashew": 0.6,
+    "pcb1": 0.05
+   },
+   "held": 329,
+   "withoutAWordOnGlare": 0,
+   "rightWord": 1,
+   "words": {
+    "blurred": 329
+   },
+   "labels": {
+    "normal": 0.845,
+    "anomaly": 0.8,
+    "pairs": 199,
+    "difference": [
+     -0.0452,
+     -0.0979,
+     0.00744
+    ]
+   }
+  },
+  {
+   "condition": "defocus-mild",
+   "of": 400,
+   "coverage": 1,
+   "interval": [
+    0.99,
+    1
+   ],
+   "by": {
+    "candle": 1,
+    "capsules": 1,
+    "cashew": 1,
+    "pcb1": 1
+   },
+   "held": 0,
+   "withoutAWordOnGlare": 0.07,
+   "rightWord": null,
+   "words": {},
+   "labels": {
+    "normal": 0,
+    "anomaly": 0,
+    "pairs": 199,
+    "difference": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "condition": "defocus-moderate",
+   "of": 400,
+   "coverage": 0.81,
+   "interval": [
+    0.769,
+    0.845
+   ],
+   "by": {
+    "candle": 0.31,
+    "capsules": 0.93,
+    "cashew": 1,
+    "pcb1": 1
+   },
+   "held": 76,
+   "withoutAWordOnGlare": 0.01852,
+   "rightWord": 1,
+   "words": {
+    "blurred": 76
+   },
+   "labels": {
+    "normal": 0.215,
+    "anomaly": 0.165,
+    "pairs": 199,
+    "difference": [
+     -0.0503,
+     -0.0959,
+     -0.00459
+    ]
+   }
+  },
+  {
+   "condition": "defocus-severe",
+   "of": 400,
+   "coverage": 0.0375,
+   "interval": [
+    0.0229,
+    0.0609
+   ],
+   "by": {
+    "candle": 0.02,
+    "capsules": 0,
+    "cashew": 0.13,
+    "pcb1": 0
+   },
+   "held": 385,
+   "withoutAWordOnGlare": 0,
+   "rightWord": 1,
+   "words": {
+    "blurred": 385
+   },
+   "labels": {
+    "normal": 0.965,
+    "anomaly": 0.96,
+    "pairs": 199,
+    "difference": [
+     -0.00503,
+     -0.0377,
+     0.0276
+    ]
+   }
+  },
+  {
+   "condition": "noise-mild",
+   "of": 400,
+   "coverage": 1,
+   "interval": [
+    0.99,
+    1
+   ],
+   "by": {
+    "candle": 1,
+    "capsules": 1,
+    "cashew": 1,
+    "pcb1": 1
+   },
+   "held": 0,
+   "withoutAWordOnGlare": 0.3825,
+   "rightWord": null,
+   "words": {},
+   "labels": {
+    "normal": 0,
+    "anomaly": 0,
+    "pairs": 199,
+    "difference": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "condition": "noise-moderate",
+   "of": 400,
+   "coverage": 1,
+   "interval": [
+    0.99,
+    1
+   ],
+   "by": {
+    "candle": 1,
+    "capsules": 1,
+    "cashew": 1,
+    "pcb1": 1
+   },
+   "held": 0,
+   "withoutAWordOnGlare": 0.6725,
+   "rightWord": null,
+   "words": {},
+   "labels": {
+    "normal": 0,
+    "anomaly": 0,
+    "pairs": 199,
+    "difference": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "condition": "noise-severe",
+   "of": 400,
+   "coverage": 0.09,
+   "interval": [
+    0.0657,
+    0.122
+   ],
+   "by": {
+    "candle": 0.17,
+    "capsules": 0,
+    "cashew": 0.19,
+    "pcb1": 0
+   },
+   "held": 364,
+   "withoutAWordOnGlare": 0.8333,
+   "rightWord": 1,
+   "words": {
+    "too noisy": 364
+   },
+   "labels": {
+    "normal": 0.905,
+    "anomaly": 0.915,
+    "pairs": 199,
+    "difference": [
+     0.0151,
+     -0.00185,
+     0.032
+    ]
+   }
+  },
+  {
+   "condition": "jpeg-mild",
+   "of": 400,
+   "coverage": 1,
+   "interval": [
+    0.99,
+    1
+   ],
+   "by": {
+    "candle": 1,
+    "capsules": 1,
+    "cashew": 1,
+    "pcb1": 1
+   },
+   "held": 0,
+   "withoutAWordOnGlare": 0.1175,
+   "rightWord": null,
+   "words": {},
+   "labels": {
+    "normal": 0,
+    "anomaly": 0,
+    "pairs": 199,
+    "difference": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "condition": "jpeg-moderate",
+   "of": 400,
+   "coverage": 1,
+   "interval": [
+    0.99,
+    1
+   ],
+   "by": {
+    "candle": 1,
+    "capsules": 1,
+    "cashew": 1,
+    "pcb1": 1
+   },
+   "held": 0,
+   "withoutAWordOnGlare": 0.13,
+   "rightWord": null,
+   "words": {},
+   "labels": {
+    "normal": 0,
+    "anomaly": 0,
+    "pairs": 199,
+    "difference": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "condition": "jpeg-severe",
+   "of": 400,
+   "coverage": 1,
+   "interval": [
+    0.99,
+    1
+   ],
+   "by": {
+    "candle": 1,
+    "capsules": 1,
+    "cashew": 1,
+    "pcb1": 1
+   },
+   "held": 0,
+   "withoutAWordOnGlare": 0.1725,
+   "rightWord": null,
+   "words": {},
+   "labels": {
+    "normal": 0,
+    "anomaly": 0,
+    "pairs": 199,
+    "difference": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "condition": "glare-mild",
+   "of": 400,
+   "coverage": 1,
+   "interval": [
+    0.99,
+    1
+   ],
+   "by": {
+    "candle": 1,
+    "capsules": 1,
+    "cashew": 1,
+    "pcb1": 1
+   },
+   "held": 0,
+   "withoutAWordOnGlare": 0.1225,
+   "rightWord": null,
+   "words": {},
+   "labels": {
+    "normal": 0,
+    "anomaly": 0,
+    "pairs": 199,
+    "difference": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "condition": "glare-moderate",
+   "of": 400,
+   "coverage": 0.995,
+   "interval": [
+    0.982,
+    0.999
+   ],
+   "by": {
+    "candle": 1,
+    "capsules": 1,
+    "cashew": 1,
+    "pcb1": 0.98
+   },
+   "held": 2,
+   "withoutAWordOnGlare": 0.1156,
+   "rightWord": 1,
+   "words": {
+    "too much glare": 2
+   },
+   "labels": {
+    "normal": 0.005,
+    "anomaly": 0.005,
+    "pairs": 199,
+    "difference": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "condition": "glare-severe",
+   "of": 400,
+   "coverage": 0.1225,
+   "interval": [
+    0.0939,
+    0.158
+   ],
+   "by": {
+    "candle": 0.15,
+    "capsules": 0.18,
+    "cashew": 0.06,
+    "pcb1": 0.1
+   },
+   "held": 351,
+   "withoutAWordOnGlare": 0.2041,
+   "rightWord": 1,
+   "words": {
+    "too much glare": 351
+   },
+   "labels": {
+    "normal": 0.9,
+    "anomaly": 0.855,
+    "pairs": 199,
+    "difference": [
+     -0.0452,
+     -0.0773,
+     -0.0132
+    ]
+   }
+  },
+  {
+   "condition": "drops-mild",
+   "of": 400,
+   "coverage": 1,
+   "interval": [
+    0.99,
+    1
+   ],
+   "by": {
+    "candle": 1,
+    "capsules": 1,
+    "cashew": 1,
+    "pcb1": 1
+   },
+   "held": 0,
+   "withoutAWordOnGlare": 0.135,
+   "rightWord": null,
+   "words": {},
+   "labels": {
+    "normal": 0,
+    "anomaly": 0,
+    "pairs": 199,
+    "difference": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "condition": "drops-moderate",
+   "of": 400,
+   "coverage": 1,
+   "interval": [
+    0.99,
+    1
+   ],
+   "by": {
+    "candle": 1,
+    "capsules": 1,
+    "cashew": 1,
+    "pcb1": 1
+   },
+   "held": 0,
+   "withoutAWordOnGlare": 0.1275,
+   "rightWord": null,
+   "words": {},
+   "labels": {
+    "normal": 0,
+    "anomaly": 0,
+    "pairs": 199,
+    "difference": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "condition": "drops-severe",
+   "of": 400,
+   "coverage": 1,
+   "interval": [
+    0.99,
+    1
+   ],
+   "by": {
+    "candle": 1,
+    "capsules": 1,
+    "cashew": 1,
+    "pcb1": 1
+   },
+   "held": 0,
+   "withoutAWordOnGlare": 0.19,
+   "rightWord": null,
+   "words": {},
+   "labels": {
+    "normal": 0,
+    "anomaly": 0,
+    "pairs": 199,
+    "difference": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "condition": "shake-mild",
+   "of": 400,
+   "coverage": 1,
+   "interval": [
+    0.99,
+    1
+   ],
+   "by": {
+    "candle": 1,
+    "capsules": 1,
+    "cashew": 1,
+    "pcb1": 1
+   },
+   "held": 0,
+   "withoutAWordOnGlare": 0.185,
+   "rightWord": null,
+   "words": {},
+   "labels": {
+    "normal": 0,
+    "anomaly": 0,
+    "pairs": 199,
+    "difference": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "condition": "shake-moderate",
+   "of": 400,
+   "coverage": 0.6825,
+   "interval": [
+    0.635,
+    0.726
+   ],
+   "by": {
+    "candle": 0.69,
+    "capsules": 0.6,
+    "cashew": 0.69,
+    "pcb1": 0.75
+   },
+   "held": 127,
+   "withoutAWordOnGlare": 0.1832,
+   "rightWord": 1,
+   "words": {
+    "moving": 127
+   },
+   "labels": {
+    "normal": 0.33,
+    "anomaly": 0.305,
+    "pairs": 199,
+    "difference": [
+     -0.0251,
+     -0.0509,
+     0.000698
+    ]
+   }
+  },
+  {
+   "condition": "shake-severe",
+   "of": 400,
+   "coverage": 0.34,
+   "interval": [
+    0.295,
+    0.388
+   ],
+   "by": {
+    "candle": 0.27,
+    "capsules": 0.34,
+    "cashew": 0.41,
+    "pcb1": 0.34
+   },
+   "held": 264,
+   "withoutAWordOnGlare": 0.3015,
+   "rightWord": 1,
+   "words": {
+    "moving": 264
+   },
+   "labels": {
+    "normal": 0.685,
+    "anomaly": 0.635,
+    "pairs": 199,
+    "difference": [
+     -0.0553,
+     -0.0926,
+     -0.0179
+    ]
+   }
+  }
+ ]
+}

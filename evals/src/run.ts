@@ -29,6 +29,8 @@ import {
 import { tried } from "./harness/trial.ts";
 import type { Reading } from "./harness/types.ts";
 import { subsetOf } from "./sequences/catalogue.ts";
+import type { Marked } from "./quality/behind.ts";
+import { BEHIND, gatesBehind, readingsBehind } from "./quality/gates.ts";
 import {
   files,
   host,
@@ -43,6 +45,7 @@ import {
 const THRESHOLDS = "evals/src/harness/thresholds.json";
 const LEARNED = "evals/src/harness/learned.json";
 const RESULTS = "evals/results/nightly.json";
+const FOLDER = "data/extracted/evals";
 const WORKERS = 4;
 const SPLIT = 8;
 
@@ -120,16 +123,16 @@ const readingsFrom = (files_: readonly string[]): Tried => {
   );
 };
 
+const partsOf = (folder: string, name: string, count = WORKERS) =>
+  Array.from({ length: count }, (_, i) => `${folder}/${name}-${i}.json`);
+
 const shards = async (
   folder: string,
   name: string,
   argumentsOf: (shard: number) => readonly string[],
   count = WORKERS,
 ) => {
-  const outs = Array.from(
-    { length: count },
-    (_, i) => `${folder}/${name}-${i}.json`,
-  );
+  const outs = partsOf(folder, name, count);
   const waiting = outs.map((out, i) => ({ out, i }));
   await Promise.all(
     Array.from({ length: WORKERS }, async () => {
@@ -163,7 +166,7 @@ const mustBeMade = (run: Run, looks: readonly Look[]) => {
 
 const pullRequest = async () => {
   const start = now();
-  const folder = option("folder", "data/extracted/evals");
+  const folder = option("folder", FOLDER);
   files.mkdirSync(folder, { recursive: true });
   const looked = await shards(folder, "looks", () => [
     "look",
@@ -225,14 +228,32 @@ const pullRequest = async () => {
     throw new Error(surprises.join("\n"));
   }
   say(
-    "No inspector exists yet: every line above is of one made to fail, or of the oracle.",
+    "No inspector exists yet: every line above is of one made to fail, and what follows is of an oracle.",
   );
   say(`done in ${minutes(start)} minutes`);
 };
 
+const behind = () => {
+  const given = paths();
+  const looks = (
+    given.length > 0 ? given : partsOf(option("folder", FOLDER), "looks")
+  ).flatMap((path) => readJson<Marked[]>(path));
+  const lines = gatesBehind(
+    thresholds().pullRequest,
+    readingsBehind(jobsOf("pull-request"), looks),
+    "pullRequest",
+  );
+  say(`${BEHIND}:`);
+  lines.forEach(({ says }) => say(`  ${says}`));
+  const red = lines.filter((line) => line.red);
+  if (red.length > 0) {
+    throw new Error(red.map(({ says }) => `${BEHIND}: ${says}`).join("\n"));
+  }
+};
+
 const nightly = async () => {
   const start = now();
-  const folder = option("folder", "data/extracted/evals");
+  const folder = option("folder", FOLDER);
   files.mkdirSync(folder, { recursive: true });
   const ofSet = (set: string) =>
     paths().filter((path) => path.includes(`/${set}-`));
@@ -373,6 +394,7 @@ const power = () => {
 
 const commands: Readonly<Record<string, () => void | Promise<void>>> = {
   "pull-request": pullRequest,
+  behind,
   look,
   read,
   learn,

@@ -9,6 +9,9 @@ scripts = json.loads((repository / "package.json").read_text(encoding="utf-8"))[
     "scripts"
 ]
 workflow = (repository / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+nightly = (repository / ".github/workflows/evals-nightly.yml").read_text(
+    encoding="utf-8"
+)
 
 lint_steps = [
     "eslint .",
@@ -26,7 +29,7 @@ script_steps = {
         "uv run --locked mypy",
     ],
     "test": ["vitest run", "uv run --locked pytest"],
-    "evals": ["node evals/src/run.ts"],
+    "evals": ["node evals/src/run.ts", "node evals/src/run.ts behind"],
 }
 header = """name: ci
 
@@ -109,6 +112,18 @@ def test_the_workflow_holds_exactly_the_four_jobs() -> None:
 @pytest.mark.parametrize("name", jobs)
 def test_each_job_is_exactly_its_block(name: str) -> None:
     assert blocks(workflow)[name] == jobs[name]
+
+
+def test_the_nightly_run_judges_the_quality_gate() -> None:
+    score = blocks(nightly)["score"]
+    assert (
+        "      - if: always()\n"
+        "        run: node evals/src/quality/main.ts judge"
+        ' --name "$NAME" --commit "$COMMIT" --out out/quality.json'
+        " looks/test-*.json\n"
+    ) in score
+    assert "      COMMIT: ${{ github.sha }}\n" in score
+    assert "continue-on-error" not in nightly
 
 
 def test_reads_the_blocks_of_a_workflow() -> None:

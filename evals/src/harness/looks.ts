@@ -33,7 +33,7 @@ export const looksAt = (jobs: readonly Job[]): Look[] => {
 
 export const madeAsHashed = (
   jobs: readonly Job[],
-  looks: readonly Look[],
+  looks: readonly Pick<Look, "sequence" | "id" | "condition" | "sha256">[],
 ): string[] => {
   const { sets } = readJson<Catalogue>("data/sequences.json");
   const kept = new Map<string, string>(
@@ -47,6 +47,8 @@ export const madeAsHashed = (
     ),
   );
   const seen = new Map(looks.map((look) => [look.sequence, look]));
+  const lastAt = new Map(looks.map(({ sequence }, i) => [sequence, i]));
+  const twice = looks.filter(({ sequence }, i) => lastAt.get(sequence) !== i);
   const names = new Set(
     jobs.map(({ entry, condition }) => opaqueName(entry, condition)),
   );
@@ -66,7 +68,9 @@ export const madeAsHashed = (
         ? []
         : [`${id}/${condition}: it was made and nobody asked for it`],
     ),
-    ...(seen.size === looks.length ? [] : ["a sequence was made twice"]),
+    ...twice.map(
+      ({ id, condition }) => `${id}/${condition}: it was made twice`,
+    ),
   ];
 };
 
