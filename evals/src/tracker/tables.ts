@@ -373,18 +373,22 @@ export const tablesOf = (
   report = readJson<Report>(CALIBRATION),
   choice = readJson<Choice>(CHOICE),
   time = readJson<Timed>(TIME),
-): readonly Table[] => [
-  costsTable(choice),
-  numbersTable(report),
-  looksTable(report, "clean", "clean"),
-  looksTable(report, "drops-severe", "severe drops"),
-  readingsTable(report),
-  forecastTable(report, "clean", "clean", CATEGORIES),
-  forecastTable(report, "drops-severe", "severe drops", ["candle", "capsules"]),
-  otherMiddleTable(report, choice),
-  filmsTable(),
-  timeTable(time),
-];
+): readonly Table[] =>
+  [
+    costsTable(choice),
+    numbersTable(report),
+    looksTable(report, "clean", "clean"),
+    looksTable(report, "drops-severe", "severe drops"),
+    readingsTable(report),
+    forecastTable(report, "clean", "clean", CATEGORIES),
+    forecastTable(report, "drops-severe", "severe drops", [
+      "candle",
+      "capsules",
+    ]),
+    otherMiddleTable(report, choice),
+    filmsTable(),
+    timeTable(time),
+  ].filter((table) => table.length > 0);
 
 export const written = ([head = [], ...body]: Table) =>
   [head, head.map(() => "---"), ...body]

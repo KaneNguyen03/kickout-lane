@@ -212,6 +212,25 @@ describe("the choice, on counts whose answer is known", () => {
     expect(underAnySimple.join()).toContain("pcb1");
   });
 
+  it("says it of the tracker at the end, not of its form before the last steps", async () => {
+    const { taken, underAnySimple } = await choice(
+      countingBy((candidate, { category, rate, noise }) => {
+        if (place(candidate) !== 3) {
+          return [place(candidate) < 2 ? 8 + noise : 20, 0];
+        }
+        const worse = category === "cashew" && rate === "30";
+        return [
+          candidate.numbers.carries ? (worse ? 14 : 0) + noise : 7 + noise,
+          0,
+        ];
+      }),
+      (candidate) => (place(candidate) < 2 ? ["it exchanges numbers"] : []),
+    );
+    expect(taken.numbers.carries).toBe(true);
+    expect(underAnySimple).toHaveLength(2);
+    expect(underAnySimple.join()).toContain("30 a second, true boxes, cashew");
+  });
+
   it("takes the greatest sum only when it is better", async () => {
     const better = await choice(
       countingBy(({ pairing }, { noise }) => [

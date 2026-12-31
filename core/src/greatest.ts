@@ -1,4 +1,4 @@
-import type { Pair, Pairing } from "@kickout-lane/core";
+import type { Pair, Pairing } from "./track.ts";
 
 const alike = (pairs: readonly Pair[], side: "track" | "box") => {
   const own = new Map<number, Pair[]>();

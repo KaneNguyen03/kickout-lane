@@ -24,9 +24,9 @@ const broken: readonly (Bend & {
 })[] = [
   {
     fault: "one box given to two tracks",
-    file: "track.ts",
-    from: "if (tracks.has(track) || boxes.has(box)) {",
-    to: "if (tracks.has(track)) {",
+    file: "greatest.ts",
+    from: "      rowAt[boxes.indexOf(box) + 1] === tracks.indexOf(track) + 1,",
+    to: "      box >= 0 && track >= 0,",
     caughtBy: "a box belongs to one track",
     says: "a box has two tracks",
   },

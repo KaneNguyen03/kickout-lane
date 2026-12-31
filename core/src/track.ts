@@ -1,3 +1,4 @@
+import { greatestSum } from "./greatest.ts";
 import { SURE } from "./quality.ts";
 import { seedOf } from "./random.ts";
 import { FRAME, type Box } from "./scene.ts";
@@ -27,6 +28,7 @@ export type Form = {
 
 export type Tracking = {
   readonly form: Form;
+  readonly pairing: "best first" | "greatest sum";
   readonly least: number;
   readonly coast: number;
   readonly begins: 1 | 2;
@@ -368,10 +370,16 @@ export const bestFirst: Pairing = (pairs) => {
     });
 };
 
-export const trackerOf = (
-  { form, least, coast, begins, speedOver, carries }: Tracking,
-  pairing: Pairing = bestFirst,
-): Tracker => {
+export const trackerOf = ({
+  form,
+  pairing,
+  least,
+  coast,
+  begins,
+  speedOver,
+  carries,
+}: Tracking): Tracker => {
+  const paired: Pairing = pairing === "greatest sum" ? greatestSum : bestFirst;
   let known: readonly Known[] = [];
   let numbers = 0;
   let times: readonly number[] = [];
@@ -630,14 +638,14 @@ export const trackerOf = (
       );
       const places = placesAt(at, common, extra);
       const met = new Map(
-        pairing(pairsAt(at, places, lined)).map(({ track, box }) => [
+        paired(pairsAt(at, places, lined)).map(({ track, box }) => [
           track,
           box,
         ]),
       );
       if (extra !== NOWHERE) {
         const taken = new Set(met.values());
-        pairing(
+        paired(
           pairsAt(at, placesAt(at, common, NOWHERE), lined).filter(
             ({ track, box }) => !met.has(track) && !taken.has(box),
           ),

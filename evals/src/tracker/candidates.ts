@@ -1,19 +1,17 @@
 import {
-  bestFirst,
   trackerOf,
   type Box,
   type Form,
   type Tracker,
   type Tracking,
 } from "@kickout-lane/core";
-import { greatestSum } from "./greatest.ts";
 
-export type Numbers = Omit<Tracking, "form"> & {
+export type Numbers = Omit<Tracking, "form" | "pairing"> & {
   readonly reach: number;
 };
 export type Candidate = {
   readonly form: string;
-  readonly pairing: "best first" | "greatest sum";
+  readonly pairing: Tracking["pairing"];
   readonly numbers: Numbers;
 };
 
@@ -137,10 +135,7 @@ export const trackerFor = ({
   }
   return chosen === null
     ? nearestCentre(numbers)
-    : trackerOf(
-        { form: chosen, ...numbers },
-        pairing === "greatest sum" ? greatestSum : bestFirst,
-      );
+    : trackerOf({ form: chosen, pairing, ...numbers });
 };
 
 export const nameOf = ({

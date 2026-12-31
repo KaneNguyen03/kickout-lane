@@ -3,14 +3,16 @@ import { describe, expect, it } from "vitest";
 import { entriesOf } from "../harness/choice.ts";
 import { HOLD_REASONS } from "../harness/types.ts";
 import { files, readJson, sha256 } from "../sequences/system.ts";
+import { rowOf } from "./against.ts";
 import { beltOf } from "./boxes.ts";
 import { FORMS, STILL, trackerFor } from "./candidates.ts";
 import { countsOf, followed, type Counts } from "./count.ts";
-import type { Beside, NumbersOf, Report } from "./figures.ts";
+import type { Beside, LooksOf, NumbersOf, Report } from "./figures.ts";
 import { FROZEN, amendmentIn, hashesNow, notThePlans } from "./frozen.ts";
+import { looksIn, type Looks } from "./looks.ts";
 import { jobsHere, pictureFrom, type Shifts } from "./shifts.ts";
-import { CALIBRATION, tablesOf } from "./tables.ts";
-import { RATES } from "./worked.ts";
+import { CALIBRATION, TIME, tablesOf, type Timed } from "./tables.ts";
+import { PLAYED, RATES } from "./worked.ts";
 
 const report = readJson<
   Report & {
@@ -41,17 +43,28 @@ describe("what is frozen and what is written of the tracker", () => {
     );
     expect(taken.numbers).toMatchObject(
       Object.fromEntries(
-        Object.entries(TRACKING).filter(([name]) => name !== "form"),
+        Object.entries(TRACKING).filter(
+          ([name]) => name !== "form" && name !== "pairing",
+        ),
       ),
     );
     expect(FORMS[taken.form]).toEqual(TRACKING.form);
-    expect(taken).toMatchObject({
-      form: "always by both",
-      pairing: "best first",
-    });
+    expect(taken.pairing).toBe(TRACKING.pairing);
     expect(report.beside.chosen).toEqual(taken);
     expect(report.commit).toMatch(/^[0-9a-f]{40}$/);
     expect(report.frozen).toEqual(hashes);
+  });
+
+  it("the time was taken with the tracker that is frozen", () => {
+    const time = readJson<Timed>(TIME);
+    expect(time.commit).toMatch(/^[0-9a-f]{40}$/);
+    expect(time.runners).toHaveLength(8);
+    expect(Object.keys(time.files).sort()).toEqual([
+      "core/src/crops.ts",
+      "core/src/track.ts",
+      "core/src/tracking.ts",
+    ]);
+    expect(hashes).toMatchObject(time.files);
   });
 
   it("the page holds every row that the figures give, and the example that is type-checked", () => {
@@ -88,13 +101,15 @@ describe("what is frozen and what is written of the tracker", () => {
   });
 });
 
-describe("the hardest cell counted again: capsules under severe shake at 6 frames a second", () => {
+describe("two rows counted again: capsules under severe shake at 6 frames a second, and their looks at the phone's sum", () => {
   const read = readJson<Shifts[]>("data/tracker-shifts.json");
   const pictureOf = pictureFrom(read);
-  const jobs = jobsHere(entriesOf("calibration")).filter(
-    ({ entry, condition }) =>
-      entry.category === "capsules" && condition.kind === "shake",
-  );
+  const capsulesUnder = (kind: "shake" | "clean") =>
+    jobsHere(entriesOf("calibration")).filter(
+      ({ entry, condition }) =>
+        entry.category === "capsules" && condition.kind === kind,
+    );
+  const jobs = capsulesUnder("shake");
   const [, , rate] = RATES;
   const published = (where: Partial<NumbersOf>) =>
     report.numbers.find((row) =>
@@ -128,7 +143,7 @@ describe("the hardest cell counted again: capsules under severe shake at 6 frame
     "on %s boxes the frozen tracker gives the published counts",
     async (boxes) => {
       expect(jobs).toHaveLength(100);
-      expect(read).toHaveLength(100);
+      expect(read).toHaveLength(200);
       expect(await counted(boxes, () => trackerOf(TRACKING))).toEqual(
         published({ boxes, tracker: "chosen" }),
       );
@@ -140,5 +155,32 @@ describe("the hardest cell counted again: capsules under severe shake at 6 frame
     expect(await counted("bent", () => trackerFor(still))).toEqual(
       published({ boxes: "bent", tracker: "still" }),
     );
+  });
+
+  it("and the frozen choice of crops gives the published looks", async () => {
+    const own: Partial<LooksOf> = {
+      category: "capsules",
+      condition: "clean",
+      boxes: "true",
+      at: PLAYED.phone.name,
+      crops: 1,
+      numbers: "the tracker's",
+      who: "by the rule",
+    };
+    const sums: Record<string, number> = {};
+    for (const job of capsulesUnder("clean")) {
+      const belt = beltOf(job, "true");
+      const looks: Looks = looksIn(
+        belt,
+        await PLAYED.phone.worked(belt.plan),
+        trackerOf(TRACKING),
+        pictureOf(job, PLAYED.phone.name),
+        { who: "by the rule", crops: 1 },
+      );
+      for (const [name, value] of Object.entries(looks)) {
+        sums[name] = (sums[name] ?? 0) + value;
+      }
+    }
+    expect(sums).toEqual(rowOf(report.looks, own)?.counts);
   });
 });

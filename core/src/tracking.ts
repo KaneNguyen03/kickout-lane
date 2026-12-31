@@ -2,9 +2,10 @@ import type { Tracking } from "./track.ts";
 
 export const TRACKING: Tracking = {
   form: { guess: "others", election: "always", proposed: "by both" },
-  least: 0.2,
+  pairing: "greatest sum",
+  least: 0.3,
   coast: 500,
   begins: 1,
-  speedOver: 267,
-  carries: false,
+  speedOver: 533,
+  carries: true,
 };

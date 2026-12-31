@@ -4,6 +4,7 @@ export * from "./clock.ts";
 export * from "./crops.ts";
 export * from "./degrade.ts";
 export * from "./gate.ts";
+export * from "./greatest.ts";
 export * from "./image.ts";
 export * from "./jpeg.ts";
 export * from "./limits.ts";

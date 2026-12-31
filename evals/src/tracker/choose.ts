@@ -316,14 +316,7 @@ export const chosen = async (
         `every candidate is dropped\n${[...dropped].map(([name, why]) => `${name}\n  ${why.join("\n  ")}`).join("\n")}`,
       );
     }
-    return {
-      taken: note(simplest, Object.fromEntries(dropped), rows),
-      underAnySimple: underTheSimple(
-        pool,
-        candidates.indexOf(simplest),
-        [0, 1],
-      ),
-    };
+    return note(simplest, Object.fromEntries(dropped), rows);
   };
 
   const own: Candidate[] = [];
@@ -338,7 +331,7 @@ export const chosen = async (
       await beginningOf(`${form}, its beginning and speed`, form, numbers),
     );
   }
-  const { taken: form, underAnySimple } = await formOf(own);
+  const form = await formOf(own);
   const orElse = async (step: string, plain: Candidate, other: Candidate) => {
     const { rows, note } = await ranked(step, [plain, other]);
     const broken = breaking(other);
@@ -363,6 +356,12 @@ export const chosen = async (
   if (broken.length > 0) {
     throw new Error(`what is taken breaks a property: ${broken.join("; ")}`);
   }
+  const besideTheSimple = [...own.slice(0, 2), taken];
+  const underAnySimple = underTheSimple(
+    pooled(await counting(besideTheSimple), besideTheSimple.length),
+    2,
+    [0, 1],
+  );
   const least = otherMiddles.get(taken.form);
   return {
     rounds,

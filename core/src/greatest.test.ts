@@ -1,6 +1,7 @@
-import { bestFirst, streamOf, type Pair } from "@kickout-lane/core";
 import { describe, expect, it } from "vitest";
 import { greatestSum } from "./greatest.ts";
+import { streamOf } from "./random.ts";
+import { bestFirst, type Pair } from "./track.ts";
 
 const sumOf = (pairs: readonly Pair[]) =>
   pairs.reduce((sum, { score }) => sum + score, 0);
