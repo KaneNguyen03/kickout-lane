@@ -57,10 +57,10 @@ export const qualityOf = (numbers: Numbers, limits: QualityLimits): Quality => {
       return [];
     }
     const value = measure.of(numbers);
+    const known = value !== null && Number.isFinite(value);
     const over =
-      value !== null &&
-      (measure.worse === "low" ? value < limit : value > limit);
-    return [{ word, over, known: value !== null }];
+      known && (measure.worse === "low" ? value < limit : value > limit);
+    return [{ word, over, known }];
   });
   const held = read.filter(({ over }) => over).map(({ word }) => word);
   return {

@@ -8,19 +8,19 @@ import { streamOf } from "./random.ts";
 const WIDTH = 640;
 const HEIGHT = 360;
 
-const cloth = (shiftX = 0, shiftY = 0): Rgb => {
+const cloth = (shiftX = 0, shiftY = 0, width = WIDTH, height = HEIGHT): Rgb => {
   const random = streamOf("cloth");
   const side = 64;
   const cells = Array.from({ length: side * side }, () =>
     random.between(60, 190),
   );
-  const image = blank(WIDTH, HEIGHT);
-  for (let y = 0; y < HEIGHT; y += 1) {
-    for (let x = 0; x < WIDTH; x += 1) {
+  const image = blank(width, height);
+  for (let y = 0; y < height; y += 1) {
+    for (let x = 0; x < width; x += 1) {
       const column = Math.floor((x - shiftX + 640) / 12) % side;
       const row = Math.floor((y - shiftY + 640) / 12) % side;
       const value = Math.round(cells[row * side + column] ?? 0);
-      image.data.fill(value, (y * WIDTH + x) * 3, (y * WIDTH + x) * 3 + 3);
+      image.data.fill(value, (y * width + x) * 3, (y * width + x) * 3 + 3);
     }
   }
   return image;
@@ -108,6 +108,22 @@ describe("the movement between two frames", () => {
     expect(shaken.jerk).toBeGreaterThan(10);
   });
 
+  it.each([
+    ["of the same shape", WIDTH / 2, HEIGHT / 2],
+    ["as wide as before", WIDTH, HEIGHT / 2],
+    ["as high as before", WIDTH / 2, HEIGHT],
+  ])("a picture of another size, %s, is not compared", (_, width, height) => {
+    const read = meterOf();
+    read(clean, 0);
+    expect(read(cloth(4), 1000 / 30).shaken).toBeNull();
+    expect(read(cloth(8), 2000 / 30).shaken).not.toBeNull();
+    const smaller = [12, 16].map((x, i) =>
+      read(cloth(x, 0, width, height), ((3 + i) * 1000) / 30),
+    );
+    expect(smaller[0]).toMatchObject({ dx: null, sure: null, shaken: null });
+    expect(smaller[1]?.dx ?? NaN).toBeCloseTo(4, 0);
+  });
+
   it("a row of like parts on a plain belt says that it cannot tell one place from the next", () => {
     const row = (shift: number) => {
       const image = blank(WIDTH, HEIGHT);
@@ -165,6 +181,53 @@ describe("the shake of the last half second", () => {
     expect(shaken([...once, [72, 0], [80, 0]], 4).at(-1) ?? NaN).toBeLessThan(
       2,
     );
+  });
+});
+
+describe("a shift that fits another place as well counts for nothing", () => {
+  const black = blank(WIDTH, HEIGHT);
+  const passing = (blackAt: number, shakenAt = -1) => {
+    const read = meterOf();
+    return Array.from({ length: 24 }, (_, i) =>
+      read(
+        i === blackAt ? black : cloth(20 * i, i === shakenAt ? 20 : 0),
+        (i * 1000) / 30,
+      ),
+    );
+  };
+
+  it("not for a jerk, on either side of it", () => {
+    const seen = passing(12);
+    [12, 13].forEach((i) => {
+      expect(seen[i]?.sure ?? NaN).toBeLessThan(1.2);
+    });
+    expect(seen.slice(12, 15).map(({ jerk }) => jerk)).toEqual([
+      null,
+      null,
+      null,
+    ]);
+    expect(seen[15]?.jerk ?? NaN).toBeLessThan(3);
+    seen.slice(2).forEach(({ shaken }) => {
+      expect(shaken ?? NaN).toBeLessThan(3);
+    });
+  });
+
+  it("and it ends no memory: the jerk before it and the travel stay", () => {
+    const seen = passing(14, 12);
+    expect(seen[16]?.shaken ?? NaN).toBeGreaterThan(15);
+    expect(passing(-1)[15]?.lifted).not.toBeNull();
+    expect(seen[15]?.lifted).not.toBeNull();
+  });
+
+  it("not as travel: a plain belt with a white rail that stands still gets no word on glare", () => {
+    const still = blank(WIDTH, HEIGHT);
+    still.data.fill(72);
+    still.data.fill(236, 0, 40 * WIDTH * 3);
+    const read = meterOf();
+    const seen = Array.from({ length: 24 }, (_, i) =>
+      read(still, (i * 1000) / 30),
+    );
+    expect(seen.map(({ lifted }) => lifted)).toEqual(seen.map(() => null));
   });
 });
 

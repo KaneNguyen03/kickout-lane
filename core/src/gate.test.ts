@@ -93,6 +93,22 @@ describe("what the gate does not know", () => {
     expect(qualityOf({ ...unsure, light: 20 }, limits).word).toBe("too dark");
   });
 
+  it("a value that is not finite is not known", () => {
+    const nothing = {
+      ...good,
+      light: NaN,
+      grain: Infinity,
+      across: [NaN, NaN],
+      down: [NaN, NaN],
+    } as const;
+    expect(qualityOf(nothing, limits)).toEqual({
+      over: [],
+      word: null,
+      notKnown: ["too dark", "too noisy", "blurred"],
+    });
+    expect(gateOf(limits)(blank(12, 12), 0).notKnown).toContain("blurred");
+  });
+
   it("a measure without a limit says nothing", () => {
     const dark = { ...good, light: 5 };
     expect(qualityOf(dark, { ...limits, "too dark": null }).word).not.toBe(

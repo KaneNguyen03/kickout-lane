@@ -6,6 +6,8 @@ Plan entry 10. This page and the code it describes (`core/src/quality.ts`, `core
 
 What this rule does not hold is reported. There is no third set of measures.
 
+**31 December 2026, before test was read:** the code did not do what two sentences of this page say. It asked only the later shift of a jerk to be sure, and it added shifts that it had thrown away to the picture's travel, so that a picture that stands still could get a word on glare. The code was mended to say what the page says, and the same rule, with nothing in it chosen anew, was run once more on calibration.
+
 ## What is measured
 
 On the whole picture, with nothing known of the photograph, its parts or its label.

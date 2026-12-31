@@ -263,6 +263,7 @@ const liftedIn = (moments: readonly Moment[], width: number) => {
   );
 };
 
+const NOWHERE: Speed = [0, 0];
 const NOT_MOVED = {
   dx: null,
   dy: null,
@@ -278,26 +279,28 @@ export const meterOf = () => {
     if (
       !last ||
       lasted <= 0 ||
-      last.small.width !== now.small.width ||
-      last.small.height !== now.small.height
+      last.profiles.along.length !== now.profiles.along.length ||
+      last.profiles.down.length !== now.profiles.down.length
     ) {
       return { moved: NOT_MOVED, speed: null };
     }
     const across = shiftOf(last.profiles.along, now.profiles.along);
     const down = shiftOf(last.profiles.down, now.profiles.down);
-    const speed: Speed = [
-      (across.shift * FRAME_MS) / lasted,
-      (down.shift * FRAME_MS) / lasted,
-    ];
+    const sure = Math.min(across.sure, down.sure);
+    const speed: Speed | null =
+      sure >= SURE
+        ? [(across.shift * FRAME_MS) / lasted, (down.shift * FRAME_MS) / lasted]
+        : null;
     return {
       speed,
       moved: {
         dx: across.shift,
         dy: down.shift,
-        jerk: last.speed
-          ? Math.hypot(speed[0] - last.speed[0], speed[1] - last.speed[1])
-          : null,
-        sure: Math.min(across.sure, down.sure),
+        jerk:
+          speed && last.speed
+            ? Math.hypot(speed[0] - last.speed[0], speed[1] - last.speed[1])
+            : null,
+        sure,
       },
     };
   };
@@ -309,11 +312,13 @@ export const meterOf = () => {
     const moment: Moment = {
       at,
       places: shrunk(small, PLACE),
-      shift: [moved.dx ?? 0, moved.dy ?? 0],
-      jerk: moved.sure !== null && moved.sure >= SURE ? moved.jerk : null,
+      shift: speed ? [moved.dx ?? 0, moved.dy ?? 0] : NOWHERE,
+      jerk: moved.jerk,
     };
     moments = [
-      ...(speed ? moments.filter((past) => at - past.at <= LAMP_MS) : []),
+      ...(moved.dx === null
+        ? []
+        : moments.filter((past) => at - past.at <= LAMP_MS)),
       moment,
     ];
     return {
