@@ -20,13 +20,17 @@ import {
   trackerFor,
   type Candidate,
 } from "./candidates.ts";
-import { chosen, type Counted } from "./choose.ts";
+import { chosen, type Chosen, type Counted } from "./choose.ts";
 import { countsOf, followed } from "./count.ts";
-import { reportOn } from "./figures.ts";
+import { reportOn, type Report } from "./figures.ts";
+import * as gate from "../quality/frozen.ts";
+import { NOT_MET } from "../quality/gates.ts";
+import type { Open } from "../quality/open.ts";
+import { testBeside } from "./against.ts";
 import { amendmentIn, hashesNow, notThePlans } from "./frozen.ts";
 import { brokenBy } from "./properties.ts";
 import { jobsHere, pictureFrom, shiftsIn, type Shifts } from "./shifts.ts";
-import { tablesOf, written } from "./tables.ts";
+import { CALIBRATION, TEST, tablesOf, written } from "./tables.ts";
 import { RATES } from "./worked.ts";
 
 const [command = "", ...rest] = host.argv.slice(2);
@@ -34,7 +38,6 @@ const option = (name: string, fallback: string) =>
   rest[rest.indexOf(`--${name}`) + 1 || rest.length] ?? fallback;
 const say = (text: string) => files.writeFileSync(1, `${text}\n`);
 const CHOICE = "evals/results/tracker/choice.json";
-const CALIBRATION = "evals/results/tracker/calibration.json";
 const paths = () =>
   rest.filter(
     (value, i) =>
@@ -44,10 +47,12 @@ const minutes = (since: number) => ((now() - since) / 60_000).toFixed(1);
 
 const setHere = () => {
   const set = option("set", "calibration") as Entry["set"];
-  const changed = notThePlans(
-    hashesNow(),
-    amendmentIn(files.readFileSync("docs/plan.md", "utf8")),
-  );
+  const plan = files.readFileSync("docs/plan.md", "utf8");
+  const { amendment } = readJson<Open>(NOT_MET);
+  const changed = [
+    ...notThePlans(hashesNow(), amendmentIn(plan)),
+    ...gate.notThePlans(gate.hashesNow(), gate.amendmentIn(plan, amendment)),
+  ];
   if (set === "test" && changed.length > 0) {
     throw new Error(
       `test is read with what the plan froze: ${changed.join(", ")}`,
@@ -172,8 +177,9 @@ const choose = async () => {
 };
 
 const report = async () => {
-  const { own, taken } = readJson<Awaited<ReturnType<typeof chosen>>>(
-    option("choice", CHOICE),
+  const set = setHere();
+  const { own, taken, otherMiddle } = readJson<Chosen>(
+    set === "test" ? CHOICE : option("choice", CHOICE),
   );
   const called = (form: string) => {
     const found = own.find((one) => one.form === form);
@@ -182,7 +188,6 @@ const report = async () => {
     }
     return found;
   };
-  const set = setHere();
   const commit = option("commit", "");
   if (!/^[0-9a-f]{40}$/.test(commit)) {
     throw new Error("say with --commit which commit this is");
@@ -191,6 +196,9 @@ const report = async () => {
     chosen: taken,
     still: called(STILL),
     centre: called(CENTRE),
+    ...(otherMiddle && set === "calibration"
+      ? { "the other middle": otherMiddle }
+      : {}),
   };
   writeRows(option("out", CALIBRATION), {
     set,
@@ -208,6 +216,14 @@ const commands: Readonly<Record<string, () => void | Promise<void>>> = {
   report,
   tables: () => {
     say(tablesOf().map(written).join("\n\n"));
+  },
+  against: () => {
+    const [calibration, test] = [CALIBRATION, option("test", TEST)].map(
+      (path) => readJson<Report>(path),
+    );
+    if (calibration && test) {
+      say(written(testBeside(calibration, test)));
+    }
   },
 };
 const chosenCommand = commands[command];

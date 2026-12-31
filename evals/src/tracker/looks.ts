@@ -10,7 +10,7 @@ import {
   type Tracker,
 } from "@kickout-lane/core";
 import type { Belt, Handed } from "./boxes.ts";
-import { carriedIn, isShared, type Step } from "./count.ts";
+import { carriedIn, isSharedFor, type Step } from "./count.ts";
 
 export type Way = {
   readonly who: "by the rule" | "fair turns";
@@ -26,7 +26,10 @@ export type Looks = {
   readonly bound: number;
   readonly crops: number;
   readonly spentInVain: number;
+  readonly spare: number;
+  readonly forecastTooLong: number;
   readonly onNothing: number;
+  readonly onNothingInstead: number;
   readonly givenUpWrongly: number;
 };
 
@@ -87,7 +90,16 @@ export const looksIn = (
   const known = new Map<number, Known>();
   const lastLooked = new Map<number, number>();
   const steps: Step[] = [];
-  const looked: { part: number | null; number: number; whole: boolean }[] = [];
+  const looked: {
+    readonly part: number | null;
+    readonly number: number;
+    readonly whole: boolean;
+    readonly forecast: boolean;
+    readonly truly: boolean;
+    readonly instead: boolean;
+  }[] = [];
+  const needOf = (part: number) =>
+    belt.defective[part] === true ? DEFECTIVE : BEFORE;
   const passedOver = new Set<number>();
   const lookableAfter = Array.from({ length: belt.parts }, () => 0);
   worked.forEach((frame) => {
@@ -96,6 +108,9 @@ export const looksIn = (
     });
   });
   let mostCrops = 0;
+  if (pictures && pictures.length !== worked.length) {
+    throw new Error(`${pictures.length} shifts of ${worked.length} frames`);
+  }
 
   for (const [i, frame] of worked.entries()) {
     const shown = belt.frames.get(frame);
@@ -157,19 +172,26 @@ export const looksIn = (
         part !== undefined &&
         !chosen.includes(track.number) &&
         framesLeft(track, between) < track.needs &&
-        (lookableAfter[part] ?? 0) >= track.needs
+        (lookableAfter[part] ?? 0) >= needOf(part) - track.own.looks
       ) {
         passedOver.add(part);
       }
     }
+    const partWaits = open.some(
+      ({ number, box }) =>
+        !chosen.includes(number) && handedAt.get(box)?.of.length === 1,
+    );
     for (const track of open.filter(({ number }) => chosen.includes(number))) {
       const { own, box, number } = track;
       const of = handedAt.get(box)?.of ?? [];
       const [part] = of;
       const alone = of.length === 1 && part !== undefined ? part : null;
+      const forecast = framesLeft(track, between) >= track.needs;
+      const truly =
+        alone !== null &&
+        (lookableAfter[alone] ?? 0) >= needOf(alone) - own.looks;
       own.looks += 1;
-      own.needed =
-        alone !== null && belt.defective[alone] === true ? DEFECTIVE : BEFORE;
+      own.needed = alone === null ? BEFORE : needOf(alone);
       own.at = frame;
       own.x = box[0] + box[2] / 2;
       lastLooked.set(number, frame);
@@ -177,6 +199,9 @@ export const looksIn = (
         part: alone,
         number,
         whole: alone !== null && whole.has(alone),
+        forecast,
+        truly,
+        instead: alone === null && partWaits,
       });
     }
     shown.inside.forEach((part) => {
@@ -189,26 +214,33 @@ export const looksIn = (
     const byNumber = new Map<number, number>();
     for (const one of looked) {
       const own = carried.get(one.number);
-      if (one.part === part && one.whole && own && !isShared(own)) {
+      if (one.part === part && one.whole && own && !isSharedFor(part, own)) {
         byNumber.set(one.number, (byNumber.get(one.number) ?? 0) + 1);
       }
     }
     return Math.max(0, ...byNumber.values());
   });
-  const enough = byPart.map(
-    (looks, part) =>
-      looks >= (belt.defective[part] === true ? DEFECTIVE : BEFORE),
+  const enough = byPart.map((looks, part) => looks >= needOf(part));
+  const inVain = looked.filter(({ part }) => part !== null && !enough[part]);
+  const defective = belt.defective.filter(Boolean).length;
+  const threes = Math.min(defective, Math.floor(mostCrops / DEFECTIVE));
+  const fours = Math.min(
+    belt.parts - defective,
+    Math.floor((mostCrops - threes * DEFECTIVE) / BEFORE),
   );
   return {
     parts: belt.parts,
     three: byPart.filter((looks) => looks >= DEFECTIVE).length,
     four: byPart.filter((looks) => looks >= BEFORE).length,
     enough: enough.filter(Boolean).length,
-    bound: Math.min(belt.parts, Math.floor(mostCrops / BEFORE)),
+    bound: threes + fours,
     crops: looked.length,
-    spentInVain: looked.filter(({ part }) => part !== null && !enough[part])
+    spentInVain: inVain.length,
+    spare: inVain.filter(({ forecast }) => !forecast).length,
+    forecastTooLong: inVain.filter(({ forecast, truly }) => forecast && !truly)
       .length,
     onNothing: looked.filter(({ part }) => part === null).length,
+    onNothingInstead: looked.filter(({ instead }) => instead).length,
     givenUpWrongly: [...passedOver].filter((part) => !enough[part]).length,
   };
 };

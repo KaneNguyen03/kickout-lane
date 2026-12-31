@@ -1,27 +1,33 @@
 import { TRACKING, trackerOf } from "@kickout-lane/core";
 import { CATEGORIES } from "../quality/report.ts";
 import { readJson } from "../sequences/system.ts";
-import type { Compared, Round } from "./choose.ts";
+import type { Chosen, Compared } from "./choose.ts";
 import type { Looks } from "./looks.ts";
 import type { LooksOf, NumbersOf, Report } from "./figures.ts";
 import { DRAWN, toldOf } from "./films.ts";
+import { rowOf, shareWithin, type Table } from "./against.ts";
 
-export type Table = readonly (readonly string[])[];
 export type Timed = {
-  readonly runner: string;
-  readonly processor: string;
-  readonly rows: readonly {
-    readonly throttle: number;
-    readonly parts: number;
-    readonly boxes: number;
-    readonly tracker: { readonly p50: number; readonly p95: number };
+  readonly commit: string;
+  readonly files: Readonly<Record<string, string>>;
+  readonly runners: readonly {
+    readonly runner: string;
+    readonly processor: string;
+    readonly rows: readonly {
+      readonly throttle: number;
+      readonly parts: number;
+      readonly by: number;
+      readonly boxes: number;
+      readonly tracker: { readonly p50: number; readonly p95: number };
+    }[];
   }[];
 };
-export type Choice = { readonly rounds: readonly Round[] };
+export type Choice = Chosen;
 
 const CHOICE = "evals/results/tracker/choice.json";
 export const CALIBRATION = "evals/results/tracker/calibration.json";
-const TIME = "evals/results/tracker/time.json";
+export const TEST = "evals/results/tracker/test.json";
+export const TIME = "evals/results/tracker/time.json";
 
 const CONDITIONS = [
   ["clean", "clean"],
@@ -57,12 +63,7 @@ const costsTable = ({ rounds }: Choice): Table => {
 };
 
 const numbersTable = ({ numbers }: Report): Table => {
-  const find = (where: Partial<NumbersOf>) =>
-    numbers.find((row) =>
-      Object.entries(where).every(
-        ([name, value]) => row.where[name as keyof NumbersOf] === value,
-      ),
-    );
+  const find = (where: Partial<NumbersOf>) => rowOf(numbers, where);
   return [
     [
       "Part, condition, frames a second",
@@ -71,7 +72,7 @@ const numbersTable = ({ numbers }: Report): Table => {
       "Kept, bent boxes",
       "Shared",
       "Lost",
-      "Exchanged",
+      "Exchanged, times",
       "Found again",
       "Two under one number",
       "Tracks on nothing",
@@ -89,10 +90,6 @@ const numbersTable = ({ numbers }: Report): Table => {
               const row = find({ category, condition, rate, tracker, boxes });
               return two(share(row?.counts.kept ?? 0, row?.counts.parts ?? 0));
             }).join(" / ");
-          const kept = (row: typeof right) =>
-            row
-              ? `${three(share(row.counts.kept, row.counts.parts))} (${three(row.between[0])} to ${three(row.between[1])})`
-              : "–";
           const both = (
             figure:
               "shared" | "lost" | "exchanged" | "foundAgain" | "twoUnderOne",
@@ -101,8 +98,8 @@ const numbersTable = ({ numbers }: Report): Table => {
           return [
             `${category}, ${name}, ${rate}`,
             `${right?.counts.parts ?? "–"} / ${bent?.counts.parts ?? "–"}`,
-            kept(right),
-            kept(bent),
+            shareWithin(right, "kept"),
+            shareWithin(bent, "kept"),
             both("shared"),
             both("lost"),
             both("exchanged"),
@@ -130,11 +127,7 @@ const LINES = [
 const looksFinder =
   ({ looks }: Report) =>
   (where: Partial<LooksOf>) =>
-    looks.find((row) =>
-      Object.entries(where).every(
-        ([name, value]) => row.where[name as keyof LooksOf] === value,
-      ),
-    );
+    rowOf(looks, where);
 
 const shareOf = (
   row: { readonly counts: Looks } | undefined,
@@ -168,10 +161,9 @@ const looksTable = (
           who: "by the rule",
         } as const;
         const row = find(own);
-        const [low = NaN, high = NaN] = row?.between ?? [];
         return [
           `${category}, ${name}, ${called}`,
-          `${shareOf(row, "enough")} (${two(low)} to ${two(high)})`,
+          shareWithin(row, "enough", 2),
           shareOf(row, "three"),
           shareOf(row, "four"),
           shareOf(find({ ...own, boxes: "bent" }), "enough"),
@@ -230,22 +222,29 @@ const readingsTable = (report: Report): Table => {
   ];
 };
 
-const forecastTable = (report: Report): Table => {
+const forecastTable = (
+  report: Report,
+  condition: string,
+  called: string,
+  categories: readonly string[],
+): Table => {
   const find = looksFinder(report);
   return [
     [
-      "The forecast, clean",
+      `The forecast, ${called}`,
       "Crops, true / bent",
-      "Spent on parts that then left without enough",
-      "Spent on nothing or on two parts",
+      "For parts that then left without enough",
+      "Of these spare: the forecast had given the part up",
+      "Of these on a forecast that was too long",
+      "On nothing or on two parts",
       "Parts given up that could have made it",
     ],
-    ...CATEGORIES.flatMap((category) =>
+    ...categories.flatMap((category) =>
       LINES.map(([name, at, crops]) => {
         const rows = BOXES.map((boxes) =>
           find({
             category,
-            condition: "clean",
+            condition,
             at,
             crops,
             boxes,
@@ -253,16 +252,52 @@ const forecastTable = (report: Report): Table => {
             who: "by the rule",
           }),
         );
-        const both = (say: (counts: Looks) => string) =>
-          rows.map((row) => (row ? say(row.counts) : "–")).join(" / ");
+        const both = (figure: keyof Looks) =>
+          rows.map((row) => row?.counts[figure] ?? "–").join(" / ");
         return [
-          `${category}, ${name}, forecast`,
-          both((counts) => String(counts.crops)),
-          both(({ spentInVain, crops: all }) => two(share(spentInVain, all))),
-          both(({ onNothing, crops: all }) => two(share(onNothing, all))),
-          both(({ givenUpWrongly, parts }) => `${givenUpWrongly} of ${parts}`),
+          `${category}, ${name}, forecast, ${called}`,
+          both("crops"),
+          both("spentInVain"),
+          both("spare"),
+          both("forecastTooLong"),
+          both("onNothing"),
+          both("givenUpWrongly"),
         ];
       }),
+    ),
+  ];
+};
+
+const otherMiddleTable = (report: Report, choice: Choice): Table => {
+  const { taken, otherMiddle } = choice;
+  if (!otherMiddle) {
+    return [];
+  }
+  const find = (
+    category: string,
+    condition: string,
+    rate: string,
+    boxes: "true" | "bent",
+    tracker: NumbersOf["tracker"],
+  ) => rowOf(report.numbers, { category, condition, rate, boxes, tracker });
+  return [
+    [
+      "Kept, by the two middle values",
+      `Least IoU ${taken.numbers.least}, taken`,
+      `Least IoU ${otherMiddle.numbers.least}`,
+    ],
+    ...["candle", "capsules"].flatMap((category) =>
+      RATES.flatMap((rate) =>
+        BOXES.map((boxes) => [
+          `${category}, severe shake, ${rate} a second, ${boxes} boxes, either middle`,
+          ...(["chosen", "the other middle"] as const).map((tracker) =>
+            shareWithin(
+              find(category, "shake-severe", rate, boxes, tracker),
+              "kept",
+            ),
+          ),
+        ]),
+      ),
     ),
   ];
 };
@@ -295,40 +330,41 @@ const filmsTable = (): Table => [
   }),
 ];
 
-const timeTable = (timed: readonly Timed[]): Table => {
-  const parts = [
-    ...new Set(timed.flatMap(({ rows }) => rows.map((row) => row.parts))),
-  ].sort((a, b) => a - b);
-  const worst = (count: number, throttle: number, rank: "p50" | "p95") =>
+const timeTable = ({ runners }: Timed): Table => {
+  const all = runners.flatMap(({ rows }) => rows);
+  const sorted = (values: readonly number[]) =>
+    [...new Set(values)].sort((a, b) => a - b);
+  const worst = (
+    parts: number,
+    throttle: number,
+    by: number,
+    rank: "p50" | "p95",
+  ) =>
     Math.max(
-      ...timed.flatMap(({ rows }) =>
-        rows.flatMap((row) =>
-          row.parts === count && row.throttle === throttle
-            ? [row.tracker[rank]]
-            : [],
-        ),
+      ...all.flatMap((row) =>
+        row.parts === parts && row.throttle === throttle && row.by === by
+          ? [row.tracker[rank]]
+          : [],
       ),
     );
+  const belts = sorted(all.map(({ by }) => by));
   return [
     [
       "Parts on the belt",
-      "p50 / p95, ms",
-      "At 4×, p50 / p95, ms",
-      "The runners' p95 at 4×",
+      ...belts.flatMap((by) => {
+        const belt = by === 0 ? "Even belt" : `Shaken by up to ${by} px`;
+        return [`${belt}, p50 / p95`, `${belt}, at 4×`];
+      }),
     ],
-    ...parts.map((count) => [
-      `${count} on the belt`,
-      ...[1, 4].map((throttle) =>
-        [worst(count, throttle, "p50"), worst(count, throttle, "p95")]
-          .map(two)
-          .join(" / "),
+    ...sorted(all.map(({ parts }) => parts)).map((parts) => [
+      `${parts} on the belt`,
+      ...belts.flatMap((by) =>
+        [1, 4].map((throttle) =>
+          (["p50", "p95"] as const)
+            .map((rank) => two(worst(parts, throttle, by, rank)))
+            .join(" / "),
+        ),
       ),
-      timed
-        .map(({ rows }) =>
-          rows.find((row) => row.parts === count && row.throttle === 4),
-        )
-        .map((row) => (row ? two(row.tracker.p95) : "–"))
-        .join(", "),
     ]),
   ];
 };
@@ -336,14 +372,16 @@ const timeTable = (timed: readonly Timed[]): Table => {
 export const tablesOf = (
   report = readJson<Report>(CALIBRATION),
   choice = readJson<Choice>(CHOICE),
-  time = readJson<readonly Timed[]>(TIME),
+  time = readJson<Timed>(TIME),
 ): readonly Table[] => [
   costsTable(choice),
   numbersTable(report),
   looksTable(report, "clean", "clean"),
   looksTable(report, "drops-severe", "severe drops"),
   readingsTable(report),
-  forecastTable(report),
+  forecastTable(report, "clean", "clean", CATEGORIES),
+  forecastTable(report, "drops-severe", "severe drops", ["candle", "capsules"]),
+  otherMiddleTable(report, choice),
   filmsTable(),
   timeTable(time),
 ];

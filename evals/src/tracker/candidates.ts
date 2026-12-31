@@ -22,6 +22,7 @@ export const START: Numbers = {
   coast: 333,
   begins: 1,
   speedOver: 267,
+  carries: false,
   reach: 100,
 };
 export const GRID = {
@@ -112,7 +113,7 @@ export const nearestCentre = ({
                   began: one.began,
                   box: one.box,
                   found: found.has(one),
-                  speed: null,
+                  speed: [null, null],
                   lot: 0,
                 },
               ],
@@ -145,7 +146,7 @@ export const trackerFor = ({
 export const nameOf = ({
   form: name,
   pairing,
-  numbers: { least, reach, coast, begins, speedOver },
+  numbers: { least, reach, coast, begins, speedOver, carries },
 }: Candidate) =>
   [
     name,
@@ -154,4 +155,5 @@ export const nameOf = ({
     `begins ${begins}`,
     ...(name === CENTRE || name === STILL ? [] : [`speed over ${speedOver}`]),
     ...(pairing === "greatest sum" ? [pairing] : []),
+    ...(carries ? ["carries the shift"] : []),
   ].join(", ");

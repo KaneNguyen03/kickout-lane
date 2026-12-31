@@ -53,8 +53,9 @@ export const followed = (
   });
 };
 
-type Carried = {
+export type Carried = {
   readonly parts: Set<number>;
+  readonly round: (readonly number[])[];
   nothing: number;
   boxes: number;
   last: number | null;
@@ -73,6 +74,7 @@ export const carriedIn = (steps: readonly Step[]) => {
       }
       const one = carried.get(number) ?? {
         parts: new Set<number>(),
+        round: [],
         nothing: 0,
         boxes: 0,
         last: null,
@@ -80,6 +82,9 @@ export const carriedIn = (steps: readonly Step[]) => {
       carried.set(number, one);
       one.boxes += 1;
       one.nothing += of.length === 0 ? 1 : 0;
+      if (of.length > 1) {
+        one.round.push(of);
+      }
       const [part] = of;
       if (part !== undefined && of.length === 1) {
         exchanged +=
@@ -97,8 +102,10 @@ export const carriedIn = (steps: readonly Step[]) => {
   return { carried, exchanged };
 };
 
-export const isShared = ({ parts, nothing }: Carried) =>
-  parts.size + (nothing > 0 ? 1 : 0) > 1;
+export const isSharedFor = (part: number, { parts, round, nothing }: Carried) =>
+  nothing > 0 ||
+  [...parts].some((other) => other !== part) ||
+  round.some((of) => !of.includes(part));
 
 export const countsOf = (belt: Belt, steps: readonly Step[]): Counts => {
   const { carried, exchanged } = carriedIn(steps);
@@ -130,23 +137,24 @@ export const countsOf = (belt: Belt, steps: readonly Step[]): Counts => {
       }
     });
   }
-  const seen = views.filter(({ whole }) => whole > 0);
-  const shared = seen.filter(({ named }) =>
-    [...named].some((number) => {
-      const one = carried.get(number);
-      return one !== undefined && isShared(one);
-    }),
+  const shared = new Set(
+    views.filter(({ named }, part) =>
+      [...named].some((number) => {
+        const one = carried.get(number);
+        return one !== undefined && isSharedFor(part, one);
+      }),
+    ),
   );
+  const seen = views.filter(({ whole }) => whole > 0);
   const kept = seen.filter(
-    (view) =>
-      view.named.size === 1 && view.nameless === 0 && !shared.includes(view),
+    (view) => view.named.size === 1 && view.nameless === 0 && !shared.has(view),
   );
   const all = [...carried.values()];
   return {
     parts: seen.length,
     kept: kept.length,
-    shared: shared.length,
-    lost: seen.length - kept.length - shared.length,
+    shared: shared.size,
+    lost: seen.length - kept.length - shared.size,
     exchanged,
     foundAgain: views.filter(({ ever }) => ever.size > 1).length,
     twoUnderOne: all.filter(({ parts }) => parts.size > 1).length,

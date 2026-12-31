@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { framesLeft, looksOf } from "./crops.ts";
 import type { QualityWord } from "./gate.ts";
 import type { Box } from "./scene.ts";
+import type { KnownSpeed } from "./track.ts";
 
 const WHOLE: Box = [500, 200, 100, 100];
 const NARROW: Box = [500, 200, 50, 160];
@@ -11,7 +12,7 @@ const track = (box: Box, found = true) => ({
   began: 0,
   box,
   found,
-  speed: null,
+  speed: [null, null] as const,
   lot: 0,
 });
 
@@ -106,15 +107,16 @@ describe("the word with which a track ends", () => {
 });
 
 describe("how many worked frames a part stays wholly in the frame", () => {
-  const at = (box: Box, speed: readonly [number, number] | null) =>
-    framesLeft({ box, speed }, 100);
+  const at = (box: Box, speed: KnownSpeed) => framesLeft({ box, speed }, 100);
 
   it.each([
     ["to the right", [1000, 200, 100, 100], [0.5, 0], 1 + 3],
     ["to the left", [180, 200, 100, 100], [-0.5, 0], 1 + 3],
     ["downwards", [600, 500, 100, 100], [0, 0.5], 1 + 2],
     ["standing still", [600, 500, 100, 100], [0, 0], Infinity],
-    ["no speed known", [600, 500, 100, 100], null, Infinity],
+    ["no speed known", [600, 500, 100, 100], [null, null], Infinity],
+    ["only the way down known", [600, 500, 100, 100], [null, 0.5], 1 + 2],
+    ["out exactly on a worked frame", [629, 300, 100, 100], [0.55, 0], 1 + 10],
     ["cut already", [0, 500, 100, 100], [0.5, 0], 0],
   ] as const)("%s", (_, box, speed, left) => {
     expect(at(box, speed)).toBe(left);

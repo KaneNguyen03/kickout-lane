@@ -12,7 +12,11 @@ import { PLAYED, RATES, type Schedule } from "./worked.ts";
 export const DRAWS = 2000;
 const KINDS: readonly Kind[] = ["true", "bent"];
 
-export type Beside = Readonly<Record<"chosen" | "centre" | "still", Candidate>>;
+export type Beside = Readonly<
+  Record<"chosen" | "centre" | "still", Candidate>
+> & {
+  readonly "the other middle"?: Candidate;
+};
 type Belts = {
   readonly condition: string;
   readonly category: string;
@@ -33,11 +37,13 @@ type One<Where, Of> = {
   readonly pair: string;
   readonly counts: Of;
 };
+export type Between = readonly [low: number, high: number];
 export type Row<Where, Of> = {
   readonly where: Where;
   readonly pictures: number;
+  readonly pairs: number;
   readonly counts: Of;
-  readonly between: readonly [low: number, high: number];
+  readonly between: Readonly<Record<string, Between>>;
 };
 export type Report = {
   readonly numbers: readonly Row<NumbersOf, Counts>[];
@@ -62,7 +68,7 @@ const added = <T extends Readonly<Record<string, number>>>(
 const betweenBy = <Where, T extends { readonly parts: number }>(
   own: readonly One<Where, T>[],
   figure: (counts: T) => number,
-): readonly [number, number] => {
+): Between => {
   const pairs = [...grouped(own, ({ pair }) => pair).values()].map((pair) => ({
     held: pair.reduce((sum, { counts }) => sum + figure(counts), 0),
     parts: pair.reduce((sum, { counts }) => sum + counts.parts, 0),
@@ -118,7 +124,7 @@ const summed = <
   T extends Counts | Looks,
 >(
   all: readonly One<Where, T>[],
-  figure: (counts: T) => number,
+  figures: Readonly<Record<string, (counts: T) => number>>,
 ): readonly Row<Where, T>[] =>
   [...grouped(all, ({ where }) => JSON.stringify(where)).values()]
     .flatMap((own) => {
@@ -128,8 +134,14 @@ const summed = <
             {
               where: first.where,
               pictures: own.length,
+              pairs: new Set(own.map(({ pair }) => pair)).size,
               counts: added(own.map(({ counts }) => counts)),
-              between: betweenBy(own, figure),
+              between: Object.fromEntries(
+                Object.entries(figures).map(([name, figure]) => [
+                  name,
+                  betweenBy(own, figure),
+                ]),
+              ),
             },
           ]
         : [];
@@ -155,7 +167,8 @@ export const reportOn = async (
       const own = { condition, category, boxes };
       for (const { name: rate, worked } of RATES) {
         const frames = await worked(belt.plan);
-        for (const tracker of ["chosen", "centre", "still"] as const) {
+        for (const [name, candidate] of Object.entries(beside)) {
+          const tracker = name as keyof Beside;
           numbers.push({
             where: { ...own, rate, tracker },
             pair,
@@ -164,7 +177,7 @@ export const reportOn = async (
               followed(
                 belt,
                 frames,
-                trackerFor(beside[tracker]),
+                trackerFor(candidate),
                 pictureOf(job, rate),
               ),
             ),
@@ -196,7 +209,10 @@ export const reportOn = async (
     }
   }
   return {
-    numbers: summed(numbers, ({ kept }) => kept),
-    looks: summed(looks, ({ enough }) => enough),
+    numbers: summed(numbers, {
+      kept: ({ kept }) => kept,
+      shared: ({ shared }) => shared,
+    }),
+    looks: summed(looks, { enough: ({ enough }) => enough }),
   };
 };

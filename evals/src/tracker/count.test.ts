@@ -29,7 +29,16 @@ const read = (
       const tracks = (frames[step] ?? []).flatMap(([{ box }, number]) =>
         number === null
           ? []
-          : [{ number, box, found: true, began: 0, speed: null, lot: 0 }],
+          : [
+              {
+                number,
+                box,
+                found: true,
+                began: 0,
+                speed: [null, null] as const,
+                lot: 0,
+              },
+            ],
       );
       step += 1;
       return { tracks, between: null, ended: [] };
@@ -104,6 +113,17 @@ describe("what is counted, on cases worked out by hand", () => {
       onNothing: 1,
       tracks: 2,
     });
+  });
+
+  it("a box round two others is another part's; a box round itself and another is not", () => {
+    const others = [
+      [[at(0, 0), 1]],
+      [[at(2, 1, 2), 1]],
+      [[at(0, 0), 1]],
+    ] as const;
+    expect(read(others, 1)).toMatchObject({ kept: 0, shared: 1 });
+    const own = [[[at(0, 0), 1]], [[at(2, 0, 1), 1]], [[at(0, 0), 1]]] as const;
+    expect(read(own, 1)).toMatchObject({ kept: 1, shared: 0 });
   });
 
   it("a whole view without a number is a loss, and a box round both is a view of neither", () => {

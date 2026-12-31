@@ -71,14 +71,19 @@ const shiftsOf = async (
   };
 };
 
-export type PictureOf = (job: Job, schedule: string) => readonly Shift[] | null;
+export type PictureOf = (job: Job, schedule: string) => readonly Shift[];
 
 export const pictureFrom = (read: readonly Shifts[]): PictureOf => {
   const known = new Map(read.map(({ sequence, shifts }) => [sequence, shifts]));
-  return ({ entry, condition }, schedule) =>
-    known
-      .get(opaqueName(entry, condition))
-      ?.[schedule]?.map(([dx, dy, sure]) => ({ dx, dy, sure })) ?? null;
+  return ({ entry, condition }, schedule) => {
+    const rows = known.get(opaqueName(entry, condition))?.[schedule];
+    if (!rows) {
+      throw new Error(
+        `no shifts of ${entry.id}, ${conditionName(condition)}, at ${schedule}`,
+      );
+    }
+    return rows.map(([dx, dy, sure]) => ({ dx, dy, sure }));
+  };
 };
 
 export const shiftsIn = async (jobs: readonly Job[]) => {

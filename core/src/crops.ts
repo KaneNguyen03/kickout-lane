@@ -1,6 +1,6 @@
 import { QUALITY_WORDS, type QualityWord } from "./gate.ts";
 import { FRAME, type Box } from "./scene.ts";
-import type { Track, Tracked } from "./track.ts";
+import { ROUNDING, type Track, type Tracked } from "./track.ts";
 
 export const NARROWEST = 64;
 export const LOOKS_BEFORE_ONE_KNOWS = 4;
@@ -33,21 +33,26 @@ export const framesLeft = (
   if (!liesInside(box)) {
     return 0;
   }
-  if (!speed || between === null) {
+  if (between === null) {
     return Infinity;
   }
   const [x, y, w, h] = box;
-  const untilTheBorder = (low: number, size: number, end: number, v: number) =>
-    v > 0
-      ? (end - INSIDE - low - size) / v
-      : v < 0
-        ? (low - INSIDE) / -v
-        : Infinity;
+  const untilTheBorder = (
+    low: number,
+    size: number,
+    end: number,
+    v: number | null,
+  ) =>
+    v === null || v === 0
+      ? Infinity
+      : v > 0
+        ? (end - INSIDE - low - size) / v
+        : (low - INSIDE) / -v;
   const ms = Math.min(
     untilTheBorder(x, w, FRAME.width, speed[0]),
     untilTheBorder(y, h, FRAME.height, speed[1]),
   );
-  return 1 + Math.floor(ms / between);
+  return 1 + Math.floor((ms + ROUNDING) / between);
 };
 
 export const cropsFor = (

@@ -222,8 +222,13 @@ const checks = {
       gate: spreadOf(judging),
     };
   },
-  timeOfTheTracker: async (parts: number, steps: number) => {
+  timeOfTheTracker: async (parts: number, steps: number, by: number) => {
     const random = streamOf("the time of the tracker", parts);
+    const offsets = Array.from({ length: steps + 30 }, () => [
+      random.between(-by, by),
+      random.between(-by, by),
+    ]);
+    const offsetAt = (step: number, axis: 0 | 1) => offsets[step]?.[axis] ?? 0;
     const lanes = Math.max(1, Math.round(Math.sqrt(parts / 2)));
     const columns = Math.ceil(parts / lanes);
     const [wide, tall] = [FRAME.width / columns, FRAME.height / lanes];
@@ -232,8 +237,12 @@ const checks = {
       Array.from({ length: lanes * (columns + 1) }, (_, i): Box[] => {
         const lane = i % lanes;
         const along = Math.floor(i / lanes) * wide + 100 * step;
-        const left = (along % ((columns + 1) * wide)) - wide + breath();
-        const top = lane * tall + 0.05 * tall + breath();
+        const left =
+          (along % ((columns + 1) * wide)) -
+          wide +
+          breath() +
+          offsetAt(step, 0);
+        const top = lane * tall + 0.05 * tall + breath() + offsetAt(step, 1);
         const x = Math.max(0, left);
         const width = Math.min(FRAME.width, left + 0.9 * wide) - x;
         return width > 0.2 * wide && random.uniform() >= 0.1
@@ -247,7 +256,11 @@ const checks = {
     for (let step = -30; step < steps; step += 1) {
       const given = boxesAt(step + 30);
       const start = now();
-      const tracked = tracker.step((step + 30) * 167, given);
+      const tracked = tracker.step((step + 30) * 167, given, {
+        dx: 100 + offsetAt(step + 30, 0) - offsetAt(step + 29, 0),
+        dy: offsetAt(step + 30, 1) - offsetAt(step + 29, 1),
+        sure: 2,
+      });
       looks.choose(tracked, null, 1).forEach((number) => {
         looks.looked(number, 4);
       });
@@ -263,6 +276,7 @@ const checks = {
     }
     return {
       parts,
+      by,
       boxes: boxes / steps,
       clockStep: smallestStep(now),
       tracker: spreadOf(took),

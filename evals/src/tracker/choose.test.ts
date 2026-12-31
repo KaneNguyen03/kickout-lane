@@ -151,6 +151,67 @@ describe("the choice, on counts whose answer is known", () => {
     ]);
   });
 
+  it("of two middle values takes the lower, and names the other", async () => {
+    const { taken, otherMiddle } = await choice(
+      countingBy((candidate, { noise }) => [
+        place(candidate) !== 3
+          ? 20
+          : candidate.numbers.least <= 0.4
+            ? noise
+            : 9,
+        0,
+      ]),
+    );
+    expect(taken.numbers.least).toBe(0.2);
+    expect(otherMiddle).toEqual({
+      ...taken,
+      numbers: { ...taken.numbers, least: 0.3 },
+    });
+  });
+
+  it("asks last whether a track without a box carries the shift, and a tie is a no", async () => {
+    const worth = (carried: number) =>
+      choice(
+        countingBy((candidate, { noise }) => [
+          place(candidate) !== 3
+            ? 20
+            : candidate.numbers.carries
+              ? carried + noise
+              : 8 + noise,
+          0,
+        ]),
+      );
+    const better = await worth(2);
+    expect(better.taken.numbers.carries).toBe(true);
+    expect(better.rounds.at(-1)?.step).toContain("carries");
+    expect((await worth(8)).taken.numbers.carries).toBe(false);
+    expect((await worth(12)).taken.numbers.carries).toBe(false);
+  });
+
+  it("does not take a step that breaks a property", async () => {
+    const { taken, rounds } = await choice(
+      countingBy((candidate, { noise }) => [
+        place(candidate) !== 3 ? 20 : candidate.numbers.carries ? 0 : 8 + noise,
+        0,
+      ]),
+      (candidate) =>
+        candidate.numbers.carries ? ["it exchanges numbers"] : [],
+    );
+    expect(taken.numbers.carries).toBe(false);
+    expect(Object.values(rounds.at(-1)?.dropped ?? {})).toEqual([
+      ["it exchanges numbers"],
+    ]);
+  });
+
+  it("says where a simple tracker keeps more than the one that is taken", async () => {
+    const { taken, underAnySimple } = await choice(
+      countingBy(oneBadCell),
+      (candidate) => (place(candidate) < 2 ? ["it exchanges numbers"] : []),
+    );
+    expect(taken.form).toBe("always by boxes");
+    expect(underAnySimple.join()).toContain("pcb1");
+  });
+
   it("takes the greatest sum only when it is better", async () => {
     const better = await choice(
       countingBy(({ pairing }, { noise }) => [

@@ -76,6 +76,24 @@ export const beltOfParts = (
   return { parts, frames: 160 };
 };
 
+export const shaken = (film: Film, random: Random, by: number): Film => {
+  const offsets = Array.from({ length: film.frames }, () => [
+    random.between(-by, by),
+    random.between(-by, by),
+  ]);
+  return {
+    ...film,
+    parts: film.parts.map((part) => ({
+      ...part,
+      middleAt: (frame) => {
+        const [x, y] = part.middleAt(frame);
+        const [across = 0, down = 0] = offsets[frame] ?? [];
+        return [x + across, y + down];
+      },
+    })),
+  };
+};
+
 export const shown = (
   tracker: Tracker,
   film: Film,

@@ -199,6 +199,13 @@ export type Round = {
   readonly dropped: Readonly<Record<string, readonly string[]>>;
   readonly taken: string;
 };
+export type Chosen = {
+  readonly rounds: readonly Round[];
+  readonly own: readonly Candidate[];
+  readonly taken: Candidate;
+  readonly otherMiddle: Candidate | null;
+  readonly underAnySimple: readonly string[];
+};
 
 const withNumbers = (
   form: string,
@@ -213,14 +220,20 @@ const withNumbers = (
 const crossed = <A, B>(as: readonly A[], bs: readonly B[]) =>
   as.flatMap((a) => bs.map((b) => [a, b] as const));
 
-const middleOne = <T>(values: readonly T[]) =>
+const lowerMiddle = <T>(values: readonly T[]) =>
   values[(values.length - 1) >> 1] as T;
+const upperMiddle = <T>(values: readonly T[]) =>
+  values[values.length >> 1] as T;
 
 const distinct = (values: readonly number[]) =>
   [...new Set(values)].sort((a, b) => a - b);
 
-export const chosen = async (counting: Counting, breaking: Breaking) => {
+export const chosen = async (
+  counting: Counting,
+  breaking: Breaking,
+): Promise<Chosen> => {
   const rounds: Round[] = [];
+  const otherMiddles = new Map<string, number>();
   const ranked = async (step: string, candidates: readonly Candidate[]) => {
     const pool = pooled(await counting(candidates), candidates.length);
     const rows = comparedToBest(pool, candidates.map(nameOf));
@@ -251,7 +264,10 @@ export const chosen = async (counting: Counting, breaking: Breaking) => {
       ),
     );
     const values = distinct(tied.map(({ numbers }) => numbers[field]));
-    const value = field === "least" ? middleOne(values) : (values[0] ?? 0);
+    const value = field === "least" ? lowerMiddle(values) : (values[0] ?? 0);
+    if (field === "least" && upperMiddle(values) !== value) {
+      otherMiddles.set(form, upperMiddle(values));
+    }
     const own = tied.filter(({ numbers }) => numbers[field] === value);
     const coast = Math.min(...own.map(({ numbers }) => numbers.coast));
     return note(withNumbers(form, { [field]: value, coast }, START));
@@ -300,7 +316,14 @@ export const chosen = async (counting: Counting, breaking: Breaking) => {
         `every candidate is dropped\n${[...dropped].map(([name, why]) => `${name}\n  ${why.join("\n  ")}`).join("\n")}`,
       );
     }
-    return note(simplest, Object.fromEntries(dropped), rows);
+    return {
+      taken: note(simplest, Object.fromEntries(dropped), rows),
+      underAnySimple: underTheSimple(
+        pool,
+        candidates.indexOf(simplest),
+        [0, 1],
+      ),
+    };
   };
 
   const own: Candidate[] = [];
@@ -315,19 +338,40 @@ export const chosen = async (counting: Counting, breaking: Breaking) => {
       await beginningOf(`${form}, its beginning and speed`, form, numbers),
     );
   }
-  let taken = await formOf(own);
-  if (taken.form !== CENTRE) {
-    const both: readonly Candidate[] = [
-      taken,
-      { ...taken, pairing: "greatest sum" },
-    ];
-    const { rows, note } = await ranked("the pairing", both);
+  const { taken: form, underAnySimple } = await formOf(own);
+  const orElse = async (step: string, plain: Candidate, other: Candidate) => {
+    const { rows, note } = await ranked(step, [plain, other]);
+    const broken = breaking(other);
     const better = rows[0]?.tied === false && rows[0].more > 0;
-    taken = note((better ? both[1] : both[0]) ?? taken);
-  }
+    return note(
+      better && broken.length === 0 ? other : plain,
+      broken.length > 0 ? { [nameOf(other)]: broken } : {},
+    );
+  };
+  const paired =
+    form.form === CENTRE
+      ? form
+      : await orElse("the pairing", form, { ...form, pairing: "greatest sum" });
+  const taken =
+    form.form === CENTRE
+      ? paired
+      : await orElse("the shift that a track without a box carries", paired, {
+          ...paired,
+          numbers: { ...paired.numbers, carries: true },
+        });
   const broken = breaking(taken);
   if (broken.length > 0) {
     throw new Error(`what is taken breaks a property: ${broken.join("; ")}`);
   }
-  return { rounds, own, taken };
+  const least = otherMiddles.get(taken.form);
+  return {
+    rounds,
+    own,
+    taken,
+    otherMiddle:
+      least === undefined
+        ? null
+        : { ...taken, numbers: { ...taken.numbers, least } },
+    underAnySimple,
+  };
 };

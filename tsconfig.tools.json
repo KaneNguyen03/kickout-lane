@@ -13,6 +13,7 @@
     "site/build.test.ts",
     "site/chrome.ts",
     "site/gate-time.ts",
+    "site/tracker-time.ts",
     "site/serve-checks.ts",
     "site/line.test.ts"
   ]

@@ -7,6 +7,7 @@ import {
   boxesAt,
   everyNth,
   numbersOfParts,
+  shaken,
   shown,
   timeOf,
   type Film,
@@ -23,6 +24,9 @@ const BELTS_WITH_GAPS = 8;
 const APART = [1, 4, 5] as const;
 const BREATH = 5;
 const MUCH_LARGER = 1.5;
+const SHAKEN = 25;
+const SHAKEN_FOR_NUMBERS = 15;
+const CLEAR = [60, 140];
 
 const holds = (truth: boolean, what: string) => {
   if (!truth) {
@@ -224,7 +228,11 @@ export const properties: readonly {
   {
     name: "the belt the other way and the picture mirrored change nothing but the mirror",
     holds: (line) => {
-      onBentBelts("mirror", (film, frames, handedAt) => {
+      const check: Parameters<typeof onBentBelts>[1] = (
+        film,
+        frames,
+        handedAt,
+      ) => {
         const first = shown(line.trackerOf(), film, frames, handedAt);
         for (const axis of [0, 1] as const) {
           const second = shown(line.trackerOf(), film, frames, (frame) =>
@@ -239,7 +247,11 @@ export const properties: readonly {
             holds(parts === b?.[i], `${when}: another part gets the crop`);
           });
         }
-      });
+      };
+      onBentBelts("mirror", check);
+      onBentBelts("mirror, shaken", check, (random) =>
+        shaken(beltOfParts(random), random, SHAKEN),
+      );
     },
   },
   {
@@ -509,13 +521,12 @@ export const properties: readonly {
               w,
               random.between(40, 300),
             ] as Box,
-            speed:
+            speed: [
               random.uniform() < 0.1
                 ? null
-                : ([
-                    random.sign() * random.between(0.4, 0.8),
-                    random.between(-0.02, 0.02),
-                  ] as const),
+                : random.sign() * random.between(0.4, 0.8),
+              random.uniform() < 0.1 ? null : random.between(-0.02, 0.02),
+            ] as const,
             found: random.uniform() < 0.9,
             lot: random.next(),
             needs: random.integer(5),
@@ -534,11 +545,12 @@ export const properties: readonly {
             box[1] + box[3] <= FRAME.height - 1,
         );
         const reaches = ({ box, speed, needs }: (typeof asking)[number]) => {
-          if (!speed || between === null) {
+          if (between === null) {
             return true;
           }
           const later = (needs - 1) * between;
-          const [x, y] = [box[0] + speed[0] * later, box[1] + speed[1] * later];
+          const x = box[0] + (speed[0] ?? 0) * later;
+          const y = box[1] + (speed[1] ?? 0) * later;
           return (
             x >= 1 &&
             y >= 1 &&
@@ -665,6 +677,82 @@ export const properties: readonly {
             shown(line.trackerOf(), film, frames, handedAt, wrong(9)),
             `every ${apart}, a wrong shift called sure`,
           );
+        }
+      }
+    },
+  },
+  {
+    name: "on a belt that is shaken anew in every frame all whole views of a part carry one number, of those that come in as well",
+    holds: (line) => {
+      for (const { film, random } of belts("shaken", BELTS, (own) =>
+        beltOfParts(own, { gap: CLEAR, lanes: 1 + own.integer(3) }),
+      )) {
+        const moved = shaken(film, random, SHAKEN_FOR_NUMBERS);
+        for (const apart of APART) {
+          const seen = shown(
+            line.trackerOf(),
+            moved,
+            everyNth(film.frames, apart),
+          );
+          oneNumberEach(
+            seen.map((one) => ({
+              ...one,
+              numberOf: new Map(
+                [...one.numberOf].filter(([part]) => {
+                  const { w = 0, middleAt } = moved.parts[part] ?? {};
+                  const [x = 0] = middleAt?.(one.frame) ?? [];
+                  return x >= w / 2 && x <= FRAME.width - w / 2;
+                }),
+              ),
+            })),
+            `every ${apart}, shaken`,
+          );
+        }
+      }
+    },
+  },
+  {
+    name: "a box on nothing inside a part costs that part neither its number nor a view",
+    holds: (line) => {
+      for (const { film, random } of belts("inside", BELTS, (own) =>
+        beltOfParts(own, { gap: CLEAR, lanes: 2 }),
+      )) {
+        const wide = film.parts.findIndex(({ w, h }) => w >= 150 && h >= 120);
+        const host = film.parts[wide];
+        if (!host) {
+          continue;
+        }
+        const [across, down] = [random.uniform(), random.uniform()];
+        const insideAt = (frame: number): Handed => {
+          const [x, y] = host.middleAt(frame);
+          return {
+            box: [
+              x - host.w / 2 + across * (host.w - 70),
+              y - host.h / 2 + down * (host.h - 60),
+              70,
+              60,
+            ],
+            of: [],
+          };
+        };
+        for (const apart of APART) {
+          const frames = everyNth(film.frames, apart);
+          const whole = frames.filter((frame) => {
+            const [x] = host.middleAt(frame);
+            return x > host.w && x < FRAME.width - host.w;
+          });
+          const strange = new Set(whole.slice(1, 3));
+          const seen = shown(line.trackerOf(), film, frames, (frame) => [
+            ...boxesAt(film, frame),
+            ...(strange.has(frame) ? [insideAt(frame)] : []),
+          ]);
+          oneNumberEach(seen, `every ${apart}, a box inside a part`);
+          for (const { frame, numberOf } of seen) {
+            holds(
+              !whole.includes(frame) || numberOf.has(wide),
+              `every ${apart}: the part has no number in ${frame}`,
+            );
+          }
         }
       }
     },

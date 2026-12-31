@@ -528,7 +528,7 @@ Each gets a test on drawn belts, and at least one broken tracker that it catches
 
 ### What the reading of the frozen head changed
 
-31 December 2026, 22:00 UTC. Four readers who had not seen the design read the head `5cd7c38`, a fifth tried to refute what they had found, and the coordinator decided what follows without asking which answer gives the best figure. **Test had not been looked at. Calibration had been,** and more of it than before any other change: the readers counted the frozen tracker with nearly every one of these changes tried alone and together. The main figures: cost 0.170 as frozen, 0.143 to 0.149 with change 12 in its three possible forms, 0.166 with change 15 alone and 0.134 with both; 0.163 with the memory that the new step below asks about, 0.122 with all three; and 0.55 and 0.53 of the capsules kept under severe shake on right boxes, which become 0.84 and 0.77 with change 12 and about 0.95 and 0.94 with 15 as well. The log has the rest.
+31 December 2026, 21:58 UTC. Four readers who had not seen the design read the head `5cd7c38`, a fifth tried to refute what they had found, and the coordinator decided what follows without asking which answer gives the best figure. **Test had not been looked at. Calibration had been,** and more of it than before any other change: the readers counted the frozen tracker with nearly every one of these changes tried alone and together. The main figures: cost 0.170 as frozen, 0.143 to 0.149 with change 12 in its three possible forms, 0.166 with change 15 alone and 0.134 with both; 0.163 with the memory that the new step below asks about, 0.122 with all three; and 0.55 and 0.53 of the capsules kept under severe shake on right boxes, which become 0.84 and 0.77 with change 12 and about 0.95 and 0.94 with 15 as well. The log has the rest.
 
 **The tracker**
 
@@ -562,6 +562,13 @@ Each gets a test on drawn belts, and at least one broken tracker that it catches
 **Which of the changes above were changes of the words.** The page said of changes 5 to 10 that the code had not done what the words say. That is true of 5, 6, 10 and the first half of 8. Changes 7 and 9 and the end of 8 ("a track that finds no box costs no point") changed the rule, after 200 boards and cashews of calibration had been looked at. And the purpose given above for the veto, to keep gains at 6 frames a second from being paid for elsewhere, was not in the pushed rule: it was given afterwards.
 
 **"Centre" is left as the plain tracker it is.** Changes 1 to 10 are said above to hold for every candidate alike; for "centre" they never did. It has no limit but its reach, no tolerance in its coasting time, and ends a track by that time alone.
+
+**What came up while this was written into the code,** before the choice was made again:
+
+- **"Better" in change 5 means better.** Where the other track's place lies wholly inside the box, the outline of both is the one place, and the last bit of a floating number decided whether it fitted better. On one shaken belt of 400 that gave other numbers upside down. An equal fit is no better fit now. This was not among what had been decided. Counted alone on calibration it moves one capsule of 1,833 in one cell of the 96.
+- **Property 16 asks whole views, on belts shaken by up to 15 px on each axis anew in every frame,** with parts 60 px and more apart. A sliver that shows at the edge, is gone in the next frame and then comes as a part cannot be told from two parts, and a last sliver that a shake brings back gets a number of its own. By whole views the mended tracker keeps every part on 200 such belts at all three rates; the frozen one lost some on 91 of them at 7.5 frames a second and on 121 at 6.
+- **An axis without a known speed sets no limit to the forecast,** as a track without a speed never did.
+- With the numbers of the old choice, changes 12 to 15 cost 0.135 on calibration. That had been seen before the choice was made again.
 
 **The whole choice is then made once more,** by the same grids, the same cost and the same two reasons to drop a candidate, over the same shifts of calibration.
 
