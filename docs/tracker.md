@@ -526,6 +526,45 @@ Each gets a test on drawn belts, and at least one broken tracker that it catches
 
 **The whole choice is then made once more, by the same rule and the same grids.** This change came from a film and not from a figure of calibration, but the costs of the nine forms had been seen by then.
 
+### What the reading of the frozen head changed
+
+31 December 2026, 22:00 UTC. Four readers who had not seen the design read the head `5cd7c38`, a fifth tried to refute what they had found, and the coordinator decided what follows without asking which answer gives the best figure. **Test had not been looked at. Calibration had been,** and more of it than before any other change: the readers counted the frozen tracker with nearly every one of these changes tried alone and together. The main figures: cost 0.170 as frozen, 0.143 to 0.149 with change 12 in its three possible forms, 0.166 with change 15 alone and 0.134 with both; 0.163 with the memory that the new step below asks about, 0.122 with all three; and 0.55 and 0.53 of the capsules kept under severe shake on right boxes, which become 0.84 and 0.77 with change 12 and about 0.95 and 0.94 with 15 as well. The log has the rest.
+
+**The tracker**
+
+12. **A speed is known or not known for each axis by itself.** Change 7 says that a side can tell no speed. The code took such an axis for standing still as soon as the other axis told something: a part that comes in over the left or right edge shows its height, so under a shake it was looked for at rest, was no longer given the others' median, and pulled that median down. It was the first speed of 974 of 2,560 capsule tracks under severe shake at 7.5 frames a second. **This was a fault of the code, and most of what the page said of capsules under shake came from it.** An axis that a track does not know now takes the median of the others on that axis, or none if nobody knows it. Not "no speed until both are known": a part cut at top and bottom for good would never get one. For the forms "first by …" it means that the election is held while nobody has a speed on one of the two axes.
+13. **A box holds two only if the track that it fits best has three quarters of its place inside as well.** Change 3 says so. The commit of changes 5 to 10 (`07329fd`) had taken it out, and nobody was told.
+    **The same commit took out "stays where it was looked for".** Since then a track in a common box goes on from its last own box, at its own speed. That stands, and whether it carries the shift that was elected meanwhile is asked by the step below.
+14. **Among tracks that began in the same frame, those nearest to the middle of the picture ask first** which shift it could be, as the lot goes by that distance. They were taken from the top, so on a shaken belt a picture upside down gave other numbers, and property 4 was not true.
+15. **Only a track that has a vote proposes a shift.** This is a new rule and no mend. Change 11 took the vote from a track that should not be in view and left it the right to propose, and on a full belt the four seen longest are those that are about to leave. The reason does not hang on a figure, but the figures had been seen.
+
+**The choice**
+
+- **One step more, for the winner alone and after the pairing: does a track that is not seen in a frame carry the shift that was elected there?** "No", as it is now, and "yes": the shift is added to its place in every frame in which it has no box of its own, and forgotten when it has one again. The rule was silent. The same cost decides, and a tie goes to "no". A candidate that breaks a property is not taken here either, nor in the step of the pairing.
+- **Of two middle values the lower is taken.** The rule says "the middle one of the tied" for the least IoU, and with four tied values there are two. The code took the lower and nobody had said so. What the other gives is printed.
+- **A tie is drawn against the best candidate that is left,** not against the best of all. That was changed at 16:36 UTC (`2373341`), with nothing of calibration counted, and stood in the log only.
+
+**What is counted**
+
+- **A box round two other parts is a box of another part.** The words said so, "a box round two parts may carry the number of either", and the code left such boxes out.
+- **"No choice passes" gives threes to the defective parts first, then fours.** In fours for everybody it was no bound, and the rule's own choice passed it.
+- **"Could have made it, by the truth"** asks the looks that the part truly still needs, three in all if it is defective, and not the four that the forecast has to assume. And it has been counted over the frames in which a part can be looked at, and not over those in which 0.9 of it is in view, since `0621dc5`: changed after calibration's first whole report had been read, and told in the log only.
+- **The forecast gets the tolerance that change 10 gave the coasting time,** for a part that leaves exactly on a worked frame.
+- **A schedule that is missing among the picture's shifts is an error.** It was taken for "no picture".
+
+**Two more properties,** each with a broken tracker, and property 4 asked on shaken belts too:
+
+16. On a belt that is shaken anew in every frame each part keeps its number, those that come in among them.
+17. A box on nothing that appears inside a part costs that part neither its number nor a view.
+
+**What three of the properties ask, and what they do not.** Their words above promise more than was asked. Property 6 asks a part that has been seen before the gap, from the ninth worked frame of a film on: a part seen once at the edge and then missed can lose its number to the next one. Property 8 asks two parts that have both been seen alone for two worked frames before they come under one box. Property 15 asks a row that comes into an empty picture: a run that begins on a full belt of like parts may lose every number when the belt moves more than half the way from one part to the next between two worked frames.
+
+**Which of the changes above were changes of the words.** The page said of changes 5 to 10 that the code had not done what the words say. That is true of 5, 6, 10 and the first half of 8. Changes 7 and 9 and the end of 8 ("a track that finds no box costs no point") changed the rule, after 200 boards and cashews of calibration had been looked at. And the purpose given above for the veto, to keep gains at 6 frames a second from being paid for elsewhere, was not in the pushed rule: it was given afterwards.
+
+**"Centre" is left as the plain tracker it is.** Changes 1 to 10 are said above to hold for every candidate alike; for "centre" they never did. It has no limit but its reach, no tolerance in its coasting time, and ends a track by that time alone.
+
+**The whole choice is then made once more,** by the same grids, the same cost and the same two reasons to drop a candidate, over the same shifts of calibration.
+
 ### Films that are drawn and not guessed
 
 A photograph on a belt runs evenly on a straight path. These do not, and are made of boxes alone: a hand that brings one part, turns back and stops; a belt that stops for a second and runs on; a belt that goes by steps; two parts at different speeds, one overtaking the other; a part taken away and another laid on its place after 100 to 900 ms; a row of like parts whose shift the picture reads one place wrong and calls sure. No candidate is chosen by them. What they show stands on the page.
