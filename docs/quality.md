@@ -2,14 +2,14 @@
 
 Plan entry 10. The question: **does the inspector say "too dark" or "blurred" when a picture cannot be judged, without holding the good ones back?** A gate that holds everything looks careful and is useless.
 
-No inspector exists yet. Behind the gate stands an oracle that is always right, so every figure here is about what the gate lets through, and none about finding a defect. The figures are of **calibration,** 400 photographs under each condition. Test has not been read.
+No inspector exists yet. Behind the gate stands an oracle that is always right, so every figure here is about what the gate lets through, and none about finding a defect. The limits come from **calibration,** 400 photographs under each condition. **Test,** 400 others, was read once, after everything was frozen (run 52928802480 on `b98f82e`). Where a figure does not say which, it is calibration's.
 
 ## The answer
 
-1. **Five of the seven severe kinds are held,** each with at most 0.20 of its pictures covered: dim 0.05, defocus 0.03, noise 0.08, glare 0.10, motion 0.18. That is over all four categories and not in each: under severe motion 0.63 of the cashews are still judged, and under moderate motion only 0.12 of the candles and 0.40 of the capsules. Every floor for clean, mild and moderate pictures is met, and no clean picture is held.
-2. **Severe shake is not held** (0.32 covered, and 0.74 at a phone's 8 frames a second), **and compression not at all** (1.00). Such a film is judged as if it were a good one, and nobody is warned.
-3. **For a day this page said six.** Then, before test was opened, four readers who had not seen the design went through it, and two of them found that the code did not do what its rule says: it used shifts between two frames that it had itself thrown away as unsure, and that had held part of the severe shake and called 12 % of all clean frames "moving". The code was mended, the same rule was run once more, and what came out stands here.
-4. **A miss on test would be no surprise.** If test were just like calibration, at least one gate that the list of known misses does not excuse would be red about one time in three (0.36, drawn by pairs), nearly always for motion: its moderate gate one time in five and its severe one in seven. In truth it is somewhat more, since the limits were fitted on these very pictures. What happens then was written into the plan before the look (section 4, amendment of 30 December 2026).
+1. **Five of the seven severe kinds are held, on test as on calibration,** each with at most 0.20 of its 400 pictures covered: dim 0.04 on test (0.05 on calibration), defocus 0.04 (0.03), noise 0.09 (0.08), glare 0.12 (0.10) and motion 0.18 (0.18). Every floor for clean, mild and moderate pictures is met, and no clean picture is held.
+2. **Severe shake is not held:** 0.34 covered on test (interval 0.278 to 0.403, 0.32 on calibration), and 0.74 on calibration at a phone's 8 frames a second. **Compression is not held at all:** 1.00 on both. Such a film is judged as if it were a good one, and nobody is warned. Both stood on the list of gates not met before test was read, and no other gate was missed.
+3. **For a day this page said six.** Then, before test was opened, four readers who had not seen the design went through it, and two of them found that the code did not do what its rule says: it used shifts between two frames that it had itself thrown away as unsure, and that had held part of the severe shake and called 12 % of all clean frames "moving". The code was mended, the same rule was run once more on calibration, and what came out was frozen.
+4. **Motion is held on average and not in each category.** Under severe motion 0.60 of the cashews are still judged on test, and under moderate motion only 0.17 of the candles and 0.45 of the capsules. Its gates are the narrowest that are met: 0.59 covered under moderate motion where 0.50 is asked, and an interval under severe (0.147 to 0.207) that reaches over the ceiling of 0.20.
 5. **It may hold a good picture** when something bright stands still in it: a white rail beside the belt is taken for a lamp's reflection, 39 times of 40, and a light belt with dark parts on it can be too. The camera has to look at the belt alone, and the belt should be dark or grey.
 
 > These results come from still photographs that this project sets in motion and degrades on purpose. They show how the inspector behaves under that controlled noise, not how robust it is on a real production line or through a real camera.
@@ -18,7 +18,7 @@ No inspector exists yet. Behind the gate stands an oracle that is always right, 
 
 The first rule for the limits was pushed before any figure existed (`fb6d6af`). It held three severe kinds of seven and took white candles in good light for glare (`evals/results/quality/calibration-first.json`). After seeing that, three measures were changed, the one for compression was dropped, and the second rule was pushed before it was fitted (`10811d1`). It is the last on calibration, and [quality-rule.md](quality-rule.md) holds it. Its first freeze (`ace3b09`) had the limits 12.1, 0.723, 11.3, 8.478 and 0.189. The mended code was pushed before it was run (`7ab006a`); no measure, bound, order, fold or seed was chosen anew.
 
-So the measures were chosen by somebody who had seen calibration once. The column "left out of the fit" answers for the limits and not for that choice. Only test can.
+So the measures were chosen by somebody who had seen calibration once. The column "left out of the fit" answers for the limits and not for that choice. Test does, and it agrees. That was not certain: had it been just like calibration, at least one gate beyond the list would still have been red about one time in three (0.36, drawn by pairs), nearly always for motion. The odds, and what would then happen, stood here and in the plan before the look (section 4, amendment of 30 December 2026).
 
 **The words of the rule leave a second reading open, and it was not taken.** After an unsure shift the next sure one has no jerk here, since the rule compares a shift with the one before; it could also be compared with the last sure one, and on calibration that would hold severe shake (limit 9.22; 0.59 covered under moderate and 0.12 under severe). That it would is known only from calibration's figures, so it was not chosen by them. It is the first thing to try for the entry that next opens the gate, with pictures that nobody has fitted on.
 
@@ -37,7 +37,7 @@ A frame gets the first word in this order whose measure is over its limit, from 
 
 Three things that the rule's page does not say: grain and blur are read on every fourth block of the picture in each direction, one in 16; the search for a shift goes an eighth of the height downwards, 90 px of 720; and a picture with almost no texture has no word on blur.
 
-What the measures read on clean sequences, 5th percentile, median and 95th of the frames. One limit serves all four categories:
+What the measures read on calibration's clean sequences, 5th percentile, median and 95th of the frames. One limit serves all four categories:
 
 | Measure, clean sequences | candle                   | capsules                 | cashew                   | pcb1                     |
 | ------------------------ | ------------------------ | ------------------------ | ------------------------ | ------------------------ |
@@ -49,7 +49,41 @@ What the measures read on clean sequences, 5th percentile, median and 95th of th
 
 ## What it holds and what it covers
 
-Coverage: the share of pictures that get a verdict. The gates ask for at least 0.90 on clean pictures, 0.75 under each mild and 0.50 under each moderate kind and severe drops, and at most 0.20 under every other severe kind. 400 pictures a row, 100 in each category's column. The figures were kept to four digits; with all of them moderate motion would cover 203 to 208 of 400, and no gate changes its side.
+Coverage: the share of pictures that get a verdict. The gates ask for at least 0.90 on clean pictures, 0.75 under each mild and 0.50 under each moderate kind and severe drops, and at most 0.20 under every other severe kind. 400 pictures a row, 100 in each category's column.
+
+**On test,** beside calibration:
+
+| Condition, on test        | Covered | Interval, by pairs | On calibration | candle | capsules | cashew | pcb1 | Held with the right word | Judged, glare not known |
+| ------------------------- | ------- | ------------------ | -------------- | ------ | -------- | ------ | ---- | ------------------------ | ----------------------- |
+| clean, on test            | 1.000   | 0.993 to 1.000     | 1.000          | 1.00   | 1.00     | 1.00   | 1.00 | –                        | 0.14                    |
+| dim-mild, on test         | 1.000   | 0.993 to 1.000     | 1.000          | 1.00   | 1.00     | 1.00   | 1.00 | –                        | 0.45                    |
+| dim-moderate, on test     | 1.000   | 0.993 to 1.000     | 1.000          | 1.00   | 1.00     | 1.00   | 1.00 | –                        | 0.80                    |
+| dim-severe, on test       | 0.043   | 0.020 to 0.070     | 0.050          | 0.00   | 0.13     | 0.00   | 0.04 | 1.00                     | 0.94                    |
+| glare-mild, on test       | 1.000   | 0.993 to 1.000     | 1.000          | 1.00   | 1.00     | 1.00   | 1.00 | –                        | 0.12                    |
+| glare-moderate, on test   | 0.995   | 0.983 to 1.000     | 1.000          | 1.00   | 1.00     | 1.00   | 0.98 | 1.00                     | 0.12                    |
+| glare-severe, on test     | 0.122   | 0.080 to 0.165     | 0.098          | 0.15   | 0.18     | 0.06   | 0.10 | 1.00                     | 0.20                    |
+| noise-mild, on test       | 1.000   | 0.993 to 1.000     | 1.000          | 1.00   | 1.00     | 1.00   | 1.00 | –                        | 0.38                    |
+| noise-moderate, on test   | 1.000   | 0.993 to 1.000     | 1.000          | 1.00   | 1.00     | 1.00   | 1.00 | –                        | 0.67                    |
+| noise-severe, on test     | 0.090   | 0.055 to 0.128     | 0.077          | 0.17   | 0.00     | 0.19   | 0.00 | 1.00                     | 0.83                    |
+| shake-mild, on test       | 1.000   | 0.993 to 1.000     | 1.000          | 1.00   | 1.00     | 1.00   | 1.00 | –                        | 0.18                    |
+| shake-moderate, on test   | 0.682   | 0.618 to 0.745     | 0.690          | 0.69   | 0.60     | 0.69   | 0.75 | 1.00                     | 0.18                    |
+| shake-severe, on test     | 0.340   | 0.278 to 0.403     | 0.315          | 0.27   | 0.34     | 0.41   | 0.34 | 1.00                     | 0.30                    |
+| motion-mild, on test      | 0.980   | 0.963 to 0.995     | 0.988          | 0.92   | 1.00     | 1.00   | 1.00 | 1.00                     | 0.06                    |
+| motion-moderate, on test  | 0.588   | 0.540 to 0.632     | 0.517          | 0.17   | 0.45     | 0.99   | 0.74 | 1.00                     | 0.00                    |
+| motion-severe, on test    | 0.177   | 0.147 to 0.207     | 0.185          | 0.04   | 0.02     | 0.60   | 0.05 | 1.00                     | 0.00                    |
+| defocus-mild, on test     | 1.000   | 0.993 to 1.000     | 1.000          | 1.00   | 1.00     | 1.00   | 1.00 | –                        | 0.07                    |
+| defocus-moderate, on test | 0.810   | 0.782 to 0.838     | 0.800          | 0.31   | 0.93     | 1.00   | 1.00 | 1.00                     | 0.02                    |
+| defocus-severe, on test   | 0.037   | 0.020 to 0.058     | 0.030          | 0.02   | 0.00     | 0.13   | 0.00 | 1.00                     | 0.00                    |
+| jpeg-mild, on test        | 1.000   | 0.993 to 1.000     | 1.000          | 1.00   | 1.00     | 1.00   | 1.00 | –                        | 0.12                    |
+| jpeg-moderate, on test    | 1.000   | 0.993 to 1.000     | 1.000          | 1.00   | 1.00     | 1.00   | 1.00 | –                        | 0.13                    |
+| jpeg-severe, on test      | 1.000   | 0.993 to 1.000     | 1.000          | 1.00   | 1.00     | 1.00   | 1.00 | –                        | 0.17                    |
+| drops-mild, on test       | 1.000   | 0.993 to 1.000     | 1.000          | 1.00   | 1.00     | 1.00   | 1.00 | –                        | 0.14                    |
+| drops-moderate, on test   | 1.000   | 0.993 to 1.000     | 1.000          | 1.00   | 1.00     | 1.00   | 1.00 | –                        | 0.13                    |
+| drops-severe, on test     | 1.000   | 0.993 to 1.000     | 1.000          | 1.00   | 1.00     | 1.00   | 1.00 | –                        | 0.19                    |
+
+The intervals are drawn by pairs, 4,000 times, for the two photographs of a pair share their path and their fault. They are cut off at 1.000: each draw is divided by 400 pictures, and test has one pair of three and one of one, so where nearly all is covered they are up to 0.008 too wide, and elsewhere by less than 0.002.
+
+**On calibration,** where the limits come from. Its figures were kept to four digits; with all of them moderate motion would cover 203 to 208 of 400, and no gate changes its side.
 
 | Condition        | Covered | Left out of the fit | candle | capsules | cashew | pcb1 | Held with the right word | Judged, glare not known | Judged, movement not known |
 | ---------------- | ------- | ------------------- | ------ | -------- | ------ | ---- | ------------------------ | ----------------------- | -------------------------- |
@@ -80,15 +114,15 @@ Coverage: the share of pictures that get a verdict. The gates ask for at least 0
 | drops-severe     | 1.00    | 1.00                | 1.00   | 1.00     | 1.00   | 1.00 | –                        | 0.20                    | 0.01                       |
 
 - **Left out of the fit:** the whole fit made five times without a fifth of the photographs, and read on that fifth. Over all 400 motion still meets both sides (0.53 and 0.18), but in none of the five by itself: moderate runs from 0.38 to 0.70 and severe from 0.11 to 0.27.
-- **One limit does not suit the categories alike.** A cashew's detail is fine to begin with (0.63 on clean frames, a candle's 0.26), so it often stays above the limit when it is smeared. A candle falls under it early.
-- **"Not known" passes: such a frame counts as a view.** The last two columns say how many of the judged pictures have a part whose deciding frames all passed so. In moderate dim light 0.63 were judged with nothing known of a movement and 0.77 with nothing known of glare, under moderate noise 0.41 and 0.67. On clean pictures it is 0.00 and 0.14, since the picture must first travel a fifth of its width before glare is known.
+- **One limit does not suit the categories alike.** A cashew's detail is fine to begin with (0.63 on clean frames, a candle's 0.26), so it often stays above the limit when it is smeared. A candle falls under it early. On test the four stand in the order of their detail on clean frames: under moderate motion 17 candles, 45 capsules, 74 boards and 99 cashews of 100 each are covered. Under severe motion 60 cashews are, and 11 of the 300 others, in no such order (4 candles, 2 capsules, 5 boards).
+- **"Not known" passes: such a frame counts as a view.** The last two columns say how many of the judged pictures have a part whose deciding frames all passed so. In moderate dim light 0.63 were judged with nothing known of a movement and 0.77 with nothing known of glare, under moderate noise 0.41 and 0.67. On clean pictures it is 0.00 and 0.14, since the picture must first travel a fifth of its width before glare is known. For glare test says the same (0.80, 0.67 and 0.14); for movement the share is known for calibration and was not kept for test.
 - **One dark frame blinds the word on glare** for the rest of a second: after it a severe lamp passed in 19 of 19 frames of a drawn film. The false "moving" had covered most of that before the mend. A lamp that went out in every tenth frame was never named.
 - **Severe noise is held more strictly than its readers would.** In nine of 16 judgements (two agents, eight pictures) the defect was still plain in it; the round before said one of eight. The ceiling of entry 7 stays.
 - **Severe drops are covered:** the gate judges a picture. A gap between two is the matter of entries 11 and 12.
 - **It delays no clean verdict:** the oracle's comes after 5 frames in the middle and 7 at the 95th percentile, as it does without the gate.
-- Entry 7's scorer counts one photograph of the 400 as held that the rule counts as covered: a single capsule lies inside the box of a touching pair, and the scorer gives it to the pair. No photograph of test is like that.
+- Entry 7's scorer counts one photograph of the 400 as held that the rule counts as covered: a single capsule lies inside the box of a touching pair, and the scorer gives it to the pair. On test the two agree on every gate.
 
-**At 8 frames a second,** the phone's rate, with the same limits, every fourth frame is worked. No gate is read at this rate. Every condition that is not in the table covers 1.00 in each category (`evals/results/quality/calibration.json` has them all).
+**At 8 frames a second,** the phone's rate, with the same limits, every fourth frame is worked. No gate is read at this rate, and test was not read at it. Every condition that is not in the table covers 1.00 in each category (`evals/results/quality/calibration.json` has them all).
 
 | Condition, at 8 frames a second | Covered | candle | capsules | cashew | pcb1 | Judged, glare not known | Judged, movement not known |
 | ------------------------------- | ------- | ------ | -------- | ------ | ---- | ----------------------- | -------------------------- |
@@ -110,26 +144,27 @@ A part is then seen whole in few frames, and more blur is held. **Shake is hardl
 
 ## Does it hold the defective ones back?
 
-The cloth tells the two labels apart on VisA, and the trivial reader gets 0.70 to 0.89 (AUROC, by category) from the frame's border alone. A gate that reads the whole picture could hold one label more than the other and flatter every later error rate. So, with pairs of one anomalous and one normal photograph on the same path:
+The cloth tells the two labels apart on VisA, and the trivial reader gets 0.70 to 0.89 (AUROC, by category) from the frame's border alone. A gate that reads the whole picture could hold one label more than the other and flatter every later error rate. So, with pairs of one anomalous and one normal photograph on the same path, the first three columns on calibration:
 
-| Condition        | Held, normal | Held, anomalous | Anomalous less normal, on pairs   |
-| ---------------- | ------------ | --------------- | --------------------------------- |
-| dim-severe       | 0.94         | 0.95            | 0.01 (-0.01 to 0.03), 200 pairs   |
-| glare-severe     | 0.93         | 0.88            | -0.06 (-0.09 to -0.02), 200 pairs |
-| noise-severe     | 0.92         | 0.93            | 0.01 (-0.01 to 0.04), 200 pairs   |
-| shake-moderate   | 0.33         | 0.29            | -0.03 (-0.05 to -0.01), 200 pairs |
-| shake-severe     | 0.69         | 0.69            | 0.00 (-0.03 to 0.03), 200 pairs   |
-| motion-mild      | 0.01         | 0.01            | -0.01 (-0.02 to 0.01), 200 pairs  |
-| motion-moderate  | 0.53         | 0.44            | -0.09 (-0.14 to -0.03), 200 pairs |
-| motion-severe    | 0.83         | 0.80            | -0.04 (-0.09 to 0.01), 200 pairs  |
-| defocus-moderate | 0.23         | 0.17            | -0.06 (-0.11 to -0.01), 200 pairs |
-| defocus-severe   | 0.96         | 0.97            | 0.01 (-0.02 to 0.04), 200 pairs   |
+| Condition        | Held, normal | Held, anomalous | Anomalous less normal, on pairs   | The same on test                  |
+| ---------------- | ------------ | --------------- | --------------------------------- | --------------------------------- |
+| dim-severe       | 0.94         | 0.95            | 0.01 (-0.01 to 0.03), 200 pairs   | -0.02 (-0.03 to 0.00), 199 pairs  |
+| glare-moderate   | 0.00         | 0.00            | 0.00 (0.00 to 0.00), 200 pairs    | 0.00 (0.00 to 0.00), 199 pairs    |
+| glare-severe     | 0.93         | 0.88            | -0.06 (-0.09 to -0.02), 200 pairs | -0.05 (-0.08 to -0.01), 199 pairs |
+| noise-severe     | 0.92         | 0.93            | 0.01 (-0.01 to 0.04), 200 pairs   | 0.02 (-0.00 to 0.03), 199 pairs   |
+| shake-moderate   | 0.33         | 0.29            | -0.03 (-0.05 to -0.01), 200 pairs | -0.03 (-0.05 to 0.00), 199 pairs  |
+| shake-severe     | 0.69         | 0.69            | 0.00 (-0.03 to 0.03), 200 pairs   | -0.06 (-0.09 to -0.02), 199 pairs |
+| motion-mild      | 0.01         | 0.01            | -0.01 (-0.02 to 0.01), 200 pairs  | -0.01 (-0.03 to 0.01), 199 pairs  |
+| motion-moderate  | 0.53         | 0.44            | -0.09 (-0.14 to -0.03), 200 pairs | -0.08 (-0.13 to -0.03), 199 pairs |
+| motion-severe    | 0.83         | 0.80            | -0.04 (-0.09 to 0.01), 200 pairs  | -0.05 (-0.10 to 0.01), 199 pairs  |
+| defocus-moderate | 0.23         | 0.17            | -0.06 (-0.11 to -0.01), 200 pairs | -0.05 (-0.10 to -0.00), 199 pairs |
+| defocus-severe   | 0.96         | 0.97            | 0.01 (-0.02 to 0.04), 200 pairs   | -0.01 (-0.04 to 0.03), 199 pairs  |
 
-It does not hold the anomalous ones back more. Where a difference is seen it goes the other way, and mostly for a plain reason: a FAIL needs one part with three good frames, a PASS every part with four.
+It does not hold the anomalous ones back more, on either set. Where a difference is seen it goes the other way, and mostly for a plain reason: a FAIL needs one part with three good frames, a PASS every part with four.
 
 ## Does it know the fault, or only our kit?
 
-The same faults made in another way, on 40 photographs of calibration, without a gate of its own. "Without our belt" the photograph goes on, mirrored, to the edge of the frame.
+The same faults made in another way, on 40 photographs of calibration, without a gate of its own and not repeated on test. "Without our belt" the photograph goes on, mirrored, to the edge of the frame.
 
 | Made in another way, 40 pictures each          | Held     | With the right word | Words             |
 | ---------------------------------------------- | -------- | ------------------- | ----------------- |
@@ -174,27 +209,27 @@ The true shift is known here. A shift that fits another place as well is "not kn
 
 ## What it costs
 
-Milliseconds a frame of 1280 × 720 in Chrome on each of eight GitHub runners, 200 frames, with the memory of a second in it. "4×" is S1's throttle: a slowed runner, and no phone. Timed before the mend, which gives the gate no more to do.
+Milliseconds a frame of 1280 × 720 in Chrome on each of eight GitHub runners, 200 frames, with the memory of a second in it. "4×" is S1's throttle: a slowed runner, and no phone. Timed on the frozen gate.
 
 | Runner | Processor                       | Gate, p50 / p95 | Gate at 4×, p50 / p95 | Reading the pixels at 4×, p50 / p95 |
 | ------ | ------------------------------- | --------------- | --------------------- | ----------------------------------- |
-| a      | AMD EPYC 9V45 96-Core Processor | 2.2 / 2.6       | 8.3 / 10.2            | 8.1 / 9.1                           |
-| b      | INTEL(R) XEON(R) PLATINUM 8573C | 4.4 / 6.1       | 16.2 / 26.6           | 17.5 / 21.6                         |
-| c      | AMD EPYC 9V74 80-Core Processor | 3.1 / 3.6       | 13.4 / 23.1           | 12.3 / 15.8                         |
-| d      | AMD EPYC 9V45 96-Core Processor | 2.1 / 2.5       | 8.3 / 10.8            | 8.4 / 9.9                           |
-| e      | AMD EPYC 9V74 80-Core Processor | 2.9 / 3.4       | 11.5 / 13.3           | 10.7 / 11.7                         |
-| f      | AMD EPYC 9V45 96-Core Processor | 2.2 / 2.7       | 8.5 / 10.0            | 8.5 / 9.3                           |
-| g      | AMD EPYC 9V45 96-Core Processor | 2.2 / 2.8       | 8.8 / 10.6            | 9.0 / 10.2                          |
-| h      | AMD EPYC 7763 64-Core Processor | 3.7 / 4.6       | 15.5 / 20.1           | 15.9 / 19.2                         |
+| a      | Intel(R) Xeon(R) 6975P-C        | 2.9 / 3.5       | 11.5 / 13.3           | 9.9 / 10.8                          |
+| b      | Intel(R) Xeon(R) 6975P-C        | 2.8 / 3.5       | 11.2 / 14.4           | 9.5 / 11.9                          |
+| c      | AMD EPYC 9V45 96-Core Processor | 2.1 / 2.5       | 8.4 / 13.6            | 8.2 / 10.7                          |
+| d      | AMD EPYC 7763 64-Core Processor | 4.0 / 6.9       | 18.0 / 20.8           | 19.5 / 21.5                         |
+| e      | Intel(R) Xeon(R) 6975P-C        | 3.0 / 3.7       | 11.6 / 14.3           | 10.2 / 11.8                         |
+| f      | AMD EPYC 9V74 80-Core Processor | 3.8 / 4.4       | 16.2 / 22.5           | 17.1 / 22.1                         |
+| g      | AMD EPYC 7763 64-Core Processor | 3.9 / 4.6       | 17.3 / 26.6           | 18.4 / 24.4                         |
+| h      | AMD EPYC 9V45 96-Core Processor | 1.9 / 2.4       | 7.5 / 8.6             | 7.4 / 8.1                           |
 
-**This is more than the plan first allowed,** which was 2 ms on a laptop and 4 on a phone for three measures on 160 × 120 cells. At the 95th percentile the gate takes 3 to 6 ms without a throttle and 10 to 27 at 4×. Reading the frame's pixels takes another 2 to 5 and 9 to 22; it may hold some of the drawing of the made picture. That reading serves the gate alone: S1's locator reads a smaller picture of its own, and its figure holds that. The plan's table now has a row for each, at the worst runner's figure: 6 and 27 ms for the gate, 5 and 22 for the reading. With them its columns add up to 79 of 120 and 185 of 220 ms, and the worker's own rows to 72 and 171 ms a frame: about 14 and 6 frames a second, where the plan asks for 15 and 8. Nothing was cut.
+**This is more than the plan first allowed,** which was 2 ms on a laptop and 4 on a phone for three measures on 160 × 120 cells. At the 95th percentile the gate takes 2 to 7 ms without a throttle and 9 to 27 at 4×. Reading the frame's pixels takes another 2 to 6 and 8 to 24; it may hold some of the drawing of the made picture. That reading serves the gate alone: S1's locator reads a smaller picture of its own, and its figure holds that. The plan's table now has a row for each, at the worst runner's figure: 7 and 27 ms for the gate, 6 and 24 for the reading. Eight other runners had given 6 and 27, and 5 and 22, before the mend: that is the runners and not the gate, for like processors take alike. With them its columns add up to 81 of 120 and 187 of 220 ms, and the worker's own rows to 74 and 173 ms a frame: about 14 and 6 frames a second, where the plan asks for 15 and 8. Nothing was cut.
 
 ## What later entries must know
 
 - **Entries 11 to 13.** The gate sees the whole picture. **A shadow or a reflection on one part alone passes it,** and a part's own word is theirs to find. A held part gets the word that most of its whole frames had.
 - **Entry 11.** `numbers.dx` and `dy` are the picture's whole shift in px since the frame worked before, and mean something only where `sure` is at least 1.2.
-- **Entry 12.** Ask `gateOf(QUALITY_LIMITS)` for each worked frame, with `task.at`. `word` is null for a frame that may count as a view. **`notKnown` names what the gate could not tell:** decide whether a verdict may rest on frames of which movement or glare is not known, which is most of them in a dim room and at a phone's rate. The oracle takes any three or four frames. If a view counts only after a quarter of the part's width, moderate motion covers 0.49 on calibration, under its floor, and moderate shake 0.64; unlike crops, the plan's other way to a view, can only add to that.
-- **Entry 16.** The oracle here has the right boxes. With a locator the coverage can only fall, and motion has no room for that.
+- **Entry 12.** Ask `gateOf(QUALITY_LIMITS)` for each worked frame, with `task.at`. `word` is null for a frame that may count as a view. **`notKnown` names what the gate could not tell:** decide whether a verdict may rest on frames of which movement or glare is not known, which is most of them in a dim room and at a phone's rate. The oracle takes any three or four frames. If a view counts only after a quarter of the part's width, moderate motion covers 0.49 on calibration (0.52 without that rule), under its floor, and moderate shake 0.64; unlike crops, the plan's other way to a view, can only add to that.
+- **Entry 16.** The oracle here has the right boxes. With a locator the coverage can only fall. Under moderate motion there is room for 0.09 of it, by test.
 - **Entry 17.** Make the gate inside the inspector that is made anew for each run: its memory of a second ends there. It reads a canvas's `getImageData` as it is.
   - **Its limits are for a long side of 1,280 px.** At 960 px severe noise passes and at 640 severe defocus begins to.
   - **It needs true time stamps,** for a jerk is a difference of speeds. Off by up to 6 ms at 30 frames a second covers about 0.9 of the clean pictures and by up to 8 ms about 0.55; one frame in 15 stamped a tick of the screen late covers 0.84 when it falls at random and 0.02 when it is exactly every 15th. At 8 frames a second none is lost. Give a film's frames their own time and not the screen's.
@@ -208,6 +243,5 @@ Milliseconds a frame of 1280 × 720 in Chrome on each of eight GitHub runners, 2
 - **A real camera, a phone, a film from one.** Every fault is made by this project.
 - **Compression by a video codec,** and a camera that changes its exposure or its focus while it runs.
 - **More than one fault at a time,** but for the pair above. **Uneven time stamps,** but for the reckoning above, from calibration's own shifts.
-- **Test.**
 
 The tables come from `node evals/src/quality/main.ts tables`, and a test holds this page to them.

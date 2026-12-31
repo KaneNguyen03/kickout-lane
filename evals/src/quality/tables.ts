@@ -1,6 +1,7 @@
-import { QUALITY_WORDS } from "@kickout-lane/core";
+import { QUALITY_WORDS, type QualityLimits } from "@kickout-lane/core";
 import { readJson } from "../sequences/system.ts";
 import type { reported } from "./fit.ts";
+import type { Hashes } from "./frozen.ts";
 import { CATEGORIES, type ConditionRow } from "./report.ts";
 
 export type Fit = ReturnType<typeof reported>;
@@ -15,10 +16,21 @@ export type Time = {
     readonly at4: Timed;
   }[];
 };
+export type OnTest = {
+  readonly run: string;
+  readonly commit: string;
+  readonly limits: QualityLimits;
+  readonly frozen: Hashes;
+  readonly gates: readonly string[];
+  readonly intervalsByPairs: Readonly<Record<string, readonly number[]>>;
+  readonly conditions: readonly ConditionRow[];
+};
 export type Table = readonly (readonly string[])[];
 
 const two = (value: number | null | undefined) =>
   value === null || value === undefined ? "–" : value.toFixed(2);
+const three = (value: number | null | undefined) =>
+  value === null || value === undefined ? "–" : value.toFixed(3);
 const plain = (value: number | null | undefined) =>
   value === null || value === undefined
     ? "–"
@@ -126,24 +138,70 @@ const phoneTable = ({ atThePhonesRate, movementNotKnown }: Fit): Table => [
     ]),
 ];
 
-const labelsTable = ({ conditions }: Fit): Table => [
+const testTable = (
+  { conditions, intervalsByPairs }: OnTest,
+  calibration: Fit,
+): Table => [
+  [
+    "Condition, on test",
+    "Covered",
+    "Interval, by pairs",
+    "On calibration",
+    ...CATEGORIES,
+    "Held with the right word",
+    "Judged, glare not known",
+  ],
+  ...inOrder(conditions).map((row) => {
+    const [, interval = []] =
+      Object.entries(intervalsByPairs).find(([name]) =>
+        name.endsWith(`: ${row.condition}`),
+      ) ?? [];
+    return [
+      `${row.condition}, on test`,
+      three(row.coverage),
+      interval.map((end) => three(Math.min(1, end))).join(" to "),
+      three(
+        calibration.conditions.find(
+          ({ condition }) => condition === row.condition,
+        )?.coverage,
+      ),
+      ...CATEGORIES.map((category) => two(row.by[category])),
+      two(row.rightWord),
+      two(row.withoutAWordOnGlare),
+    ];
+  }),
+];
+
+const apart = ({ labels: { difference, pairs } }: ConditionRow) => {
+  const [value, low, high] = difference;
+  return `${two(value)} (${two(low)} to ${two(high)}), ${pairs} pairs`;
+};
+
+const labelsTable = (
+  { conditions }: Fit,
+  { conditions: onTest }: OnTest,
+): Table => [
   [
     "Condition",
     "Held, normal",
     "Held, anomalous",
     "Anomalous less normal, on pairs",
+    "The same on test",
   ],
-  ...inOrder(conditions)
-    .filter(({ held }) => held > 0)
-    .map(({ condition, labels }) => {
-      const [value, low, high] = labels.difference;
-      return [
-        condition,
-        two(labels.normal),
-        two(labels.anomaly),
-        `${two(value)} (${two(low)} to ${two(high)}), ${labels.pairs} pairs`,
-      ];
-    }),
+  ...inOrder(conditions).flatMap((row) => {
+    const test = onTest.find(({ condition }) => condition === row.condition);
+    return test && (row.held > 0 || test.held > 0)
+      ? [
+          [
+            row.condition,
+            two(row.labels.normal),
+            two(row.labels.anomaly),
+            apart(row),
+            apart(test),
+          ],
+        ]
+      : [];
+  }),
 ];
 
 const otherwiseTable = ({ otherwise }: Fit): Table => [
@@ -203,16 +261,19 @@ const timeTable = ({ runners }: Time): Table => [
 
 const FITTED = "evals/results/quality/calibration.json";
 const TIMED = "evals/results/quality/time.json";
+export const ON_TEST = "evals/results/quality/test.json";
 
 export const tablesOf = (
   fit = readJson<Fit>(FITTED),
   time = readJson<Time>(TIMED),
+  test = readJson<OnTest>(ON_TEST),
 ): readonly Table[] => [
   limitsTable(fit),
   spreadTable(fit),
+  testTable(test, fit),
   coverageTable(fit),
   phoneTable(fit),
-  labelsTable(fit),
+  labelsTable(fit, test),
   otherwiseTable(fit),
   shiftsTable(fit),
   timeTable(time),

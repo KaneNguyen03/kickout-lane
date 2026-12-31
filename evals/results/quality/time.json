@@ -1,196 +1,196 @@
 {
- "run": 52787045726,
+ "run": 52928859088,
  "what": "the gate on a canvas of 1280 x 720 in the page's thread of each runner's own Chrome, 200 frames, ms",
  "runners": [
   {
    "runner": "a",
-   "processor": "AMD EPYC 9V45 96-Core Processor",
+   "processor": "Intel(R) Xeon(R) 6975P-C",
    "at1": {
     "pixels": {
-     "p50": 1.93,
-     "p95": 2.09
+     "p50": 2.32,
+     "p95": 2.54
     },
     "gate": {
-     "p50": 2.17,
-     "p95": 2.58
+     "p50": 2.89,
+     "p95": 3.47
     }
    },
    "at4": {
     "pixels": {
-     "p50": 8.12,
-     "p95": 9.06
+     "p50": 9.9,
+     "p95": 10.85
     },
     "gate": {
-     "p50": 8.26,
-     "p95": 10.15
+     "p50": 11.54,
+     "p95": 13.33
     }
    }
   },
   {
    "runner": "b",
-   "processor": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "processor": "Intel(R) Xeon(R) 6975P-C",
    "at1": {
     "pixels": {
-     "p50": 3.87,
-     "p95": 4.85
+     "p50": 2.21,
+     "p95": 2.45
     },
     "gate": {
-     "p50": 4.4,
-     "p95": 6.08
+     "p50": 2.78,
+     "p95": 3.46
     }
    },
    "at4": {
     "pixels": {
-     "p50": 17.52,
-     "p95": 21.61
+     "p50": 9.53,
+     "p95": 11.86
     },
     "gate": {
-     "p50": 16.24,
-     "p95": 26.57
+     "p50": 11.15,
+     "p95": 14.42
     }
    }
   },
   {
    "runner": "c",
-   "processor": "AMD EPYC 9V74 80-Core Processor",
+   "processor": "AMD EPYC 9V45 96-Core Processor",
    "at1": {
     "pixels": {
-     "p50": 2.67,
-     "p95": 3.21
+     "p50": 1.9,
+     "p95": 2.03
     },
     "gate": {
-     "p50": 3.07,
-     "p95": 3.6
+     "p50": 2.07,
+     "p95": 2.52
     }
    },
    "at4": {
     "pixels": {
-     "p50": 12.27,
-     "p95": 15.83
+     "p50": 8.2,
+     "p95": 10.68
     },
     "gate": {
-     "p50": 13.4,
-     "p95": 23.11
+     "p50": 8.39,
+     "p95": 13.61
     }
    }
   },
   {
    "runner": "d",
-   "processor": "AMD EPYC 9V45 96-Core Processor",
+   "processor": "AMD EPYC 7763 64-Core Processor",
    "at1": {
     "pixels": {
-     "p50": 1.91,
-     "p95": 2.31
+     "p50": 4.15,
+     "p95": 6.03
     },
     "gate": {
-     "p50": 2.07,
-     "p95": 2.55
+     "p50": 3.97,
+     "p95": 6.87
     }
    },
    "at4": {
     "pixels": {
-     "p50": 8.39,
-     "p95": 9.86
+     "p50": 19.46,
+     "p95": 21.46
     },
     "gate": {
-     "p50": 8.26,
-     "p95": 10.79
+     "p50": 17.96,
+     "p95": 20.79
     }
    }
   },
   {
    "runner": "e",
-   "processor": "AMD EPYC 9V74 80-Core Processor",
+   "processor": "Intel(R) Xeon(R) 6975P-C",
    "at1": {
     "pixels": {
-     "p50": 2.48,
-     "p95": 2.77
+     "p50": 2.45,
+     "p95": 2.8
     },
     "gate": {
-     "p50": 2.88,
-     "p95": 3.39
+     "p50": 3.01,
+     "p95": 3.72
     }
    },
    "at4": {
     "pixels": {
-     "p50": 10.72,
-     "p95": 11.73
+     "p50": 10.2,
+     "p95": 11.75
     },
     "gate": {
-     "p50": 11.54,
-     "p95": 13.26
+     "p50": 11.57,
+     "p95": 14.33
     }
    }
   },
   {
    "runner": "f",
-   "processor": "AMD EPYC 9V45 96-Core Processor",
+   "processor": "AMD EPYC 9V74 80-Core Processor",
    "at1": {
     "pixels": {
-     "p50": 1.98,
-     "p95": 2.34
+     "p50": 3.56,
+     "p95": 3.98
     },
     "gate": {
-     "p50": 2.19,
-     "p95": 2.66
+     "p50": 3.78,
+     "p95": 4.36
     }
    },
    "at4": {
     "pixels": {
-     "p50": 8.46,
-     "p95": 9.27
+     "p50": 17.14,
+     "p95": 22.15
     },
     "gate": {
-     "p50": 8.48,
-     "p95": 9.97
+     "p50": 16.17,
+     "p95": 22.49
     }
    }
   },
   {
    "runner": "g",
-   "processor": "AMD EPYC 9V45 96-Core Processor",
+   "processor": "AMD EPYC 7763 64-Core Processor",
    "at1": {
     "pixels": {
-     "p50": 2.03,
-     "p95": 2.43
+     "p50": 3.86,
+     "p95": 4.36
     },
     "gate": {
-     "p50": 2.24,
-     "p95": 2.81
+     "p50": 3.86,
+     "p95": 4.61
     }
    },
    "at4": {
     "pixels": {
-     "p50": 9.01,
-     "p95": 10.15
+     "p50": 18.36,
+     "p95": 24.43
     },
     "gate": {
-     "p50": 8.79,
-     "p95": 10.62
+     "p50": 17.28,
+     "p95": 26.58
     }
    }
   },
   {
    "runner": "h",
-   "processor": "AMD EPYC 7763 64-Core Processor",
+   "processor": "AMD EPYC 9V45 96-Core Processor",
    "at1": {
     "pixels": {
-     "p50": 3.59,
-     "p95": 4.12
+     "p50": 1.79,
+     "p95": 2.03
     },
     "gate": {
-     "p50": 3.74,
-     "p95": 4.6
+     "p50": 1.93,
+     "p95": 2.38
     }
    },
    "at4": {
     "pixels": {
-     "p50": 15.86,
-     "p95": 19.19
+     "p50": 7.43,
+     "p95": 8.08
     },
     "gate": {
-     "p50": 15.46,
-     "p95": 20.05
+     "p50": 7.47,
+     "p95": 8.55
     }
    }
   }

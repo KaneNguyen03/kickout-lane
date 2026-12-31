@@ -13,16 +13,17 @@ import { itemMarked, shownIn } from "./behind.ts";
 import { rowsOf } from "./fit.ts";
 import { FROZEN, amendmentIn, hashesNow, notThePlans } from "./frozen.ts";
 import { oddsOf } from "./odds.ts";
-import { lineOf, type Excused, type Open } from "./open.ts";
+import { lineOf, nameOf, type Excused, type Open } from "./open.ts";
 import type { ConditionRow } from "./report.ts";
 import { OWN } from "./rule.ts";
-import { tablesOf, type Fit } from "./tables.ts";
+import { ON_TEST, tablesOf, type Fit, type OnTest } from "./tables.ts";
 
 const { gates } = readJson<{ gates: Gate[] }>(
   "evals/src/harness/thresholds.json",
 );
 const open = readJson<Open>("evals/src/quality/not-met.json");
 const fit = readJson<Fit>("evals/results/quality/calibration.json");
+const onTest = readJson<OnTest>(ON_TEST);
 const kept = readJson<{
   limits: typeof QUALITY_LIMITS;
   sequences: readonly string[];
@@ -82,22 +83,29 @@ describe("the frozen gate on calibration, from the marks that every frame left",
     expect(byCondition(mine)).toEqual(byCondition(fit.conditions));
   });
 
-  it("misses the gates that the list names, and no other", () => {
-    expect(missedBy(mine).sort()).toEqual(
-      open.nightly.map(({ name }) => name).sort(),
-    );
+  it("the list names the gates that calibration or test misses, and no other", () => {
+    expect(
+      [...new Set([...missedBy(mine), ...missedBy(onTest.conditions)])].sort(),
+    ).toEqual(open.nightly.map(({ name }) => name).sort());
   });
 
   it("no gate on the list is worse than the list allows, and a worse one is not allowed", () => {
     const beyond = (list: readonly Excused[]) =>
       list.filter(({ name, worst }) => {
-        const row = mine.find((item) => name.endsWith(`: ${item.condition}`));
-        return worst !== null && (row?.coverage ?? NaN) > worst;
+        const rows = [mine, onTest.conditions].flatMap((all) =>
+          all.filter(({ condition }) => name.endsWith(`: ${condition}`)),
+        );
+        const gate = gates.find((item) => nameOf(item) === name);
+        return rows.some(
+          ({ coverage }) =>
+            worst !== null &&
+            (gate?.atMost === undefined
+              ? (coverage ?? NaN) < worst
+              : (coverage ?? NaN) > worst),
+        );
       });
     expect(beyond(open.nightly)).toEqual([]);
-    expect(
-      beyond(open.nightly.map(({ name }) => ({ name, worst: 0.2 }))),
-    ).toHaveLength(open.nightly.length);
+    expect(beyond([{ name: SHAKE, worst: 0.2 }])).toHaveLength(1);
   });
 
   it("a pull request is red when the gate holds nothing, and not at calibration's figures", () => {
@@ -171,6 +179,18 @@ describe("what is frozen and what is written", () => {
     const text = files.readFileSync(path, "utf8");
     const changed = { ...hashes, [path]: sha256(`${text} `) };
     expect(notThePlans(changed, amendment)).toEqual([path]);
+  });
+
+  it("test was read once with these limits and files, all but the list as they are now", () => {
+    expect(onTest.limits).toEqual(QUALITY_LIMITS);
+    expect(onTest.commit).toMatch(/^b98f82e/);
+    FROZEN.filter((path) => !path.endsWith("not-met.json")).forEach((path) => {
+      expect(onTest.frozen[path], path).toBe(hashes[path]);
+    });
+    expect(onTest.conditions).toHaveLength(CONDITIONS.length);
+    onTest.conditions.forEach(({ of }) => {
+      expect(of).toBe(400);
+    });
   });
 
   it("every gate on the list stands in the amendment by its name and its worst value", () => {
