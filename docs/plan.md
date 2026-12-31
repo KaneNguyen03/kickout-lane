@@ -123,7 +123,7 @@ camera or <video> replay ─▶ main thread: requestVideoFrameCallback ─▶ Im
 | **Glass to box, p95** | **≤120 ms** | **≤220 ms** |
 | Processed frames per second | ≥15 | ≥8 |
 
-The two rows of the quality gate were 2 and 4 ms in all until entry 10 measured them (agreed by the coordinator on 30 December 2026). They are the worst of eight GitHub runners at the 95th percentile, 200 frames each, measured on the frozen gate on 31 December (eight others the day before, 6 and 27 ms, and 5 and 22): without a throttle in the laptop's column, under S1's 4× throttle in the phone's. That is no phone. The locator's row holds the reading of its own smaller picture. With both rows the stages add up to 81 of 120 ms and 187 of 220 ms, before the wait for the worker, which is up to 33 ms at 30 pictures a second. **The frames a second no longer fit:** the worker's five rows add up to 74 and 173 ms a frame, about 14 and 6 a second, under the 15 and 8 that the last row asks for; with 2 and 4 ms for the gate it was 16 and 8. Entry 17 times the gate again together with the locator, and only that figure may lead to a cut. The tracker with the choice of crops takes 0.94 and 1.23 ms of its row's 1 and 2 with 18 parts on the belt (the slowest of eight runners at the 95th percentile, `docs/tracker.md`), and with 40 parts 1.99 and 5.00; the state machine of entry 12 has to fit into what is left.
+The two rows of the quality gate were 2 and 4 ms in all until entry 10 measured them (agreed by the coordinator on 30 December 2026). They are the worst of eight GitHub runners at the 95th percentile, 200 frames each, measured on the frozen gate on 31 December (eight others the day before, 6 and 27 ms, and 5 and 22): without a throttle in the laptop's column, under S1's 4× throttle in the phone's. That is no phone. The locator's row holds the reading of its own smaller picture. With both rows the stages add up to 81 of 120 ms and 187 of 220 ms, before the wait for the worker, which is up to 33 ms at 30 pictures a second. **The frames a second no longer fit:** the worker's five rows add up to 74 and 173 ms a frame, about 14 and 6 a second, under the 15 and 8 that the last row asks for; with 2 and 4 ms for the gate it was 16 and 8. Entry 17 times the gate again together with the locator, and only that figure may lead to a cut. The tracker with the choice of crops takes up to 0.70 and 1.42 ms of its row's 1 and 2 with 18 parts on the belt (the slowest of eight runners at the 95th percentile, on an even belt and on a shaken one, `docs/tracker.md`), and with 40 parts 1.06 and 3.13; the state machine of entry 12 has to fit into what is left.
 
 What S1 measured on its proxy, headless Chromium on eight GitHub runners with no detector in the loop (`docs/spikes/s1.md`): at 4× on one thread, locator at 416 px plus one crop took 44 to 86 ms p95, and plus two crops 77 to 132 ms, over 120 on three runners; one crop alone took 25 to 57 ms p95, so two crops miss the phone column's 50 ms, and one crop misses it on one runner of eight (56.5 ms p95). The locator's figures leave out reading the cloth. At 1× on the runtime's 2 threads, locator plus two crops took 17 to 28 ms p95. Each figure is a p95 of 200 frames per runner, every one of whose parts the locator found, on four still VisA test-pack photographs set in a 1280 × 720 frame; the runners have 2 cores with 2 threads each, and no device claim follows.
 
@@ -272,28 +272,51 @@ The pull-request subset applies the rows that stay gated (coverage, committed sh
 - **Nothing else moves:** no limit, no measure and no gate of entry 7. Nobody runs test again to see whether it comes out better.
 - **If a run stops half way,** before the figure exists, only GitHub's "Re-run failed jobs" of that same run is allowed, or `judge` over that run's looks at the same head, when they are complete. Nobody opens the letters or counts a part. A new run is started only if no complete set of looks exists. The log of looks (`docs/qa/entry-10-quality.md`) says which it was. If code has to be changed to finish the reading, that is told beside the result.
 
-**Amendment of 31 December 2026: the tracker and the choice of crops are frozen** (entry 11). The tracker with its numbers, the choice of crops, the boxes and how they are bent, what is counted, and the code that chose are these files. A test is red when one of them changes and this amendment does not name its new hash, and the reading of test refuses to start.
-- `core/src/track.ts` `045fd97e16a79c9710bd27325cea9d148d248b5d0c802108991e2ffa9851679d`
-- `core/src/tracking.ts` `abb2b7425c73b56555cadbb66940373a3226d1f2786ce8ba816bb30a71cb24c2`
-- `core/src/crops.ts` `be90654eac0e4864d7d75c1e2b1bdd644962909c2ff815b4c0a31d116c7256a3`
+**Amendment of 31 December 2026: the tracker and the choice of crops are frozen** (entry 11), for the second time: five readers found a fault in the tracker that had been frozen first, and it was mended and chosen again before any look at test. The tracker with its numbers, the choice of crops, the boxes and how they are bent, what is counted, the code that chose and what it chose, and what the sequences are made from are these files. A test is red when one of them changes and this amendment does not name its new hash. The reading of test refuses to start then, and also when a frozen file of the quality gate is not its own amendment's.
+- `core/src/track.ts` `b0d095e851b73b2035b7d5cdfe78f0e4af811c25913c056e7873c9a734fdf609`
+- `core/src/tracking.ts` `e51d502d3fcfefc0b1fd9f4b7647cad7bc25568a218f299b5aa8794a9c62e8dd`
+- `core/src/greatest.ts` `b54dfc13b4b6806f569d9eff7716deddfe37b8569bc0f565f6661f86a9db6c2e`
+- `core/src/crops.ts` `9a05db57318ade3dd00a64f7f437b1c6e1c827c723039c74bae69a84f7702065`
+- `core/src/scene.ts` `90518f78acc047353b9033fbc0fed26ab942d86e4fb2c27a54908d272811977a`
+- `core/src/sequence.ts` `c663c4bd047fbe10461968af27e97b95a3a27fe239fb7e1400da3c7d9b649844`
+- `core/src/degrade.ts` `2feeb5e3b37977aebb78a8b493eb67aa9bacdc9242cc877bd7f4e8d4f4c763b6`
+- `core/src/random.ts` `8f1b6d849a49b3e847634e58b2e3eeeccffee8bd1a847736a40425c9e9e7c717`
+- `core/src/schedule.ts` `d733143b5659a19c229a2b396f72b379c14cb9ed9ede90402046116eeba22b28`
+- `core/src/virtual.ts` `0a4c711ef96c2e652384341925a0c8045378cee90518755681ac7afac28f0d25`
+- `core/src/clock.ts` `1efb6937ac259c90ebeba33aac8f9327b4896e7b1d816d5e73a1d1f3fbfdecd0`
+- `evals/src/harness/choice.ts` `80c79e90739dc6971c3e26a4a31343be223114c1c880aced8b0e8fe2a5b65167`
+- `evals/src/harness/looks.ts` `18e17ef40cd6f81d62f5bfe53f4b6739a90b3e3d05f143f22a965b1470afc135`
+- `evals/src/harness/scenes.ts` `4270e51b5e159444055ab9bc4feea3ad548a6627b4303f4ec09137fcbc948592`
+- `evals/src/harness/sight.ts` `aa97bda58c10e640b00add9858bc41ea1a433412255b50444520417f2542c199`
+- `evals/src/harness/score.ts` `6675859df876b6678caf7d25492c01e6c338c5e74ef820329f37e62e5ea24116`
+- `evals/src/harness/statistics.ts` `af3381a93a0c0ce9bea1b0ed3612c5d60a3e92cd7f3ea8883bd8f0efa759c2f9`
+- `evals/src/sequences/catalogue.ts` `8db72f8d2d1d240af514024e9289ec44893229161dda47afe9776e7f14890dc5`
+- `evals/src/sequences/make.ts` `f61c412227499819a62063214f0e864b5d8fc2678993742e3f81b8685fb7bc80`
 - `evals/src/tracker/boxes.ts` `126a838474a062291742a6cf6db4ba28b85adac1906ae07de471807e75ab6e3d`
 - `evals/src/tracker/worked.ts` `c285e91960386ebfd2e6ad9211e58f8fbc9c932cc9687d2daa837682e2f99824`
-- `evals/src/tracker/shifts.ts` `47f4c58966ff267d02e4283181b7ff22e1349d964a11984800dc575f70c6a159`
-- `evals/src/tracker/count.ts` `328808419c48e4369ad7411bc8fd1b4ac567d33d9c303cf35e5cb712f70a2052`
-- `evals/src/tracker/candidates.ts` `045edb1a48723f8cc8cb5b7522d747da61a1dde7ee49b5f63c7bf05cc66323ca`
-- `evals/src/tracker/greatest.ts` `69e25821abb9da393c3cf502f9c0b238ff337ee91ba1a8623e127d5b7e8d6868`
-- `evals/src/tracker/choose.ts` `74f3f45fa73cc328979dabd32a8ad291f4f960042f133553867213520c7b50ce`
-- `evals/src/tracker/drawn.ts` `a020844ed56c25ad2b1e4acbda8269860854414233268dc1f1c7966d86e3a52f`
-- `evals/src/tracker/properties.ts` `477562672be1fa993c2538a17757d33882b8279e3c8cd6950e3d8e44770459a2`
-- `evals/src/tracker/looks.ts` `9764095028b6eaf91685914c7bf0f9c5ad015df3f4b4c3a1a184bda6e19b0a2b`
-- `evals/src/tracker/figures.ts` `b2212224bd22970c3551523b107cc038cb5236f2f14fcef96fbc367ea5ba28f9`
-- `evals/src/tracker/frozen.ts` `eeee53446618401a0e7b6536cb189dcc5c65520576c53e25049271bbcb26999d`
-- `evals/src/tracker/main.ts` `41cf40e468efe9bf9fe324e636c26aae96378e34daad5b4cf5c65dec6619f362`
-- **What it does, on calibration's 400 photographs:** on clean belts with right boxes every one of 2,437 parts keeps its number at 30, 7.5 and 6 frames a second; with boxes bent on purpose 0.87 to 0.99 of a category's parts. **Under severe shake at a phone's rate it does not hold for capsules:** 0.55 and 0.53 keep theirs with right boxes, 0.23 and 0.21 with bent ones, and 0.33 to 0.58 share a number with another part.
-- **Who gets enough looks, clean, with right boxes:** at the phone's sum of section 2, 173 ms a frame and one crop, 0.24 of the capsules, 0.79 of the candles, and every cashew and board; with a second crop at 223 ms 0.35, 1.00, 1.00 and 1.00. So a phone does not inspect capsules, and nearly no other choice of crops could do more.
-- **What had been seen when the rule changed** stands in `docs/tracker.md` with each change. The rule was pushed before there was a tracker. Three counts on calibration ended without a choice, because the rule dropped every candidate, and it was changed after each; the fourth chose, a drawn film then showed a fault, and the choice was made once more.
-- **No figure of entry 11 has a gate** in `thresholds.json`, and none of entry 7's files moved but the list of reasons for a HOLD, which knows "not enough looks" now.
-- **Test is reported once,** after the coordinator's word, by the workflow "the tracker on test" at the frozen head, and what it shows is published as it comes out. No frozen file changes after that.
+- `evals/src/tracker/shifts.ts` `ff51b60347f3b60d72718595981f2798712b79ddbc9da7d6b814fa69fda1c18e`
+- `evals/src/tracker/count.ts` `5e13ee92de3192f7df4d492fcecec3d8847c3cd2ec58e9ac8addec5f761e0707`
+- `evals/src/tracker/candidates.ts` `a9c49d3a1944435f0679aa3192671ff9f4fb053b777f173f1d4736d35e869378`
+- `evals/src/tracker/choose.ts` `9dd3e876d1be76e876d7a4b2370cf35af63ce4391e5c2bb69d26ab30ec206e49`
+- `evals/src/tracker/drawn.ts` `5510dcd92b93904cfc14bec4be0b6ed8dbde1769caeda8056fd06c3741c8c9fe`
+- `evals/src/tracker/properties.ts` `0a2aa7c94ce3cd839daad45c9c74240a3231f26e205c6fcd1e5e8b3db1df6f08`
+- `evals/src/tracker/looks.ts` `793364ea526427cea3d914677c328dc7745e9f03bc4856930add9a0b5f5b569f`
+- `evals/src/tracker/figures.ts` `8f5d00a231cdb6ed930812204b3dd2dc076dd10735ebaeda8820a3c5e20a8acc`
+- `evals/src/tracker/against.ts` `b20de5a7cde28d331ccd39e3d2dd4c8aea0dd1f79e61d2cacde4777c66b1e2d2`
+- `evals/src/tracker/frozen.ts` `2140360aec3ecc307533e65929d11cba9c06998b172b55b6cce65fae56df894e`
+- `evals/src/tracker/main.ts` `92a12975b25699c2b41bab0f9b1b56648dd86b266be495913078ec6a12a870a9`
+- `evals/results/tracker/choice.json` `1445131815728ba006261604a3d832ea9a4f8f8620b17e9d2773ce06318edded`
+- `data/manifest.json` `652798f4874de825cd5d075f23c6767dfcf14b7195f865e9b8a1b17e424226bc`
+- `data/pack/pack.json` `087fa0c3f8e9513f62f279a43bf95b9b1cc842b55c7987353841e44f524540b3`
+- `data/sequences.json` `c7b750fc5d8b8dc081bc32505f1186514b760af011b9537bea85d171a461a8f0`
+- **What it does, on calibration's 400 photographs:** on clean belts with right boxes every one of 2,437 parts keeps its number at 30, 7.5 and 6 frames a second; with boxes bent on purpose 0.89 to 0.99 of a category's parts. **Under severe shake at a phone's rate,** 7.5 and 6 frames a second, 0.87 and 0.84 of the capsules keep theirs with right boxes and 0.63 and 0.61 with bent ones; 0.05 and 0.08, and 0.19 and 0.21, share a number with another part.
+- **Who gets enough looks, clean, with right boxes:** at the phone's sum of section 2, 173 ms a frame and one crop, 0.24 of the capsules, 0.79 of the candles, and every cashew and board; with a second crop at 223 ms 0.36, 1.00, 1.00 and 1.00. So a phone does not inspect capsules, and no choice of crops could give more than 0.25 of them enough, or 0.39 with the second crop.
+- **By the rule as it was first pushed no tracker would have been taken.** It dropped whatever keeps fewer parts than a simple tracker in any of 96 cells and categories. The one that is taken does so in two, cashews and boards under severe shake at 30 frames a second on bent boxes, by 0.07 and 0.10. The rule was changed after its outcome had been seen, and the simple trackers fell for what they break.
+- **What had been seen when the rule changed** stands in `docs/tracker.md` with each change. The rule was pushed before there was a tracker. Three counts on calibration ended without a choice, because the rule dropped every candidate, and it was changed after each; the fourth chose, a drawn film then showed a fault, and the choice was made once more. The readers' changes came after calibration had been counted with nearly each of them.
+- **No figure of entry 11 has a gate** in `thresholds.json`, so nothing that test shows is called a success or a failure. None of entry 7's files moved but the list of reasons for a HOLD, which knows "not enough looks" now.
+- **Test is read once,** after the coordinator's word, by the workflow "the tracker on test" at the frozen head. **The first complete run is the result,** and the page names it with its commit. When a run breaks off, only its failed jobs are run again, or the report is made from that run's shifts at the same head. A second run can only repeat the first; if it gave another figure, that would be a fault, and it would be told. No frozen file changes after the look. If one has to change before a run is complete, that is told, with what had been seen by then.
+- **What stands beside each other was fixed before the look:** 23 rows for the page's answers 1 to 4, calibration and test with both intervals and the difference (`evals/src/tracker/against.ts`; tried on a false test made from a tenth of calibration). All other tables are published as they come out. A difference is reported, and no cause is named that was not measured.
+- **A row in which nothing was lost has no spread to draw,** and says so. With 50 pairs of photographs 7 in 100 pairs could hold a loss, and such a row would still come out once in 40 times.
 
 ## 5. Safety, abuse and privacy
 
