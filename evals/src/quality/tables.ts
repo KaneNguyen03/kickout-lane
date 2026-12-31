@@ -1,4 +1,5 @@
 import { QUALITY_WORDS } from "@kickout-lane/core";
+import { readJson } from "../sequences/system.ts";
 import type { reported } from "./fit.ts";
 import { CATEGORIES, type ConditionRow } from "./report.ts";
 
@@ -80,7 +81,7 @@ const spreadTable = ({ spreads }: Fit): Table => [
 const coverageTable = ({
   conditions,
   leftOut,
-  atThePhonesRate,
+  movementNotKnown,
 }: Fit): Table => {
   const from = (rows: readonly ConditionRow[], condition: string) =>
     two(rows.find((row) => row.condition === condition)?.coverage);
@@ -89,22 +90,41 @@ const coverageTable = ({
       "Condition",
       "Covered",
       "Left out of the fit",
-      "At 8 frames a second",
       ...CATEGORIES,
       "Held with the right word",
-      "Judged without a word on glare",
+      "Judged, glare not known",
+      "Judged, movement not known",
     ],
     ...inOrder(conditions).map((row) => [
       row.condition,
       two(row.coverage),
       from(leftOut, row.condition),
-      from(atThePhonesRate, row.condition),
       ...CATEGORIES.map((category) => two(row.by[category])),
       two(row.rightWord),
       two(row.withoutAWordOnGlare),
+      two(movementNotKnown.atEveryFrame[row.condition]),
     ]),
   ];
 };
+
+const phoneTable = ({ atThePhonesRate, movementNotKnown }: Fit): Table => [
+  [
+    "Condition, at 8 frames a second",
+    "Covered",
+    ...CATEGORIES,
+    "Judged, glare not known",
+    "Judged, movement not known",
+  ],
+  ...inOrder(atThePhonesRate)
+    .filter(({ by }) => CATEGORIES.some((category) => by[category] !== 1))
+    .map((row) => [
+      `${row.condition}, at 8 a second`,
+      two(row.coverage),
+      ...CATEGORIES.map((category) => two(row.by[category])),
+      two(row.withoutAWordOnGlare),
+      two(movementNotKnown.atThePhonesRate[row.condition]),
+    ]),
+];
 
 const labelsTable = ({ conditions }: Fit): Table => [
   [
@@ -181,10 +201,17 @@ const timeTable = ({ runners }: Time): Table => [
   ]),
 ];
 
-export const tablesOf = (fit: Fit, time: Time): readonly Table[] => [
+const FITTED = "evals/results/quality/calibration.json";
+const TIMED = "evals/results/quality/time.json";
+
+export const tablesOf = (
+  fit = readJson<Fit>(FITTED),
+  time = readJson<Time>(TIMED),
+): readonly Table[] => [
   limitsTable(fit),
   spreadTable(fit),
   coverageTable(fit),
+  phoneTable(fit),
   labelsTable(fit),
   otherwiseTable(fit),
   shiftsTable(fit),

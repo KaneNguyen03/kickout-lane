@@ -4,7 +4,7 @@ Plan entry 10 (`docs/plan.md`, section 7), begun on 30 December 2026 (UTC) on Li
 
 ## The log of looks
 
-Every time somebody looked at figures of calibration or test, in order.
+Every time somebody looked at figures of calibration or test, in order. The first three rows were written down on 30 December at 15:46 UTC, after the first round, and the next two after the fit.
 
 | When                                              | What was looked at                                                                                                                                                                                                                                                               | What it changed                                                              |
 | ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
@@ -16,25 +16,35 @@ Every time somebody looked at figures of calibration or test, in order.
 | 31 December, at `ace3b09`                         | **Calibration, by four readers** who had not seen the design: the fit written again from the page's words, and what the code does beside what the rule says.                                                                                                                     | the code was mended to its rule: a shift that is not sure counts for nothing |
 | 31 December, before the mended code was pushed    | **Calibration, the stored figures of run 52784118832** with every unsure shift taken out, to see whether the readers were right. The pushed rule then gives "coverage alone" for shake, limit 10.8, and 0.32 of the pictures under severe shake covered.                         | nothing: the mend had been decided whatever comes out                        |
 
-**Test has not been looked at** but for the slip in the first row. The pull request is opened only after the coordinator's word, because its run makes test pictures.
+| 31 December, after `7ab006a`, run 52917827144 | **Calibration, the same rule on the mended code,** once: all 10,000 sequences, the folds, the phone's rate and the 15 other ways. The limits, all 25 coverages at both rates, the folds and the held labels came out as two separate counts from the stored figures had said beforehand. Of 545 cells of the other count 528 are the same; the 17 others are shares of what was not known, 13 of glare and four of movement: the old figures lacked some values of glare, and a shift stored as sure at 1.200 can lie just under it. | the second freeze: glare 0.721 and shake 10.8, and severe shake on the list of gates not met |
+| 31 December, after that fit | **Calibration, for the page's sentences:** how often movement was not known, views a quarter of a part's width apart, time stamps moved by a few ms, the odds of a miss by pairs, and entry 7's scorer over all 10,000 sequences. | words |
+| open | **Test, the one reading.** Command: `gh workflow run evals-nightly.yml --ref KaneNguyen03/kl-10-quality-gate`, after the coordinator's word and away from 02:17 UTC, when the schedule starts its own. Expected head: the last commit of the branch, which is the one that the word names; the run's `headSha` and the `commit` in its `quality.json` must be it. Run: to be filled in. | open |
+
+**Test has not been looked at** but for the slip in the first row. The reading was rehearsed with letters made up from calibration's, one string for each test sequence; no picture of test was made or opened for it. The nightly run at the frozen head is complete before the pull request is opened, because a pull request's own run, and every push to `main`, makes test pictures.
 
 ## What was wrong on the way
 
 1. **The first gate knew the kit and not the fault.** "Too much glare" counted bright cells. It met its ceiling, and only the table with the belt taken away showed that it held every clean candle.
 2. **The first rule asked each frame and not the moment.** A shaken camera stands still again and again.
 3. **The gate cost 34 to 40 ms of processor time a frame at first,** 5 after it was written with one half-size picture and sampled blocks. The last speed-up was checked bit for bit against the code that the runners had read with, on 170 made frames of five sizes.
-4. **Eight pictures under severe drops are held as "moving".** A gap spoils the shift. It is on the page.
+4. **The code did not do what the rule says, and the page explained the trace of it away.** A jerk was measured against a shift that the gate had itself thrown away as unsure, and such shifts counted as travel. Clean frames were called "moving" after every gap and at both ends of a run (12 % of them), and eight pictures under severe drops were held for it; the first page gave reasons for both and nobody asked the code. Two readers found it independently. Mended in `7ab006a`: no clean frame is called "moving" any more, and severe shake is no longer held.
+5. **The first freeze held four files, and more decide the figure.** With one lost `/ 1000` in `light.ts` the gate said nothing more on glare and shake, and every hash and test stayed green.
+6. **The pull request's run was green when the gate held nothing,** for its one ceiling is on the list. The list now says how much it excuses.
 
 ## Red once
 
-| Planted fault                                                                           | Red in                                                                 |
-| --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| a gate that is always shut, and one that is always open                                 | `calibration.test.ts`: all 18 floors, all seven ceilings, on every run |
-| each of the five measures taken out                                                     | `calibration.test.ts`: its own severe kinds go through, on every run   |
-| a white part that travels, a white sheet, a lamp, a rail, a still picture               | `core/src/quality.test.ts`                                             |
-| two faults at once in every pair                                                        | `core/src/gate.test.ts`: the word that stands first                    |
-| moderate and severe on each other; one category lost; only entry 7's lines within reach | `rule.test.ts`                                                         |
-| a measure that holds what another kind asks to be covered                               | `rule.test.ts`: what gives way, in its order                           |
-| a fold unlike the others                                                                | `rule.test.ts`                                                         |
-| a gate missed that is not on the list                                                   | `open.test.ts`                                                         |
-| a changed limit, measure, order or list                                                 | `calibration.test.ts`, by the plan's hashes                            |
+| Planted fault                                                                                                                                             | Red in                                                                 |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| a gate that is always shut, and one that is always open                                                                                                   | `calibration.test.ts`: all 18 floors, all seven ceilings, on every run |
+| each of the five measures taken out                                                                                                                       | `calibration.test.ts`: its own severe kinds go through, on every run   |
+| a white part that travels, a white sheet, a lamp, a rail, a still picture                                                                                 | `core/src/quality.test.ts`                                             |
+| two faults at once in every pair                                                                                                                          | `core/src/gate.test.ts`: the word that stands first                    |
+| moderate and severe on each other; one category lost; only entry 7's lines within reach                                                                   | `rule.test.ts`                                                         |
+| a measure that holds what another kind asks to be covered                                                                                                 | `rule.test.ts`: what gives way, in its order                           |
+| a fold unlike the others                                                                                                                                  | `rule.test.ts`                                                         |
+| a gate missed that is not on the list, and one on it that comes out worse than its worst value                                                            | `open.test.ts`                                                         |
+| one character more in any of the 16 frozen files                                                                                                          | `calibration.test.ts`, by the plan's hashes, on every run              |
+| an unsure shift asked on one side of a jerk only, kept as a speed, counted as travel, or ending the memory; a picture of another width or height compared | `core/src/quality.test.ts`, each bent by hand                          |
+| `/ 1000` lost where the gate gets its time in `light.ts`                                                                                                  | `look.test.ts`, bent by hand                                           |
+| `judge` with a limit changed, and without its commit                                                                                                      | refused, by hand: "not as the plan froze them: core/src/limits.ts"     |
+| a gate that is always open, in the pull request's list                                                                                                    | `calibration.test.ts`                                                  |

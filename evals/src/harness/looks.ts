@@ -47,6 +47,8 @@ export const madeAsHashed = (
     ),
   );
   const seen = new Map(looks.map((look) => [look.sequence, look]));
+  const lastAt = new Map(looks.map(({ sequence }, i) => [sequence, i]));
+  const twice = looks.filter(({ sequence }, i) => lastAt.get(sequence) !== i);
   const names = new Set(
     jobs.map(({ entry, condition }) => opaqueName(entry, condition)),
   );
@@ -66,7 +68,9 @@ export const madeAsHashed = (
         ? []
         : [`${id}/${condition}: it was made and nobody asked for it`],
     ),
-    ...(seen.size === looks.length ? [] : ["a sequence was made twice"]),
+    ...twice.map(
+      ({ id, condition }) => `${id}/${condition}: it was made twice`,
+    ),
   ];
 };
 

@@ -1,5 +1,5 @@
 import { QUALITY_LIMITS, qualityOf } from "@kickout-lane/core";
-import { entriesOf, everyJob, shardOf } from "../harness/choice.ts";
+import { entriesOf, everyJob, shardOf, type Job } from "../harness/choice.ts";
 import type { Entry } from "../sequences/catalogue.ts";
 import { madeAsHashed } from "../harness/looks.ts";
 import {
@@ -15,7 +15,10 @@ import type { Look } from "../harness/light.ts";
 import { opaqueName } from "../harness/scenes.ts";
 import { itemMarked, jobKey, readKey, seenIn, shownIn } from "./behind.ts";
 import { reported, rowsOf, type Sequence } from "./fit.ts";
-import { gatesBehind, readingsBehind } from "./gates.ts";
+import { amendmentIn, hashesNow, notThePlans } from "./frozen.ts";
+import { NOT_MET, gatesBehind, readingsBehind } from "./gates.ts";
+import { oddsOf } from "./odds.ts";
+import type { Open } from "./open.ts";
 import {
   OTHER_NAMES,
   conditionOf,
@@ -30,12 +33,12 @@ import {
   readSequence,
   type Read,
 } from "./readings.ts";
-import { tablesOf, written, type Fit, type Time } from "./tables.ts";
+import { tablesOf, written } from "./tables.ts";
 
 const THRESHOLDS = "evals/src/harness/thresholds.json";
 const MARKS = "data/quality-calibration.json";
-const FITTED = "evals/results/quality/calibration.json";
-const TIMED = "evals/results/quality/time.json";
+const ODDS = "evals/results/quality/odds.json";
+const PLAN = "docs/plan.md";
 
 const [command = "", ...rest] = host.argv.slice(2);
 const option = (name: string, fallback: string) =>
@@ -160,8 +163,37 @@ const marks = () => {
   say(`the marks of ${markOfRead.size} sequences`);
 };
 
+const itemsMarked = (jobs: readonly Job[], marksOf: (job: Job) => string) =>
+  jobs.map((job) => itemMarked(shownIn(job), marksOf(job)));
+
+const odds = () => {
+  const { sequences } = readJson<{ sequences: readonly string[] }>(MARKS);
+  const jobs = everyJob(entriesOf("calibration"));
+  const markOfJob = new Map(jobs.map((job, i) => [job, sequences[i] ?? ""]));
+  const drawn = oddsOf(
+    itemsMarked(jobs, (job) => markOfJob.get(job) ?? ""),
+    readJson<{ gates: Gate[] }>(THRESHOLDS).gates,
+    readJson<Open>(NOT_MET).nightly,
+  );
+  writeJson(option("out", ODDS), drawn);
+  say(`at least one gate red in ${drawn.redAtLeastOnce} of the draws`);
+};
+
 const judge = () => {
   const out = option("out", "judged.json");
+  const commit = option("commit", "");
+  if (!/^[0-9a-f]{40}$/.test(commit)) {
+    throw new Error("say with --commit which commit made the looks");
+  }
+  const frozen = hashesNow();
+  const { amendment, nightly } = readJson<Open>(NOT_MET);
+  const changed = notThePlans(
+    frozen,
+    amendmentIn(files.readFileSync(PLAN, "utf8"), amendment),
+  );
+  if (changed.length > 0) {
+    throw new Error(`not as the plan froze them: ${changed.join(", ")}`);
+  }
   const looks = paths()
     .filter((path) => path !== out)
     .flatMap((path) => readJson<Look[]>(path));
@@ -173,36 +205,38 @@ const judge = () => {
   const { gates } = readJson<{ gates: Gate[] }>(THRESHOLDS);
   const lines = gatesBehind(gates, readingsBehind(jobs, looks), "nightly");
   const marksOf = new Map(looks.map((look) => [look.sequence, look.quality]));
+  const items = itemsMarked(
+    jobs,
+    (job) => marksOf.get(opaqueName(job.entry, job.condition)) ?? "",
+  );
   writeJson(out, {
     run: option("name", "a run"),
+    commit,
+    limits: QUALITY_LIMITS,
+    frozen,
     gates: lines.map(({ says }) => says),
-    conditions: rowsOf(
-      jobs.map((job) =>
-        itemMarked(
-          shownIn(job),
-          marksOf.get(opaqueName(job.entry, job.condition)) ?? "",
-        ),
-      ),
+    intervalsByPairs: Object.fromEntries(
+      oddsOf(items, gates, nightly).gates.map(({ name, interval }) => [
+        name,
+        interval,
+      ]),
     ),
+    conditions: rowsOf(items),
   });
   lines.forEach(({ says }) => say(says));
   const red = lines.filter((line) => line.red);
   if (red.length > 0) {
-    throw new Error(`${red.length} gates are red and stand on no list`);
+    throw new Error(`${red.length} gates are red`);
   }
 };
 
-const tables = () =>
-  say(
-    tablesOf(readJson<Fit>(FITTED), readJson<Time>(TIMED))
-      .map(written)
-      .join("\n\n"),
-  );
+const tables = () => say(tablesOf().map(written).join("\n\n"));
 
 const commands: Readonly<Record<string, () => void>> = {
   read,
   fit,
   marks,
+  odds,
   judge,
   tables,
 };

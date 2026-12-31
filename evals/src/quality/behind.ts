@@ -22,7 +22,10 @@ export type Marked = {
   readonly quality: string;
 };
 
-type Shown = Omit<Seen, "numbers"> & { readonly frames: number };
+type Shown = Omit<Seen, "numbers"> & {
+  readonly sequence: string;
+  readonly frames: number;
+};
 
 export const shownIn = ({ entry, condition }: Job): Shown => {
   const sight = sightOf(sceneOf(entry, condition));
@@ -32,6 +35,7 @@ export const shownIn = ({ entry, condition }: Job): Shown => {
     label: sight.scene.label,
     condition: sight.scene.condition,
     pair: entry.pair,
+    sequence: sight.scene.sequence,
     frames: sight.placed.length,
     wholeIn: sight.wholeIn.map((frames) =>
       frames.map((frame) => placeOf.get(frame) ?? NaN),
@@ -46,7 +50,9 @@ export const itemMarked = (
   without: QualityWord | null = null,
 ): Item => {
   if (quality.length !== seen.frames) {
-    throw new Error(`${quality.length} frames judged of ${seen.frames}`);
+    throw new Error(
+      `${seen.sequence}: ${quality.length} frames judged of ${seen.frames}`,
+    );
   }
   const read = [...quality].map((mark) => qualityFrom(mark, without));
   return { seen, judged: judgedBy(seen, read) };
@@ -84,7 +90,7 @@ export const oracleBehind = (
     const quality = qualityIn(sight.scene.sequence);
     if (quality.length !== sight.placed.length) {
       throw new Error(
-        `${quality.length} frames judged of ${sight.placed.length}`,
+        `${sight.scene.sequence}: ${quality.length} frames judged of ${sight.placed.length}`,
       );
     }
     const wordIn = new Map(

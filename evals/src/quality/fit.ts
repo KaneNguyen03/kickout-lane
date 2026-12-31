@@ -37,6 +37,24 @@ export const rowsOf = (items: readonly Item[]) =>
     conditionRow(condition, own),
   );
 
+const movementNotKnown = (items: readonly Item[]) =>
+  Object.fromEntries(
+    [...grouped(items, ({ seen }) => seen.condition)].map(
+      ([condition, own]) => {
+        const covered = own.filter(({ judged }) => judged.covered);
+        const blind = covered.filter(({ judged }) =>
+          judged.notKnown.includes("moving"),
+        );
+        return [
+          condition,
+          covered.length === 0
+            ? null
+            : Number((blind.length / covered.length).toPrecision(4)),
+        ];
+      },
+    ),
+  );
+
 const foldOf = ({ job }: Sequence) =>
   parseInt(sha256(`kickout-lane-folds-1:${job.entry.pair}`).slice(0, 8), 16) %
   FOLDS;
@@ -47,7 +65,12 @@ export const reported = (
 ) => {
   const seen = calibration.map((item) => item.seen);
   const { alone, limits, loosened, gaveWay } = fitted(seen);
-  const conditions = rowsOf(itemsOf(seen, limits));
+  const items = itemsOf(seen, limits);
+  const slowly = itemsOf(
+    calibration.map((item) => item.slowly),
+    limits,
+  );
+  const conditions = rowsOf(items);
   const folds = inFolds(calibration, foldOf);
   const leftOut = rowsOf(folds.flatMap(({ left }) => left));
   const kinds = Object.values(OWN).flat();
@@ -67,6 +90,9 @@ export const reported = (
     folds: folds.map(({ limits: own, left }) => ({
       limits: own,
       sequences: left.length,
+      coverage: Object.fromEntries(
+        rowsOf(left).map(({ condition, coverage }) => [condition, coverage]),
+      ),
     })),
     leftOut,
     kinds: kinds.map((kind) => ({
@@ -74,12 +100,11 @@ export const reported = (
       onItself: meets(conditions, kind),
       leftOut: meets(leftOut, kind),
     })),
-    atThePhonesRate: rowsOf(
-      itemsOf(
-        calibration.map(({ slowly }) => slowly),
-        limits,
-      ),
-    ),
+    atThePhonesRate: rowsOf(slowly),
+    movementNotKnown: {
+      atEveryFrame: movementNotKnown(items),
+      atThePhonesRate: movementNotKnown(slowly),
+    },
     otherwise: [...otherwise].map(([name, items]) =>
       conditionRow(name, itemsOf(items, limits), rightFor(name)),
     ),

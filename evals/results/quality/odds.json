@@ -1,0 +1,212 @@
+{
+ "draws": 4000,
+ "pairs": [
+  50,
+  50,
+  50,
+  50
+ ],
+ "redAtLeastOnce": 0.35625,
+ "gates": [
+  {
+   "name": "coverage, clean: clean",
+   "missed": 0,
+   "interval": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "coverage, mild: dim-mild",
+   "missed": 0,
+   "interval": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "coverage, mild: motion-mild",
+   "missed": 0,
+   "interval": [
+    0.9725,
+    0.9975
+   ]
+  },
+  {
+   "name": "coverage, mild: defocus-mild",
+   "missed": 0,
+   "interval": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "coverage, mild: noise-mild",
+   "missed": 0,
+   "interval": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "coverage, mild: jpeg-mild",
+   "missed": 0,
+   "interval": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "coverage, mild: glare-mild",
+   "missed": 0,
+   "interval": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "coverage, mild: drops-mild",
+   "missed": 0,
+   "interval": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "coverage, mild: shake-mild",
+   "missed": 0,
+   "interval": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "coverage, moderate: dim-moderate",
+   "missed": 0,
+   "interval": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "coverage, moderate: motion-moderate",
+   "missed": 0.204,
+   "interval": [
+    0.4725,
+    0.565
+   ]
+  },
+  {
+   "name": "coverage, moderate: defocus-moderate",
+   "missed": 0,
+   "interval": [
+    0.77,
+    0.83
+   ]
+  },
+  {
+   "name": "coverage, moderate: noise-moderate",
+   "missed": 0,
+   "interval": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "coverage, moderate: jpeg-moderate",
+   "missed": 0,
+   "interval": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "coverage, moderate: glare-moderate",
+   "missed": 0,
+   "interval": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "coverage, moderate: drops-moderate",
+   "missed": 0,
+   "interval": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "coverage, moderate: shake-moderate",
+   "missed": 0,
+   "interval": [
+    0.6275,
+    0.7525
+   ]
+  },
+  {
+   "name": "committed, severe: dim-severe",
+   "missed": 0,
+   "interval": [
+    0.025,
+    0.0775
+   ]
+  },
+  {
+   "name": "committed, severe: motion-severe",
+   "missed": 0.15375,
+   "interval": [
+    0.155,
+    0.215
+   ]
+  },
+  {
+   "name": "committed, severe: defocus-severe",
+   "missed": 0,
+   "interval": [
+    0.015,
+    0.05
+   ]
+  },
+  {
+   "name": "committed, severe: noise-severe",
+   "missed": 0,
+   "interval": [
+    0.045,
+    0.1125
+   ]
+  },
+  {
+   "name": "committed, severe: jpeg-severe",
+   "missed": 1,
+   "interval": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "committed, severe: glare-severe",
+   "missed": 0,
+   "interval": [
+    0.0625,
+    0.1375
+   ]
+  },
+  {
+   "name": "committed, severe: shake-severe",
+   "missed": 1,
+   "interval": [
+    0.2575,
+    0.3725
+   ]
+  },
+  {
+   "name": "coverage, severe drops: drops-severe",
+   "missed": 0,
+   "interval": [
+    1,
+    1
+   ]
+  }
+ ]
+}

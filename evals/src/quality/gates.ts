@@ -6,7 +6,7 @@ import type { Reading } from "../harness/types.ts";
 import { readJson } from "../sequences/system.ts";
 import { oracleBehind, type Marked } from "./behind.ts";
 import { qualityFrom } from "./marks.ts";
-import { lineOf, type Open } from "./open.ts";
+import { lineOf, type Excused, type Open } from "./open.ts";
 
 export const BEHIND = "the oracle behind the quality gate";
 export const NOT_MET = "evals/src/quality/not-met.json";
@@ -27,7 +27,7 @@ export const readingsBehind = (
   return tried(jobs, [oracle], new Map(), {}).get(BEHIND) ?? [];
 };
 
-export const linesBehind = (rows: readonly Gated[], open: readonly string[]) =>
+export const linesBehind = (rows: readonly Gated[], open: readonly Excused[]) =>
   rows.map((row) => lineOf(row, open));
 
 export const gatesBehind = (

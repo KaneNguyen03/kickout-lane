@@ -11,10 +11,12 @@ import type { Gate } from "../harness/gates.ts";
 import { files, readJson, sha256 } from "../sequences/system.ts";
 import { itemMarked, shownIn } from "./behind.ts";
 import { rowsOf } from "./fit.ts";
-import type { Open } from "./open.ts";
+import { FROZEN, amendmentIn, hashesNow, notThePlans } from "./frozen.ts";
+import { oddsOf } from "./odds.ts";
+import { lineOf, type Excused, type Open } from "./open.ts";
 import type { ConditionRow } from "./report.ts";
 import { OWN } from "./rule.ts";
-import { tablesOf, type Fit, type Time } from "./tables.ts";
+import { tablesOf, type Fit } from "./tables.ts";
 
 const { gates } = readJson<{ gates: Gate[] }>(
   "evals/src/harness/thresholds.json",
@@ -30,19 +32,20 @@ const marked = everyJob(entriesOf("calibration")).map((job, i) => ({
   marks: kept.sequences[i] ?? "",
 }));
 
-const rowsWith = (
+const itemsWith = (
   wanted: (condition: string) => boolean,
   marksOf: (marks: string) => string = (marks) => marks,
   without: QualityWord | null = null,
 ) =>
-  rowsOf(
-    marked
-      .filter(({ shown }) => wanted(shown.condition))
-      .map(({ shown, marks }) => itemMarked(shown, marksOf(marks), without)),
-  );
+  marked
+    .filter(({ shown }) => wanted(shown.condition))
+    .map(({ shown, marks }) => itemMarked(shown, marksOf(marks), without));
+const rowsWith = (...given: Parameters<typeof itemsWith>) =>
+  rowsOf(itemsWith(...given));
 const byCondition = (rows: readonly ConditionRow[]) =>
   [...rows].sort((a, b) => (a.condition < b.condition ? -1 : 1));
 const every = () => true;
+const SHAKE = "committed, severe: shake-severe";
 const missedBy = (rows: readonly ConditionRow[]) =>
   gates
     .filter(({ figure }) => figure === "coverage")
@@ -80,7 +83,52 @@ describe("the frozen gate on calibration, from the marks that every frame left",
   });
 
   it("misses the gates that the list names, and no other", () => {
-    expect(missedBy(mine)).toEqual(open.nightly);
+    expect(missedBy(mine).sort()).toEqual(
+      open.nightly.map(({ name }) => name).sort(),
+    );
+  });
+
+  it("no gate on the list is worse than the list allows, and a worse one is not allowed", () => {
+    const beyond = (list: readonly Excused[]) =>
+      list.filter(({ name, worst }) => {
+        const row = mine.find((item) => name.endsWith(`: ${item.condition}`));
+        return worst !== null && (row?.coverage ?? NaN) > worst;
+      });
+    expect(beyond(open.nightly)).toEqual([]);
+    expect(
+      beyond(open.nightly.map(({ name }) => ({ name, worst: 0.2 }))),
+    ).toHaveLength(open.nightly.length);
+  });
+
+  it("a pull request is red when the gate holds nothing, and not at calibration's figures", () => {
+    const { pullRequest } = readJson<{ pullRequest: Gate[] }>(
+      "evals/src/harness/thresholds.json",
+    );
+    const [pool] = pullRequest.filter(({ gate }) => gate.includes("severe"));
+    const severe = mine.filter(({ condition }) =>
+      CEILINGS.some((name) => name.endsWith(`: ${condition}`)),
+    );
+    const pooled =
+      severe.reduce((sum, { coverage }) => sum + (coverage ?? NaN), 0) /
+      severe.length;
+    const redAt = (value: number) =>
+      pool &&
+      lineOf(
+        { ...pool, value, low: null, of: pool.over, met: value <= 0.2 },
+        open.pullRequest,
+      ).red;
+    expect(severe).toHaveLength(7);
+    expect([pooled, 1].map(redAt)).toEqual([false, true]);
+  });
+
+  it("the odds of a miss are those that the marks give, and shake's worst value is the upper end of its interval", () => {
+    const odds = oddsOf(itemsWith(every), gates, open.nightly);
+    expect(odds).toEqual(readJson("evals/results/quality/odds.json"));
+    const worstOf = (list: readonly Excused[]) =>
+      list.find(({ name }) => name === SHAKE)?.worst;
+    expect(worstOf(open.nightly)).toBe(
+      odds.gates.find(({ name }) => name === SHAKE)?.interval[1],
+    );
   });
 
   it("a gate that is always shut fails every floor, and one that is always open every ceiling", () => {
@@ -109,25 +157,27 @@ describe("the frozen gate on calibration, from the marks that every frame left",
 });
 
 describe("what is frozen and what is written", () => {
-  const plan = files.readFileSync("docs/plan.md", "utf8");
-  const [, own = ""] = plan.split(`\n**${open.amendment}`);
-  const amendment = own.split(/\n(?:## |\*\*Amendment of )/)[0] ?? "";
+  const amendment = amendmentIn(
+    files.readFileSync("docs/plan.md", "utf8"),
+    open.amendment,
+  );
+  const hashes = hashesNow();
 
-  it.each([
-    "core/src/quality.ts",
-    "core/src/gate.ts",
-    "core/src/limits.ts",
-    "evals/src/quality/not-met.json",
-  ])("the plan's amendment names the hash of %s", (path) => {
-    expect(amendment).toContain(sha256(files.readFileSync(path)));
-    expect(amendment).not.toContain(
-      sha256(files.readFileSync(path, "utf8").replace("0", "1")),
-    );
+  it("the plan's amendment names the hash of every frozen file", () => {
+    expect(notThePlans(hashes, amendment)).toEqual([]);
   });
 
-  it("every gate on the list stands in the amendment by its name", () => {
-    [...open.nightly, ...open.pullRequest].forEach((name) => {
-      expect(amendment).toContain(`"${name}"`);
+  it.each(FROZEN)("one changed character of %s is seen", (path) => {
+    const text = files.readFileSync(path, "utf8");
+    const changed = { ...hashes, [path]: sha256(`${text} `) };
+    expect(notThePlans(changed, amendment)).toEqual([path]);
+  });
+
+  it("every gate on the list stands in the amendment by its name and its worst value", () => {
+    [...open.nightly, ...open.pullRequest].forEach(({ name, worst }) => {
+      expect(amendment).toContain(
+        `"${name}" (${worst === null ? "no worst value" : `at worst ${worst}`})`,
+      );
     });
   });
 
@@ -143,10 +193,9 @@ describe("what is frozen and what is written", () => {
           .map((cell) => cell.trim())
           .join("|"),
       );
-    const rows = tablesOf(
-      fit,
-      readJson<Time>("evals/results/quality/time.json"),
-    ).flatMap((table) => table.map((row) => row.join("|")));
+    const rows = tablesOf().flatMap((table) =>
+      table.map((row) => row.join("|")),
+    );
     expect(rows.filter((row) => !page.includes(row))).toEqual([]);
     expect(rows.length).toBeGreaterThan(70);
   });
