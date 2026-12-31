@@ -11,6 +11,8 @@ export const FROZEN = [
   "evals/src/tracker/candidates.ts",
   "evals/src/tracker/greatest.ts",
   "evals/src/tracker/choose.ts",
+  "evals/src/tracker/drawn.ts",
+  "evals/src/tracker/properties.ts",
   "evals/src/tracker/looks.ts",
   "evals/src/tracker/figures.ts",
   "evals/src/tracker/frozen.ts",

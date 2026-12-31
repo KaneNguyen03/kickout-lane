@@ -27,6 +27,7 @@ const CONDITIONS = [
   ["clean", "clean"],
   ["drops-severe", "severe drops"],
   ["shake-severe", "severe shake"],
+  ["motion-severe", "severe motion"],
 ] as const;
 const RATES = ["30", "7.5", "6"];
 const BOXES = ["true", "bent"] as const;
