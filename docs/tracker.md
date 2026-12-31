@@ -146,6 +146,17 @@ Each gets a test on drawn belts, and at least one broken tracker that it catches
 12. Nothing is carried from one run to the next.
 13. A shift of the picture that is not sure changes nothing, and one that is wrong and called sure costs an evenly running belt no number.
 
+14. Among parts equally near to a verdict the one that leaves first goes first, then the lot decides, and the lot serves neither side of the belt. (Added with the changes below.)
+
+### What the drawn belts changed, before any figure of calibration
+
+31 December 2026. The properties were asked of every candidate on drawn belts first. Each of these changes answers a belt on which numbers were lost, and holds for every candidate alike. The sentences above stand as they were pushed at 15:34 UTC; where they differ, these count.
+
+1. **A side that the frame cuts is not known.** It was to stay at the border. Between two worked frames the belt can carry it 130 px into the picture, and the part then fitted its follower better than itself. Now that side may lie anywhere from the border to where the belt has carried it, and when the other side is free, the box is compared from there.
+2. **A track ends when less than an eighth of its place is in the frame,** not a quarter. A box is handed in from a quarter on, and a breath of 5 px decided between the two. The place is reckoned with the size that the part had when no side was cut. It ends before the boxes are given out, so that a leaving part cannot take a box on its last frame.
+3. **A box that holds two tracks' places belongs to neither for that frame.** When another track without a box has three quarters of its place inside, as has the one that the box fits best, that one stays where it was looked for and learns no speed from it. It counts as not found, so no crop shows two parts under one number. The other coasts.
+4. **In the election a track gives as many points as the IoU of the box it finds,** not one: a lucky touch outvoted an exact fit. **A box that the frame's border cuts needs no explanation,** as the rule says and the first code did not do. **A shift costs up to half a point, at the farthest one allowed:** with a single track in view the noise chose between a near box and a far one, and a belt that starts with a wrong speed keeps it.
+
 ### Films that are drawn and not guessed
 
 A photograph on a belt runs evenly on a straight path. These do not, and are made of boxes alone: a hand that brings one part, turns back and stops; a belt that stops for a second and runs on; a belt that goes by steps; two parts at different speeds, one overtaking the other; a part taken away and another laid on its place after 100 to 900 ms; a row of like parts whose shift the picture reads one place wrong and calls sure. No candidate is chosen by them. What they show stands on the page.
