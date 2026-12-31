@@ -1,4 +1,9 @@
-import { conditionName, meterOf, type Condition } from "@kickout-lane/core";
+import {
+  conditionName,
+  meterOf,
+  type Condition,
+  type Shift,
+} from "@kickout-lane/core";
 import { everyJob, type Job } from "../harness/choice.ts";
 import { opaqueName } from "../harness/scenes.ts";
 import type { Entry } from "../sequences/catalogue.ts";
@@ -64,6 +69,16 @@ const shiftsOf = async (
     sha256,
     shifts: Object.fromEntries(readers.map(({ name, rows }) => [name, rows])),
   };
+};
+
+export type PictureOf = (job: Job, schedule: string) => readonly Shift[] | null;
+
+export const pictureFrom = (read: readonly Shifts[]): PictureOf => {
+  const known = new Map(read.map(({ sequence, shifts }) => [sequence, shifts]));
+  return ({ entry, condition }, schedule) =>
+    known
+      .get(opaqueName(entry, condition))
+      ?.[schedule]?.map(([dx, dy, sure]) => ({ dx, dy, sure })) ?? null;
 };
 
 export const shiftsIn = async (jobs: readonly Job[]) => {

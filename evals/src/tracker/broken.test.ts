@@ -1,0 +1,207 @@
+import { describe, expect, it } from "vitest";
+import * as core from "@kickout-lane/core";
+import { coreWith, type Bend } from "../schedule/bent.ts";
+import { properties, type Line } from "./properties.ts";
+
+const lineOf = (from: typeof core): Line => ({
+  ...from,
+  coast: core.TRACKING.coast,
+  trackerOf: () => from.trackerOf(core.TRACKING),
+});
+
+const propertyNamed = (start: string) => {
+  const found = properties.find(({ name }) => name.startsWith(start));
+  if (!found) {
+    throw new Error(`no property ${start}`);
+  }
+  return found;
+};
+
+const broken: readonly (Bend & {
+  readonly fault: string;
+  readonly caughtBy: string;
+  readonly says: string;
+})[] = [
+  {
+    fault: "one box given to two tracks",
+    file: "pairing.ts",
+    from: "rowAt[boxes.indexOf(box) + 1] === tracks.indexOf(track) + 1,",
+    to: "rowAt[boxes.indexOf(box) + 1] !== -1 || track < 0,",
+    caughtBy: "a box belongs to one track",
+    says: "a box has two tracks",
+  },
+  {
+    fault: "the number of a track that has ended given again",
+    file: "track.ts",
+    from: "          numbers += 1;\n",
+    to: "          numbers = known.filter((one) => one.number !== null).length + 1;\n",
+    caughtBy: "a number is never given twice",
+    says: "is given again",
+  },
+  {
+    fault: "the boxes taken in the order in which they come",
+    file: "track.ts",
+    from: "const boxes = [...given].sort(byPlace);",
+    to: "const boxes = [...given];",
+    caughtBy: "the order in which the boxes come in",
+    says: "has another number",
+  },
+  {
+    fault: "a speed read from the left side of a box alone",
+    file: "track.ts",
+    from: "  if (low === null || high === null) {",
+    to: "  if (low !== null || high === null) {",
+    caughtBy: "the belt the other way",
+    says: "",
+  },
+  {
+    fault: "a lot that is drawn from the height on the belt",
+    file: "track.ts",
+    from: '  return seedOf(\n    [at, fromTheMiddle, w, h].map((value) => value.toFixed(1)).join("/"),\n  )[0];',
+    to: "  return y + 0 * fromTheMiddle * at * w * h;",
+    caughtBy: "among parts equally near",
+    says: "the lot serves one side of the belt",
+  },
+  {
+    fault: "ties that go to the lower number",
+    file: "crops.ts",
+    from: "a.lot - b.lot,",
+    to: "a.number - b.number,",
+    caughtBy: "with other numbers on the tracks",
+    says: "another part gets the crop",
+  },
+  {
+    fault: "a speed for each worked frame and not for the time that has passed",
+    file: "track.ts",
+    from: "    const passed = at - last.at;\n    return placeAfter(",
+    to: "    const passed = FRAME_MS;\n    return placeAfter(",
+    caughtBy: "a part that runs evenly keeps its number",
+    says: "has had",
+  },
+  {
+    fault: "a side that the frame cuts taken to stay at the border",
+    file: "track.ts",
+    from: ": [0, Math.max(0, moved)];",
+    to: ": [0, 0];",
+    caughtBy: "a part that runs evenly keeps its number",
+    says: "has had",
+  },
+  {
+    fault: "a track that never forgets",
+    file: "track.ts",
+    from: "at - lately > coast + ROUNDING",
+    to: "at - lately > Infinity",
+    caughtBy: "after a gap longer than the coasting time",
+    says: "",
+  },
+  {
+    fault: "a box round two parts given to one of them",
+    file: "track.ts",
+    from: "if (box && place && holdsTwo(i, place, box)) {",
+    to: "if (box && place && false) {",
+    caughtBy: "two parts that lie close or touch",
+    says: "could get a crop",
+  },
+  {
+    fault: "a track that waits outside the frame",
+    file: "track.ts",
+    from: "return !place || inViewAt(place) < GONE;",
+    to: "return !place;",
+    caughtBy: "a new part that comes in",
+    says: "",
+  },
+  {
+    fault: "a run that ends and says nothing of the tracks it still had",
+    file: "track.ts",
+    from: "    end: () => without(new Set(known)),",
+    to: "    end: () => [],",
+    caughtBy: "every track ends once",
+    says: "began and",
+  },
+  {
+    fault: "a track that ends and goes on",
+    file: "track.ts",
+    from: "    known = known.filter((track) => !gone.has(track));\n",
+    to: "",
+    caughtBy: "every track ends once",
+    says: "goes on after its end",
+  },
+  {
+    fault: "the picture's shift believed without a vote",
+    file: "track.ts",
+    from: "    return best.shift;\n",
+    to: "    return picture?.dx != null && picture.dy !== null ? [picture.dx, picture.dy] : best.shift;\n",
+    caughtBy: "a shift of the picture that is not sure",
+    says: "an unsure shift",
+  },
+  {
+    fault: "a crop for whoever is nearest, though it leaves too soon",
+    file: "crops.ts",
+    from: "canReach: left >= track.needs",
+    to: "canReach: left >= 1",
+    caughtBy: "a crop goes to a part that can still use it",
+    says: "can no longer reach a verdict",
+  },
+  {
+    fault: "the parts that nobody has looked at yet first",
+    file: "crops.ts",
+    from: "a.needs - b.needs ||",
+    to: "b.needs - a.needs ||",
+    caughtBy: "a crop goes to a part that can still use it",
+    says: "further from its verdict",
+  },
+  {
+    fault: "one crop whatever the step allows",
+    file: "crops.ts",
+    from: ".slice(0, crops)",
+    to: ".slice(0, 1)",
+    caughtBy: "a crop goes to a part that can still use it",
+    says: "left over",
+  },
+  {
+    fault: "a crop of a part that was not found in this frame",
+    file: "crops.ts",
+    from: "        found && needs > 0",
+    to: "        (found || true) && needs > 0",
+    caughtBy: "a crop goes to a part that can still use it",
+    says: "cannot be looked at",
+  },
+  {
+    fault: "the one that stays longest first",
+    file: "crops.ts",
+    from: "(a.left === b.left ? 0 : a.left - b.left)",
+    to: "(a.left === b.left ? 0 : b.left - a.left)",
+    caughtBy: "among parts equally near",
+    says: "stays longer goes first",
+  },
+  {
+    fault: "numbers that go on from the run before",
+    file: "track.ts",
+    from: "          numbers += 1;\n",
+    to: "          const ever = globalThis as { given?: number };\n          ever.given = numbers = (ever.given ?? 0) + 1;\n",
+    caughtBy: "nothing is carried from one run",
+    says: "of the second run",
+  },
+];
+
+describe("the properties of a tracker", () => {
+  it.each(properties.map(({ name, holds }) => [name, holds] as const))(
+    "%s",
+    (_, holds) => {
+      holds(lineOf(core));
+    },
+  );
+});
+
+describe("a broken tracker is caught by the property named for its fault", () => {
+  it.each(broken.map((one) => [one.fault, one] as const))(
+    "%s",
+    async (_, { caughtBy, says, ...bend }) => {
+      const bent = await coreWith("index.ts", bend);
+      const property = propertyNamed(caughtBy);
+      expect(() => {
+        property.holds(lineOf(bent));
+      }).toThrow(says);
+    },
+  );
+});

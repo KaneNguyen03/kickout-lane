@@ -1,11 +1,16 @@
 import {
+  FRAME,
+  TRACKING,
   gateOf,
   lineOf,
+  looksOf,
   measured,
   nearestRank,
   onThisThread,
   smallestStep,
   streamOf,
+  trackerOf,
+  type Box,
   type EngineFor,
   type Line,
 } from "@kickout-lane/core";
@@ -215,6 +220,52 @@ const checks = {
       clockStep: smallestStep(now),
       pixels: spreadOf(reading),
       gate: spreadOf(judging),
+    };
+  },
+  timeOfTheTracker: async (parts: number, steps: number) => {
+    const random = streamOf("the time of the tracker", parts);
+    const lanes = Math.max(1, Math.round(Math.sqrt(parts / 2)));
+    const columns = Math.ceil(parts / lanes);
+    const [wide, tall] = [FRAME.width / columns, FRAME.height / lanes];
+    const breath = () => random.between(-5, 5);
+    const boxesAt = (step: number) =>
+      Array.from({ length: lanes * (columns + 1) }, (_, i): Box[] => {
+        const lane = i % lanes;
+        const along = Math.floor(i / lanes) * wide + 100 * step;
+        const left = (along % ((columns + 1) * wide)) - wide + breath();
+        const top = lane * tall + 0.05 * tall + breath();
+        const x = Math.max(0, left);
+        const width = Math.min(FRAME.width, left + 0.9 * wide) - x;
+        return width > 0.2 * wide && random.uniform() >= 0.1
+          ? [[x, Math.max(0, top), width, 0.9 * tall]]
+          : [];
+      }).flat();
+    const tracker = trackerOf(TRACKING);
+    const looks = looksOf();
+    const took: number[] = [];
+    let boxes = 0;
+    for (let step = -30; step < steps; step += 1) {
+      const given = boxesAt(step + 30);
+      const start = now();
+      const tracked = tracker.step((step + 30) * 167, given);
+      looks.choose(tracked, null, 1).forEach((number) => {
+        looks.looked(number, 4);
+      });
+      looks.leave(tracked.ended);
+      const end = now();
+      if (step >= 0) {
+        took.push(end - start);
+        boxes += given.length;
+      }
+      if (step % 20 === 0) {
+        await sleep(0);
+      }
+    }
+    return {
+      parts,
+      boxes: boxes / steps,
+      clockStep: smallestStep(now),
+      tracker: spreadOf(took),
     };
   },
   videoToTheEnd: async (where: string, ms: number) => {

@@ -1,8 +1,8 @@
 import * as core from "@kickout-lane/core";
-import { conditionName, type Shift } from "@kickout-lane/core";
+import { conditionName } from "@kickout-lane/core";
 import { entriesOf, shardOf } from "../harness/choice.ts";
 import { madeAsHashed } from "../harness/looks.ts";
-import { opaqueName } from "../harness/scenes.ts";
+import type { Entry } from "../sequences/catalogue.ts";
 import {
   files,
   host,
@@ -23,8 +23,9 @@ import {
 import { chosen, type Counted } from "./choose.ts";
 import { countsOf, followed } from "./count.ts";
 import { reportOn } from "./figures.ts";
+import { amendmentIn, hashesNow, notThePlans } from "./frozen.ts";
 import { brokenBy } from "./properties.ts";
-import { jobsHere, shiftsIn, type Shifts } from "./shifts.ts";
+import { jobsHere, pictureFrom, shiftsIn, type Shifts } from "./shifts.ts";
 import { RATES } from "./worked.ts";
 
 const [command = "", ...rest] = host.argv.slice(2);
@@ -40,9 +41,32 @@ const paths = () =>
   );
 const minutes = (since: number) => ((now() - since) / 60_000).toFixed(1);
 
+const setHere = () => {
+  const set = option("set", "calibration") as Entry["set"];
+  const changed = notThePlans(
+    hashesNow(),
+    amendmentIn(files.readFileSync("docs/plan.md", "utf8")),
+  );
+  if (set === "test" && changed.length > 0) {
+    throw new Error(
+      `test is read with what the plan froze: ${changed.join(", ")}`,
+    );
+  }
+  return set;
+};
+
+const shiftsRead = (set?: Entry["set"]) => {
+  const read = paths().flatMap((path) => readJson<Shifts[]>(path));
+  const wrong = set ? madeAsHashed(jobsHere(entriesOf(set)), read) : [];
+  if (wrong.length > 0) {
+    throw new Error(`${wrong.length} faults: ${wrong.slice(0, 5).join("; ")}`);
+  }
+  return read;
+};
+
 const shardHere = () =>
   shardOf(
-    jobsHere(entriesOf("calibration")),
+    jobsHere(entriesOf(setHere())),
     Number(option("shard", "0")),
     Number(option("of", "1")),
   );
@@ -53,31 +77,20 @@ const shifts = async () => {
     option("out", "shifts.json"),
     `[\n${read.map((one) => JSON.stringify(one)).join(",\n")}\n]\n`,
   );
-  say(`the picture's shift read in ${read.length} sequences of calibration`);
+  say(`the picture's shift read in ${read.length} sequences`);
 };
 
 const count = async () => {
   const candidates = readJson<Candidate[]>(option("candidates", ""));
-  const read = new Map(
-    paths()
-      .flatMap((path) => readJson<Shifts[]>(path))
-      .map((one) => [one.sequence, one.shifts]),
-  );
+  const pictureOf = pictureFrom(shiftsRead());
   const counted: Counted[] = [];
   for (const job of shardHere()) {
     const { entry, condition } = job;
-    const pictures = read.get(opaqueName(entry, condition));
     for (const boxes of ["true", "bent"] as const) {
       const belt = beltOf(job, boxes);
       for (const { name: rate, worked } of RATES) {
         const frames = await worked(belt.plan);
-        const seen: readonly Shift[] | null =
-          pictures?.[rate]?.map(([dx, dy, sure]) => ({ dx, dy, sure })) ?? null;
-        if (seen && seen.length !== frames.length) {
-          throw new Error(
-            `${entry.id}: ${seen.length} shifts of ${frames.length}`,
-          );
-        }
+        const seen = pictureOf(job, rate);
         counted.push({
           condition: conditionName(condition),
           rate,
@@ -139,16 +152,7 @@ const breaking = (candidate: Candidate) => {
 };
 
 const choose = async () => {
-  if (paths().length === 0) {
-    throw new Error("give the files of the picture's shifts");
-  }
-  const wrong = madeAsHashed(
-    jobsHere(entriesOf("calibration")),
-    paths().flatMap((path) => readJson<Shifts[]>(path)),
-  );
-  if (wrong.length > 0) {
-    throw new Error(`${wrong.length} faults: ${wrong.slice(0, 5).join("; ")}`);
-  }
+  shiftsRead("calibration");
   const start = now();
   const found = await chosen(async (candidates) => {
     const counted = await countedBy(candidates);
@@ -177,14 +181,23 @@ const report = async () => {
     }
     return found;
   };
-  writeRows(
-    option("out", CALIBRATION),
-    await reportOn(entriesOf("calibration"), {
-      chosen: taken,
-      still: called(STILL),
-      centre: called(CENTRE),
-    }),
-  );
+  const set = setHere();
+  const commit = option("commit", "");
+  if (!/^[0-9a-f]{40}$/.test(commit)) {
+    throw new Error("say with --commit which commit this is");
+  }
+  const beside = {
+    chosen: taken,
+    still: called(STILL),
+    centre: called(CENTRE),
+  };
+  writeRows(option("out", CALIBRATION), {
+    set,
+    commit,
+    frozen: hashesNow(),
+    beside,
+    ...(await reportOn(entriesOf(set), beside, pictureFrom(shiftsRead(set)))),
+  });
 };
 
 const commands: Readonly<Record<string, () => void | Promise<void>>> = {

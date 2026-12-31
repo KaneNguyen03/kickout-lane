@@ -26,8 +26,11 @@ export const followed = (
   worked: readonly number[],
   tracker: Tracker,
   pictures: readonly Shift[] | null = null,
-): readonly Step[] =>
-  worked.map((frame, i) => {
+): readonly Step[] => {
+  if (pictures && pictures.length !== worked.length) {
+    throw new Error(`${pictures.length} shifts of ${worked.length} frames`);
+  }
+  return worked.map((frame, i) => {
     const shown = belt.frames.get(frame);
     if (!shown) {
       throw new Error(`frame ${frame} never arrived`);
@@ -48,6 +51,7 @@ export const followed = (
       numbers: shown.handed.map(({ box }) => numberOf.get(box) ?? null),
     };
   });
+};
 
 type Carried = {
   readonly parts: Set<number>;

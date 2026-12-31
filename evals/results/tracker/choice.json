@@ -1,0 +1,2550 @@
+{
+ "rounds": [
+  {
+   "step": "centre, its reach and coasting",
+   "rows": [
+    {
+     "name": "centre, reach 50, coast 200, begins 1",
+     "cost": 1.1150904999207134,
+     "more": 0.08710490372096791,
+     "low": 0.0612506820013905,
+     "high": 0.11168001602533173,
+     "tied": false
+    },
+    {
+     "name": "centre, reach 50, coast 333, begins 1",
+     "cost": 1.2189655261846015,
+     "more": 0.19097992998485602,
+     "low": 0.16822556631630903,
+     "high": 0.21302253460361786,
+     "tied": false
+    },
+    {
+     "name": "centre, reach 50, coast 500, begins 1",
+     "cost": 1.647816612589417,
+     "more": 0.6198310163896714,
+     "low": 0.5852768166690665,
+     "high": 0.6531503040498201,
+     "tied": false
+    },
+    {
+     "name": "centre, reach 50, coast 750, begins 1",
+     "cost": 1.7904245715868499,
+     "more": 0.7624389753871044,
+     "low": 0.7362741466589438,
+     "high": 0.7884994802967575,
+     "tied": false
+    },
+    {
+     "name": "centre, reach 50, coast 1000, begins 1",
+     "cost": 1.8121563601896142,
+     "more": 0.7841707639898687,
+     "low": 0.7568398064120143,
+     "high": 0.8111513147385752,
+     "tied": false
+    },
+    {
+     "name": "centre, reach 100, coast 200, begins 1",
+     "cost": 1.086053675477319,
+     "more": 0.0580680792775734,
+     "low": 0.04116291789913995,
+     "high": 0.07415556052568917,
+     "tied": false
+    },
+    {
+     "name": "centre, reach 100, coast 333, begins 1",
+     "cost": 1.2193922254059169,
+     "more": 0.19140662920617135,
+     "low": 0.1691276989810273,
+     "high": 0.21233232420596115,
+     "tied": false
+    },
+    {
+     "name": "centre, reach 100, coast 500, begins 1",
+     "cost": 1.5495785607194907,
+     "more": 0.5215929645197452,
+     "low": 0.4923385948244041,
+     "high": 0.5500594334449631,
+     "tied": false
+    },
+    {
+     "name": "centre, reach 100, coast 750, begins 1",
+     "cost": 1.6371940496328696,
+     "more": 0.6092084534331241,
+     "low": 0.5832715440173883,
+     "high": 0.6359473509510987,
+     "tied": false
+    },
+    {
+     "name": "centre, reach 100, coast 1000, begins 1",
+     "cost": 1.6612026185366906,
+     "more": 0.6332170223369451,
+     "low": 0.6052816571104018,
+     "high": 0.6618213813480582,
+     "tied": false
+    },
+    {
+     "name": "centre, reach 150, coast 200, begins 1",
+     "cost": 1.0279855961997455,
+     "more": 0,
+     "low": 0,
+     "high": 0,
+     "tied": true
+    },
+    {
+     "name": "centre, reach 150, coast 333, begins 1",
+     "cost": 1.140688986714892,
+     "more": 0.11270339051514644,
+     "low": 0.08842027553587473,
+     "high": 0.13714878426110522,
+     "tied": false
+    },
+    {
+     "name": "centre, reach 150, coast 500, begins 1",
+     "cost": 1.4097247360887828,
+     "more": 0.3817391398890373,
+     "low": 0.350604635658583,
+     "high": 0.4099074986248893,
+     "tied": false
+    },
+    {
+     "name": "centre, reach 150, coast 750, begins 1",
+     "cost": 1.4994608451753575,
+     "more": 0.471475248975612,
+     "low": 0.44485698117938965,
+     "high": 0.4993077686398357,
+     "tied": false
+    },
+    {
+     "name": "centre, reach 150, coast 1000, begins 1",
+     "cost": 1.5277120937417301,
+     "more": 0.4997264975419846,
+     "low": 0.47118611993184234,
+     "high": 0.5286500752318593,
+     "tied": false
+    },
+    {
+     "name": "centre, reach 200, coast 200, begins 1",
+     "cost": 1.0358772254204431,
+     "more": 0.007891629220697638,
+     "low": -0.0005114594515596149,
+     "high": 0.0166787600380931,
+     "tied": true
+    },
+    {
+     "name": "centre, reach 200, coast 333, begins 1",
+     "cost": 1.0962354313178337,
+     "more": 0.06824983511808824,
+     "low": 0.04308268895118794,
+     "high": 0.09260242970760091,
+     "tied": false
+    },
+    {
+     "name": "centre, reach 200, coast 500, begins 1",
+     "cost": 1.3306285553580197,
+     "more": 0.3026429591582742,
+     "low": 0.2710539598713062,
+     "high": 0.33189695241011297,
+     "tied": false
+    },
+    {
+     "name": "centre, reach 200, coast 750, begins 1",
+     "cost": 1.4198764571790823,
+     "more": 0.3918908609793368,
+     "low": 0.3635654613280841,
+     "high": 0.421764708575588,
+     "tied": false
+    },
+    {
+     "name": "centre, reach 200, coast 1000, begins 1",
+     "cost": 1.449299696102215,
+     "more": 0.4213140999024696,
+     "low": 0.39098767715301186,
+     "high": 0.4522008391053052,
+     "tied": false
+    },
+    {
+     "name": "centre, reach 300, coast 200, begins 1",
+     "cost": 1.094029436631917,
+     "more": 0.06604384043217149,
+     "low": 0.05238522085192221,
+     "high": 0.07956703460101688,
+     "tied": false
+    },
+    {
+     "name": "centre, reach 300, coast 333, begins 1",
+     "cost": 1.1346864990486643,
+     "more": 0.10670090284891875,
+     "low": 0.08099821441910637,
+     "high": 0.13143680270493174,
+     "tied": false
+    },
+    {
+     "name": "centre, reach 300, coast 500, begins 1",
+     "cost": 1.3266994835112798,
+     "more": 0.29871388731153425,
+     "low": 0.26574799975049657,
+     "high": 0.33099686410367446,
+     "tied": false
+    },
+    {
+     "name": "centre, reach 300, coast 750, begins 1",
+     "cost": 1.41212776622832,
+     "more": 0.38414217002857454,
+     "low": 0.352134664908333,
+     "high": 0.417786589507692,
+     "tied": false
+    },
+    {
+     "name": "centre, reach 300, coast 1000, begins 1",
+     "cost": 1.4341116545216994,
+     "more": 0.4061260583219539,
+     "low": 0.3728026638092834,
+     "high": 0.4395475561700428,
+     "tied": false
+    }
+   ],
+   "dropped": {},
+   "taken": "centre, reach 150, coast 200, begins 1"
+  },
+  {
+   "step": "centre, its beginning and speed",
+   "rows": [
+    {
+     "name": "centre, reach 150, coast 200, begins 1",
+     "cost": 1.0279855961997455,
+     "more": 0.014689173813589917,
+     "low": 0.007448407123779033,
+     "high": 0.02276691878587278,
+     "tied": false
+    },
+    {
+     "name": "centre, reach 150, coast 200, begins 2",
+     "cost": 1.0132964223861556,
+     "more": 0,
+     "low": 0,
+     "high": 0,
+     "tied": true
+    }
+   ],
+   "dropped": {},
+   "taken": "centre, reach 150, coast 200, begins 2"
+  },
+  {
+   "step": "still, its least IoU and coasting",
+   "rows": [
+    {
+     "name": "still, least 0.1, coast 200, begins 1",
+     "cost": 0.9291688037114904,
+     "more": 0.11994755292823989,
+     "low": 0.10568068492827087,
+     "high": 0.13333594731828546,
+     "tied": false
+    },
+    {
+     "name": "still, least 0.1, coast 333, begins 1",
+     "cost": 0.998458680710169,
+     "more": 0.1892374299269185,
+     "low": 0.163013005773593,
+     "high": 0.21555569530970708,
+     "tied": false
+    },
+    {
+     "name": "still, least 0.1, coast 500, begins 1",
+     "cost": 1.2814764866549673,
+     "more": 0.4722552358717168,
+     "low": 0.4336342672787399,
+     "high": 0.5080368444644792,
+     "tied": false
+    },
+    {
+     "name": "still, least 0.1, coast 750, begins 1",
+     "cost": 1.3681958313065705,
+     "more": 0.55897458052332,
+     "low": 0.5299824193004737,
+     "high": 0.5897596396110184,
+     "tied": false
+    },
+    {
+     "name": "still, least 0.1, coast 1000, begins 1",
+     "cost": 1.3858196514805436,
+     "more": 0.5765984006972932,
+     "low": 0.5456620529280972,
+     "high": 0.6085337174599869,
+     "tied": false
+    },
+    {
+     "name": "still, least 0.2, coast 200, begins 1",
+     "cost": 0.8968465868652395,
+     "more": 0.08762533608198908,
+     "low": 0.0751950649543045,
+     "high": 0.0997439223946035,
+     "tied": false
+    },
+    {
+     "name": "still, least 0.2, coast 333, begins 1",
+     "cost": 0.9800795289881289,
+     "more": 0.17085827820487842,
+     "low": 0.1468426677084511,
+     "high": 0.19531867546208603,
+     "tied": false
+    },
+    {
+     "name": "still, least 0.2, coast 500, begins 1",
+     "cost": 1.3048957913113732,
+     "more": 0.49567454052812276,
+     "low": 0.4582454210407797,
+     "high": 0.5296246177603644,
+     "tied": false
+    },
+    {
+     "name": "still, least 0.2, coast 750, begins 1",
+     "cost": 1.3934422884391486,
+     "more": 0.5842210376558982,
+     "low": 0.5574345042162995,
+     "high": 0.612262200603549,
+     "tied": false
+    },
+    {
+     "name": "still, least 0.2, coast 1000, begins 1",
+     "cost": 1.413866679709595,
+     "more": 0.6046454289263444,
+     "low": 0.5748945883523702,
+     "high": 0.6342261644148147,
+     "tied": false
+    },
+    {
+     "name": "still, least 0.3, coast 200, begins 1",
+     "cost": 0.8516258693059927,
+     "more": 0.04240461852274224,
+     "low": 0.03423900177282668,
+     "high": 0.05045824385727693,
+     "tied": false
+    },
+    {
+     "name": "still, least 0.3, coast 333, begins 1",
+     "cost": 0.9527682304371452,
+     "more": 0.14354697965389474,
+     "low": 0.12331396914796211,
+     "high": 0.16444410616962846,
+     "tied": false
+    },
+    {
+     "name": "still, least 0.3, coast 500, begins 1",
+     "cost": 1.3399715093269178,
+     "more": 0.5307502585436673,
+     "low": 0.49482654872187326,
+     "high": 0.563095594114747,
+     "tied": false
+    },
+    {
+     "name": "still, least 0.3, coast 750, begins 1",
+     "cost": 1.4380138721800304,
+     "more": 0.6287926213967799,
+     "low": 0.6029539992904726,
+     "high": 0.6553945290993793,
+     "tied": false
+    },
+    {
+     "name": "still, least 0.3, coast 1000, begins 1",
+     "cost": 1.4635848124368547,
+     "more": 0.6543635616536042,
+     "low": 0.6251814392156797,
+     "high": 0.682433322363703,
+     "tied": false
+    },
+    {
+     "name": "still, least 0.4, coast 200, begins 1",
+     "cost": 0.8092212507832505,
+     "more": 0,
+     "low": 0,
+     "high": 0,
+     "tied": true
+    },
+    {
+     "name": "still, least 0.4, coast 333, begins 1",
+     "cost": 0.9096495523183408,
+     "more": 0.1004283015350903,
+     "low": 0.08562136545843502,
+     "high": 0.11486204375349829,
+     "tied": false
+    },
+    {
+     "name": "still, least 0.4, coast 500, begins 1",
+     "cost": 1.3425102019481694,
+     "more": 0.5332889511649189,
+     "low": 0.4967912347729845,
+     "high": 0.5661420234694066,
+     "tied": false
+    },
+    {
+     "name": "still, least 0.4, coast 750, begins 1",
+     "cost": 1.4612357618182246,
+     "more": 0.6520145110349741,
+     "low": 0.6270247691494846,
+     "high": 0.6774158774701128,
+     "tied": false
+    },
+    {
+     "name": "still, least 0.4, coast 1000, begins 1",
+     "cost": 1.4953629712134242,
+     "more": 0.6861417204301737,
+     "low": 0.6578238269299792,
+     "high": 0.712203285743134,
+     "tied": false
+    },
+    {
+     "name": "still, least 0.5, coast 200, begins 1",
+     "cost": 0.8175617249550576,
+     "more": 0.008340474171807166,
+     "low": -0.000569052707545703,
+     "high": 0.017676200839127465,
+     "tied": true
+    },
+    {
+     "name": "still, least 0.5, coast 333, begins 1",
+     "cost": 0.8924378547262425,
+     "more": 0.08321660394299202,
+     "low": 0.06926485500598512,
+     "high": 0.09691827859619528,
+     "tied": false
+    },
+    {
+     "name": "still, least 0.5, coast 500, begins 1",
+     "cost": 1.3438880336725114,
+     "more": 0.534666782889261,
+     "low": 0.4977704480254176,
+     "high": 0.5695604295999048,
+     "tied": false
+    },
+    {
+     "name": "still, least 0.5, coast 750, begins 1",
+     "cost": 1.4828036810968317,
+     "more": 0.6735824303135812,
+     "low": 0.6472001464723317,
+     "high": 0.6985589020259809,
+     "tied": false
+    },
+    {
+     "name": "still, least 0.5, coast 1000, begins 1",
+     "cost": 1.521955810158718,
+     "more": 0.7127345593754676,
+     "low": 0.6828514041549181,
+     "high": 0.7405155179572478,
+     "tied": false
+    }
+   ],
+   "dropped": {},
+   "taken": "still, least 0.4, coast 200, begins 1"
+  },
+  {
+   "step": "still, its beginning and speed",
+   "rows": [
+    {
+     "name": "still, least 0.4, coast 200, begins 1",
+     "cost": 0.8092212507832505,
+     "more": 0.0760558932860963,
+     "low": 0.06686724816510692,
+     "high": 0.08572556078433524,
+     "tied": false
+    },
+    {
+     "name": "still, least 0.4, coast 200, begins 2",
+     "cost": 0.7331653574971542,
+     "more": 0,
+     "low": 0,
+     "high": 0,
+     "tied": true
+    }
+   ],
+   "dropped": {},
+   "taken": "still, least 0.4, coast 200, begins 2"
+  },
+  {
+   "step": "own, its least IoU and coasting",
+   "rows": [
+    {
+     "name": "own, least 0.1, coast 200, begins 1, speed over 267",
+     "cost": 0.7098016989044446,
+     "more": 0.23304679844881765,
+     "low": 0.2183406704012446,
+     "high": 0.24738659374431127,
+     "tied": false
+    },
+    {
+     "name": "own, least 0.1, coast 333, begins 1, speed over 267",
+     "cost": 0.5897589677579119,
+     "more": 0.11300406730228502,
+     "low": 0.09923529524122221,
+     "high": 0.12636012145480008,
+     "tied": false
+    },
+    {
+     "name": "own, least 0.1, coast 500, begins 1, speed over 267",
+     "cost": 0.4767549004556269,
+     "more": 0,
+     "low": 0,
+     "high": 0,
+     "tied": true
+    },
+    {
+     "name": "own, least 0.1, coast 750, begins 1, speed over 267",
+     "cost": 0.47992489041811187,
+     "more": 0.003169989962484965,
+     "low": -0.002709728153023505,
+     "high": 0.010495747213599471,
+     "tied": true
+    },
+    {
+     "name": "own, least 0.1, coast 1000, begins 1, speed over 267",
+     "cost": 0.48373840309617755,
+     "more": 0.006983502640550643,
+     "low": 0.00017862822275205303,
+     "high": 0.01513705063918147,
+     "tied": false
+    },
+    {
+     "name": "own, least 0.2, coast 200, begins 1, speed over 267",
+     "cost": 0.6975508475346638,
+     "more": 0.22079594707903688,
+     "low": 0.20519236616258485,
+     "high": 0.23629727684123075,
+     "tied": false
+    },
+    {
+     "name": "own, least 0.2, coast 333, begins 1, speed over 267",
+     "cost": 0.5924729432037356,
+     "more": 0.11571804274810865,
+     "low": 0.10080731947898747,
+     "high": 0.1316204428961218,
+     "tied": false
+    },
+    {
+     "name": "own, least 0.2, coast 500, begins 1, speed over 267",
+     "cost": 0.5077005209954902,
+     "more": 0.030945620539863328,
+     "low": 0.021447386785613642,
+     "high": 0.03994566081668294,
+     "tied": false
+    },
+    {
+     "name": "own, least 0.2, coast 750, begins 1, speed over 267",
+     "cost": 0.5155821090373287,
+     "more": 0.0388272085817018,
+     "low": 0.027275903053586292,
+     "high": 0.05000023221615485,
+     "tied": false
+    },
+    {
+     "name": "own, least 0.2, coast 1000, begins 1, speed over 267",
+     "cost": 0.5215236589888282,
+     "more": 0.044768758533201336,
+     "low": 0.03342724158662086,
+     "high": 0.05677536010018708,
+     "tied": false
+    },
+    {
+     "name": "own, least 0.3, coast 200, begins 1, speed over 267",
+     "cost": 0.6851483829672146,
+     "more": 0.20839348251158768,
+     "low": 0.19125416655829136,
+     "high": 0.22541704275082547,
+     "tied": false
+    },
+    {
+     "name": "own, least 0.3, coast 333, begins 1, speed over 267",
+     "cost": 0.6070695455049085,
+     "more": 0.13031464504928164,
+     "low": 0.11440940928592153,
+     "high": 0.1470768744535524,
+     "tied": false
+    },
+    {
+     "name": "own, least 0.3, coast 500, begins 1, speed over 267",
+     "cost": 0.577789365984594,
+     "more": 0.10103446552896705,
+     "low": 0.08620260230008331,
+     "high": 0.11562318108040742,
+     "tied": false
+    },
+    {
+     "name": "own, least 0.3, coast 750, begins 1, speed over 267",
+     "cost": 0.6015572739682048,
+     "more": 0.12480237351257789,
+     "low": 0.10832626496566983,
+     "high": 0.14150872401311504,
+     "tied": false
+    },
+    {
+     "name": "own, least 0.3, coast 1000, begins 1, speed over 267",
+     "cost": 0.6128869809839831,
+     "more": 0.13613208052835618,
+     "low": 0.12009342995120503,
+     "high": 0.15264435761111522,
+     "tied": false
+    },
+    {
+     "name": "own, least 0.4, coast 200, begins 1, speed over 267",
+     "cost": 0.6617534864573198,
+     "more": 0.1849985860016929,
+     "low": 0.16586537076337077,
+     "high": 0.20358283341273914,
+     "tied": false
+    },
+    {
+     "name": "own, least 0.4, coast 333, begins 1, speed over 267",
+     "cost": 0.6114754856724245,
+     "more": 0.13472058521679758,
+     "low": 0.11590273177626698,
+     "high": 0.1536951570790141,
+     "tied": false
+    },
+    {
+     "name": "own, least 0.4, coast 500, begins 1, speed over 267",
+     "cost": 0.654489183565326,
+     "more": 0.17773428310969913,
+     "low": 0.1564098008130032,
+     "high": 0.19761803563421526,
+     "tied": false
+    },
+    {
+     "name": "own, least 0.4, coast 750, begins 1, speed over 267",
+     "cost": 0.695168344498554,
+     "more": 0.21841344404292712,
+     "low": 0.19826954019320914,
+     "high": 0.23751323499964,
+     "tied": false
+    },
+    {
+     "name": "own, least 0.4, coast 1000, begins 1, speed over 267",
+     "cost": 0.7134536280030188,
+     "more": 0.2366987275473919,
+     "low": 0.21654348276842633,
+     "high": 0.25583676151641166,
+     "tied": false
+    },
+    {
+     "name": "own, least 0.5, coast 200, begins 1, speed over 267",
+     "cost": 0.6750858230782985,
+     "more": 0.19833092262267155,
+     "low": 0.17720431993966923,
+     "high": 0.21868483851616943,
+     "tied": false
+    },
+    {
+     "name": "own, least 0.5, coast 333, begins 1, speed over 267",
+     "cost": 0.6332254818000502,
+     "more": 0.15647058134442332,
+     "low": 0.13460375638731936,
+     "high": 0.1774520733451449,
+     "tied": false
+    },
+    {
+     "name": "own, least 0.5, coast 500, begins 1, speed over 267",
+     "cost": 0.8024804088930065,
+     "more": 0.32572550843737963,
+     "low": 0.2876431792242167,
+     "high": 0.36243177012196104,
+     "tied": false
+    },
+    {
+     "name": "own, least 0.5, coast 750, begins 1, speed over 267",
+     "cost": 0.8762625135261651,
+     "more": 0.3995076130705382,
+     "low": 0.3652622313269369,
+     "high": 0.43300603202238586,
+     "tied": false
+    },
+    {
+     "name": "own, least 0.5, coast 1000, begins 1, speed over 267",
+     "cost": 0.8992760106960702,
+     "more": 0.4225211102404433,
+     "low": 0.38845929543283436,
+     "high": 0.45606069515774544,
+     "tied": false
+    }
+   ],
+   "dropped": {},
+   "taken": "own, least 0.1, coast 500, begins 1, speed over 267"
+  },
+  {
+   "step": "own, its beginning and speed",
+   "rows": [
+    {
+     "name": "own, least 0.1, coast 500, begins 1, speed over 133",
+     "cost": 0.4948265118680399,
+     "more": 0.07000840235152683,
+     "low": 0.0610769675513938,
+     "high": 0.07940264482378939,
+     "tied": false
+    },
+    {
+     "name": "own, least 0.1, coast 500, begins 1, speed over 267",
+     "cost": 0.4767549004556269,
+     "more": 0.05193679093911385,
+     "low": 0.04383080502933889,
+     "high": 0.06032859686495501,
+     "tied": false
+    },
+    {
+     "name": "own, least 0.1, coast 500, begins 1, speed over 533",
+     "cost": 0.46208540738755777,
+     "more": 0.03726729787104471,
+     "low": 0.03145422978564444,
+     "high": 0.04316428990003279,
+     "tied": false
+    },
+    {
+     "name": "own, least 0.1, coast 500, begins 2, speed over 133",
+     "cost": 0.45146405590651467,
+     "more": 0.026645946390001618,
+     "low": 0.018810665541343585,
+     "high": 0.03461159922187185,
+     "tied": false
+    },
+    {
+     "name": "own, least 0.1, coast 500, begins 2, speed over 267",
+     "cost": 0.4344429114548174,
+     "more": 0.00962480193830434,
+     "low": 0.003770025998072246,
+     "high": 0.014787702719242068,
+     "tied": false
+    },
+    {
+     "name": "own, least 0.1, coast 500, begins 2, speed over 533",
+     "cost": 0.42481810951651305,
+     "more": 0,
+     "low": 0,
+     "high": 0,
+     "tied": true
+    }
+   ],
+   "dropped": {},
+   "taken": "own, least 0.1, coast 500, begins 2, speed over 533"
+  },
+  {
+   "step": "others, its least IoU and coasting",
+   "rows": [
+    {
+     "name": "others, least 0.1, coast 200, begins 1, speed over 267",
+     "cost": 0.6668024505698046,
+     "more": 0.2647036701613867,
+     "low": 0.2467572922292432,
+     "high": 0.28220543551761507,
+     "tied": false
+    },
+    {
+     "name": "others, least 0.1, coast 333, begins 1, speed over 267",
+     "cost": 0.5360706919715594,
+     "more": 0.13397191156314153,
+     "low": 0.11795883448825017,
+     "high": 0.15041349928091158,
+     "tied": false
+    },
+    {
+     "name": "others, least 0.1, coast 500, begins 1, speed over 267",
+     "cost": 0.4057007689037673,
+     "more": 0.003601988495349373,
+     "low": -0.003020646855352027,
+     "high": 0.009337971726563365,
+     "tied": true
+    },
+    {
+     "name": "others, least 0.1, coast 750, begins 1, speed over 267",
+     "cost": 0.4020987804084179,
+     "more": 0,
+     "low": 0,
+     "high": 0,
+     "tied": true
+    },
+    {
+     "name": "others, least 0.1, coast 1000, begins 1, speed over 267",
+     "cost": 0.4055767892665391,
+     "more": 0.0034780088581212176,
+     "low": -0.00026209688299638767,
+     "high": 0.007381684795260801,
+     "tied": true
+    },
+    {
+     "name": "others, least 0.2, coast 200, begins 1, speed over 267",
+     "cost": 0.6671035511461634,
+     "more": 0.2650047707377455,
+     "low": 0.24664634034408578,
+     "high": 0.2838154006822404,
+     "tied": false
+    },
+    {
+     "name": "others, least 0.2, coast 333, begins 1, speed over 267",
+     "cost": 0.5483547741939284,
+     "more": 0.14625599378551052,
+     "low": 0.1269745592617954,
+     "high": 0.16546264397640298,
+     "tied": false
+    },
+    {
+     "name": "others, least 0.2, coast 500, begins 1, speed over 267",
+     "cost": 0.43950138814056494,
+     "more": 0.03740260773214704,
+     "low": 0.023441427861799313,
+     "high": 0.05174724393026492,
+     "tied": false
+    },
+    {
+     "name": "others, least 0.2, coast 750, begins 1, speed over 267",
+     "cost": 0.43842428075601747,
+     "more": 0.03632550034759957,
+     "low": 0.0221474321447645,
+     "high": 0.05032697164604216,
+     "tied": false
+    },
+    {
+     "name": "others, least 0.2, coast 1000, begins 1, speed over 267",
+     "cost": 0.4457415558983513,
+     "more": 0.043642775489933394,
+     "low": 0.028623083258226156,
+     "high": 0.058298892004946534,
+     "tied": false
+    },
+    {
+     "name": "others, least 0.3, coast 200, begins 1, speed over 267",
+     "cost": 0.6677735561972922,
+     "more": 0.2656747757888743,
+     "low": 0.24527791892212414,
+     "high": 0.28587713964648137,
+     "tied": false
+    },
+    {
+     "name": "others, least 0.3, coast 333, begins 1, speed over 267",
+     "cost": 0.5678708231965791,
+     "more": 0.1657720427881612,
+     "low": 0.14519530815331033,
+     "high": 0.1880556821606199,
+     "tied": false
+    },
+    {
+     "name": "others, least 0.3, coast 500, begins 1, speed over 267",
+     "cost": 0.49062045971618246,
+     "more": 0.08852167930776456,
+     "low": 0.06971555903401294,
+     "high": 0.10729437837885963,
+     "tied": false
+    },
+    {
+     "name": "others, least 0.3, coast 750, begins 1, speed over 267",
+     "cost": 0.5040429579396011,
+     "more": 0.10194417753118318,
+     "low": 0.08288250529104169,
+     "high": 0.1213559197711579,
+     "tied": false
+    },
+    {
+     "name": "others, least 0.3, coast 1000, begins 1, speed over 267",
+     "cost": 0.5183261307104617,
+     "more": 0.11622735030204384,
+     "low": 0.09688729364979354,
+     "high": 0.13547304293625012,
+     "tied": false
+    },
+    {
+     "name": "others, least 0.4, coast 200, begins 1, speed over 267",
+     "cost": 0.6506819459595695,
+     "more": 0.24858316555115162,
+     "low": 0.22275967605574826,
+     "high": 0.27390972848583334,
+     "tied": false
+    },
+    {
+     "name": "others, least 0.4, coast 333, begins 1, speed over 267",
+     "cost": 0.5780751723269987,
+     "more": 0.17597639191858078,
+     "low": 0.1499639589063379,
+     "high": 0.20138077350425476,
+     "tied": false
+    },
+    {
+     "name": "others, least 0.4, coast 500, begins 1, speed over 267",
+     "cost": 0.5527807491509235,
+     "more": 0.15068196874250556,
+     "low": 0.1254533423421843,
+     "high": 0.17568477858577608,
+     "tied": false
+    },
+    {
+     "name": "others, least 0.4, coast 750, begins 1, speed over 267",
+     "cost": 0.5764486730343032,
+     "more": 0.17434989262588535,
+     "low": 0.1500283230724634,
+     "high": 0.19769433269253883,
+     "tied": false
+    },
+    {
+     "name": "others, least 0.4, coast 1000, begins 1, speed over 267",
+     "cost": 0.6020517385831221,
+     "more": 0.1999529581747042,
+     "low": 0.1761220111373233,
+     "high": 0.22269347788480603,
+     "tied": false
+    },
+    {
+     "name": "others, least 0.5, coast 200, begins 1, speed over 267",
+     "cost": 0.6611388155186767,
+     "more": 0.2590400351102588,
+     "low": 0.23038467818058378,
+     "high": 0.287980397663336,
+     "tied": false
+    },
+    {
+     "name": "others, least 0.5, coast 333, begins 1, speed over 267",
+     "cost": 0.6099772276016956,
+     "more": 0.2078784471932777,
+     "low": 0.17854745938201916,
+     "high": 0.23741685110190452,
+     "tied": false
+    },
+    {
+     "name": "others, least 0.5, coast 500, begins 1, speed over 267",
+     "cost": 0.7311422042906502,
+     "more": 0.32904342388223234,
+     "low": 0.28442818000887465,
+     "high": 0.37300133310655126,
+     "tied": false
+    },
+    {
+     "name": "others, least 0.5, coast 750, begins 1, speed over 267",
+     "cost": 0.7694426237873571,
+     "more": 0.36734384337893916,
+     "low": 0.32506235574430437,
+     "high": 0.40904996882046224,
+     "tied": false
+    },
+    {
+     "name": "others, least 0.5, coast 1000, begins 1, speed over 267",
+     "cost": 0.8020686774991389,
+     "more": 0.399969897090721,
+     "low": 0.35930563180618724,
+     "high": 0.44036812409276543,
+     "tied": false
+    }
+   ],
+   "dropped": {},
+   "taken": "others, least 0.1, coast 500, begins 1, speed over 267"
+  },
+  {
+   "step": "others, its beginning and speed",
+   "rows": [
+    {
+     "name": "others, least 0.1, coast 500, begins 1, speed over 133",
+     "cost": 0.420388772381497,
+     "more": 0.026373330227251357,
+     "low": 0.01764120860381102,
+     "high": 0.035068152287893006,
+     "tied": false
+    },
+    {
+     "name": "others, least 0.1, coast 500, begins 1, speed over 267",
+     "cost": 0.4057007689037673,
+     "more": 0.011685326749521607,
+     "low": 0.004051510574593353,
+     "high": 0.019071261155793218,
+     "tied": false
+    },
+    {
+     "name": "others, least 0.1, coast 500, begins 1, speed over 533",
+     "cost": 0.40672869112481996,
+     "more": 0.012713248970574298,
+     "low": 0.0024129890657180186,
+     "high": 0.022702638477646975,
+     "tied": false
+    },
+    {
+     "name": "others, least 0.1, coast 500, begins 2, speed over 133",
+     "cost": 0.40760557284056326,
+     "more": 0.013590130686317592,
+     "low": 0.008256498623249287,
+     "high": 0.01914838054173662,
+     "tied": false
+    },
+    {
+     "name": "others, least 0.1, coast 500, begins 2, speed over 267",
+     "cost": 0.39401544215424567,
+     "more": 0,
+     "low": 0,
+     "high": 0,
+     "tied": true
+    },
+    {
+     "name": "others, least 0.1, coast 500, begins 2, speed over 533",
+     "cost": 0.3944811182626144,
+     "more": 0.00046567610836872886,
+     "low": -0.006257335944687414,
+     "high": 0.007386974124031276,
+     "tied": true
+    }
+   ],
+   "dropped": {},
+   "taken": "others, least 0.1, coast 500, begins 2, speed over 267"
+  },
+  {
+   "step": "first by boxes, its least IoU and coasting",
+   "rows": [
+    {
+     "name": "first by boxes, least 0.1, coast 200, begins 1, speed over 267",
+     "cost": 0.5365638498141904,
+     "more": 0.2919001026223528,
+     "low": 0.2760977310543117,
+     "high": 0.30618897535318335,
+     "tied": false
+    },
+    {
+     "name": "first by boxes, least 0.1, coast 333, begins 1, speed over 267",
+     "cost": 0.3973161012881237,
+     "more": 0.1526523540962861,
+     "low": 0.1385531203913128,
+     "high": 0.16692893847669493,
+     "tied": false
+    },
+    {
+     "name": "first by boxes, least 0.1, coast 500, begins 1, speed over 267",
+     "cost": 0.2510685791027316,
+     "more": 0.006404831910893999,
+     "low": -0.0008230807353370451,
+     "high": 0.012332543645601934,
+     "tied": true
+    },
+    {
+     "name": "first by boxes, least 0.1, coast 750, begins 1, speed over 267",
+     "cost": 0.24466374719183762,
+     "more": 0,
+     "low": 0,
+     "high": 0,
+     "tied": true
+    },
+    {
+     "name": "first by boxes, least 0.1, coast 1000, begins 1, speed over 267",
+     "cost": 0.24717335807296312,
+     "more": 0.0025096108811255013,
+     "low": -0.0008227435185794163,
+     "high": 0.006344128359367263,
+     "tied": true
+    },
+    {
+     "name": "first by boxes, least 0.2, coast 200, begins 1, speed over 267",
+     "cost": 0.5350456797774588,
+     "more": 0.29038193258562117,
+     "low": 0.274671069366753,
+     "high": 0.3047452346531685,
+     "tied": false
+    },
+    {
+     "name": "first by boxes, least 0.2, coast 333, begins 1, speed over 267",
+     "cost": 0.40113571759351463,
+     "more": 0.156471970401677,
+     "low": 0.13975334981231552,
+     "high": 0.1725594810323098,
+     "tied": false
+    },
+    {
+     "name": "first by boxes, least 0.2, coast 500, begins 1, speed over 267",
+     "cost": 0.2637665262295732,
+     "more": 0.01910277903773558,
+     "low": 0.008712728426876731,
+     "high": 0.027823005321069905,
+     "tied": false
+    },
+    {
+     "name": "first by boxes, least 0.2, coast 750, begins 1, speed over 267",
+     "cost": 0.25915295112714853,
+     "more": 0.014489203935310918,
+     "low": 0.004858199909599736,
+     "high": 0.02223565287267476,
+     "tied": false
+    },
+    {
+     "name": "first by boxes, least 0.2, coast 1000, begins 1, speed over 267",
+     "cost": 0.26393655228482005,
+     "more": 0.01927280509298243,
+     "low": 0.010401998792229944,
+     "high": 0.02768083095268334,
+     "tied": false
+    },
+    {
+     "name": "first by boxes, least 0.3, coast 200, begins 1, speed over 267",
+     "cost": 0.5379041364221067,
+     "more": 0.29324038923026907,
+     "low": 0.2768000807379521,
+     "high": 0.3086932875527544,
+     "tied": false
+    },
+    {
+     "name": "first by boxes, least 0.3, coast 333, begins 1, speed over 267",
+     "cost": 0.4115498443218028,
+     "more": 0.1668860971299652,
+     "low": 0.1510293771985135,
+     "high": 0.1834791655030015,
+     "tied": false
+    },
+    {
+     "name": "first by boxes, least 0.3, coast 500, begins 1, speed over 267",
+     "cost": 0.288146541732639,
+     "more": 0.04348279454080137,
+     "low": 0.03051577256285859,
+     "high": 0.054865836938932405,
+     "tied": false
+    },
+    {
+     "name": "first by boxes, least 0.3, coast 750, begins 1, speed over 267",
+     "cost": 0.29301555443886274,
+     "more": 0.04835180724702512,
+     "low": 0.035560247649746246,
+     "high": 0.059581411639546694,
+     "tied": false
+    },
+    {
+     "name": "first by boxes, least 0.3, coast 1000, begins 1, speed over 267",
+     "cost": 0.3051008933461898,
+     "more": 0.06043714615435217,
+     "low": 0.04949418854916893,
+     "high": 0.07099213394883933,
+     "tied": false
+    },
+    {
+     "name": "first by boxes, least 0.4, coast 200, begins 1, speed over 267",
+     "cost": 0.5268813485755138,
+     "more": 0.28221760138367624,
+     "low": 0.2644819649887388,
+     "high": 0.29925503381868135,
+     "tied": false
+    },
+    {
+     "name": "first by boxes, least 0.4, coast 333, begins 1, speed over 267",
+     "cost": 0.41186802583491167,
+     "more": 0.16720427864307405,
+     "low": 0.15005170578483223,
+     "high": 0.18496227821958708,
+     "tied": false
+    },
+    {
+     "name": "first by boxes, least 0.4, coast 500, begins 1, speed over 267",
+     "cost": 0.2972060547527406,
+     "more": 0.05254230756090297,
+     "low": 0.03735917765021146,
+     "high": 0.0660914143488715,
+     "tied": false
+    },
+    {
+     "name": "first by boxes, least 0.4, coast 750, begins 1, speed over 267",
+     "cost": 0.30786159580665867,
+     "more": 0.06319784861482106,
+     "low": 0.049032047781328025,
+     "high": 0.07526137821546411,
+     "tied": false
+    },
+    {
+     "name": "first by boxes, least 0.4, coast 1000, begins 1, speed over 267",
+     "cost": 0.32763592103775235,
+     "more": 0.08297217384591474,
+     "low": 0.07064625949780462,
+     "high": 0.09467703043545253,
+     "tied": false
+    },
+    {
+     "name": "first by boxes, least 0.5, coast 200, begins 1, speed over 267",
+     "cost": 0.5381665156313666,
+     "more": 0.29350276843952905,
+     "low": 0.2751723021486768,
+     "high": 0.31146740336839884,
+     "tied": false
+    },
+    {
+     "name": "first by boxes, least 0.5, coast 333, begins 1, speed over 267",
+     "cost": 0.4304804346716615,
+     "more": 0.1858166874798239,
+     "low": 0.1676154457710508,
+     "high": 0.20526388025698106,
+     "tied": false
+    },
+    {
+     "name": "first by boxes, least 0.5, coast 500, begins 1, speed over 267",
+     "cost": 0.3235077315118479,
+     "more": 0.0788439843200103,
+     "low": 0.0635397294642111,
+     "high": 0.09353755264861752,
+     "tied": false
+    },
+    {
+     "name": "first by boxes, least 0.5, coast 750, begins 1, speed over 267",
+     "cost": 0.33326035286626793,
+     "more": 0.08859660567443031,
+     "low": 0.07403622224144513,
+     "high": 0.10185335939142709,
+     "tied": false
+    },
+    {
+     "name": "first by boxes, least 0.5, coast 1000, begins 1, speed over 267",
+     "cost": 0.35365388622503074,
+     "more": 0.10899013903319313,
+     "low": 0.0952631521041713,
+     "high": 0.12196560961651601,
+     "tied": false
+    }
+   ],
+   "dropped": {},
+   "taken": "first by boxes, least 0.1, coast 500, begins 1, speed over 267"
+  },
+  {
+   "step": "first by boxes, its beginning and speed",
+   "rows": [
+    {
+     "name": "first by boxes, least 0.1, coast 500, begins 1, speed over 133",
+     "cost": 0.26881666100419815,
+     "more": 0.023763649567184936,
+     "low": 0.015201844068367054,
+     "high": 0.032825496872840726,
+     "tied": false
+    },
+    {
+     "name": "first by boxes, least 0.1, coast 500, begins 1, speed over 267",
+     "cost": 0.2510685791027316,
+     "more": 0.0060155676657183965,
+     "low": -0.0008653477489113937,
+     "high": 0.0121667528028781,
+     "tied": true
+    },
+    {
+     "name": "first by boxes, least 0.1, coast 500, begins 1, speed over 533",
+     "cost": 0.24505301143701322,
+     "more": 0,
+     "low": 0,
+     "high": 0,
+     "tied": true
+    },
+    {
+     "name": "first by boxes, least 0.1, coast 500, begins 2, speed over 133",
+     "cost": 0.3000495431859551,
+     "more": 0.054996531748941896,
+     "low": 0.04503295169633445,
+     "high": 0.06536595696990197,
+     "tied": false
+    },
+    {
+     "name": "first by boxes, least 0.1, coast 500, begins 2, speed over 267",
+     "cost": 0.2839109024371213,
+     "more": 0.038857891000108086,
+     "low": 0.030496442461327433,
+     "high": 0.046783311670480526,
+     "tied": false
+    },
+    {
+     "name": "first by boxes, least 0.1, coast 500, begins 2, speed over 533",
+     "cost": 0.2771738236768248,
+     "more": 0.032120812239811586,
+     "low": 0.026318291222836743,
+     "high": 0.038313075496864885,
+     "tied": false
+    }
+   ],
+   "dropped": {},
+   "taken": "first by boxes, least 0.1, coast 500, begins 1, speed over 267"
+  },
+  {
+   "step": "always by boxes, its least IoU and coasting",
+   "rows": [
+    {
+     "name": "always by boxes, least 0.1, coast 200, begins 1, speed over 267",
+     "cost": 0.47237323626171396,
+     "more": 0.29134359801032433,
+     "low": 0.276609150842731,
+     "high": 0.3049645087377629,
+     "tied": false
+    },
+    {
+     "name": "always by boxes, least 0.1, coast 333, begins 1, speed over 267",
+     "cost": 0.334345028610268,
+     "more": 0.15331539035887837,
+     "low": 0.13872842510768815,
+     "high": 0.1678893058846078,
+     "tied": false
+    },
+    {
+     "name": "always by boxes, least 0.1, coast 500, begins 1, speed over 267",
+     "cost": 0.1890983308347414,
+     "more": 0.008068692583351772,
+     "low": -0.0014645814358350273,
+     "high": 0.017788939815965354,
+     "tied": true
+    },
+    {
+     "name": "always by boxes, least 0.1, coast 750, begins 1, speed over 267",
+     "cost": 0.18628607956082285,
+     "more": 0.00525644130943323,
+     "low": -0.001850881713337471,
+     "high": 0.013469623527198965,
+     "tied": true
+    },
+    {
+     "name": "always by boxes, least 0.1, coast 1000, begins 1, speed over 267",
+     "cost": 0.18820803740464517,
+     "more": 0.007178399153255549,
+     "low": -0.0008087782336418103,
+     "high": 0.016653959256382384,
+     "tied": true
+    },
+    {
+     "name": "always by boxes, least 0.2, coast 200, begins 1, speed over 267",
+     "cost": 0.4618997449592361,
+     "more": 0.28087010670784646,
+     "low": 0.2666267526768496,
+     "high": 0.29419246446134484,
+     "tied": false
+    },
+    {
+     "name": "always by boxes, least 0.2, coast 333, begins 1, speed over 267",
+     "cost": 0.3254644219491151,
+     "more": 0.1444347836977255,
+     "low": 0.13045729633298248,
+     "high": 0.15847606205728224,
+     "tied": false
+    },
+    {
+     "name": "always by boxes, least 0.2, coast 500, begins 1, speed over 267",
+     "cost": 0.18374435752079554,
+     "more": 0.0027147192694059186,
+     "low": -0.004096127118223936,
+     "high": 0.00950302605629083,
+     "tied": true
+    },
+    {
+     "name": "always by boxes, least 0.2, coast 750, begins 1, speed over 267",
+     "cost": 0.18102963825138962,
+     "more": 0,
+     "low": 0,
+     "high": 0,
+     "tied": true
+    },
+    {
+     "name": "always by boxes, least 0.2, coast 1000, begins 1, speed over 267",
+     "cost": 0.18359988428596682,
+     "more": 0.0025702460345772005,
+     "low": -0.0018145696198756112,
+     "high": 0.007091668946091617,
+     "tied": true
+    },
+    {
+     "name": "always by boxes, least 0.3, coast 200, begins 1, speed over 267",
+     "cost": 0.4512280310717475,
+     "more": 0.2701983928203579,
+     "low": 0.25528107642303377,
+     "high": 0.2839389528529408,
+     "tied": false
+    },
+    {
+     "name": "always by boxes, least 0.3, coast 333, begins 1, speed over 267",
+     "cost": 0.3200800289731012,
+     "more": 0.1390503907217116,
+     "low": 0.12477100512184139,
+     "high": 0.15332701182393293,
+     "tied": false
+    },
+    {
+     "name": "always by boxes, least 0.3, coast 500, begins 1, speed over 267",
+     "cost": 0.18300146090361666,
+     "more": 0.0019718226522270343,
+     "low": -0.005849242281916495,
+     "high": 0.00904796357756446,
+     "tied": true
+    },
+    {
+     "name": "always by boxes, least 0.3, coast 750, begins 1, speed over 267",
+     "cost": 0.1836944825041353,
+     "more": 0.002664844252745685,
+     "low": -0.002911998171909763,
+     "high": 0.007845340153191133,
+     "tied": true
+    },
+    {
+     "name": "always by boxes, least 0.3, coast 1000, begins 1, speed over 267",
+     "cost": 0.1916785044393973,
+     "more": 0.010648866188007672,
+     "low": 0.00458632712580806,
+     "high": 0.01653348308329064,
+     "tied": false
+    },
+    {
+     "name": "always by boxes, least 0.4, coast 200, begins 1, speed over 267",
+     "cost": 0.4412961527597595,
+     "more": 0.26026651450836985,
+     "low": 0.2453291765768856,
+     "high": 0.2742947474467088,
+     "tied": false
+    },
+    {
+     "name": "always by boxes, least 0.4, coast 333, begins 1, speed over 267",
+     "cost": 0.3123016771141028,
+     "more": 0.13127203886271316,
+     "low": 0.11667519861985945,
+     "high": 0.14556438094491167,
+     "tied": false
+    },
+    {
+     "name": "always by boxes, least 0.4, coast 500, begins 1, speed over 267",
+     "cost": 0.18410604668721633,
+     "more": 0.0030764084358267108,
+     "low": -0.005870224554620107,
+     "high": 0.01169482391802465,
+     "tied": true
+    },
+    {
+     "name": "always by boxes, least 0.4, coast 750, begins 1, speed over 267",
+     "cost": 0.18800206980149872,
+     "more": 0.006972431550109098,
+     "low": 0.00023306581868792753,
+     "high": 0.013595340011613444,
+     "tied": false
+    },
+    {
+     "name": "always by boxes, least 0.4, coast 1000, begins 1, speed over 267",
+     "cost": 0.19915264673006328,
+     "more": 0.018123008478673652,
+     "low": 0.010168624770566792,
+     "high": 0.026137671945061336,
+     "tied": false
+    },
+    {
+     "name": "always by boxes, least 0.5, coast 200, begins 1, speed over 267",
+     "cost": 0.4391695180350818,
+     "more": 0.2581398797836922,
+     "low": 0.24187799830414503,
+     "high": 0.2731008045145893,
+     "tied": false
+    },
+    {
+     "name": "always by boxes, least 0.5, coast 333, begins 1, speed over 267",
+     "cost": 0.31277967688943703,
+     "more": 0.1317500386380474,
+     "low": 0.11675360135273255,
+     "high": 0.14635426207336114,
+     "tied": false
+    },
+    {
+     "name": "always by boxes, least 0.5, coast 500, begins 1, speed over 267",
+     "cost": 0.19267713767814057,
+     "more": 0.011647499426750946,
+     "low": 0.003449869333608385,
+     "high": 0.01997477315754062,
+     "tied": false
+    },
+    {
+     "name": "always by boxes, least 0.5, coast 750, begins 1, speed over 267",
+     "cost": 0.20102665847631637,
+     "more": 0.019997020224926748,
+     "low": 0.012352947637938927,
+     "high": 0.028069572895865563,
+     "tied": false
+    },
+    {
+     "name": "always by boxes, least 0.5, coast 1000, begins 1, speed over 267",
+     "cost": 0.21421948598823148,
+     "more": 0.03318984773684186,
+     "low": 0.024702960027109144,
+     "high": 0.04180292783914266,
+     "tied": false
+    }
+   ],
+   "dropped": {},
+   "taken": "always by boxes, least 0.2, coast 500, begins 1, speed over 267"
+  },
+  {
+   "step": "always by boxes, its beginning and speed",
+   "rows": [
+    {
+     "name": "always by boxes, least 0.2, coast 500, begins 1, speed over 133",
+     "cost": 0.19678591357224962,
+     "more": 0.01369986798967146,
+     "low": 0.007017019688750237,
+     "high": 0.020678501110080155,
+     "tied": false
+    },
+    {
+     "name": "always by boxes, least 0.2, coast 500, begins 1, speed over 267",
+     "cost": 0.18374435752079554,
+     "more": 0.0006583119382173874,
+     "low": -0.0045861916158969895,
+     "high": 0.0059877811227864175,
+     "tied": true
+    },
+    {
+     "name": "always by boxes, least 0.2, coast 500, begins 1, speed over 533",
+     "cost": 0.18308604558257816,
+     "more": 0,
+     "low": 0,
+     "high": 0,
+     "tied": true
+    },
+    {
+     "name": "always by boxes, least 0.2, coast 500, begins 2, speed over 133",
+     "cost": 0.23685126166113343,
+     "more": 0.05376521607855528,
+     "low": 0.04542033568714568,
+     "high": 0.062442383677914326,
+     "tied": false
+    },
+    {
+     "name": "always by boxes, least 0.2, coast 500, begins 2, speed over 267",
+     "cost": 0.22423972453593155,
+     "more": 0.041153678953353395,
+     "low": 0.03412904300265304,
+     "high": 0.048440715267721784,
+     "tied": false
+    },
+    {
+     "name": "always by boxes, least 0.2, coast 500, begins 2, speed over 533",
+     "cost": 0.2239709836163334,
+     "more": 0.04088493803375526,
+     "low": 0.03530751933906395,
+     "high": 0.04660912586548785,
+     "tied": false
+    }
+   ],
+   "dropped": {},
+   "taken": "always by boxes, least 0.2, coast 500, begins 1, speed over 267"
+  },
+  {
+   "step": "first by picture, its least IoU and coasting",
+   "rows": [
+    {
+     "name": "first by picture, least 0.1, coast 200, begins 1, speed over 267",
+     "cost": 0.5409324562788865,
+     "more": 0.2787520254554,
+     "low": 0.26149003041901137,
+     "high": 0.29544962618438697,
+     "tied": false
+    },
+    {
+     "name": "first by picture, least 0.1, coast 333, begins 1, speed over 267",
+     "cost": 0.4074727626995395,
+     "more": 0.145292331876053,
+     "low": 0.1293496570656889,
+     "high": 0.16252060620784997,
+     "tied": false
+    },
+    {
+     "name": "first by picture, least 0.1, coast 500, begins 1, speed over 267",
+     "cost": 0.2648432997811397,
+     "more": 0.002662868957653164,
+     "low": -0.00574477823888897,
+     "high": 0.00956525272448766,
+     "tied": true
+    },
+    {
+     "name": "first by picture, least 0.1, coast 750, begins 1, speed over 267",
+     "cost": 0.2621804308234865,
+     "more": 0,
+     "low": 0,
+     "high": 0,
+     "tied": true
+    },
+    {
+     "name": "first by picture, least 0.1, coast 1000, begins 1, speed over 267",
+     "cost": 0.2649900062525283,
+     "more": 0.002809575429041755,
+     "low": -0.0005486604871359491,
+     "high": 0.0066727950490007015,
+     "tied": true
+    },
+    {
+     "name": "first by picture, least 0.2, coast 200, begins 1, speed over 267",
+     "cost": 0.5405559822912683,
+     "more": 0.2783755514677818,
+     "low": 0.26144905015889214,
+     "high": 0.2955416505944677,
+     "tied": false
+    },
+    {
+     "name": "first by picture, least 0.2, coast 333, begins 1, speed over 267",
+     "cost": 0.410599063362121,
+     "more": 0.14841863253863447,
+     "low": 0.13046160268143797,
+     "high": 0.16759865557097967,
+     "tied": false
+    },
+    {
+     "name": "first by picture, least 0.2, coast 500, begins 1, speed over 267",
+     "cost": 0.27894017289130685,
+     "more": 0.016759742067820327,
+     "low": 0.005230633928826667,
+     "high": 0.027490479020013142,
+     "tied": false
+    },
+    {
+     "name": "first by picture, least 0.2, coast 750, begins 1, speed over 267",
+     "cost": 0.27762011906137396,
+     "more": 0.015439688237887439,
+     "low": 0.00511052120483696,
+     "high": 0.024111999969153364,
+     "tied": false
+    },
+    {
+     "name": "first by picture, least 0.2, coast 1000, begins 1, speed over 267",
+     "cost": 0.28275909962093543,
+     "more": 0.020578668797448907,
+     "low": 0.01086343055766864,
+     "high": 0.029344266850450162,
+     "tied": false
+    },
+    {
+     "name": "first by picture, least 0.3, coast 200, begins 1, speed over 267",
+     "cost": 0.5419548458131982,
+     "more": 0.2797744149897117,
+     "low": 0.2617515055411381,
+     "high": 0.2976380541398511,
+     "tied": false
+    },
+    {
+     "name": "first by picture, least 0.3, coast 333, begins 1, speed over 267",
+     "cost": 0.41925642725448903,
+     "more": 0.1570759964310025,
+     "low": 0.13951530711840143,
+     "high": 0.1759437184043492,
+     "tied": false
+    },
+    {
+     "name": "first by picture, least 0.3, coast 500, begins 1, speed over 267",
+     "cost": 0.3019901533354193,
+     "more": 0.039809722511932766,
+     "low": 0.025456088508547026,
+     "high": 0.0530626640485059,
+     "tied": false
+    },
+    {
+     "name": "first by picture, least 0.3, coast 750, begins 1, speed over 267",
+     "cost": 0.31205536251090754,
+     "more": 0.04987493168742102,
+     "low": 0.03632694413422899,
+     "high": 0.06172218378852018,
+     "tied": false
+    },
+    {
+     "name": "first by picture, least 0.3, coast 1000, begins 1, speed over 267",
+     "cost": 0.3238026248635741,
+     "more": 0.06162219404008756,
+     "low": 0.049752810554419935,
+     "high": 0.07336749348052052,
+     "tied": false
+    },
+    {
+     "name": "first by picture, least 0.4, coast 200, begins 1, speed over 267",
+     "cost": 0.53558924628833,
+     "more": 0.2734088154648435,
+     "low": 0.2534465014722606,
+     "high": 0.29283758214741495,
+     "tied": false
+    },
+    {
+     "name": "first by picture, least 0.4, coast 333, begins 1, speed over 267",
+     "cost": 0.41843235293051056,
+     "more": 0.15625192210702404,
+     "low": 0.13633227172330364,
+     "high": 0.17763879247461697,
+     "tied": false
+    },
+    {
+     "name": "first by picture, least 0.4, coast 500, begins 1, speed over 267",
+     "cost": 0.3106559777833357,
+     "more": 0.04847554695984918,
+     "low": 0.03227305223983651,
+     "high": 0.06382434719149577,
+     "tied": false
+    },
+    {
+     "name": "first by picture, least 0.4, coast 750, begins 1, speed over 267",
+     "cost": 0.3256218838632224,
+     "more": 0.06344145303973586,
+     "low": 0.04826290123210225,
+     "high": 0.07678941732886829,
+     "tied": false
+    },
+    {
+     "name": "first by picture, least 0.4, coast 1000, begins 1, speed over 267",
+     "cost": 0.346211080891472,
+     "more": 0.08403065006798549,
+     "low": 0.07062614916490828,
+     "high": 0.09690966578219551,
+     "tied": false
+    },
+    {
+     "name": "first by picture, least 0.5, coast 200, begins 1, speed over 267",
+     "cost": 0.5458489770397067,
+     "more": 0.2836685462162202,
+     "low": 0.2631882767676731,
+     "high": 0.3043801001329377,
+     "tied": false
+    },
+    {
+     "name": "first by picture, least 0.5, coast 333, begins 1, speed over 267",
+     "cost": 0.4339072270605928,
+     "more": 0.1717267962371063,
+     "low": 0.1504365628833862,
+     "high": 0.1938550776109147,
+     "tied": false
+    },
+    {
+     "name": "first by picture, least 0.5, coast 500, begins 1, speed over 267",
+     "cost": 0.34123412737768866,
+     "more": 0.07905369655420214,
+     "low": 0.06172740020250145,
+     "high": 0.09564887101003089,
+     "tied": false
+    },
+    {
+     "name": "first by picture, least 0.5, coast 750, begins 1, speed over 267",
+     "cost": 0.3589695461381554,
+     "more": 0.09678911531466888,
+     "low": 0.08106888796021994,
+     "high": 0.11240439653980536,
+     "tied": false
+    },
+    {
+     "name": "first by picture, least 0.5, coast 1000, begins 1, speed over 267",
+     "cost": 0.38553059842097187,
+     "more": 0.12335016759748535,
+     "low": 0.10783362796494222,
+     "high": 0.1389156678543639,
+     "tied": false
+    }
+   ],
+   "dropped": {},
+   "taken": "first by picture, least 0.1, coast 500, begins 1, speed over 267"
+  },
+  {
+   "step": "first by picture, its beginning and speed",
+   "rows": [
+    {
+     "name": "first by picture, least 0.1, coast 500, begins 1, speed over 133",
+     "cost": 0.2823589049567647,
+     "more": 0.023100510256987117,
+     "low": 0.014349331423556128,
+     "high": 0.03202239436525087,
+     "tied": false
+    },
+    {
+     "name": "first by picture, least 0.1, coast 500, begins 1, speed over 267",
+     "cost": 0.2648432997811397,
+     "more": 0.005584905081362113,
+     "low": -0.0012934834752834357,
+     "high": 0.011705678488526383,
+     "tied": true
+    },
+    {
+     "name": "first by picture, least 0.1, coast 500, begins 1, speed over 533",
+     "cost": 0.2592583946997776,
+     "more": 0,
+     "low": 0,
+     "high": 0,
+     "tied": true
+    },
+    {
+     "name": "first by picture, least 0.1, coast 500, begins 2, speed over 133",
+     "cost": 0.3102678617034584,
+     "more": 0.05100946700368081,
+     "low": 0.041294831261275144,
+     "high": 0.06142564394949673,
+     "tied": false
+    },
+    {
+     "name": "first by picture, least 0.1, coast 500, begins 2, speed over 267",
+     "cost": 0.29415702832857576,
+     "more": 0.03489863362879819,
+     "low": 0.026465214365202216,
+     "high": 0.04305894634823659,
+     "tied": false
+    },
+    {
+     "name": "first by picture, least 0.1, coast 500, begins 2, speed over 533",
+     "cost": 0.28819839196870195,
+     "more": 0.028939997268924378,
+     "low": 0.023308756009441156,
+     "high": 0.035109021906897186,
+     "tied": false
+    }
+   ],
+   "dropped": {},
+   "taken": "first by picture, least 0.1, coast 500, begins 1, speed over 267"
+  },
+  {
+   "step": "always by picture, its least IoU and coasting",
+   "rows": [
+    {
+     "name": "always by picture, least 0.1, coast 200, begins 1, speed over 267",
+     "cost": 0.5150801522221443,
+     "more": 0.2938043912699384,
+     "low": 0.27864188837991155,
+     "high": 0.3083757062966809,
+     "tied": false
+    },
+    {
+     "name": "always by picture, least 0.1, coast 333, begins 1, speed over 267",
+     "cost": 0.3763022930642635,
+     "more": 0.15502653211205755,
+     "low": 0.13921148927387803,
+     "high": 0.17173528805198723,
+     "tied": false
+    },
+    {
+     "name": "always by picture, least 0.1, coast 500, begins 1, speed over 267",
+     "cost": 0.22719742366236448,
+     "more": 0.005921662710158537,
+     "low": -0.0011648670791314097,
+     "high": 0.011998301989537885,
+     "tied": true
+    },
+    {
+     "name": "always by picture, least 0.1, coast 750, begins 1, speed over 267",
+     "cost": 0.22127576095220594,
+     "more": 0,
+     "low": 0,
+     "high": 0,
+     "tied": true
+    },
+    {
+     "name": "always by picture, least 0.1, coast 1000, begins 1, speed over 267",
+     "cost": 0.22326581710942184,
+     "more": 0.001990056157215897,
+     "low": -0.0011748811135831039,
+     "high": 0.005657193211426131,
+     "tied": true
+    },
+    {
+     "name": "always by picture, least 0.2, coast 200, begins 1, speed over 267",
+     "cost": 0.5058474878504682,
+     "more": 0.28457172689826227,
+     "low": 0.26897860873664947,
+     "high": 0.29953021764177423,
+     "tied": false
+    },
+    {
+     "name": "always by picture, least 0.2, coast 333, begins 1, speed over 267",
+     "cost": 0.36916829218052155,
+     "more": 0.1478925312283156,
+     "low": 0.13029979269551534,
+     "high": 0.16644761691864748,
+     "tied": false
+    },
+    {
+     "name": "always by picture, least 0.2, coast 500, begins 1, speed over 267",
+     "cost": 0.2279650800132238,
+     "more": 0.0066893190610178566,
+     "low": -0.0031238959990232684,
+     "high": 0.015661411563000993,
+     "tied": true
+    },
+    {
+     "name": "always by picture, least 0.2, coast 750, begins 1, speed over 267",
+     "cost": 0.22216118543561514,
+     "more": 0.0008854244834091973,
+     "low": -0.008470312662324564,
+     "high": 0.008203149771424806,
+     "tied": true
+    },
+    {
+     "name": "always by picture, least 0.2, coast 1000, begins 1, speed over 267",
+     "cost": 0.2266337216495877,
+     "more": 0.005357960697381758,
+     "low": -0.0033203898765797324,
+     "high": 0.01279006109968095,
+     "tied": true
+    },
+    {
+     "name": "always by picture, least 0.3, coast 200, begins 1, speed over 267",
+     "cost": 0.5013200112763972,
+     "more": 0.28004425032419134,
+     "low": 0.2638596120817287,
+     "high": 0.2953486332682136,
+     "tied": false
+    },
+    {
+     "name": "always by picture, least 0.3, coast 333, begins 1, speed over 267",
+     "cost": 0.3701038998413427,
+     "more": 0.14882813888913674,
+     "low": 0.13209156710646686,
+     "high": 0.1670420037530247,
+     "tied": false
+    },
+    {
+     "name": "always by picture, least 0.3, coast 500, begins 1, speed over 267",
+     "cost": 0.24050784892628266,
+     "more": 0.019232087974076717,
+     "low": 0.006514818499787911,
+     "high": 0.031045739210656287,
+     "tied": false
+    },
+    {
+     "name": "always by picture, least 0.3, coast 750, begins 1, speed over 267",
+     "cost": 0.24273397561450763,
+     "more": 0.02145821466230169,
+     "low": 0.008964360848193104,
+     "high": 0.032858786119854766,
+     "tied": false
+    },
+    {
+     "name": "always by picture, least 0.3, coast 1000, begins 1, speed over 267",
+     "cost": 0.25298958846716463,
+     "more": 0.03171382751495869,
+     "low": 0.02164419592316061,
+     "high": 0.04181881468975468,
+     "tied": false
+    },
+    {
+     "name": "always by picture, least 0.4, coast 200, begins 1, speed over 267",
+     "cost": 0.4949183274921944,
+     "more": 0.2736425665399884,
+     "low": 0.2567820398299726,
+     "high": 0.29044213898727184,
+     "tied": false
+    },
+    {
+     "name": "always by picture, least 0.4, coast 333, begins 1, speed over 267",
+     "cost": 0.3670957825265741,
+     "more": 0.14582002157436816,
+     "low": 0.1279112523753199,
+     "high": 0.16486904808730973,
+     "tied": false
+    },
+    {
+     "name": "always by picture, least 0.4, coast 500, begins 1, speed over 267",
+     "cost": 0.24743954695473494,
+     "more": 0.026163786002529,
+     "low": 0.011102013169928454,
+     "high": 0.040279681477739054,
+     "tied": false
+    },
+    {
+     "name": "always by picture, least 0.4, coast 750, begins 1, speed over 267",
+     "cost": 0.25445612137282486,
+     "more": 0.03318036042061892,
+     "low": 0.01850580808058286,
+     "high": 0.046387212015121915,
+     "tied": false
+    },
+    {
+     "name": "always by picture, least 0.4, coast 1000, begins 1, speed over 267",
+     "cost": 0.2738959289914163,
+     "more": 0.05262016803921035,
+     "low": 0.040150762851743765,
+     "high": 0.06453510925543154,
+     "tied": false
+    },
+    {
+     "name": "always by picture, least 0.5, coast 200, begins 1, speed over 267",
+     "cost": 0.5035506815334305,
+     "more": 0.2822749205812246,
+     "low": 0.2650654788185556,
+     "high": 0.2988071518557309,
+     "tied": false
+    },
+    {
+     "name": "always by picture, least 0.5, coast 333, begins 1, speed over 267",
+     "cost": 0.3805951654261126,
+     "more": 0.15931940447390666,
+     "low": 0.14205245288105148,
+     "high": 0.177849185934726,
+     "tied": false
+    },
+    {
+     "name": "always by picture, least 0.5, coast 500, begins 1, speed over 267",
+     "cost": 0.2663992513594717,
+     "more": 0.04512349040726574,
+     "low": 0.03002826738113676,
+     "high": 0.0595042634683596,
+     "tied": false
+    },
+    {
+     "name": "always by picture, least 0.5, coast 750, begins 1, speed over 267",
+     "cost": 0.2817907906888866,
+     "more": 0.06051502973668069,
+     "low": 0.04528442348458192,
+     "high": 0.07462090162684348,
+     "tied": false
+    },
+    {
+     "name": "always by picture, least 0.5, coast 1000, begins 1, speed over 267",
+     "cost": 0.3031905236694971,
+     "more": 0.08191476271729117,
+     "low": 0.06817017312103721,
+     "high": 0.09502116385365322,
+     "tied": false
+    }
+   ],
+   "dropped": {},
+   "taken": "always by picture, least 0.1, coast 500, begins 1, speed over 267"
+  },
+  {
+   "step": "always by picture, its beginning and speed",
+   "rows": [
+    {
+     "name": "always by picture, least 0.1, coast 500, begins 1, speed over 133",
+     "cost": 0.24123805267811474,
+     "more": 0.016448682331343,
+     "low": 0.008524990126935278,
+     "high": 0.0244036390830476,
+     "tied": false
+    },
+    {
+     "name": "always by picture, least 0.1, coast 500, begins 1, speed over 267",
+     "cost": 0.22719742366236448,
+     "more": 0.0024080533155927397,
+     "low": -0.003979844868791438,
+     "high": 0.008543461952870812,
+     "tied": true
+    },
+    {
+     "name": "always by picture, least 0.1, coast 500, begins 1, speed over 533",
+     "cost": 0.22478937034677174,
+     "more": 0,
+     "low": 0,
+     "high": 0,
+     "tied": true
+    },
+    {
+     "name": "always by picture, least 0.1, coast 500, begins 2, speed over 133",
+     "cost": 0.274239975004616,
+     "more": 0.04945060465784426,
+     "low": 0.04010533209631764,
+     "high": 0.05858959308187442,
+     "tied": false
+    },
+    {
+     "name": "always by picture, least 0.1, coast 500, begins 2, speed over 267",
+     "cost": 0.2610554850035052,
+     "more": 0.03626611465673349,
+     "low": 0.028330963504828,
+     "high": 0.04379213854552216,
+     "tied": false
+    },
+    {
+     "name": "always by picture, least 0.1, coast 500, begins 2, speed over 533",
+     "cost": 0.2582867187953282,
+     "more": 0.03349734844855648,
+     "low": 0.027983660468349575,
+     "high": 0.039244724630622396,
+     "tied": false
+    }
+   ],
+   "dropped": {},
+   "taken": "always by picture, least 0.1, coast 500, begins 1, speed over 267"
+  },
+  {
+   "step": "always by both, its least IoU and coasting",
+   "rows": [
+    {
+     "name": "always by both, least 0.1, coast 200, begins 1, speed over 267",
+     "cost": 0.46798390401348683,
+     "more": 0.29702371403136196,
+     "low": 0.2840650210718334,
+     "high": 0.3097107962164658,
+     "tied": false
+    },
+    {
+     "name": "always by both, least 0.1, coast 333, begins 1, speed over 267",
+     "cost": 0.3292766024112468,
+     "more": 0.15831641242912195,
+     "low": 0.14511171818206514,
+     "high": 0.17149733574361567,
+     "tied": false
+    },
+    {
+     "name": "always by both, least 0.1, coast 500, begins 1, speed over 267",
+     "cost": 0.1829221001976502,
+     "more": 0.011961910215525368,
+     "low": 0.002421499575324143,
+     "high": 0.022642347920360573,
+     "tied": false
+    },
+    {
+     "name": "always by both, least 0.1, coast 750, begins 1, speed over 267",
+     "cost": 0.17980308956514304,
+     "more": 0.008842899583018204,
+     "low": -0.0036000624312746143,
+     "high": 0.023184863151365698,
+     "tied": true
+    },
+    {
+     "name": "always by both, least 0.1, coast 1000, begins 1, speed over 267",
+     "cost": 0.1823853436635341,
+     "more": 0.011425153681409256,
+     "low": -0.0019238127560307627,
+     "high": 0.026083806519758196,
+     "tied": true
+    },
+    {
+     "name": "always by both, least 0.2, coast 200, begins 1, speed over 267",
+     "cost": 0.4578105279835681,
+     "more": 0.2868503380014432,
+     "low": 0.27397703064780465,
+     "high": 0.2991109391776111,
+     "tied": false
+    },
+    {
+     "name": "always by both, least 0.2, coast 333, begins 1, speed over 267",
+     "cost": 0.32075406253122596,
+     "more": 0.14979387254910112,
+     "low": 0.1369525573585174,
+     "high": 0.16211608819725098,
+     "tied": false
+    },
+    {
+     "name": "always by both, least 0.2, coast 500, begins 1, speed over 267",
+     "cost": 0.17753522572805258,
+     "more": 0.006575035745927743,
+     "low": 0.00036028616397432156,
+     "high": 0.012882140939340814,
+     "tied": false
+    },
+    {
+     "name": "always by both, least 0.2, coast 750, begins 1, speed over 267",
+     "cost": 0.17351489366972783,
+     "more": 0.002554703687602994,
+     "low": -0.006315905924869469,
+     "high": 0.011345624157648698,
+     "tied": true
+    },
+    {
+     "name": "always by both, least 0.2, coast 1000, begins 1, speed over 267",
+     "cost": 0.17563431697768914,
+     "more": 0.004674126995564298,
+     "low": -0.005775011969744115,
+     "high": 0.015522174773752007,
+     "tied": true
+    },
+    {
+     "name": "always by both, least 0.3, coast 200, begins 1, speed over 267",
+     "cost": 0.4454583671364905,
+     "more": 0.27449817715436564,
+     "low": 0.2626326591623619,
+     "high": 0.2860375720492523,
+     "tied": false
+    },
+    {
+     "name": "always by both, least 0.3, coast 333, begins 1, speed over 267",
+     "cost": 0.3131680723929358,
+     "more": 0.14220788241081098,
+     "low": 0.13034097061719344,
+     "high": 0.1541002552864221,
+     "tied": false
+    },
+    {
+     "name": "always by both, least 0.3, coast 500, begins 1, speed over 267",
+     "cost": 0.17181233629131062,
+     "more": 0.0008521463091857862,
+     "low": -0.0036253125935822583,
+     "high": 0.005147557571716421,
+     "tied": true
+    },
+    {
+     "name": "always by both, least 0.3, coast 750, begins 1, speed over 267",
+     "cost": 0.17137115294684793,
+     "more": 0.0004109629647230939,
+     "low": -0.007425753463561224,
+     "high": 0.00854197633163295,
+     "tied": true
+    },
+    {
+     "name": "always by both, least 0.3, coast 1000, begins 1, speed over 267",
+     "cost": 0.1793225559718213,
+     "more": 0.008362365989696474,
+     "low": -0.0014150809262136743,
+     "high": 0.018416842116294685,
+     "tied": true
+    },
+    {
+     "name": "always by both, least 0.4, coast 200, begins 1, speed over 267",
+     "cost": 0.4351846011215581,
+     "more": 0.2642244111394333,
+     "low": 0.25237037067018453,
+     "high": 0.27593590247818756,
+     "tied": false
+    },
+    {
+     "name": "always by both, least 0.4, coast 333, begins 1, speed over 267",
+     "cost": 0.3047298160194784,
+     "more": 0.13376962603735357,
+     "low": 0.12231557751157829,
+     "high": 0.14583870965195025,
+     "tied": false
+    },
+    {
+     "name": "always by both, least 0.4, coast 500, begins 1, speed over 267",
+     "cost": 0.17096018998212484,
+     "more": 0,
+     "low": 0,
+     "high": 0,
+     "tied": true
+    },
+    {
+     "name": "always by both, least 0.4, coast 750, begins 1, speed over 267",
+     "cost": 0.17280099399561988,
+     "more": 0.0018408040134950399,
+     "low": -0.003628648498516268,
+     "high": 0.007744405838644136,
+     "tied": true
+    },
+    {
+     "name": "always by both, least 0.4, coast 1000, begins 1, speed over 267",
+     "cost": 0.18512468357557635,
+     "more": 0.01416449359345151,
+     "low": 0.005623024834998519,
+     "high": 0.02321754508376625,
+     "tied": false
+    },
+    {
+     "name": "always by both, least 0.5, coast 200, begins 1, speed over 267",
+     "cost": 0.4342894906696629,
+     "more": 0.263329300687538,
+     "low": 0.25016254333782695,
+     "high": 0.27600198641560963,
+     "tied": false
+    },
+    {
+     "name": "always by both, least 0.5, coast 333, begins 1, speed over 267",
+     "cost": 0.305436361774811,
+     "more": 0.13447617179268614,
+     "low": 0.12182664048590441,
+     "high": 0.14695367344873947,
+     "tied": false
+    },
+    {
+     "name": "always by both, least 0.5, coast 500, begins 1, speed over 267",
+     "cost": 0.1785485655313972,
+     "more": 0.007588375549272358,
+     "low": 0.0023762434400915466,
+     "high": 0.012716594117625046,
+     "tied": false
+    },
+    {
+     "name": "always by both, least 0.5, coast 750, begins 1, speed over 267",
+     "cost": 0.1863711464873082,
+     "more": 0.01541095650518337,
+     "low": 0.006588304690221619,
+     "high": 0.02438867714897497,
+     "tied": false
+    },
+    {
+     "name": "always by both, least 0.5, coast 1000, begins 1, speed over 267",
+     "cost": 0.20051862570063714,
+     "more": 0.0295584357185123,
+     "low": 0.018705455460388376,
+     "high": 0.04121593750139163,
+     "tied": false
+    }
+   ],
+   "dropped": {},
+   "taken": "always by both, least 0.2, coast 750, begins 1, speed over 267"
+  },
+  {
+   "step": "always by both, its beginning and speed",
+   "rows": [
+    {
+     "name": "always by both, least 0.2, coast 750, begins 1, speed over 133",
+     "cost": 0.18672004180937093,
+     "more": 0.017565650251199355,
+     "low": 0.010515609992131414,
+     "high": 0.024937501152082375,
+     "tied": false
+    },
+    {
+     "name": "always by both, least 0.2, coast 750, begins 1, speed over 267",
+     "cost": 0.17351489366972783,
+     "more": 0.0043605021115562526,
+     "low": -0.0014835500580708816,
+     "high": 0.010171237023951007,
+     "tied": true
+    },
+    {
+     "name": "always by both, least 0.2, coast 750, begins 1, speed over 533",
+     "cost": 0.16915439155817158,
+     "more": 0,
+     "low": 0,
+     "high": 0,
+     "tied": true
+    },
+    {
+     "name": "always by both, least 0.2, coast 750, begins 2, speed over 133",
+     "cost": 0.22591463647734766,
+     "more": 0.056760244919176084,
+     "low": 0.04851277950503918,
+     "high": 0.06536228769334179,
+     "tied": false
+    },
+    {
+     "name": "always by both, least 0.2, coast 750, begins 2, speed over 267",
+     "cost": 0.2129144750641154,
+     "more": 0.04376008350594382,
+     "low": 0.03640123676758367,
+     "high": 0.05125693874259227,
+     "tied": false
+    },
+    {
+     "name": "always by both, least 0.2, coast 750, begins 2, speed over 533",
+     "cost": 0.2091855407012699,
+     "more": 0.04003114914309833,
+     "low": 0.03438656358001488,
+     "high": 0.04616231283613342,
+     "tied": false
+    }
+   ],
+   "dropped": {},
+   "taken": "always by both, least 0.2, coast 750, begins 1, speed over 267"
+  },
+  {
+   "step": "the form",
+   "rows": [
+    {
+     "name": "centre, reach 150, coast 200, begins 2",
+     "cost": 1.0132964223861556,
+     "more": 0.8397815287164277,
+     "low": 0.8151038275683349,
+     "high": 0.8653792806120506,
+     "tied": false
+    },
+    {
+     "name": "still, least 0.4, coast 200, begins 2",
+     "cost": 0.7331653574971542,
+     "more": 0.5596504638274263,
+     "low": 0.5357579545525063,
+     "high": 0.583694349081418,
+     "tied": false
+    },
+    {
+     "name": "own, least 0.1, coast 500, begins 2, speed over 533",
+     "cost": 0.42481810951651305,
+     "more": 0.2513032158467852,
+     "low": 0.22976327363929974,
+     "high": 0.2713474129746918,
+     "tied": false
+    },
+    {
+     "name": "others, least 0.1, coast 500, begins 2, speed over 267",
+     "cost": 0.39401544215424567,
+     "more": 0.22050054848451783,
+     "low": 0.19543907165659052,
+     "high": 0.24341838982281044,
+     "tied": false
+    },
+    {
+     "name": "first by boxes, least 0.1, coast 500, begins 1, speed over 267",
+     "cost": 0.2510685791027316,
+     "more": 0.07755368543300378,
+     "low": 0.06421267198618191,
+     "high": 0.09065772949935111,
+     "tied": false
+    },
+    {
+     "name": "always by boxes, least 0.2, coast 500, begins 1, speed over 267",
+     "cost": 0.18374435752079554,
+     "more": 0.01022946385106771,
+     "low": 0.0032518551070215285,
+     "high": 0.016857125716527532,
+     "tied": false
+    },
+    {
+     "name": "first by picture, least 0.1, coast 500, begins 1, speed over 267",
+     "cost": 0.2648432997811397,
+     "more": 0.09132840611141185,
+     "low": 0.07455708565342178,
+     "high": 0.10737882256377765,
+     "tied": false
+    },
+    {
+     "name": "always by picture, least 0.1, coast 500, begins 1, speed over 267",
+     "cost": 0.22719742366236448,
+     "more": 0.053682529992636646,
+     "low": 0.04004319577476012,
+     "high": 0.06698291949808188,
+     "tied": false
+    },
+    {
+     "name": "always by both, least 0.2, coast 750, begins 1, speed over 267",
+     "cost": 0.17351489366972783,
+     "more": 0,
+     "low": 0,
+     "high": 0,
+     "tied": true
+    }
+   ],
+   "dropped": {
+    "centre, reach 150, coast 200, begins 2": [
+     "the order in which the boxes come in changes nothing: part 2 has another number in 40",
+     "with other numbers on the tracks the same parts get the crops: another part gets the crop in 16",
+     "a part that runs evenly keeps its number through any gap shorter than the coasting time: every 1, no gap: part 7 has had 2 numbers",
+     "two parts that lie close or touch never exchange their numbers: every 1, breathing: part 1 has had 2 numbers",
+     "a new part that comes in where another has just left has a number of its own: every 1, 70 px wide, 1 frames later: parts 0 and 1 have one number",
+     "every track ends once, with one word, and none is left when the run ends: a track is left after the end",
+     "a shift of the picture that is not sure changes nothing, and a wrong one that is called sure costs an even belt no number: every 1, a wrong shift called sure: part 7 has had 2 numbers"
+    ],
+    "still, least 0.4, coast 200, begins 2": [
+     "a part that runs evenly keeps its number through any gap shorter than the coasting time: every 1, no gap: part 7 has had 2 numbers",
+     "two parts that lie close or touch never exchange their numbers: every 1, breathing: part 2 has had 2 numbers",
+     "a new part that comes in where another has just left has a number of its own: every 1, 70 px wide, 1 frames later: parts 0 and 1 have one number",
+     "a shift of the picture that is not sure changes nothing, and a wrong one that is called sure costs an even belt no number: every 1, a wrong shift called sure: part 7 has had 2 numbers"
+    ],
+    "own, least 0.1, coast 500, begins 2, speed over 533": [
+     "a part that runs evenly keeps its number through any gap shorter than the coasting time: every 4, no gap: part 8 has had 15 numbers",
+     "two parts that lie close or touch never exchange their numbers: every 4, breathing: part 1 has had 12 numbers",
+     "a shift of the picture that is not sure changes nothing, and a wrong one that is called sure costs an even belt no number: every 4, a wrong shift called sure: part 1 has had 13 numbers"
+    ],
+    "others, least 0.1, coast 500, begins 2, speed over 267": [
+     "a part that runs evenly keeps its number through any gap shorter than the coasting time: every 4, no gap: part 1 has had 13 numbers",
+     "two parts that lie close or touch never exchange their numbers: every 4, breathing: part 1 has had 12 numbers",
+     "a shift of the picture that is not sure changes nothing, and a wrong one that is called sure costs an even belt no number: every 5, a wrong shift called sure: part 7 has had 12 numbers"
+    ],
+    "first by picture, least 0.1, coast 500, begins 1, speed over 267": [
+     "a part that runs evenly keeps its number through any gap shorter than the coasting time: every 4, no gap: part 0 has had 13 numbers",
+     "two parts that lie close or touch never exchange their numbers: every 4, breathing: part 0 has had 13 numbers",
+     "a new part that comes in where another has just left has a number of its own: every 4, 70 px wide, 1 frames later: part 0 has had 9 numbers",
+     "a shift of the picture that is not sure changes nothing, and a wrong one that is called sure costs an even belt no number: every 5, a wrong shift called sure: part 6 has had 12 numbers"
+    ],
+    "always by picture, least 0.1, coast 500, begins 1, speed over 267": [
+     "a part that runs evenly keeps its number through any gap shorter than the coasting time: every 4, no gap: part 0 has had 13 numbers",
+     "two parts that lie close or touch never exchange their numbers: every 4, breathing: part 0 has had 13 numbers",
+     "a new part that comes in where another has just left has a number of its own: every 4, 70 px wide, 1 frames later: part 0 has had 9 numbers",
+     "a shift of the picture that is not sure changes nothing, and a wrong one that is called sure costs an even belt no number: every 5, a wrong shift called sure: part 6 has had 3 numbers"
+    ]
+   },
+   "taken": "always by both, least 0.2, coast 750, begins 1, speed over 267"
+  },
+  {
+   "step": "the pairing",
+   "rows": [
+    {
+     "name": "always by both, least 0.2, coast 750, begins 1, speed over 267",
+     "cost": 0.17351489366972783,
+     "more": 0.0009309913152544258,
+     "low": 0.00025401357506157907,
+     "high": 0.0016926348828375237,
+     "tied": false
+    },
+    {
+     "name": "always by both, least 0.2, coast 750, begins 1, speed over 267, greatest sum",
+     "cost": 0.1725839023544734,
+     "more": 0,
+     "low": 0,
+     "high": 0,
+     "tied": true
+    }
+   ],
+   "dropped": {},
+   "taken": "always by both, least 0.2, coast 750, begins 1, speed over 267, greatest sum"
+  }
+ ],
+ "own": [
+  {
+   "form": "centre",
+   "pairing": "best first",
+   "numbers": {
+    "least": 0.3,
+    "coast": 200,
+    "begins": 2,
+    "speedOver": 267,
+    "reach": 150
+   }
+  },
+  {
+   "form": "still",
+   "pairing": "best first",
+   "numbers": {
+    "least": 0.4,
+    "coast": 200,
+    "begins": 2,
+    "speedOver": 267,
+    "reach": 100
+   }
+  },
+  {
+   "form": "own",
+   "pairing": "best first",
+   "numbers": {
+    "least": 0.1,
+    "coast": 500,
+    "begins": 2,
+    "speedOver": 533,
+    "reach": 100
+   }
+  },
+  {
+   "form": "others",
+   "pairing": "best first",
+   "numbers": {
+    "least": 0.1,
+    "coast": 500,
+    "begins": 2,
+    "speedOver": 267,
+    "reach": 100
+   }
+  },
+  {
+   "form": "first by boxes",
+   "pairing": "best first",
+   "numbers": {
+    "least": 0.1,
+    "coast": 500,
+    "begins": 1,
+    "speedOver": 267,
+    "reach": 100
+   }
+  },
+  {
+   "form": "always by boxes",
+   "pairing": "best first",
+   "numbers": {
+    "least": 0.2,
+    "coast": 500,
+    "begins": 1,
+    "speedOver": 267,
+    "reach": 100
+   }
+  },
+  {
+   "form": "first by picture",
+   "pairing": "best first",
+   "numbers": {
+    "least": 0.1,
+    "coast": 500,
+    "begins": 1,
+    "speedOver": 267,
+    "reach": 100
+   }
+  },
+  {
+   "form": "always by picture",
+   "pairing": "best first",
+   "numbers": {
+    "least": 0.1,
+    "coast": 500,
+    "begins": 1,
+    "speedOver": 267,
+    "reach": 100
+   }
+  },
+  {
+   "form": "always by both",
+   "pairing": "best first",
+   "numbers": {
+    "least": 0.2,
+    "coast": 750,
+    "begins": 1,
+    "speedOver": 267,
+    "reach": 100
+   }
+  }
+ ],
+ "taken": {
+  "form": "always by both",
+  "pairing": "greatest sum",
+  "numbers": {
+   "least": 0.2,
+   "coast": 750,
+   "begins": 1,
+   "speedOver": 267,
+   "reach": 100
+  }
+ }
+}

@@ -22,6 +22,7 @@ const BELTS = 24;
 const BELTS_WITH_GAPS = 8;
 const APART = [1, 4, 5] as const;
 const BREATH = 5;
+const MUCH_LARGER = 1.5;
 
 const holds = (truth: boolean, what: string) => {
   if (!truth) {
@@ -177,20 +178,28 @@ export const properties: readonly {
   {
     name: "a number is never given twice in a run",
     holds: (line) => {
-      onBentBelts("numbers", (film, frames, handedAt) => {
-        const gone = new Set<number>();
-        for (const { tracked, frame } of shown(
-          line.trackerOf(),
-          film,
-          frames,
-          handedAt,
-        )) {
-          tracked.ended.forEach((number) => gone.add(number));
-          tracked.tracks.forEach(({ number }) => {
-            holds(!gone.has(number), `${number} is given again in ${frame}`);
-          });
-        }
-      });
+      onBentBelts(
+        "numbers",
+        (film, frames, handedAt) => {
+          const given = new Map<number, string>();
+          for (const { tracked, frame } of shown(
+            line.trackerOf(),
+            film,
+            frames,
+            handedAt,
+          )) {
+            for (const { number, began, lot } of tracked.tracks) {
+              const who = `${began}/${lot}`;
+              holds(
+                (given.get(number) ?? who) === who,
+                `${number} is given again in ${frame}`,
+              );
+              given.set(number, who);
+            }
+          }
+        },
+        (random) => beltOfParts(random, { rows: 18 }),
+      );
     },
   },
   {
@@ -350,22 +359,36 @@ export const properties: readonly {
             return there.includes(a) && there.includes(b);
           });
           const together = new Set(inViewOfBoth.slice(2, 2 + under));
-          oneNumberEach(
-            shown(line.trackerOf(), film, frames, (frame) => {
-              const all = boxesAt(film, frame);
-              const both = all.filter(({ of: [part] }) =>
-                [a, b].some((one) => one === part),
-              );
-              const [first, second] = both;
-              return together.has(frame) && first && second
-                ? [
-                    ...all.filter((one) => !both.includes(one)),
-                    { box: roundBoth(first.box, second.box), of: [a, b] },
-                  ]
-                : all;
-            }),
-            `every ${apart}, two under one box for ${under}`,
-          );
+          const seen = shown(line.trackerOf(), film, frames, (frame) => {
+            const all = boxesAt(film, frame);
+            const both = all.filter(({ of: [part] }) =>
+              [a, b].some((one) => one === part),
+            );
+            const [first, second] = both;
+            return together.has(frame) && first && second
+              ? [
+                  ...all.filter((one) => !both.includes(one)),
+                  { box: roundBoth(first.box, second.box), of: [a, b] },
+                ]
+              : all;
+          });
+          oneNumberEach(seen, `every ${apart}, two under one box for ${under}`);
+          for (const { frame, handed, tracked } of seen) {
+            const both = handed.find(({ of }) => of.length > 1);
+            const larger = Math.max(
+              ...boxesAt(film, frame).flatMap(({ box: [, , w, h], of }) =>
+                of[0] === a || of[0] === b ? [w * h] : [],
+              ),
+            );
+            holds(
+              !both ||
+                both.box[2] * both.box[3] < MUCH_LARGER * larger ||
+                !tracked.tracks.some(
+                  ({ box, found }) => found && box === both.box,
+                ),
+              `every ${apart}: a box round two parts could get a crop in ${frame}`,
+            );
+          }
         }
       }
     },

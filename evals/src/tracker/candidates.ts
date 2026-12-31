@@ -7,10 +7,12 @@ import {
   type Tracking,
 } from "@kickout-lane/core";
 
-export type Numbers = Omit<Tracking, "form"> & { readonly reach: number };
+export type Numbers = Omit<Tracking, "form" | "pairing"> & {
+  readonly reach: number;
+};
 export type Candidate = {
   readonly form: string;
-  readonly pairing: "best first" | "greatest sum";
+  readonly pairing: Pairing;
   readonly numbers: Numbers;
 };
 
@@ -122,70 +124,6 @@ export const nearestCentre = ({
   };
 };
 
-const NEVER = 1e6;
-
-export const greatestSum: Pairing = (pairs) => {
-  const tracks = [...new Set(pairs.map(({ track }) => track))];
-  const boxes = [...new Set(pairs.map(({ box }) => box))];
-  const scoreOf = new Map(
-    pairs.map(({ track, box, score }) => [`${track}/${box}`, score]),
-  );
-  const size = Math.max(tracks.length, boxes.length);
-  const price = (row: number, column: number) => {
-    const score = scoreOf.get(`${tracks[row]}/${boxes[column]}`);
-    return score === undefined ? 0 : -score;
-  };
-  const u = Array.from({ length: size + 1 }, () => 0);
-  const v = Array.from({ length: size + 1 }, () => 0);
-  const rowAt = Array.from({ length: size + 1 }, () => 0);
-  for (let row = 1; row <= size; row += 1) {
-    const way = Array.from({ length: size + 1 }, () => 0);
-    const least = Array.from({ length: size + 1 }, () => NEVER);
-    const used = Array.from({ length: size + 1 }, () => false);
-    rowAt[0] = row;
-    let column = 0;
-    do {
-      used[column] = true;
-      const at = rowAt[column] ?? 0;
-      let delta = NEVER;
-      let next = 0;
-      for (let j = 1; j <= size; j += 1) {
-        if (used[j]) {
-          continue;
-        }
-        const now = price(at - 1, j - 1) - (u[at] ?? 0) - (v[j] ?? 0);
-        if (now < (least[j] ?? NEVER)) {
-          least[j] = now;
-          way[j] = column;
-        }
-        if ((least[j] ?? NEVER) < delta) {
-          delta = least[j] ?? NEVER;
-          next = j;
-        }
-      }
-      for (let j = 0; j <= size; j += 1) {
-        if (used[j]) {
-          const own = rowAt[j] ?? 0;
-          u[own] = (u[own] ?? 0) + delta;
-          v[j] = (v[j] ?? 0) - delta;
-        } else {
-          least[j] = (least[j] ?? NEVER) - delta;
-        }
-      }
-      column = next;
-    } while (rowAt[column] !== 0);
-    do {
-      const from = way[column] ?? 0;
-      rowAt[column] = rowAt[from] ?? 0;
-      column = from;
-    } while (column !== 0);
-  }
-  return pairs.filter(
-    ({ track, box }) =>
-      rowAt[boxes.indexOf(box) + 1] === tracks.indexOf(track) + 1,
-  );
-};
-
 export const trackerFor = ({
   form: name,
   numbers,
@@ -197,10 +135,7 @@ export const trackerFor = ({
   }
   return chosen === null
     ? nearestCentre(numbers)
-    : trackerOf(
-        { form: chosen, ...numbers },
-        pairing === "greatest sum" ? greatestSum : undefined,
-      );
+    : trackerOf({ form: chosen, pairing, ...numbers });
 };
 
 export const nameOf = ({

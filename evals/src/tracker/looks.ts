@@ -5,6 +5,7 @@ import {
   framesLeft,
   liesInside,
   takeTurns,
+  type Shift,
   type Track,
   type Tracker,
 } from "@kickout-lane/core";
@@ -80,6 +81,7 @@ export const looksIn = (
   belt: Belt,
   worked: readonly number[],
   tracker: Tracker,
+  pictures: readonly Shift[] | null,
   { who, crops, narrowest = NARROWEST, afterAQuarter = false }: Way,
 ): Looks => {
   const known = new Map<number, Known>();
@@ -95,7 +97,7 @@ export const looksIn = (
   });
   let mostCrops = 0;
 
-  for (const frame of worked) {
+  for (const [i, frame] of worked.entries()) {
     const shown = belt.frames.get(frame);
     if (!shown) {
       throw new Error(`frame ${frame} never arrived`);
@@ -103,6 +105,7 @@ export const looksIn = (
     const { tracks, between } = tracker.step(
       timeOf(frame),
       shown.handed.map(({ box }) => box),
+      pictures?.[i] ?? null,
     );
     const handedAt = new Map<unknown, Handed>(
       shown.handed.map((one) => [one.box, one]),

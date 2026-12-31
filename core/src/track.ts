@@ -1,3 +1,4 @@
+import { paired, type Pair, type Pairing } from "./pairing.ts";
 import { SURE } from "./quality.ts";
 import { seedOf } from "./random.ts";
 import { FRAME, type Box } from "./scene.ts";
@@ -26,6 +27,7 @@ export type Form = {
 
 export type Tracking = {
   readonly form: Form;
+  readonly pairing: Pairing;
   readonly least: number;
   readonly coast: number;
   readonly begins: 1 | 2;
@@ -46,13 +48,6 @@ export type Tracker = {
   ) => Tracked;
   readonly end: () => readonly number[];
 };
-
-export type Pair = {
-  readonly track: number;
-  readonly box: number;
-  readonly score: number;
-};
-export type Pairing = (pairs: readonly Pair[]) => readonly Pair[];
 
 type Axis = 0 | 1;
 type Size = readonly [width: number | null, height: number | null];
@@ -284,25 +279,53 @@ const atLeastAt = ([across, down]: Place): Box => [
   Math.max(0, down.highFrom - down.lowTo),
 ];
 
-export const bestFirst: Pairing = (pairs) => {
-  const tracks = new Set<number>();
-  const boxes = new Set<number>();
-  return [...pairs]
-    .sort((a, b) => b.score - a.score || a.track - b.track || a.box - b.box)
-    .filter(({ track, box }) => {
-      if (tracks.has(track) || boxes.has(box)) {
-        return false;
-      }
-      tracks.add(track);
-      boxes.add(box);
-      return true;
-    });
+type Lined = {
+  readonly boxes: readonly Box[];
+  readonly order: readonly number[];
+  readonly widest: number;
 };
 
-export const trackerOf = (
-  { form, least, coast, begins, speedOver }: Tracking,
-  pairing: Pairing = bestFirst,
-): Tracker => {
+const linedUp = (boxes: readonly Box[]): Lined => ({
+  boxes,
+  order: boxes
+    .map((_, i) => i)
+    .sort((a, b) => (boxes[a]?.[0] ?? 0) - (boxes[b]?.[0] ?? 0)),
+  widest: Math.max(0, ...boxes.map(([, , w]) => w)),
+});
+
+const acrossFrom = (
+  [{ lowFrom, highTo }]: Place,
+  { boxes, order, widest }: Lined,
+  meet: (box: Box, index: number) => void,
+) => {
+  const leftOf = (at: number) => boxes[order[at] ?? -1]?.[0] ?? Infinity;
+  let from = 0;
+  let to = order.length;
+  while (from < to) {
+    const half = (from + to) >> 1;
+    if (leftOf(half) <= lowFrom - widest) {
+      from = half + 1;
+    } else {
+      to = half;
+    }
+  }
+  for (let at = from; leftOf(at) < highTo; at += 1) {
+    const index = order[at] ?? -1;
+    const box = boxes[index];
+    if (box) {
+      meet(box, index);
+    }
+  }
+};
+
+export const trackerOf = ({
+  form,
+  pairing,
+  least,
+  coast,
+  begins,
+  speedOver,
+}: Tracking): Tracker => {
   let known: readonly Known[] = [];
   let numbers = 0;
   let times: readonly number[] = [];
@@ -317,67 +340,89 @@ export const trackerOf = (
         ];
   };
 
-  const placesAt = (at: number, common: Speed | null, [across, down]: Speed) =>
-    known.map(({ last, speed, size }) => {
-      const own =
-        form.guess === "still"
-          ? NOWHERE
-          : (speed ?? (form.guess === "others" ? common : null) ?? NOWHERE);
-      const passed = at - last.at;
-      return placeAfter(
-        last.box,
-        own[0] * passed + across,
-        own[1] * passed + down,
-        size,
-      );
-    });
-
-  const pairsAt = (
+  const placeOf = (
+    { last, speed, size }: Known,
     at: number,
-    places: readonly Place[],
-    boxes: readonly Box[],
-  ) =>
-    places.flatMap((place, track) => {
-      const farthest = farthestIn(at - (known[track]?.last.at ?? at));
-      return boxes.flatMap((box, i) => {
-        const score = agreement(place, box);
-        return score >= least && awayFrom(place, box) <= farthest
-          ? [{ track, box: i, score }]
-          : [];
-      });
-    });
-
-  const pointsOf = (
-    places: readonly Place[],
-    boxes: readonly Box[],
+    common: Speed | null,
     [across, down]: Speed,
   ) => {
-    const explained = boxes.map(() => false);
+    const own =
+      form.guess === "still"
+        ? NOWHERE
+        : (speed ?? (form.guess === "others" ? common : null) ?? NOWHERE);
+    const passed = at - last.at;
+    return placeAfter(
+      last.box,
+      own[0] * passed + across,
+      own[1] * passed + down,
+      size,
+    );
+  };
+
+  const placesAt = (at: number, common: Speed | null, extra: Speed) =>
+    known.map((track) => placeOf(track, at, common, extra));
+
+  const pairsAt = (at: number, places: readonly Place[], lined: Lined) => {
+    const pairs: Pair[] = [];
+    places.forEach((place, track) => {
+      const farthest = farthestIn(at - (known[track]?.last.at ?? at));
+      acrossFrom(place, lined, (box, index) => {
+        const score = agreement(place, box);
+        if (score >= least && awayFrom(place, box) <= farthest) {
+          pairs.push({ track, box: index, score });
+        }
+      });
+    });
+    return pairs;
+  };
+
+  const pointsWith = (
+    shift: Speed,
+    at: number,
+    lined: Lined,
+    common: Speed | null,
+    belt: Speed,
+    toBeat: number,
+  ) => {
+    const { boxes } = lined;
+    const explained = new Uint8Array(boxes.length);
     let points = 0;
-    for (const place of places) {
-      if (inViewAt(place) < SURELY_SEEN) {
+    for (let i = 0; i < known.length; i += 1) {
+      if (points + known.length - i <= toBeat) {
+        return -Infinity;
+      }
+      const track = known[i];
+      const place = track && placeOf(track, at, common, shift);
+      if (!place || inViewAt(place) < SURELY_SEEN) {
         continue;
       }
       let closest = -1;
       let most = 0;
-      boxes.forEach((box, i) => {
+      acrossFrom(place, lined, (box, index) => {
         const agreed = agreement(place, box);
-        if (agreed >= least && agreed > most) {
-          closest = i;
+        if (
+          agreed >= least &&
+          (agreed > most || (agreed === most && index < closest))
+        ) {
+          closest = index;
           most = agreed;
         }
       });
       if (closest >= 0) {
         points += most;
-        explained[closest] = true;
+        explained[closest] = 1;
       }
     }
     boxes.forEach((box, i) => {
       const [x, y, w, h] = box;
+      const before: Box = [
+        x - belt[0] - shift[0],
+        y - belt[1] - shift[1],
+        w,
+        h,
+      ];
       points -=
-        !explained[i] &&
-        !isCut(box) &&
-        shareInFrame([x - across, y - down, w, h]) >= SURELY_SEEN
+        explained[i] === 0 && !isCut(box) && shareInFrame(before) >= SURELY_SEEN
           ? 1
           : 0;
     });
@@ -421,7 +466,7 @@ export const trackerOf = (
 
   const elected = (
     at: number,
-    boxes: readonly Box[],
+    lined: Lined,
     picture: Shift | null,
     common: Speed | null,
   ): Speed => {
@@ -437,22 +482,21 @@ export const trackerOf = (
     const passed = at - last;
     const [across, down] = common ?? NOWHERE;
     const belt: Speed = [across * passed, down * passed];
-    const placesWith = (extra: Speed) => placesAt(at, common, extra);
-    const pointsWith = (extra: Speed, places = placesWith(extra)) =>
-      pointsOf(places, boxes, [belt[0] + extra[0], belt[1] + extra[1]]);
-    const places = placesWith(NOWHERE);
-    let best = { shift: NOWHERE, points: pointsWith(NOWHERE, places) };
+    const weighed = (shift: Speed, toBeat: number) =>
+      pointsWith(shift, at, lined, common, belt, toBeat);
+    let best = { shift: NOWHERE, points: weighed(NOWHERE, -Infinity) };
     if (best.points >= known.length * EXACT) {
       return NOWHERE;
     }
     const lengthOf = (shift: Speed) => Math.hypot(shift[0], shift[1]);
     const farthest = farthestIn(passed);
-    const shifts = proposed(places, boxes, picture, belt)
+    const places = placesAt(at, common, NOWHERE);
+    const shifts = proposed(places, lined.boxes, picture, belt)
       .filter((shift) => lengthOf(shift) <= farthest)
       .sort((a, b) => lengthOf(a) - lengthOf(b) || a[1] - b[1] || a[0] - b[0]);
     for (const shift of shifts) {
-      const points =
-        pointsWith(shift) - (FAR_COSTS * lengthOf(shift)) / farthest;
+      const costs = (FAR_COSTS * lengthOf(shift)) / farthest;
+      const points = weighed(shift, best.points + costs - 1e-9) - costs;
       if (points > best.points) {
         best = { shift, points };
       }
@@ -529,13 +573,14 @@ export const trackerOf = (
   return {
     step: (at, given, picture = null) => {
       const boxes = [...given].sort(byPlace);
+      const lined = linedUp(boxes);
       const ended = [
         ...without(
           new Set(known.filter(({ lately }) => at - lately > coast + ROUNDING)),
         ),
       ];
       const common = commonSpeed();
-      const extra = elected(at, boxes, picture, common);
+      const extra = elected(at, lined, picture, common);
       const leaving = placesAt(at, common, extra);
       ended.push(
         ...without(
@@ -549,17 +594,18 @@ export const trackerOf = (
       );
       const places = placesAt(at, common, extra);
       const met = new Map(
-        pairing(pairsAt(at, places, boxes)).map(({ track, box }) => [
+        paired(pairsAt(at, places, lined), pairing).map(({ track, box }) => [
           track,
           box,
         ]),
       );
       if (extra !== NOWHERE) {
         const taken = new Set(met.values());
-        pairing(
-          pairsAt(at, placesAt(at, common, NOWHERE), boxes).filter(
+        paired(
+          pairsAt(at, placesAt(at, common, NOWHERE), lined).filter(
             ({ track, box }) => !met.has(track) && !taken.has(box),
           ),
+          pairing,
         ).forEach(({ track, box }) => met.set(track, box));
       }
       const found = new Set<Known>();

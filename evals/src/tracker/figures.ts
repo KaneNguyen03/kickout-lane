@@ -6,7 +6,7 @@ import { beltOf, type Kind } from "./boxes.ts";
 import { trackerFor, type Candidate } from "./candidates.ts";
 import { countsOf, followed, type Counts } from "./count.ts";
 import { looksIn, truthOf, type Looks, type Way } from "./looks.ts";
-import { jobsHere } from "./shifts.ts";
+import { jobsHere, type PictureOf } from "./shifts.ts";
 import { PLAYED, RATES, type Schedule } from "./worked.ts";
 
 export const DRAWS = 2000;
@@ -143,6 +143,7 @@ const summed = <
 export const reportOn = async (
   entries: readonly Entry[],
   beside: Beside,
+  pictureOf: PictureOf,
 ): Promise<Report> => {
   const numbers: One<NumbersOf, Counts>[] = [];
   const looks: One<LooksOf, Looks>[] = [];
@@ -160,7 +161,12 @@ export const reportOn = async (
             pair,
             counts: countsOf(
               belt,
-              followed(belt, frames, trackerFor(beside[tracker])),
+              followed(
+                belt,
+                frames,
+                trackerFor(beside[tracker]),
+                pictureOf(job, rate),
+              ),
             ),
           });
         }
@@ -179,7 +185,10 @@ export const reportOn = async (
             looks.push({
               where: { ...own, at: at.name, crops, numbers: whose, who },
               pair,
-              counts: looksIn(belt, frames, tracker, { ...way, crops }),
+              counts: looksIn(belt, frames, tracker, pictureOf(job, at.name), {
+                ...way,
+                crops,
+              }),
             });
           }
         }
