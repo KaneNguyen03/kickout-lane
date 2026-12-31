@@ -265,10 +265,11 @@ Every photograph here runs evenly on a straight path. These films do not. They a
 | a part taken away, another on its place after 900 ms                             | 2     | 2, 2, 2                        | 2, 2, 2                           | 2, 2, 2       | 0, 0, 0                   |
 | a row of like parts whose shift the picture reads one place wrong and calls sure | 9     | 9, 9, 9                        | 9, 9, 9                           | 9, 9, 9       | 0, 0, 0                   |
 
-- **A hand** keeps its part's number, up to 40 px a frame, turning and stopping. Without the picture's shift it does not at 6 frames a second.
+- **A hand** keeps its part's number, up to 40 px a frame, turning and stopping. Without the picture's shift the one that turns back loses it at 6 frames a second.
 - **A belt that stops** costs nothing. **A belt that goes by steps** costs nearly every number at a phone's rate: its parts are alike and 190 px apart, and ten frames on and ten off are too quick for a speed to be learned.
 - **Two parts at different speeds** keep their numbers at 30 and 7.5 frames a second. At 6 one of them loses its own once: the election expects all parts to move alike.
 - **A part laid in the place of another** takes over its number when the gap is shorter than the coasting time. At 300 ms it rests on which frames were worked.
+- **A shift that the picture reads one place wrong and calls sure** costs a row of like parts no number, for the picture has one vote among many: where the tracks' own speeds fit, no shift wins. Where the picture is not sure it has no vote, and the boxes elect alone.
 
 ## What later entries must know
 
@@ -278,11 +279,13 @@ Every photograph here runs evenly on a straight path. These films do not. They a
   - `looksOf` keeps who needs how many looks. Say after each crop how many the part needs in all (`looked(number, needed)`): four until you know better.
   - Each track ends with one word (`leave`). "enough looks" is no reason to hold; the others are.
   - No part here is whole for longer than 2.9 s, so the three seconds of the plan's section 2 end nothing on these belts.
+  - **When a run ends,** the tracks that are still there get their words by `looks.leave(tracker.end())`. An `Inspect` is not told of the end today: the scheduler lets it go. Whoever counts the parts that went by has to ask before that.
+  - A margin of one frame in the forecast was not tried. It would save some of the 0.09 of crops above and give up more parts too early.
 - **Entry 15, the locator.** Do not hand two parts in as one box; that costs more numbers than everything else together. Edges that breathe by 5 px cost nothing, and a missing box costs little. A box on nothing gets a number, coasts for half a second and takes crops that nobody else wants. Boxes come in any order, cut to the frame, from a quarter in view on.
 - **Entry 16, end to end.** Print the share of parts with enough looks at the phone's cost beside the coverage: the gates are read at no cost, where all of this is nearly invisible. By category; the average hides the capsules.
 - **Entry 17, the browser runtime.** The tracker reckons speeds and coasting from `at`, as the gate does. A film needs its own time there and not in the line's `at` ([quality.md](quality.md), entry 17). Make tracker, looks and gate inside the inspector that is made anew for each run.
 - **Entries 18 and 20.** Say on a phone that it does not inspect capsules. A part that leaves with "not enough looks" was not judged.
-- **Entry 19, the live camera.** A visitor who takes one part away and lays another in its place within half a second gets the old number, and with it the old part's looks. Ask for a hand's breadth of time between two parts, or begin a new run.
+- **Entry 19, the live camera.** A visitor who takes one part away and lays another in its place within half a second gets the old number, and with it the old part's looks. Ask for a second between two parts, or begin a new run.
 - **Entry 25.** One cashew a clip: every one keeps its number and gets its looks at the phone's sum, if the locator finds it.
 
 The inspector's stages in order, as a file that the type check reads (`evals/src/tracker/example.ts`):
