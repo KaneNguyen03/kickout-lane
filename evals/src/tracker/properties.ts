@@ -321,6 +321,34 @@ export const properties: readonly {
     },
   },
   {
+    name: "in a row of parts that are all alike each keeps its number while the first ones leave",
+    holds: (line) => {
+      for (const direction of [1, -1]) {
+        for (const spacing of [150, 170, 200, 260]) {
+          const film: Film = {
+            parts: Array.from({ length: 10 }, (_, i) => ({
+              w: 130,
+              h: 110,
+              middleAt: (t: number) => [
+                direction > 0
+                  ? 21 * t - 100 - spacing * i
+                  : FRAME.width + 100 + spacing * i - 21 * t,
+                300,
+              ],
+            })),
+            frames: 150,
+          };
+          for (const apart of APART) {
+            oneNumberEach(
+              shown(line.trackerOf(), film, everyNth(film.frames, apart)),
+              `every ${apart}, ${spacing} px from one to the next`,
+            );
+          }
+        }
+      }
+    },
+  },
+  {
     name: "after a gap longer than the coasting time a part has another number",
     holds: (line) => {
       const film: Film = {

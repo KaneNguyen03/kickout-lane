@@ -87,6 +87,14 @@ const broken: readonly (Bend & {
     says: "has had",
   },
   {
+    fault: "a vote for a part that has left the frame",
+    file: "track.ts",
+    from: "place !== undefined && inViewAt(place) >= SURELY_SEEN",
+    to: "place !== undefined",
+    caughtBy: "in a row of parts that are all alike",
+    says: "has had",
+  },
+  {
     fault: "a track that never forgets",
     file: "track.ts",
     from: "at - lately > coast + ROUNDING",

@@ -382,20 +382,19 @@ export const trackerOf = ({
     lined: Lined,
     common: Speed | null,
     belt: Speed,
+    voters: readonly Known[],
     toBeat: number,
   ) => {
     const { boxes } = lined;
     const explained = new Uint8Array(boxes.length);
     let points = 0;
-    for (let i = 0; i < known.length; i += 1) {
-      if (points + known.length - i <= toBeat) {
+    let left = voters.length;
+    for (const track of voters) {
+      if (points + left <= toBeat) {
         return -Infinity;
       }
-      const track = known[i];
-      const place = track && placeOf(track, at, common, shift);
-      if (!place || inViewAt(place) < SURELY_SEEN) {
-        continue;
-      }
+      left -= 1;
+      const place = placeOf(track, at, common, shift);
       let closest = -1;
       let most = 0;
       acrossFrom(place, lined, (box, index) => {
@@ -482,15 +481,19 @@ export const trackerOf = ({
     const passed = at - last;
     const [across, down] = common ?? NOWHERE;
     const belt: Speed = [across * passed, down * passed];
+    const places = placesAt(at, common, NOWHERE);
+    const voters = known.filter((_, i) => {
+      const place = places[i];
+      return place !== undefined && inViewAt(place) >= SURELY_SEEN;
+    });
     const weighed = (shift: Speed, toBeat: number) =>
-      pointsWith(shift, at, lined, common, belt, toBeat);
+      pointsWith(shift, at, lined, common, belt, voters, toBeat);
     let best = { shift: NOWHERE, points: weighed(NOWHERE, -Infinity) };
-    if (best.points >= known.length * EXACT) {
+    if (best.points >= voters.length * EXACT) {
       return NOWHERE;
     }
     const lengthOf = (shift: Speed) => Math.hypot(shift[0], shift[1]);
     const farthest = farthestIn(passed);
-    const places = placesAt(at, common, NOWHERE);
     const shifts = proposed(places, lined.boxes, picture, belt)
       .filter((shift) => lengthOf(shift) <= farthest)
       .sort((a, b) => lengthOf(a) - lengthOf(b) || a[1] - b[1] || a[0] - b[0]);

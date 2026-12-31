@@ -147,6 +147,7 @@ Each gets a test on drawn belts, and at least one broken tracker that it catches
 13. A shift of the picture that is not sure changes nothing, and one that is wrong and called sure costs an evenly running belt no number.
 
 14. Among parts equally near to a verdict the one that leaves first goes first, then the lot decides, and the lot serves neither side of the belt. (Added with the changes below.)
+15. In a row of parts that are all alike, on an even belt, each keeps its number while the first ones leave. (Added with change 11.)
 
 ### What the drawn belts changed, before any figure of calibration
 
@@ -179,6 +180,14 @@ Each gets a test on drawn belts, and at least one broken tracker that it catches
 31 December 2026, after run 53017144154. It ended without a choice once more. Every form that looks ahead was dropped for boards under severe shake at 30 frames a second on bent boxes, where it keeps 5 to 7 fewer of 100 than a simple tracker, and the two that hold an election in every frame with the boxes also for clean boards there (4 fewer). In the other 94 or 92 of the 96 cells and categories none lies under a simple one. And both simple trackers were dropped too: on drawn belts they give a part a second number without any gap, let close parts exchange theirs, and give a new part the number of the one that has just left.
 
 **So the veto now holds only against a simple tracker that is itself still in the running.** It was to keep gains at 6 frames a second from being paid for elsewhere, by falling back on something simpler. Where the simpler thing breaks what a tracker has to hold, there is nothing to fall back on, and the veto left no tracker at all. The properties are therefore asked first, of all nine, and the veto after them. This is a change to the rule made after its outcome was seen, and it is told as such: what a simple tracker keeps more of stands in every table beside the one that was taken. **Still not seen by then:** the cost of any form.
+
+### What a drawn film changed after the first choice
+
+31 December 2026. Run 53019756590 ended with a choice: "always by both", at a cost of 0.173. Before anything was frozen, the drawn films below were run with it, and a row of parts that are all alike lost every number at 7.5 and 6 frames a second as soon as its first part left the picture.
+
+11. **Only a track that should be in view at its own speed has a vote in the election.** A part that had just left got its vote back under any shift that pulled the whole row back by one place, and so the wrong shift won by one vote. Now the same tracks vote on every shift. A property and a broken tracker hold it.
+
+**The whole choice is then made once more, by the same rule and the same grids.** This change came from a film and not from a figure of calibration, but the costs of the nine forms had been seen by then.
 
 ### Films that are drawn and not guessed
 

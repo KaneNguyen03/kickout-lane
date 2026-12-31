@@ -34,6 +34,7 @@ const travelled =
 
 const stopping = travelled((t) => (t >= 40 && t < 40 + FPS ? 0 : 20));
 const stepping = travelled((t) => (Math.floor(t / 10) % 2 === 0 ? 24 : 0));
+const still = () => 0;
 const waving = (t: number) =>
   [
     640 + 420 * Math.sin((2 * Math.PI * t) / 75),
@@ -43,12 +44,14 @@ const waving = (t: number) =>
 export type Drawn = {
   readonly name: string;
   readonly film: Film;
-  readonly shiftAt?: (apart: number) => (i: number) => Shift | null;
+  readonly travelled: (frame: number) => number;
+  readonly misread?: number;
 };
 
 const swapped = (ms: number): Drawn => {
   const gap = Math.round((ms * FPS) / 1000);
   return {
+    travelled: still,
     name: `a part taken away, another on its place after ${ms} ms`,
     film: {
       parts: [
@@ -62,6 +65,7 @@ const swapped = (ms: number): Drawn => {
 
 export const DRAWN: readonly Drawn[] = [
   {
+    travelled: still,
     name: "a hand that brings one part, turns back and stops",
     film: {
       parts: [
@@ -77,10 +81,12 @@ export const DRAWN: readonly Drawn[] = [
     },
   },
   {
-    name: "a hand that waves one part about, up to 35 px a frame",
+    travelled: still,
+    name: "a hand that waves one part about, up to 40 px a frame",
     film: { parts: [part(260, 200, waving)], frames: 150 },
   },
   {
+    travelled: stopping,
     name: "a belt that stops for a second and runs on",
     film: {
       parts: row(8, (i) => (t) => [-100 - 190 * i + stopping(t), 300]),
@@ -88,6 +94,7 @@ export const DRAWN: readonly Drawn[] = [
     },
   },
   {
+    travelled: stepping,
     name: "a belt that goes by steps, ten frames on and ten off",
     film: {
       parts: row(8, (i) => (t) => [-100 - 190 * i + stepping(t), 300]),
@@ -95,6 +102,7 @@ export const DRAWN: readonly Drawn[] = [
     },
   },
   {
+    travelled: still,
     name: "two parts at 12 and 26 px a frame, one overtaking the other beside it",
     film: {
       parts: [
@@ -105,6 +113,7 @@ export const DRAWN: readonly Drawn[] = [
     },
   },
   {
+    travelled: still,
     name: "the same two, one passing over the other",
     film: {
       parts: [
@@ -116,12 +125,13 @@ export const DRAWN: readonly Drawn[] = [
   },
   ...[100, 300, 500, 900].map(swapped),
   {
+    travelled: (frame) => 21 * frame,
+    misread: -170,
     name: "a row of like parts whose shift the picture reads one place wrong and calls sure",
     film: {
       parts: row(9, (i) => even(-100 - 170 * i, 21, 300)),
       frames: 140,
     },
-    shiftAt: (apart) => () => ({ dx: 21 * apart - 170, dy: 0, sure: 3 }),
   },
 ];
 
@@ -133,18 +143,30 @@ export type Told = {
   readonly shared: number;
 };
 
+const pictureOf =
+  ({ travelled: at, misread = 0 }: Drawn, frames: readonly number[]) =>
+  (i: number): Shift | null => {
+    const [before, now] = [frames[i - 1], frames[i]];
+    return before === undefined || now === undefined
+      ? null
+      : { dx: at(now) - at(before) + misread, dy: 0, sure: 3 };
+  };
+
 export const toldOf = (
-  { name, film, shiftAt }: Drawn,
+  drawn: Drawn,
   apart: number,
   tracker: Tracker,
+  withPicture: boolean,
 ): Told => {
+  const { name, film } = drawn;
+  const frames = everyNth(film.frames, apart);
   const numbers = numbersOfParts(
     shown(
       tracker,
       film,
-      everyNth(film.frames, apart),
+      frames,
       (frame) => boxesAt(film, frame),
-      shiftAt?.(apart),
+      withPicture ? pictureOf(drawn, frames) : undefined,
     ),
   );
   const all = [...numbers.values()].flatMap((own) => [...new Set(own)]);
