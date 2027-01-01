@@ -148,6 +148,39 @@ describe("two rows counted again: capsules under severe shake at 6 frames a seco
     },
   );
 
+  it("at the phone's own sum too, which has a row for every category, condition and tracker", async () => {
+    const at = (sum: string) =>
+      report.numbers.filter(({ where }) => where.rate === sum);
+    for (const { name } of [PLAYED.phone, PLAYED.phoneWithTwo]) {
+      expect(at(name)).toHaveLength(4 * 4 * 2 * 3);
+    }
+    const phone = PLAYED.phone;
+    const sums: Record<string, number> = {};
+    for (const job of capsulesUnder("clean")) {
+      const belt = beltOf(job, "bent");
+      const counts = countsOf(
+        belt,
+        followed(
+          belt,
+          await phone.worked(belt.plan),
+          trackerOf(TRACKING),
+          pictureOf(job, phone.name),
+        ),
+      );
+      for (const [name, value] of Object.entries(counts)) {
+        sums[name] = (sums[name] ?? 0) + value;
+      }
+    }
+    expect(sums).toEqual(
+      published({
+        condition: "clean",
+        rate: phone.name,
+        boxes: "bent",
+        tracker: "chosen",
+      }),
+    );
+  });
+
   it("and so does IoU without prediction", async () => {
     const still = report.beside[STILL];
     expect(await counted("bent", () => trackerFor(still))).toEqual(

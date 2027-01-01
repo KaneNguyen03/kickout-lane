@@ -6,6 +6,7 @@ import type { Looks } from "./looks.ts";
 import type { LooksOf, NumbersOf, Report } from "./figures.ts";
 import { DRAWN, toldOf } from "./films.ts";
 import { rowOf, shareWithin, type Table } from "./against.ts";
+import { PLAYED } from "./worked.ts";
 
 export type Timed = {
   readonly commit: string;
@@ -62,11 +63,15 @@ const costsTable = ({ rounds }: Choice): Table => {
   ];
 };
 
-const numbersTable = ({ numbers }: Report): Table => {
+const numbersTable = (
+  { numbers }: Report,
+  head = "Part, condition, frames a second",
+  rates: readonly string[] = RATES,
+): Table => {
   const find = (where: Partial<NumbersOf>) => rowOf(numbers, where);
   return [
     [
-      "Part, condition, frames a second",
+      head,
       "Parts",
       "Kept, true boxes",
       "Kept, bent boxes",
@@ -81,7 +86,7 @@ const numbersTable = ({ numbers }: Report): Table => {
     ],
     ...CATEGORIES.flatMap((category) =>
       CONDITIONS.flatMap(([condition, name]) =>
-        RATES.map((rate) => {
+        rates.map((rate) => {
           const [right, bent] = BOXES.map((boxes) =>
             find({ category, condition, rate, boxes, tracker: "chosen" }),
           );
@@ -371,6 +376,11 @@ const timeTable = ({ runners }: Timed): Table => {
 
 export const reportTables = (report: Report): readonly Table[] => [
   numbersTable(report),
+  numbersTable(
+    report,
+    "Part, condition, the phone's own sum",
+    [PLAYED.phone, PLAYED.phoneWithTwo].map(({ name }) => name),
+  ),
   looksTable(report, "clean", "clean"),
   looksTable(report, "drops-severe", "severe drops"),
   readingsTable(report),

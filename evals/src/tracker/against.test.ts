@@ -95,6 +95,19 @@ describe("what stands beside each other once test is read", () => {
       expect(ours).not.toMatch(/–|NaN|Infinity/);
       expect(theirs).toBe(ours);
     }
+    const told = rows.map(([says = ""]) => says);
+    for (const sum of ["173 ms", "223 ms"]) {
+      expect(
+        told.filter(
+          (says) =>
+            /^(1\. Kept|2\. Capsules|3\. Candles that share)/.test(says) &&
+            says.includes(`, ${sum}, `),
+        ),
+      ).toHaveLength(9);
+    }
+    expect(
+      told.filter((says) => says.includes("the true numbers")),
+    ).toHaveLength(2);
     const inspected = (report: Report) =>
       alsoBeside(calibration, report).find(([says]) =>
         says?.includes("does not inspect"),

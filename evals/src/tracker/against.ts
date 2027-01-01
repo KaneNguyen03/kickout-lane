@@ -190,6 +190,7 @@ const LINES_ASKED = [
   ["223 ms", 2],
 ] as const;
 const RATES_ASKED = ["30", "7.5", "6"];
+const PHONE_SUMS = ["173 ms", "223 ms"];
 
 const looksAt = (
   { looks }: Report,
@@ -235,10 +236,23 @@ const largestGap = (report: Report, other: Partial<LooksOf>) => {
   return `${all[0]?.gap.toFixed(3) ?? "–"} (${all[0]?.where ?? "–"})`;
 };
 
-export const ALSO_ASKED: readonly (readonly [
-  says: string,
-  (report: Report) => string,
-])[] = [
+type Told = readonly [says: string, (report: Report) => string];
+
+const atThePhonesSums = (
+  says: (sum: string) => string,
+  figure: "kept" | "shared",
+  where: Partial<NumbersOf>,
+): readonly Told[] =>
+  PHONE_SUMS.map((rate) => [
+    says(rate),
+    ({ numbers }) =>
+      shareWithin(
+        rowOf(numbers, { ...where, rate, tracker: "chosen" }),
+        figure,
+      ),
+  ]);
+
+export const ALSO_ASKED: readonly Told[] = [
   ...RATES_ASKED.map(
     (rate) =>
       [
@@ -250,7 +264,7 @@ export const ALSO_ASKED: readonly (readonly [
       ] as const,
   ),
   [
-    "1. Kept, clean, bent boxes, lowest and highest",
+    "1. Kept, clean, bent boxes, lowest and highest at 30, 7.5 and 6 a second",
     (report) => lowestAndHighest(report, "bent"),
   ],
   ...(["still", "centre"] as const).flatMap((tracker) =>
@@ -262,6 +276,27 @@ export const ALSO_ASKED: readonly (readonly [
             keptOf(report, "capsules", "6", boxes, tracker).toFixed(3),
         ] as const,
     ),
+  ),
+  ...CATEGORIES.flatMap((category) =>
+    atThePhonesSums(
+      (sum) => `1. Kept, clean, ${sum}, bent boxes: ${category}`,
+      "kept",
+      { category, condition: "clean", boxes: "bent" },
+    ),
+  ),
+  ...(["kept", "shared"] as const).flatMap((figure) =>
+    BOXES.flatMap(([boxes, called]) =>
+      atThePhonesSums(
+        (sum) => `2. Capsules, severe shake, ${sum}, ${called}: ${figure}`,
+        figure,
+        { category: "capsules", condition: "shake-severe", boxes },
+      ),
+    ),
+  ),
+  ...atThePhonesSums(
+    (sum) => `3. Candles that share a number, clean, ${sum}, bent boxes`,
+    "shared",
+    { category: "candle", condition: "clean", boxes: "bent" },
   ),
   ...(
     [
@@ -313,6 +348,30 @@ export const ALSO_ASKED: readonly (readonly [
         (report: Report) => largestGap(report, { condition, boxes: "bent" }),
       ] as const,
   ),
+  [
+    "4. Candles' gap to what no choice can pass, 223 ms, two crops, severe drops, bent boxes, with the true numbers",
+    (report) => {
+      const row = looksAt(report, "candle", ["223 ms", 2], {
+        condition: "drops-severe",
+        boxes: "bent",
+        numbers: "the true ones",
+      });
+      return (shareIn(row, "bound") - shareIn(row, "enough")).toFixed(3);
+    },
+  ],
+  ...(
+    [
+      ["the tracker's numbers", "the tracker's"],
+      ["the true numbers", "the true ones"],
+    ] as const
+  ).map(([called, numbers]): Told => [
+    `4. Capsules with enough looks at the phone's sum, one crop, bent boxes, with ${called}`,
+    (report) =>
+      shareWithin(
+        looksAt(report, "capsules", ["173 ms", 1], { boxes: "bent", numbers }),
+        "enough",
+      ),
+  ]),
 ];
 
 export const alsoBeside = (calibration: Report, test: Report): Table => [

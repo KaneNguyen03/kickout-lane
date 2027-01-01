@@ -118,6 +118,7 @@ const LINES: readonly {
   { at: PLAYED.asThePlanCounted, crops: 1, ways: [RULE, FAIR, NARROW] },
 ];
 const LOOKED_AT = ["clean", "drops-severe"];
+const NUMBERED_AT = [...RATES, PLAYED.phone, PLAYED.phoneWithTwo];
 
 const summed = <
   Where extends { readonly category: string },
@@ -165,7 +166,7 @@ export const reportOn = async (
     for (const boxes of KINDS) {
       const belt = beltOf(job, boxes);
       const own = { condition, category, boxes };
-      for (const { name: rate, worked } of RATES) {
+      for (const { name: rate, worked } of NUMBERED_AT) {
         const frames = await worked(belt.plan);
         for (const [name, candidate] of Object.entries(beside)) {
           const tracker = name as keyof Beside;
