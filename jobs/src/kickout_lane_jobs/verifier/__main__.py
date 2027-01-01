@@ -6,10 +6,9 @@ from kickout_lane_jobs.verifier.pointer import (
     light_looks,
     light_sums,
     old_looks,
-    read_sums,
-    save_sums,
     write_looks,
 )
+from kickout_lane_jobs.verifier.sums import read_sums, save_sums
 
 CALIBRATION = Path("data/extracted/calibration")
 

@@ -4,12 +4,12 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-from numpy.typing import NDArray
 
 from kickout_lane_jobs.verifier.crops import Crop, cells_of, crops_in
 from kickout_lane_jobs.verifier.light import CELLS, NUMBERS, light_map
 from kickout_lane_jobs.verifier.old_form import (
     EVERYWHERE,
+    Plain,
     by_the_recipe,
     learned_plain,
     plainest,
@@ -22,20 +22,21 @@ from kickout_lane_jobs.verifier.statistics import (
     learned,
     smoothed,
 )
+from kickout_lane_jobs.verifier.sums import Key
 
-Key = tuple[str, float]
 BATCH = 256
+OLD_FORMS = {"the recipe": by_the_recipe, "the plainest": plainest}
 
 
 def named(key: Key, form: str) -> str:
     return f"light-{form}-{round(key[1] * 10)}"
 
 
-def batches(crops: Iterator[Crop]) -> Iterator[list[Crop]]:
+def batches(crops: Iterator[Crop], most: int = BATCH) -> Iterator[list[Crop]]:
     batch: list[Crop] = []
     for crop in crops:
         batch.append(crop)
-        if len(batch) == BATCH:
+        if len(batch) == most:
             yield batch
             batch = []
     if batch:
@@ -43,7 +44,7 @@ def batches(crops: Iterator[Crop]) -> Iterator[list[Crop]]:
 
 
 def key_of(crop: Crop) -> Key:
-    return crop.about["category"], crop.about["margin"]
+    return crop.about["category"], crop.about["margin"], CELLS
 
 
 def light_sums(prefixes: list[Path]) -> dict[Key, Sums]:
@@ -67,35 +68,7 @@ def light_sums(prefixes: list[Path]) -> dict[Key, Sums]:
     return sums
 
 
-def save_sums(path: Path, sums: dict[Key, Sums]) -> None:
-    arrays: dict[str, NDArray[np.float64]] = {}
-    for (category, margin), own in sums.items():
-        name = f"{category}|{margin}"
-        arrays[f"{name}|count"] = own.count
-        arrays[f"{name}|first"] = own.first
-        arrays[f"{name}|second"] = own.second
-    np.savez_compressed(path, **arrays)  # type: ignore[arg-type]  # numpy names its own options
-
-
-def read_sums(paths: list[Path]) -> dict[Key, Sums]:
-    joined: dict[Key, Sums] = {}
-    for path in paths:
-        with np.load(path) as arrays:
-            for name in {key.rsplit("|", 1)[0] for key in arrays.files}:
-                category, margin = name.split("|")
-                second = arrays[f"{name}|second"]
-                own = Sums(
-                    arrays[f"{name}|count"],
-                    arrays[f"{name}|first"],
-                    second,
-                    each=second.ndim == 3,
-                )
-                key = (category, float(margin))
-                joined[key] = joined[key].joined(own) if key in joined else own
-    return joined
-
-
-def about_look(crop: Crop, found: dict[str, tuple[int, float]]) -> dict[str, Any]:
+def about_crop(crop: Crop) -> dict[str, Any]:
     kept = (
         "picture",
         "category",
@@ -108,7 +81,11 @@ def about_look(crop: Crop, found: dict[str, tuple[int, float]]) -> dict[str, Any
         "seenAt",
         "turned",
     )
-    return {name: crop.about[name] for name in kept} | {
+    return {name: crop.about[name] for name in kept}
+
+
+def found_in(found: dict[str, tuple[int, float]]) -> dict[str, Any]:
+    return {
         "found": {
             name: [cell, round(value, 4)] for name, (cell, value) in found.items()
         }
@@ -134,27 +111,25 @@ def light_looks(prefixes: list[Path], sums: dict[Key, Sums]) -> list[dict[str, A
                 )
                 for form in FORMS
             }
-            looks.append(about_look(crop, found))
+            looks.append(about_crop(crop) | found_in(found))
     return looks
 
 
 def old_looks(prefixes: list[Path], folder: Path) -> list[dict[str, Any]]:
-    plain: dict[str, Any] = {}
+    plain: dict[tuple[str, bool], Plain] = {}
     looks = []
     for prefix in prefixes:
         for crop in crops_in(prefix):
             category = crop.about["category"]
-            if category not in plain:
-                plain[category] = learned_plain(folder, category)
-            found = {
-                "the recipe": highest(
-                    by_the_recipe(plain[category], crop.pixels), EVERYWHERE
-                ),
-                "the plainest": highest(
-                    plainest(plain[category], crop.pixels), EVERYWHERE
-                ),
-            }
-            looks.append(about_look(crop, found))
+            found = {}
+            for whole_numbers, added in ((False, ""), (True, ", whole numbers")):
+                key = (category, whole_numbers)
+                if key not in plain:
+                    plain[key] = learned_plain(folder, *key)
+                for name, reading in OLD_FORMS.items():
+                    heat = reading(plain[key], crop.pixels)
+                    found[f"{name}{added}"] = highest(heat, EVERYWHERE)
+            looks.append(about_crop(crop) | found_in(found))
     return looks
 
 

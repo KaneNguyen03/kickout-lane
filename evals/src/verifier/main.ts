@@ -1,7 +1,13 @@
 import type { Condition } from "@kickout-lane/core";
 import { entriesOf, shardOf, type Job } from "../harness/choice.ts";
 import { files, host, readJson, writeJson } from "../sequences/system.ts";
-import { fitCrops, lookCrops, middleCutouts } from "./crops.ts";
+import {
+  addCrops,
+  addCutouts,
+  everyLook,
+  fitCrops,
+  middleLooks,
+} from "./crops.ts";
 import { pointedIn, type Look } from "./hits.ts";
 import { fitPictures, pinsUpOf } from "./pictures.ts";
 import { sheafAt } from "./sheaf.ts";
@@ -35,23 +41,27 @@ const jobs = (): readonly Job[] =>
       .map((entry) => ({ entry, condition: CLEAN })),
   );
 
+const WAYS = {
+  crops: addCrops,
+  cutouts: addCutouts,
+} as const;
+
 const looks = async () => {
   const sheaf = sheafAt(prefix());
   const pinsUp = pinsUpOf();
+  const cut = WAYS[option("as", "crops") === "cutouts" ? "cutouts" : "crops"];
+  const add: Parameters<typeof middleLooks>[2] = (image, named, boxes, up) => {
+    cut(sheaf, image, named, boxes, up);
+  };
   for (const job of jobs()) {
-    await lookCrops(job, "true", pinsUp.get(job.entry.id) === true, sheaf);
-  }
-  say(`${sheaf.close()} crops of calibration`);
-};
-
-const cutouts = () => {
-  const sheaf = sheafAt(prefix());
-  for (const job of jobs()) {
-    if (job.entry.label === "anomaly") {
-      middleCutouts(job, sheaf);
+    const up = pinsUp.get(job.entry.id) === true;
+    if (option("frames", "every") === "middle") {
+      middleLooks(job, up, add);
+    } else {
+      await everyLook(job, "true", up, add);
     }
   }
-  say(`${sheaf.close()} cut-outs of calibration`);
+  say(`${sheaf.close()} ${option("as", "crops")} of calibration`);
 };
 
 const hits = () => {
@@ -80,7 +90,6 @@ const hits = () => {
 const commands: Readonly<Record<string, () => void | Promise<void>>> = {
   fit,
   looks,
-  cutouts,
   hits,
 };
 const chosen = commands[command];

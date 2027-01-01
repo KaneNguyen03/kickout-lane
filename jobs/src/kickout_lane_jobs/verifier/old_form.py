@@ -43,9 +43,13 @@ def tilted(picture: Pixels, boxes: list[list[int]], degrees: float) -> Iterator[
 class Plain:
     mean: NDArray[np.float32]
     spread: NDArray[np.float32]
+    whole_numbers: bool = False
+
+    def seen(self, cutout: Pixels) -> NDArray[np.float32]:
+        return light_map(cutout, whole_numbers=self.whole_numbers)
 
 
-def learned_plain(folder: Path, category: str) -> Plain:
+def learned_plain(folder: Path, category: str, whole_numbers: bool) -> Plain:
     listed: list[dict[str, Any]] = json.loads(
         (folder / "calibration.json").read_text(encoding="utf-8")
     )
@@ -59,9 +63,12 @@ def learned_plain(folder: Path, category: str) -> Plain:
         rgb = np.asarray(picture[..., ::-1], dtype=np.uint8).copy()
         boxes = [part["box"] for part in item["parts"]]
         for degrees in TILTS:
-            maps += [light_map(cutout) for cutout in tilted(rgb, boxes, degrees)]
+            maps += [
+                light_map(cutout, whole_numbers=whole_numbers)
+                for cutout in tilted(rgb, boxes, degrees)
+            ]
     every = np.stack(maps)
-    return Plain(every.mean(axis=0), every.std(axis=0))
+    return Plain(every.mean(axis=0), every.std(axis=0), whole_numbers)
 
 
 def blurred(heat: NDArray[np.float32]) -> NDArray[np.float32]:
@@ -70,10 +77,10 @@ def blurred(heat: NDArray[np.float32]) -> NDArray[np.float32]:
 
 def by_the_recipe(plain: Plain, cutout: Pixels) -> NDArray[np.float32]:
     spread = blurred(plain.spread) + ADDED
-    away = np.abs(light_map(cutout) - plain.mean) / spread
+    away = np.abs(plain.seen(cutout) - plain.mean) / spread
     return blurred(np.asarray(away.mean(axis=2), dtype=np.float32))
 
 
 def plainest(plain: Plain, cutout: Pixels) -> NDArray[np.float32]:
-    away = (light_map(cutout) - plain.mean) / np.maximum(plain.spread, 1e-3)
+    away = (plain.seen(cutout) - plain.mean) / np.maximum(plain.spread, 1e-3)
     return np.asarray(np.sqrt((away**2).mean(axis=2)), dtype=np.float32)

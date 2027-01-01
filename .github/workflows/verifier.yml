@@ -150,10 +150,18 @@ jobs:
           pids=()
           for part in 0 1 2 3; do
             (
-              node evals/src/verifier/main.ts looks --shard "$((SHARD * 4 + part))" --of 32 --out "crops/looks-$part"
-              uv run --locked python -m kickout_lane_jobs.verifier light-looks "crops/looks-$part" --sums sums/*.npz --out "out/looks-$SHARD-$part.json"
-              node evals/src/verifier/main.ts cutouts --shard "$((SHARD * 4 + part))" --of 32 --out "crops/cutouts-$part"
-              uv run --locked python -m kickout_lane_jobs.verifier old-looks "crops/cutouts-$part" --out "out/old-$SHARD-$part.json"
+              for frames in every middle; do
+                for as in crops cutouts; do
+                  crops="crops/$frames-$as-$part"
+                  node evals/src/verifier/main.ts looks --frames "$frames" --as "$as" --shard "$((SHARD * 4 + part))" --of 32 --out "$crops"
+                  if [ "$as" = crops ]; then
+                    uv run --locked python -m kickout_lane_jobs.verifier light-looks "$crops" --sums sums/*.npz --out "out/$frames-$as-$SHARD-$part.json"
+                  else
+                    uv run --locked python -m kickout_lane_jobs.verifier old-looks "$crops" --out "out/$frames-$as-$SHARD-$part.json"
+                  fi
+                  rm "$crops.bin"
+                done
+              done
             ) &
             pids+=("$!")
           done
@@ -186,7 +194,13 @@ jobs:
           path: looks/
           merge-multiple: true
       - run: mkdir -p out
-      - run: node evals/src/verifier/main.ts hits looks/*.json --out out/pointed.json | tee out/hits.txt
+      - name: hits
+        run: |
+          set -euo pipefail
+          for frames in every middle; do
+            echo "$frames frame" | tee -a out/hits.txt
+            node evals/src/verifier/main.ts hits looks/"$frames"-*.json --out "out/pointed-$frames.json" | tee -a out/hits.txt
+          done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: light-hits

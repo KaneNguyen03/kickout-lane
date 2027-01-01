@@ -148,93 +148,120 @@ export const fitCrops = (
   }
 };
 
-export const lookCrops = async (
+type Cut = (
+  image: Rgb,
+  named: Named,
+  boxes: readonly Box[],
+  pinsUp: boolean,
+) => void;
+
+const nameOf = (
+  { entry, condition }: Job,
+  frame: number,
+  at: number,
+  of: readonly number[],
+): Named => ({
+  picture: entry.id,
+  category: entry.category,
+  condition: conditionName(condition),
+  frame,
+  at,
+  of,
+  heldOut: false,
+});
+
+export const everyLook = async (
   job: Job,
   kind: Kind,
   pinsUp: boolean,
-  sheaf: Sheaf,
-  sizes: readonly (number | null)[] = [null],
+  cuts: Cut,
 ) => {
-  const { entry, condition } = job;
+  const { entry } = job;
   const plan = jobPlan(job);
   const scaled = prepare(decodeEntry(entry), plan);
   const belt = beltOf(job, kind);
+  const isLook = ({ box }: { readonly box: Box }) =>
+    liesInside(box) && box[2] >= NARROWEST;
   for (const index of await LINES.phone.at.worked(plan)) {
     const handed = belt.frames.get(index)?.handed ?? [];
-    const boxes = handed.map(({ box }) => box);
-    if (!boxes.some((box) => liesInside(box) && box[2] >= NARROWEST)) {
-      continue;
-    }
-    const { image } = frameAt(plan, scaled, boxesOf(entry), index);
+    const image = handed.some(isLook)
+      ? frameAt(plan, scaled, boxesOf(entry), index).image
+      : null;
     if (!image) {
       continue;
     }
-    handed.forEach(({ box, of }, at) => {
-      if (liesInside(box) && box[2] >= NARROWEST) {
-        addCrops(
-          sheaf,
+    handed.forEach((one, at) => {
+      if (isLook(one)) {
+        cuts(
           image,
-          {
-            picture: entry.id,
-            category: entry.category,
-            condition: conditionName(condition),
-            frame: index,
-            at,
-            of,
-            heldOut: false,
-          },
-          boxes,
+          nameOf(job, index, at, one.of),
+          handed.map(({ box }) => box),
           pinsUp,
-          sizes,
         );
       }
     });
   }
 };
 
-export const middleCutouts = (job: Job, sheaf: Sheaf) => {
+export const middleLooks = (job: Job, pinsUp: boolean, cuts: Cut) => {
   const { entry, condition } = job;
   const plan = jobPlan(job);
   const scaled = prepare(decodeEntry(entry), plan);
   const sight = sightOf(sceneOf(entry, condition));
   entry.parts.forEach((_, part) => {
     const index = sight.middleOf(part);
-    const shown =
-      index === null ? null : frameAt(plan, scaled, boxesOf(entry), index);
-    const box = shown?.parts[part]?.box;
-    if (index === null || !shown?.image || !box) {
+    if (index === null) {
       return;
     }
-    const left = Math.max(0, Math.floor(box[0]));
-    const top = Math.max(0, Math.floor(box[1]));
-    const right = Math.min(shown.image.width, Math.ceil(box[0] + box[2]));
-    const bottom = Math.min(shown.image.height, Math.ceil(box[1] + box[3]));
-    const [width, height] = [right - left, bottom - top];
-    const data = new Uint8Array(width * height * 3);
-    for (let y = 0; y < height; y += 1) {
-      const from = ((top + y) * shown.image.width + left) * 3;
-      data.set(
-        shown.image.data.subarray(from, from + width * 3),
-        y * width * 3,
+    const { image, parts } = frameAt(plan, scaled, boxesOf(entry), index);
+    if (image) {
+      cuts(
+        image,
+        nameOf(job, index, part, [part]),
+        parts.map(({ box }) => box),
+        pinsUp,
       );
     }
-    sheaf.add(
-      {
-        picture: entry.id,
-        category: entry.category,
-        condition: conditionName(condition),
-        frame: index,
-        at: part,
-        of: [part],
-        margin: 0,
-        region: [left, top, width, height],
-        seenAt: Math.max(width, height),
-        turned: false,
-        heldOut: false,
-        box: [0, 0, width, height],
-        others: [],
-      },
-      { width, height, data },
-    );
   });
+};
+
+const cutoutOf = (image: Rgb, [x, y, w, h]: Box) => {
+  const left = Math.max(0, Math.floor(x));
+  const top = Math.max(0, Math.floor(y));
+  const width = Math.min(image.width, Math.ceil(x + w)) - left;
+  const height = Math.min(image.height, Math.ceil(y + h)) - top;
+  const data = new Uint8Array(width * height * 3);
+  for (let row = 0; row < height; row += 1) {
+    const from = ((top + row) * image.width + left) * 3;
+    data.set(image.data.subarray(from, from + width * 3), row * width * 3);
+  }
+  return {
+    region: [left, top, width, height] as Box,
+    image: { width, height, data },
+  };
+};
+
+export const addCutouts = (
+  sheaf: Sheaf,
+  image: Rgb,
+  named: Named,
+  boxes: readonly Box[],
+) => {
+  const box = boxes[named.at];
+  if (!box) {
+    throw new Error(`${named.picture} has no box ${named.at}`);
+  }
+  const { region, image: cutout } = cutoutOf(image, box);
+  sheaf.add(
+    {
+      ...named,
+      margin: 0,
+      region,
+      seenAt: Math.max(cutout.width, cutout.height),
+      turned: false,
+      box: [0, 0, cutout.width, cutout.height],
+      others: [],
+    },
+    cutout,
+  );
 };

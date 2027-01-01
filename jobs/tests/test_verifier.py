@@ -10,8 +10,6 @@ from kickout_lane_jobs.verifier.old_form import Plain, by_the_recipe, plainest
 from kickout_lane_jobs.verifier.pointer import (
     light_looks,
     light_sums,
-    read_sums,
-    save_sums,
 )
 from kickout_lane_jobs.verifier.statistics import (
     FORMS,
@@ -21,6 +19,7 @@ from kickout_lane_jobs.verifier.statistics import (
     learned,
     smoothed,
 )
+from kickout_lane_jobs.verifier.sums import read_sums, save_sums
 from numpy.typing import NDArray
 
 SIDE = 224
@@ -163,7 +162,7 @@ def test_every_light_pointer_points_at_a_planted_spot(tmp_path: Path) -> None:
     assert {own.count.max() for own in sums.values()} == {40}
     save_sums(tmp_path / "half.npz", sums)
     joined = read_sums([tmp_path / "half.npz", tmp_path / "half.npz"])
-    assert joined["drawn", 0.1].count.max() == 80
+    assert joined["drawn", 0.1, CELLS].count.max() == 80
     shown = write(
         tmp_path / "looks",
         [(about(margin=margin), part(random, spot=True)) for margin in (0.1, 0.2)],
