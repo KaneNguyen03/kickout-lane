@@ -129,9 +129,9 @@ What S1 measured on its proxy, headless Chromium on eight GitHub runners with no
 
 **Decisions over several frames.**
 - **Usable frame:** passes the gate, shows the whole part, and the part is at least 64 px wide.
-- **Distinct view:** a usable frame adds evidence only if the part has moved at least a quarter of its width since the last counted frame, and if the gate knows whether the picture moved (amendment below). Each frame's log-likelihood ratio is clipped to ±1.5.
+- **Distinct view:** a usable frame adds evidence only if the part stands at least a quarter of its width away from where it was in every counted frame, and if the gate knows whether the picture moved (amendment below). Each frame's log-likelihood ratio is clipped to ±1.5.
 - **FAIL:** total ratio ≥ log 19, and the defect box agrees (IoU ≥ 0.3, in part coordinates) on 3 distinct views.
-- **PASS:** total ratio ≤ −log 19 with at least 4 distinct views.
+- **PASS:** total ratio ≤ −log 19 with at least 4 distinct views that speak for a good part.
 - **HOLD:** the part leaves the view first, or 3 s pass since its first whole frame. The verdict names the main reason: too dark, blurred, moving, too small, partly out of view, or not a known part; since entry 10 also too noisy, too much glare or too compressed (its amendments). Since entry 11 also not enough looks, for a part that went by while the crops went to others (its amendment). Since entry 12 also movement not known, not sure and did not move.
 - **Sticky verdicts:** reversing one needs the opposite threshold, and the ledger shows "verdict revised".
 
@@ -143,6 +143,13 @@ What S1 measured on its proxy, headless Chromium on eight GitHub runners with no
 - **A part with a verdict asks for no more crops.** Whether it should get those that nobody else wants is entry 16's to decide with the real scorer: they help only where its looks err apart from each other. Until then nothing reaches "revised".
 - **log 19 is the threshold of a sum and no error rate.** "19 to 1" holds for looks that err apart from each other. A scorer that is wrong about a part is wrong in each look at it, and then three looks are worth one.
 - **Moderate motion misses its floor of 0.50** with this rule on calibration, 0.41 at 30 frames a second. It is told and not mended.
+
+**Second amendment of 1 January 2027: five mends after the reading** (entry 12; decided by the coordinator, each with what had been seen in [evidence.md](evidence.md#the-round-of-mends)).
+- **PASS asks for four views that speak for a good part.** Any four would do until now, and three "good" with one "bad" made a PASS.
+- **A new view is a quarter of the width away from every view the number has,** and not from the last one alone.
+- **"Not a known part" is not for life.** Such a number goes on asking, after everybody else, and no number gets a verdict while as many looks say so as it has views.
+- **The reason of a HOLD that the clock gave is asked again** in every frame.
+- **A box without an area agrees with none,** and a part under 64 px is never looked at, whoever asks.
 
 **A device that cannot run it.** On load, a probe checks WASM SIMD, threads, JSPI and WebGPU, times 20 frames of a bundled clip and picks a tier: A (WebGPU through `jspi`, if S1 and entry 24 keep it), B (WASM threads, as many as the runtime chooses), C (WASM, 1 thread, 416 px, one crop a frame, 8 fps; S1 measured it on its proxy) or D (too slow). Tier D gets the **Recorded trace**, labelled plainly.
 

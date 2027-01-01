@@ -8,6 +8,8 @@ No locator and no verifier exist yet. The boxes come from the truth, as they are
 
 ## The answer
 
+**The figures of this answer and of the tables are of the machine before [the round of mends](#the-round-of-mends).** They are being counted again.
+
 Every figure is from **calibration,** 400 photographs: 400 candles, 1,837 capsules, 100 cashews and 100 boards. They are on right boxes and clean belts unless it is said, and stand in the order of the phone's two sums, **173 ms a frame with one crop, 223 ms with two, and then 30 frames a second with two.** Counted on GitHub's runner by run 53115587426 on `9ab16fe`; the tables are [below](#the-figures).
 
 1. **The evidence mends looks that err by themselves, and not a scorer that is wrong about a part.** If each look is right in 0.8 of cases, 2 of 763, 2 of 852 and 12 of 2,346 verdicts are wrong, and on bent boxes 8 of 669, 6 of 717 and 9 of 2,333. If the scorer is wrong about 0.1 of the parts, 89 of 907, 94 of 1,040 and 224 of 2,370 are: 0.098, 0.090 and 0.095. More looks change nothing there, and **the coverage gets better with such a scorer,** from 0.61, 0.58 and 0.94 of the pictures to 0.69, 0.66 and 0.98, for one wrong FAIL decides a picture. So no coverage on this page is good news without the wrong verdicts beside it, and how good a verdict is will be known with entry 13's verifier.
@@ -22,7 +24,7 @@ Every figure is from **calibration,** 400 photographs: 400 candles, 1,837 capsul
 
 ## The rule
 
-1 January 2027, 08:26 UTC. Pushed before there is any code of it. **Its figures had been seen:** a script outside the repository had counted the plan's rule on all of calibration, and the coordinator gave the answers below with that count in hand. What had been seen stands at the end of the rule.
+1 January 2027, 08:26 UTC. Pushed before there is any code of it. **Its figures had been seen:** a script outside the repository had counted the plan's rule on all of calibration, and the coordinator gave the answers below with that count in hand. What had been seen stands at the end of the rule. **It was changed once more on the same day, in five places,** after three people who had not seen the design had read it, a fourth had tried to refute them and the coordinator had decided: [the round of mends](#the-round-of-mends) has each change with what had been seen. The words below are the changed ones.
 
 ### A look, and when it is a view
 
@@ -30,50 +32,54 @@ A look is a crop of a part, and the verifier's answer to it: a **ratio** (the lo
 
 A crop is taken only of a part that was found in this frame, lies wholly inside it, is at least 64 px wide and stands in a picture that the quality gate does not hold. Besides:
 
-1. **The part has moved by at least a quarter of its width since its last view,** from the middle of one box to the middle of the other. Before that it is not in the draw for a crop.
+1. **The part stands at least a quarter of its width away from every view that it has,** from the middle of one box to the middle of the other, and from its last look too if that was none. Before that it is not in the draw for a crop.
 2. **The gate knows whether the picture moved.** A frame of which it does not know that is no view, and nobody gets a crop in it. Not known of glare stays a view.
 
 **The plan's other way to a view goes:** "or its crop differs from every counted crop (SSIM below 0.95)". It fires on noise and sleeps on clean pictures. Two crops of the same part of calibration's photographs, one frame apart, lie under 0.95 for none of 2,375 parts on clean frames and for 0.99 of them under mild noise, for all in mildly dim light and for 0.86 under mild compression (run 53105493290). So it would never find a new view on a good picture and would call every frame of a noisy one new, and a real camera's always is. What is lost: a part that does not move by a quarter of its width never has a second view.
 
-Every look at a crop with a ratio is then a view. A look that says "not a known part" is none and adds nothing, and the part's place counts as looked at.
+Every look at a crop with a ratio is then a view. A look that says "not a known part" is none and adds nothing, and its place counts as looked at until the next look.
 
 ### The evidence of a number
 
 - Each ratio is clipped to ±1.5 and added up.
 - **FAIL:** the sum is at least log 19, and three views have defect boxes that agree by pairs, each two with an IoU of 0.3 or more, in the part's own coordinates. Only views with a ratio above nought have a box.
-- **PASS:** the sum is at most −log 19, with at least four views.
-- **What it still needs** is the fewest further views that can bring either. That number goes to entry 11's choice of crops in place of "three or four": who needs fewest goes first, and who cannot get that many any more goes last. With a verdict it needs none and asks for no crop.
+- **PASS:** the sum is at most −log 19, and at least four views speak for a good part, with a ratio below nought.
+- **Neither** while as many looks say "not a known part" as the number has views.
+- **What it still needs** is the fewest further views that can bring either. That number goes to entry 11's choice of crops in place of "three or four": who needs fewest goes first, and who cannot get that many any more goes last. A view more than the looks that say "not a known part" is part of it. With a verdict it needs none and asks for no crop, and a number held as "not a known part" gets only what everybody else has left.
 - **Sticky:** a verdict stands until the evidence meets the other one's whole condition. Then it is "revised", and the first word is counted too. Since a part with a verdict gets no more crops, nothing reaches this today; whether it should get those that nobody else wants is the caller's switch, and entry 16 decides it with the real scorer.
 
 ### Every transition
 
 One machine for each number that the tracker gives.
 
-| State            | What happens                                                                    | Next       | The word                      |
-| ---------------- | ------------------------------------------------------------------------------- | ---------- | ----------------------------- |
-| –                | a number appears                                                                | seen       | none                          |
-| seen, collecting | a view, and no threshold is reached                                             | collecting | none                          |
-| collecting       | sum ≥ log 19, and three boxes agree                                             | FAIL       | FAIL                          |
-| collecting       | sum ≥ log 19, and only two agree                                                | collecting | none, it asks on              |
-| collecting       | sum ≤ −log 19, and four views                                                   | PASS       | PASS                          |
-| collecting       | sum ≤ −log 19, and fewer than four views                                        | collecting | none, it asks on              |
-| seen, collecting | the third look that says "not a known part", when these are more than its views | held       | HOLD, not a known part        |
-| seen, collecting | 3 s since its first whole frame                                                 | held       | HOLD with its reason          |
-| seen             | 3 s since it was first seen, and never whole                                    | held       | HOLD, partly out of view      |
-| held             | a threshold is reached after all                                                | PASS, FAIL | the verdict                   |
-| PASS, FAIL       | the other verdict's whole condition                                             | the other  | the other, "revised"          |
-| PASS, FAIL       | anything else, the 3 s too                                                      | the same   | the same                      |
-| any              | it is not found, or its box holds two, or its frame is no view                  | the same   | the same                      |
-| seen, collecting | its track ends, or the run does                                                 | left       | HOLD with its reason          |
-| PASS, FAIL, held | its track ends, or the run does                                                 | left       | its word                      |
-| left             | the part comes back under a new number                                          | seen       | none: nothing is carried over |
-| any              | a new run begins                                                                | –          | everything is forgotten       |
+| State                               | What happens                                                                                       | Next       | The word                                   |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------- | ---------- | ------------------------------------------ |
+| –                                   | a number appears                                                                                   | seen       | none                                       |
+| seen, collecting                    | a view, and no threshold is reached                                                                | collecting | none                                       |
+| collecting                          | sum ≥ log 19, and three boxes agree                                                                | FAIL       | FAIL                                       |
+| collecting                          | sum ≥ log 19, and only two agree                                                                   | collecting | none, it asks on                           |
+| collecting                          | sum ≤ −log 19, and four views that speak for a good part                                           | PASS       | PASS                                       |
+| collecting                          | sum ≤ −log 19, and fewer than four that do                                                         | collecting | none, it asks on                           |
+| collecting, held                    | either condition, and as many looks "not a known part" as views                                    | the same   | the same, it asks on                       |
+| seen, collecting, held by the clock | the third look that says "not a known part", when these are more than its views                    | held       | HOLD, not a known part                     |
+| seen, collecting                    | 3 s since its first whole frame                                                                    | held       | HOLD with its reason                       |
+| seen                                | 3 s since it was first seen, and never whole                                                       | held       | HOLD, partly out of view                   |
+| held by the clock                   | a frame later, and another reason is the first that holds                                          | held       | HOLD with that reason                      |
+| held as "not a known part"          | anything but a verdict, the 3 s too                                                                | the same   | the same; it asks on, after everybody else |
+| held                                | either condition after all, with more views than looks "not a known part"                          | PASS, FAIL | the verdict                                |
+| PASS, FAIL                          | the other verdict's whole condition                                                                | the other  | the other, "revised"                       |
+| PASS, FAIL                          | anything else, the 3 s too                                                                         | the same   | the same                                   |
+| any                                 | it is not found, or not handed in, or its box holds two or is under 64 px, or its frame is no view | the same   | the same, and a look at it is not taken    |
+| seen, collecting                    | its track ends, or the run does                                                                    | left       | HOLD with its reason                       |
+| PASS, FAIL, held                    | its track ends, or the run does                                                                    | left       | its word                                   |
+| left                                | the part comes back under a new number                                                             | seen       | none: nothing is carried over              |
+| any                                 | a new run begins                                                                                   | –          | everything is forgotten                    |
 
-A number held as "not a known part" asks for no more crops. One that the clock holds goes on asking.
+Both kinds of a held number go on asking: one that the clock holds like any other, one held as "not a known part" after everybody else.
 
 ### Which reason a HOLD names
 
-The first that holds, for the number's whole life up to then. The reason should be the one that would have to be mended.
+The first that holds, for the number's whole life up to then. While the clock holds a number it is asked again in every frame, and once more when the number leaves. The reason should be the one that would have to be mended.
 
 | Order | Reason                       | When                                                                                                                                | What mends it                       |
 | ----- | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
@@ -153,10 +159,22 @@ These are the figures of that script, which drew its scorers in its own way. Whe
 1 January 2027, 08:44 UTC, before the counts below were made with it.
 
 - **Before its first view a part needs four,** as the plan's entry 11 decided, since nobody knows yet whether it is defective. The sentence above says "the fewest further views that can bring either", and that would be three. Every figure that had been seen was counted with four.
-- **A number that the clock holds keeps its reason** until there is a verdict, also if its third look then says "not a known part". After that look it asks for no more crops, as any other.
+- **A number that the clock holds keeps its reason** until there is a verdict, also if its third look then says "not a known part". After that look it asks for no more crops, as any other. (Both changed in the round of mends.)
 - **The gate's word is the reason when fewer than four frames were left,** and not "fewer than it needed". With that, a part whose four views waver was told "blurred" for one held frame, and the reason to mend is the verifier. Found by bending the machine: nothing else had held that part of it.
 - **A look that could not be a view is not taken,** whoever gives it: of a part that has not moved by a quarter of its width, is not whole or was not found, or in a frame that is held or of no known movement. So a caller who wants to look on after a verdict can do so without the machine's help and cannot break the rule.
 - **A ratio that is no number** makes the sum none. There is no verdict after it, no crop is asked for, and the number leaves as HOLD.
+
+### The round of mends
+
+1 January 2027, 10:37 UTC, pushed before the code of it. Three people who had not seen the design read `0488c93`, a fourth tried to refute them, and the coordinator decided. **Every figure in this list had been seen when it was decided.** They are of calibration, of drawn films or reckoned, and were counted by the readers; the figures of this page are counted anew with the changed machine. This is the rule's last change: after it only a fault against these words opens it.
+
+1. **PASS asks for four views that speak for a good part,** as FAIL asks for three that speak for a bad one. Until now it was any four. Two full looks net are over log 19 (3.0 for 2.94), so three "good" and one "bad" made a PASS, even at the very look that said "bad". Seen: of 68 defective parts that a scorer right in 0.8 of its looks passed, in four draws at the phone's two sums, 61 went out at exactly four looks. No number was fitted to that: the plan's "at least 4 distinct views" is read for a good part as its "3 distinct views" is for a bad one.
+2. **A new view is a quarter of the width away from every view the number has,** and not from the last one alone. Seen: a phone that sways by 40 px either way over a part of 150 px that lies still passed it in 60 of 60 drawn films, on two places seen in turn.
+3. **"Not a known part" is not for life, and it stops a verdict while it is as frequent as the views.** Seen: three looks with a visitor's hand in the crop locked a good part for as long as its number lived, and a number could pass with three such looks of seven. The word stands until there is a verdict.
+4. **The clock's reason is asked again.** Seen: a part half in the picture for 4 s and then wholly in it was told "partly out of view" to the end.
+5. **Two faults against the words.** Three boxes without an area "agreed" wherever they lay, for nought is at least 0.3 times nought. And the machine took a caller's look at a part under 64 px, and at a number that was not handed in with the frame.
+
+What the words leave open, decided here before the code: a look that says "not a known part" keeps its place only until the next look, as before, for the change speaks of views; a part that does not move is so still looked at once and not in every frame. And "the first that holds" stays said of the whole life, so "too small" gives way only when the number has been 64 px wide in half of its whole frames.
 
 ### What is fixed before the code
 
