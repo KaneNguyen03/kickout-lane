@@ -14,6 +14,7 @@ on:
           - the tracker on calibration
           - the tracker on test
           - time of the tracker
+          - what the evidence sees of calibration
       shifts:
         description: For the tracker, a run whose shifts are taken instead of read again
         type: string
@@ -257,6 +258,49 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: tracker-on-test
+          path: out/
+
+  seen:
+    if: inputs.make == 'what the evidence sees of calibration'
+    needs: calibration
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    env:
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26.13.1
+      - run: npm ci
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: data/extracted/calibration
+          key: calibration-${{ hashFiles('data/manifest.json') }}
+          fail-on-cache-miss: true
+      - name: read the gate, the movement and how alike two crops are
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          pids=()
+          for part in 0 1 2 3; do
+            node evals/src/evidence/main.ts see --shard "$((SHARD * 4 + part))" --of 64 --out "out/seen-$SHARD-$part.json" &
+            pids+=("$!")
+          done
+          for pid in "${pids[@]}"; do
+            wait "$pid"
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: seen-${{ matrix.shard }}
           path: out/
 
   time:
