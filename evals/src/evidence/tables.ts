@@ -4,7 +4,7 @@ import { readJson } from "../sequences/system.ts";
 import type { Table } from "../tracker/against.ts";
 import { verdictsIn, wrongIn, type Between, type Row } from "./count.ts";
 import { LINES } from "./judge.ts";
-import { BENCH, WITH_EVERY_SCORER, type Report, type Where } from "./report.ts";
+import { WITH_EVERY_SCORER, type Report, type Where } from "./report.ts";
 import { RIGHT, SCORERS } from "./scorers.ts";
 
 export const CALIBRATION = "evals/results/evidence/calibration.json";
@@ -43,6 +43,7 @@ const wrongTable = (find: Find): Table => [
     "Wrong of all verdicts on parts, clean",
     ...CATEGORIES,
     "all",
+    "bad parts passed",
     "pictures covered",
   ],
   ...SCORERS.filter(({ name }) => name !== "silent").flatMap(({ name }) =>
@@ -67,6 +68,7 @@ const wrongTable = (find: Find): Table => [
             ({ counts }) => `${wrongIn(counts)} of ${verdictsIn(counts)}`,
           ),
           `${wrong} of ${all}: ${(wrong / all).toFixed(3)}`,
+          String(sum(({ counts }) => counts.passedThoughBad)),
           share(
             sum(({ counts }) => counts.covered),
             sum(({ counts }) => counts.pictures),
@@ -209,7 +211,6 @@ const conditionsTable = (find: Find, { gates }: Report): Table => [
     "Pictures covered, always right, right boxes",
     "Asked at 30",
     ...SHOWN.map(({ name }) => name),
-    `By category at ${BENCH.name}`,
   ],
   ...CONDITIONS.map(conditionName).map((condition) => {
     const gate = gates.find(
@@ -235,11 +236,11 @@ const conditionsTable = (find: Find, { gates }: Report): Table => [
         const own = at(name);
         const sum = (figure: "covered" | "pictures") =>
           own.reduce((total, counts) => total + counts[figure], 0);
-        return (sum("covered") / sum("pictures")).toFixed(3);
+        const each = own.map(({ covered, pictures }) =>
+          share(covered, pictures),
+        );
+        return `${(sum("covered") / sum("pictures")).toFixed(3)} (${each.join(" / ")})`;
       }),
-      at(BENCH.name)
-        .map(({ covered, pictures }) => share(covered, pictures))
-        .join(" / "),
     ];
   }),
 ];
@@ -248,8 +249,8 @@ const gatesTable = ({ gates }: Report): Table => [
   ["Entry 7's other gates, always right", "Asked", "Found", "Met"],
   ...gates
     .filter(({ figure }) => figure !== "coverage")
-    .map(({ gate, figure, condition, atMost, value, met }) => [
-      `${gate}, ${figure}, ${condition}`,
+    .map(({ figure, condition, atMost, value, met }) => [
+      `${figure}, ${condition}`,
       `at most ${atMost ?? "–"}`,
       value === null ? "–" : String(Number(value.toPrecision(3))),
       met ? "yes" : "no",

@@ -16,10 +16,109 @@ Nothing of test was opened for these: the second test makes one pair of calibrat
 
 ## The log of looks
 
-| When                                                             | What was looked at                                                                                                                                                                                                                                                            | What it changed                                                                                                                                                            |
-| ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1 January 2027, 06:20 to 07:06 UTC                               | **Calibration, clean, under severe drops and severe shake,** by a script outside the repository: the plan's rule with made scorers, on right and on bent boxes, at 30 frames a second, 74, 173 and 223 ms; how many views a quarter of the width leaves; SSIM on drawn parts. | the page of design                                                                                                                                                         |
-| 1 January 2027, 07:14 to 07:52 UTC, run 53105493290 at `0fdc2cd` | **Calibration, all 25 conditions, read on the runners:** the picture's shift, the gate's word and whether a movement is known, at 30 frames a second, 74, 173 and 223 ms; how alike two crops of a part are, clean and under the mild conditions.                             | SSIM goes                                                                                                                                                                  |
-| 1 January 2027, 07:55 to 08:25 UTC                               | **Calibration, all 25 conditions,** by the same script over that reading: coverage with a movement that is not known as a view and as none, how often each reason of a HOLD comes up, moderate motion without the quarter of a width. Then the drawn films.                   | a frame of no known movement is no view; "did not move" asks for a second without a quarter of the width, for it had been said of ten short pieces of tracks that did move |
+| When                                                             | What was looked at                                                                                                                                                                                                                                                                                                     | What it changed                                                                                                                                                            |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1 January 2027, 06:20 to 07:06 UTC                               | **Calibration, clean, under severe drops and severe shake,** by a script outside the repository: the plan's rule with made scorers, on right and on bent boxes, at 30 frames a second, 74, 173 and 223 ms; how many views a quarter of the width leaves; SSIM on drawn parts.                                          | the page of design                                                                                                                                                         |
+| 1 January 2027, 07:14 to 07:52 UTC, run 53105493290 at `0fdc2cd` | **Calibration, all 25 conditions, read on the runners:** the picture's shift, the gate's word and whether a movement is known, at 30 frames a second, 74, 173 and 223 ms; how alike two crops of a part are, clean and under the mild conditions.                                                                      | SSIM goes                                                                                                                                                                  |
+| 1 January 2027, 07:55 to 08:25 UTC                               | **Calibration, all 25 conditions,** by the same script over that reading: coverage with a movement that is not known as a view and as none, how often each reason of a HOLD comes up, moderate motion without the quarter of a width. Then the drawn films.                                                            | a frame of no known movement is no view; "did not move" asks for a second without a quarter of the width, for it had been said of ten short pieces of tracks that did move |
+| 1 January 2027, 08:52 to 08:56 UTC, run 53115587426 at `9ab16fe` | **Calibration, all 25 conditions, by the machine itself** on a GitHub runner: the report that the page's tables are made from. An earlier run, 53114846630 at `e1a1c6f`, was stopped before it gave anything, because the machine was changed (below).                                                                 | nothing                                                                                                                                                                    |
+| 1 January 2027, 08:58 to 09:10 UTC                               | **Calibration, clean capsules,** by a script outside the repository: which numbers had looked at two capsules, beside the verdicts that entry 7's scorer calls early. At 30 frames a second on bent boxes 33 of 35 early ones and 180 of 1,791 others; at 173 ms 3 of 3 and 31 of 365, at 223 ms 4 of 4 and 36 of 454. | the explanation in answer 7                                                                                                                                                |
 
 **Test** has not been looked at for this entry.
+
+## The faults that were planted
+
+Each was put into the code alone, the tests were run with a limit on memory and time, and the file was put back. All are red in a test that is named here; without them every test is green.
+
+**The machine** (`core/src/evidence.ts`, `core/src/verdict.ts`), 46 faults at the code of `9ab16fe`. At `e1a1c6f` four of the 44 tried then were seen by no test. One got a test: a look that says "not a known part" counts as the place looked at last. For the other three the lines were taken out: one made no difference, and two gave a reason that was worse. One more, tried after that, got a test too: the first two reasons come before "not a known part".
+
+| The fault                                | Tests that are red | The first of them                                                                    |
+| ---------------------------------------- | ------------------ | ------------------------------------------------------------------------------------ |
+| the ratio is not clipped                 | 1                  | adds up ratios clipped to one and a half either way                                  |
+| clipped at 2                             | 1                  | adds up ratios clipped to one and a half either way                                  |
+| log 9 in place of log 19                 | 2                  | adds up ratios clipped to one and a half either way                                  |
+| two agreeing boxes are enough            | 10                 | fails a part on three views whose boxes agree, and not on two                        |
+| three views are enough for a PASS        | 9                  | passes a part on four views, and not on three                                        |
+| any overlap is an agreement              | 1                  | takes an agreement of 0.3 and not one under it                                       |
+| an agreement asks for 0.5                | 2                  | asks that the three agree by pairs, and not each with one of them                    |
+| three that agree with one, not by pairs  | 1                  | asks that the three agree by pairs, and not each with one of them                    |
+| boxes of views for a good part count     | 1                  | keeps no box of a view that speaks for a good part, nor of one that says nothing     |
+| a verdict is not sticky                  | 1                  | keeps a verdict until the other one's whole condition is met                         |
+| the edge of the threshold, exclusive     | 3                  | fails a part on three views whose boxes agree, and not on two                        |
+| before its first view it needs three     | 1                  | needs four views before the first, and then the fewest that can bring either verdict |
+| needs forget the boxes                   | 1                  | needs four views before the first, and then the fewest that can bring either verdict |
+| needs forget the views                   | 1                  | needs four views before the first, and then the fewest that can bring either verdict |
+| a view after a tenth of the width        | 3                  | asks for no crop until the part has moved by a quarter of its width                  |
+| the way across only                      | 1                  | takes a way down the picture as well                                                 |
+| the way from the last frame              | 3                  | asks for no crop until the part has moved by a quarter of its width                  |
+| unknown movement is a view               | 3                  | gives nobody a crop in a frame that is held, or of no known movement                 |
+| a held frame is a view                   | 2                  | gives nobody a crop in a frame that is held, or of no known movement                 |
+| a part that is cut is a view             | 1                  | takes no look that could not be a view, whoever gives it                             |
+| a look twice in a frame                  | 1                  | takes no look that could not be a view, whoever gives it                             |
+| any look is taken                        | 1                  | takes no look that could not be a view, whoever gives it                             |
+| the clock from the first sight           | 1                  | holds a part three seconds after its first whole frame, and lets it go on            |
+| no clock for a part never whole          | 1                  | holds a part that was never whole three seconds after it was first seen              |
+| held after 2 s                           | 2                  | holds a part three seconds after its first whole frame, and lets it go on            |
+| the clock turns a verdict                | 2                  | is kept through anything but the other one's whole condition                         |
+| two strange looks                        | 1                  | is said on the third look that says so, and nothing is asked after it                |
+| strange though it has more views         | 1                  | is not said while its looks are no more than the views                               |
+| a strange part asks on                   | 1                  | is said on the third look that says so, and nothing is asked after it                |
+| a part with a verdict asks on            | 2                  | says FAIL on the third view that agrees, and then asks for nothing                   |
+| a strange look does not count as a place | 1                  | counts as the place that was looked at last                                          |
+| revised is never counted                 | 1                  | is revised when the other one's condition is met, by looks that the caller gives of  |
+| revised counts a first verdict           | 2                  | is revised when the other one's condition is met, by looks that the caller gives of  |
+| reasons: strange after the gate          | 1                  | not a known part, before the gate's word                                             |
+| reasons: movement not known never said   | 1                  | movement not known, when fewer than four frames could be views                       |
+| reasons: movement before four views      | 2                  | but not when four could                                                              |
+| reasons: not sure never said             | 2                  | not sure, with four views and no threshold                                           |
+| reasons: stood after half a second       | 1                  | and not when it moved on after all, or stood for less                                |
+| reasons: stood is never undone           | 1                  | and not when it moved on after all, or stood for less                                |
+| reasons: the gate's word never said      | 3                  | keeps the reason it gave until there is a verdict                                    |
+| reasons: did not move never said         | 1                  | did not move, when a second went by since its last view                              |
+| reasons: small and cut asked last        | 1                  | too small, before anything that was seen of it                                       |
+| the crops are not told who is whole      | 12                 | keeps the reason it gave until there is a verdict                                    |
+| nobody is left out of the draw           | 4                  | asks for no crop until the part has moved by a quarter of its width                  |
+| a number is not forgotten                | 2                  | and not when it moved on after all, or stood for less                                |
+| leaving drops the verdict                | 3                  | is kept through anything but the other one's whole condition                         |
+
+**The counting** (`evals/src/evidence/`), 18 faults. Three were seen by no test at first and have one now: the gate's word that is not heard, a picture that is covered by a FAIL on nothing, and the share of its boxes from which a number counts as one on nothing.
+
+| The fault                               | Tests that are red | The first of them                                                          |
+| --------------------------------------- | ------------------ | -------------------------------------------------------------------------- |
+| the gate's word is not heard            | 1                  | is heard: a film that is too dark throughout gives no look and no verdict  |
+| unknown movement is told as known       | 2                  | come out again for the capsules at the phone's sum, on true boxes          |
+| one crop more                           | 2                  | come out again for the capsules at the phone's sum, on true boxes          |
+| the end of the run is not told          | 2                  | is refused by nobody, and every number leaves with one word                |
+| a track's last frame keeps its old word | 1                  | is refused by nobody, and every number leaves with one word                |
+| stood is never said                     | 1                  | is refused by nobody, and every number leaves with one word                |
+| a look at every track                   | 3                  | is heard: a film that is too dark throughout gives no look and no verdict  |
+| only PASS on a bad part counts as wrong | 3                  | the page holds every row that the figures give                             |
+| untrue only of a PASS                   | 2                  | come out again for the capsules at the phone's sum, on true boxes          |
+| the reasons are not counted             | 2                  | come out again for the capsules at the phone's sum, on true boxes          |
+| intervals by photographs, not pairs     | 2                  | come out again for the capsules at the phone's sum, on true boxes          |
+| wrong by the look, not by the part      | 2                  | come out again for the capsules at the phone's sum, on true boxes          |
+| a box on nothing is a good part         | 2                  | all but one call a box on nothing no known part, and that one calls it bad |
+| right less often than said              | 2                  | one is right in 0.9 of the looks, each by itself                           |
+| a cell of the page                      | 1                  | the page holds every row that the figures give                             |
+| a count of the report                   | 3                  | the page holds every row that the figures give                             |
+| covered by a FAIL on nothing            | 1                  | a FAIL that lies on no part covers nothing and is wrong                    |
+| on nothing if a tenth is                | 1                  | a number is on nothing when more than half of its boxes are                |
+
+## What was wrong on the way
+
+1. **The plan's second way to a view would have done nothing on clean pictures and everything on noisy ones.** It was counted before the rule was written, on the runners: [evidence.md](../evidence.md), "A look, and when it is a view".
+2. **"Did not move" was first told by the way a part had gone,** and came up ten times under severe drops for short pieces of tracks that did move. It asks now for a second in which the part is whole and has still not gone a quarter of its width since its last view.
+3. **The rule was pushed in two parts.** Commit `c423e82` holds the page and its message names an amendment of the plan that it does not hold; `57639f5` holds it. Both lie before the code.
+4. **The rule said "the fewest further views" and that would be three before the first view,** where entry 11 had decided four. The figures seen by then had been counted with four, and four stands.
+5. **A switch was built that nothing needed:** whether a part with a verdict goes on asking. Its test showed that it put such a part before one without a verdict. It is the caller's now, and the machine refuses a look that could not be a view.
+6. **The gate's word hid "not sure".** A part with four views that waver was told "blurred" for a single held frame. No test held the lines that did it; bending them showed it, and they are gone. The count on calibration was stopped and begun again on the mended machine.
+7. **Bends that ran out of time were first taken for bends that no test sees.** The run says now when a test gave no result at all.
+8. **The early verdicts on bent boxes were first put down to shared numbers by the picture:** 32 of 33 pictures had such a number, and so had 41 of the 67 others. Counted by the capsule it is 33 of 35 against 180 of 1,791, and that is what the page says.
+
+## The runs
+
+| Run         | At        | What it gave                                                                                                                                             |
+| ----------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 53105493290 | `0fdc2cd` | the picture's shift, the gate's marks and whether a movement is known, for calibration's 10,000 sequences at four schedules, and how alike two crops are |
+| 53114846630 | `e1a1c6f` | nothing: cancelled when the machine was changed                                                                                                          |
+| 53115587426 | `9ab16fe` | `evals/results/evidence/calibration.json`, from the reading of the first                                                                                 |

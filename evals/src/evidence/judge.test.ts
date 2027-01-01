@@ -4,9 +4,10 @@ import { entriesOf, type Job } from "../harness/choice.ts";
 import { opaqueName, sceneOf } from "../harness/scenes.ts";
 import { refusalsOf } from "../harness/refusals.ts";
 import { files, readJson } from "../sequences/system.ts";
+import { markOf } from "../quality/marks.ts";
 import type { Shifts } from "../tracker/shifts.ts";
 import { countsOf, rowOf, type One } from "./count.ts";
-import { LINES, followed, judged } from "./judge.ts";
+import { LINES, followed, judged, type Judged } from "./judge.ts";
 import type { Report } from "./report.ts";
 import { RIGHT, SCORERS, type Scorer, type Truth } from "./scorers.ts";
 import type { Seen } from "./seen.ts";
@@ -152,6 +153,97 @@ describe("what the machine hands in", () => {
         }
       }
     }
+  });
+});
+
+describe("what the gate says of a frame", () => {
+  it("is heard: a film that is too dark throughout gives no look and no verdict", async () => {
+    const [job] = clean;
+    if (!job) {
+      throw new Error("no capsules");
+    }
+    const belt = await beltOf(job, "true");
+    const dark = markOf({ over: ["too dark"], word: "too dark", notKnown: [] });
+    const { numbers } = judged(
+      {
+        ...belt,
+        seen: { ...belt.seen, marks: dark.repeat(belt.worked.length) },
+      },
+      RIGHT,
+    );
+    expect(numbers.flatMap(({ lookedAt }) => lookedAt)).toEqual([]);
+    const reasons = numbers.map(({ said }) =>
+      said.verdict === "HOLD" ? said.reason : said.verdict,
+    );
+    expect(reasons).toContain("too dark");
+    expect(
+      reasons.filter(
+        (reason) => reason !== "too dark" && reason !== "too small",
+      ),
+    ).toEqual([]);
+  });
+});
+
+describe("what is counted of a picture and of a number", () => {
+  const first = async () => {
+    const [job] = clean;
+    if (!job) {
+      throw new Error("no capsules");
+    }
+    return { job, belt: await beltOf(job, "true") };
+  };
+
+  it("a FAIL that lies on no part covers nothing and is wrong", async () => {
+    const { job, belt } = await first();
+    const found = judged(belt, RIGHT);
+    const of = (more: Partial<Judged["reading"]>) =>
+      countsOf(
+        { ...found, reading: { ...found.reading, verdict: "FAIL", ...more } },
+        belt.truth,
+        job.entry.pair,
+      );
+    expect(of({ label: "anomaly", onAPart: true })).toMatchObject({
+      counts: { covered: 1, wrongPictures: 0 },
+    });
+    expect(of({ label: "anomaly", onAPart: false })).toMatchObject({
+      counts: { covered: 0, wrongPictures: 1 },
+    });
+    expect(of({ label: "normal", onAPart: true })).toMatchObject({
+      counts: { covered: 1, wrongPictures: 1 },
+    });
+  });
+
+  it("a number is on nothing when more than half of its boxes are", async () => {
+    const { belt } = await first();
+    const withNothingIn = (isNothing: (worked: number) => boolean) =>
+      judged(
+        {
+          ...belt,
+          belt: {
+            ...belt.belt,
+            frames: new Map(
+              [...belt.belt.frames].map(([frame, one]) => [
+                frame,
+                isNothing(belt.worked.indexOf(frame))
+                  ? {
+                      ...one,
+                      handed: one.handed.map((box) => ({ ...box, of: [] })),
+                    }
+                  : one,
+              ]),
+            ),
+          },
+        },
+        RIGHT,
+      ).numbers;
+    const third = withNothingIn((worked) => worked % 3 === 0).filter(
+      ({ lookedAt }) => lookedAt.length > 2,
+    );
+    expect(third).not.toHaveLength(0);
+    expect(third.filter((one) => one.mostlyOnNothing)).toEqual([]);
+    expect(withNothingIn(() => true).every((one) => one.mostlyOnNothing)).toBe(
+      true,
+    );
   });
 });
 
