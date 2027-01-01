@@ -14,6 +14,7 @@ from kickout_lane_jobs.verifier.crops import (
     batches,
     cells_of,
     crops_in,
+    left_out_for,
     write_looks,
 )
 from kickout_lane_jobs.verifier.light import CELLS, light_map, light_on
@@ -105,7 +106,11 @@ def asked_in(path: Path | None, categories: set[str]) -> Asked:
 
 
 def looks_of(
-    model: torch.nn.Module, prefixes: list[Path], kept: Kept, asked: Asked
+    model: torch.nn.Module,
+    prefixes: list[Path],
+    kept: Kept,
+    asked: Asked,
+    each_fold: bool,
 ) -> list[dict[str, Any]]:
     good: dict[tuple[str, str, Answers, int | None], Good] = {}
     looks = []
@@ -114,17 +119,18 @@ def looks_of(
         for batch in batches(deep, BATCH):
             maps = maps_of(model, batch)
             for i, crop in enumerate(batch):
-                category, fold = crop.about["category"], crop.about["fold"]
+                category = crop.about["category"]
                 found = {}
                 for name, answers in asked[category]:
                     setting = BY_NAME[name]
                     if setting.shape != crop.about["shape"]:
                         continue
-                    key = (category, name, answers, fold)
-                    if key not in good:
-                        good[key] = good_for(kept, category, setting, answers, fold)
-                    seen = seen_by(good[key], maps[setting.cells][i], crop, setting)
-                    found[f"{name} {answers.name}"] = seen.told()
+                    for without, fold in left_out_for(crop, each_fold).items():
+                        key = (category, name, answers, fold)
+                        if key not in good:
+                            good[key] = good_for(kept, category, setting, answers, fold)
+                        seen = seen_by(good[key], maps[setting.cells][i], crop, setting)
+                        found[f"{name} {answers.name}{without}"] = seen.told()
                 if found:
                     looks.append(crop.told() | {"found": found})
     return looks
@@ -137,6 +143,7 @@ def main(arguments: list[str]) -> int:
     parser.add_argument("--weights", type=Path, required=True)
     parser.add_argument("--sums", nargs="*", type=Path, default=[])
     parser.add_argument("--asked", type=Path)
+    parser.add_argument("--each-fold", action="store_true")
     parser.add_argument("--out", type=Path, required=True)
     options = parser.parse_args(arguments)
     torch.set_num_threads(1)
@@ -146,7 +153,8 @@ def main(arguments: list[str]) -> int:
     else:
         kept = read_sums(options.sums)
         asked = asked_in(options.asked, {key.category for key in kept})
-        write_looks(options.out, looks_of(model, options.crops, kept, asked))
+        looks = looks_of(model, options.crops, kept, asked, options.each_fold)
+        write_looks(options.out, looks)
     print(f"wrote {options.out}")
     return 0
 

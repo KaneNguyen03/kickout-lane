@@ -33,7 +33,8 @@ import {
   lookedAtIn,
   type Picture,
 } from "./pictures.ts";
-import type { About, Shape, Sheaf } from "./sheaf.ts";
+import type { About, Shape, Sheaf, Turn } from "./sheaf.ts";
+import { quartered, quarteredBox } from "./change.ts";
 
 export const MARGIN = 0.1;
 const THE_FRAME: Box = [0, 0, FRAME.width, FRAME.height];
@@ -53,6 +54,7 @@ export type Further = {
   readonly pinsUp: boolean | "read";
   readonly sizes?: readonly (number | null)[];
   readonly holes?: readonly Box[];
+  readonly turns?: readonly Turn[];
 };
 
 const regionFor: Readonly<Record<Shape, (box: Box) => Region>> = {
@@ -139,7 +141,7 @@ export const addCrops = (
   image: Rgb,
   named: Named,
   boxes: readonly Box[],
-  { pinsUp, sizes = [null], holes = [] }: Further,
+  { pinsUp, sizes = [null], holes = [], turns = [0] }: Further,
 ) => {
   const box = boxes[named.at];
   if (!box) {
@@ -159,25 +161,35 @@ export const addCrops = (
               region,
               size === null ? 1 : size / Math.max(box[2], box[3]),
             );
-      const here = (one: Box) =>
-        rounded(inCrop(one, region, isTurned, [crop.width, crop.height]));
-      sheaf.add(
-        {
-          ...named,
-          shape,
-          region: [region.left, region.top, region.width, region.height],
-          size: shape === "plain" && longest === longer ? null : size,
-          turned: isTurned,
-          box: here(box),
-          shown: here(THE_FRAME),
-          others: boxes
-            .filter((_, other) => other !== named.at)
-            .map(here)
-            .filter(meets),
-          holes: holes.map(here),
-        },
-        isTurned ? turned(crop) : crop,
-      );
+      for (const turn of turns) {
+        const isUpsideDown = isTurned !== (turn === 180);
+        const here = (one: Box) => {
+          const own = inCrop(one, region, isUpsideDown, [
+            crop.width,
+            crop.height,
+          ]);
+          return rounded(turn === 90 ? quarteredBox(own, crop.height) : own);
+        };
+        const shown = isUpsideDown ? turned(crop) : crop;
+        sheaf.add(
+          {
+            ...named,
+            shape,
+            region: [region.left, region.top, region.width, region.height],
+            size: shape === "plain" && longest === longer ? null : size,
+            turned: isTurned,
+            turn,
+            box: here(box),
+            shown: here(THE_FRAME),
+            others: boxes
+              .filter((_, other) => other !== named.at)
+              .map(here)
+              .filter(meets),
+            holes: holes.map(here),
+          },
+          turn === 90 ? quartered(shown) : shown,
+        );
+      }
     }
   }
 };

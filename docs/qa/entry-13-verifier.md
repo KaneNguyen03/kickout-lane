@@ -61,3 +61,15 @@ Plan entry 13 (`docs/plan.md`, section 7), begun on 1 January 2027 (UTC). PyTorc
 ## The second change, and light with spoiled frames
 
 **What the run does,** written before it, 18:12 UTC. Light's learning is back in the tree (`jobs/src/kickout_lane_jobs/verifier/pointer.py`), since light may now run in a category. Its form, its pictures and its frames are those of `data/light-pointer.json`, and the run writes that pointer again from clean frames. **If it does not come out as the committed one, the run counts for nothing.** Beside it stands the same pointer with one spoiled frame for each clean one. Both are read on the 50 defective pictures a category, clean and under the 16 conditions, each with its fold left out. The backbone's readings are those of run 53173963528 and are not made again.
+
+## The scores, and what is made of them
+
+**What the run reads,** written before it, 18:33 UTC. Every look at 173 ms at all 400 pictures of calibration, by what runs in the category, with the picture's fold left out: right boxes, clean and under the 16 conditions; and on clean belts bent boxes, parts at 160, 115 and 80 px, parts turned by 90 and 180 degrees (not the boards, which are always brought pins down), and cashews and boards with the defect painted over. Then the held-out fifth of the fit, with each fold left out and with none, and the things that are no known part. A look gives its highest cell, the highest outside the defect's hole, and the median cell.
+
+**What the rule leaves open is fixed here, before the run:**
+
+- **The ratio** learns from looks at exactly one part. A fold's ratio comes from the pictures of the four others, each read without its own fold; the one that is frozen comes from all of them, read in the same way.
+- **The limit of "not a known part"** is the value of the median cell that 0.005 of all looks at the held-out fifth pass: clean and the one spoiled condition drawn for the picture, at the own size and at the smaller one, every look once. A look is strange when it lies above.
+- **The comparisons without a defect** go by part: a part's score is the mean of its looks on clean belts. The AUROC is over all pairs of parts.
+- **Another category's part, fingers, belt and cloth** are tried on calibration's 50 normal pictures a category, in the first, the middle and the last frame that shows a part whole. Belt is a box of the part's size beyond the photograph, cloth one inside it that meets no part; where neither fits in 300 draws there is none, and the count says how many there were. The fingers are three drawn bars in one of four skin tones.
+- **Turned parts** are their crops turned, so the lamp turns with them. What a part does that turns under a lamp that stays is not seen.

@@ -19,6 +19,7 @@ on:
           - the verifier's list of settings
           - the verifier's three questions
           - light with spoiled frames
+          - the verifier's scores
       shifts:
         description: For the tracker, the evidence or the verifier's questions, a run whose reading is taken instead of made again
         type: string
@@ -388,3 +389,12 @@ jobs:
     uses: ./.github/workflows/verifier.yml
     with:
       stage: light
+
+  verifier-scores:
+    if: inputs.make == 'the verifier''s scores'
+    permissions:
+      actions: read
+      contents: read
+    uses: ./.github/workflows/verifier.yml
+    with:
+      stage: scores

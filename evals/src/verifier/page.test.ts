@@ -13,6 +13,7 @@ import {
   type Questions,
 } from "./answered.ts";
 import { CHOSEN_POINTER, pointerTable } from "./tables.ts";
+import { RUNS, runsFrom } from "./runs.ts";
 import { hitsIn, walkTable } from "./walk.ts";
 
 const page = files.readFileSync("docs/verifier.md", "utf8");
@@ -82,6 +83,7 @@ describe("what is written of the light pointer", () => {
       expect(pointer[category]?.spoiled, category).toBe(spoiled.light);
       return [category, runs];
     });
+    expect(runsFrom()).toEqual(readJson(RUNS));
     expect(Object.fromEntries(settled)).toEqual({
       candle: "light",
       capsules: "the backbone",

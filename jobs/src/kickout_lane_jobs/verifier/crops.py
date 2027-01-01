@@ -10,6 +10,7 @@ from numpy.typing import NDArray
 Pixels = NDArray[np.uint8]
 Mask = NDArray[np.bool_]
 CHANNELS = 3
+FOLDS = 5
 BEYOND = 1 / 14
 KEPT = (
     "picture",
@@ -23,6 +24,7 @@ KEPT = (
     "region",
     "size",
     "turned",
+    "turn",
 )
 
 
@@ -53,6 +55,13 @@ def crops_in(prefix: Path) -> Iterator[Crop]:
             at = end
     if at != sheaf.size:
         raise ValueError(f"{prefix} holds {sheaf.size} bytes and names {at}")
+
+
+def left_out_for(crop: Crop, each_fold: bool) -> dict[str, int | None]:
+    fold = crop.about["fold"]
+    if fold is not None or not each_fold:
+        return {"": fold}
+    return {"": None} | {f" without {other}": other for other in range(FOLDS)}
 
 
 def batches(crops: Iterator[Crop], most: int) -> Iterator[list[Crop]]:

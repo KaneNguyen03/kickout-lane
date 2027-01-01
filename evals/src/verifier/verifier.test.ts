@@ -314,6 +314,7 @@ describe("where a pointer points", () => {
     region: at?.parts[part]?.box ?? [0, 0, 0, 0],
     size: null,
     turned: false,
+    turn: 0,
     found: { planted: [cell, value] },
   });
   const bad = entry.defective.indexOf(true);

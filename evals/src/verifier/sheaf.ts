@@ -2,6 +2,7 @@ import type { Box, Rgb } from "@kickout-lane/core";
 import { files } from "../sequences/system.ts";
 
 export type Shape = "box" | "square" | "plain";
+export type Turn = 0 | 90 | 180;
 export type About = {
   readonly picture: string;
   readonly category: string;
@@ -15,6 +16,7 @@ export type About = {
   readonly region: Box;
   readonly size: number | null;
   readonly turned: boolean;
+  readonly turn: Turn;
   readonly pixels: readonly [width: number, height: number];
   readonly box: Box;
   readonly shown: Box;

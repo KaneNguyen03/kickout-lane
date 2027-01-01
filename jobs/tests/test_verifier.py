@@ -54,6 +54,7 @@ def about(**more: object) -> dict[str, Any]:
         "region": [0, 0, SIDE, SIDE],
         "size": None,
         "turned": False,
+        "turn": 0,
         "heldOut": False,
         "pixels": [SIDE, SIDE],
         "box": [20.0, 20.0, 184.0, 184.0],
@@ -271,6 +272,23 @@ def test_light_is_read_by_both_arms_with_its_own_fold_left_out(tmp_path: Path) -
     for name, spoiled in (("light n", False), ("light y", True)):
         cell, value = pointer_from(kept, "candle", spoiled, 1).point(drawn[1])
         assert look["found"][name][:2] == [cell, round(value, 4)]
+
+
+def test_a_part_of_the_fit_is_read_with_each_fold_left_out(tmp_path: Path) -> None:
+    random = np.random.default_rng(10)
+    kept = light_kept(random)
+    pixels = drawn_part(random, spot=True)
+    crops = [
+        (about(category="cashew", shape="plain", fold=fold), pixels)
+        for fold in (None, 1)
+    ]
+    prefix = write(tmp_path / "crops", crops)
+    of_the_fit, own = light_looks([prefix], kept, each_fold=True)
+    assert sorted(own["found"]) == ["light n", "light y"]
+    assert len(of_the_fit["found"]) == 12
+    assert of_the_fit["found"]["light y without 1"] == own["found"]["light y"]
+    assert of_the_fit["found"]["light y"] != own["found"]["light y"]
+    assert of_the_fit["found"]["light y without 4"] == of_the_fit["found"]["light y"]
 
 
 def test_light_sees_past_the_hole_where_the_defect_was() -> None:

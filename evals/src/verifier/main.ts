@@ -31,12 +31,17 @@ import {
   holesOf,
   normalPictures,
 } from "./pictures.ts";
-import { sheafAt, type Shape, type Sheaf } from "./sheaf.ts";
+import { paintedOver } from "./change.ts";
+import { sheafAt, type Shape, type Sheaf, type Turn } from "./sheaf.ts";
+import { RUNS, askedOf, runOf, runsFrom, shapesOf } from "./runs.ts";
+import { tryCrops } from "./trials.ts";
 
 const [command = "", ...rest] = host.argv.slice(2);
 const option = (name: string, fallback: string) =>
   rest[rest.indexOf(`--${name}`) + 1 || rest.length] ?? fallback;
 const isAsked = (name: string) => rest.includes(`--${name}`);
+const listOf = (name: string, fallback: string) =>
+  option(name, fallback).split(",");
 const say = (text: string) => {
   files.writeFileSync(1, `${text}\n`);
 };
@@ -47,8 +52,20 @@ const ofCategory = ({ category }: { readonly category: string }) =>
 
 const cutsInto = (sheaf: Sheaf): Cut => {
   const shapes = option("shapes", "box,square").split(",") as Shape[];
+  const turns = listOf("turns", "0").map(Number) as Turn[];
   return (image, named, boxes, further) => {
-    addCrops(sheaf, shapes, image, named, boxes, further);
+    const holes = further.holes ?? [];
+    if (isAsked("painted") && holes.length === 0) {
+      return;
+    }
+    addCrops(
+      sheaf,
+      shapes,
+      isAsked("painted") ? paintedOver(image, holes) : image,
+      named,
+      boxes,
+      { ...further, turns },
+    );
   };
 };
 
@@ -103,12 +120,25 @@ const looks = async () => {
     await everyLook(
       job,
       option("boxes", "true") === "bent" ? "bent" : "true",
-      isAsked("far") ? [null, farOf(job.entry.category)] : [null],
+      isAsked("far")
+        ? [null, farOf(job.entry.category)]
+        : listOf("sizes", "own").map((size) =>
+            size === "own" ? null : Number(size),
+          ),
       (part) => holes.get(job.entry.id)?.get(part) ?? [],
       cutsInto(sheaf),
     );
   }
   say(`${sheaf.close()} crops of calibration`);
+};
+
+const tries = () => {
+  const sheaf = sheafAt(option("out", "crops"));
+  const category = option("category", "");
+  for (const picture of shard(normalPictures())) {
+    tryCrops(picture, category, cutsInto(sheaf));
+  }
+  say(`${sheaf.close()} crops of what is no known part`);
 };
 
 const choose = () => {
@@ -237,11 +267,30 @@ const tables = () => {
 const commands: Readonly<Record<string, () => void | Promise<void>>> = {
   fit,
   looks,
+  tries,
   choose,
   point,
   questions,
   "light-again": lightAgain,
   tables,
+  runs: () => {
+    const runs = Object.entries(runsFrom()).map(
+      ([category, run]) => `"${category}": ${JSON.stringify(run)}`,
+    );
+    files.writeFileSync(RUNS, `{\n${runs.join(",\n")}\n}\n`);
+  },
+  "what-runs": () => {
+    say(runOf(option("category", "")).what);
+  },
+  "shapes-that-run": () => {
+    say(shapesOf(runOf(option("category", ""))));
+  },
+  "asked-that-run": () => {
+    const category = option("category", "");
+    writeJson(option("out", "asked.json"), {
+      [category]: askedOf(runOf(category)),
+    });
+  },
   shapes: () => {
     const asked = readJson<Record<string, readonly { setting: string }[]>>(
       "evals/results/verifier/asked.json",

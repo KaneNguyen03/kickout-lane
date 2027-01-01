@@ -26,18 +26,25 @@ export type Look = Pick<
   | "region"
   | "size"
   | "turned"
+  | "turn"
 > & { readonly found: Readonly<Record<string, Found>> };
 
 export const placeOf = (
-  { region: [left, top, w, h], turned }: Pick<Look, "region" | "turned">,
+  {
+    region: [left, top, w, h],
+    turned,
+    turn,
+  }: Pick<Look, "region" | "turned" | "turn">,
   cell: number,
   cells: number,
 ): readonly [x: number, y: number] => {
-  const across = ((cell % cells) + 0.5) / cells;
-  const down = (Math.floor(cell / cells) + 0.5) / cells;
+  const column = ((cell % cells) + 0.5) / cells;
+  const row = (Math.floor(cell / cells) + 0.5) / cells;
+  const [across, down] = turn === 90 ? [row, 1 - column] : [column, row];
+  const isUpsideDown = turned !== (turn === 180);
   return [
-    left + w * (turned ? 1 - across : across),
-    top + h * (turned ? 1 - down : down),
+    left + w * (isUpsideDown ? 1 - across : across),
+    top + h * (isUpsideDown ? 1 - down : down),
   ];
 };
 
