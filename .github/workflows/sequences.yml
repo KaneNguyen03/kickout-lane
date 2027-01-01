@@ -22,6 +22,9 @@ on:
           - the verifier's scores
           - the verifier behind the machine
           - the verifier's last checks
+          - the network's statistics
+          - the look, tried on calibration
+          - the one look at test
       shifts:
         description: For the tracker, the evidence or the verifier's questions, a run whose reading is taken instead of made again
         type: string
@@ -39,7 +42,7 @@ env:
 
 jobs:
   calibration:
-    if: "!startsWith(inputs.make, 'time of') && !contains(inputs.make, 'the verifier') && !startsWith(inputs.make, 'light')"
+    if: "!startsWith(inputs.make, 'time of') && !contains(inputs.make, 'the verifier') && !startsWith(inputs.make, 'light') && !contains(inputs.make, 'the look') && !contains(inputs.make, 'one look') && !contains(inputs.make, 'the network')"
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     permissions:
@@ -418,3 +421,31 @@ jobs:
     uses: ./.github/workflows/verifier.yml
     with:
       stage: checks
+
+  network:
+    if: inputs.make == 'the network''s statistics'
+    permissions:
+      actions: read
+      contents: read
+    uses: ./.github/workflows/look.yml
+    with:
+      stage: network
+
+  look-tried:
+    if: inputs.make == 'the look, tried on calibration'
+    permissions:
+      actions: read
+      contents: read
+    uses: ./.github/workflows/look.yml
+    with:
+      stage: look
+
+  look-at-test:
+    if: inputs.make == 'the one look at test'
+    permissions:
+      actions: read
+      contents: read
+    uses: ./.github/workflows/look.yml
+    with:
+      stage: look
+      set: test
