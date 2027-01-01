@@ -8,7 +8,7 @@ No locator and no verifier exist yet. The boxes come from the truth, as they are
 
 ## The rule
 
-1 January 2027, 08:25 UTC. Pushed before there is any code of it. **Its figures had been seen:** a script outside the repository had counted the plan's rule on all of calibration, and the coordinator gave the answers below with that count in hand. What had been seen stands at the end of the rule.
+1 January 2027, 08:26 UTC. Pushed before there is any code of it. **Its figures had been seen:** a script outside the repository had counted the plan's rule on all of calibration, and the coordinator gave the answers below with that count in hand. What had been seen stands at the end of the rule.
 
 ### A look, and when it is a view
 
@@ -98,7 +98,7 @@ On a box on nothing every one of them says "not a known part"; beside that stand
 
 - **Reckoned by hand, before any count,** at most ten looks with a ratio of 1.5: right in 0.9 of looks gives PASS on 0.004 of defective parts and FAIL on 0.0001 of good ones; right in 0.8 gives 0.036 and 0.002. Wrong about a share of parts gives that share, whatever the number of looks.
 - **"19 to 1" is a promise about looks that err apart from each other.** Here all looks are at one still photograph. When a scorer is wrong about the part, three looks are worth one, at best 4.5 to 1 (e to the 1.5). So log 19 is the threshold of a sum and no error rate, and no page of this project gives it as one.
-- **Counted on calibration** with the always right scorer, on right boxes, pictures covered at 30 frames a second with two crops, at 173 and at 223 ms: 0.94, 0.60 and 0.74 clean. Wrong verdicts with the other scorers at 30: 14 of 2,354 with 0.8 of looks right, 0.048 and 0.093 with 0.05 and 0.1 of parts wrong, and the coverage then rises from 0.94 to 0.98 and 0.99, since one FAIL covers a picture.
+- **Counted on calibration** with the always right scorer, on right boxes, pictures covered at 30 frames a second with two crops, at 173 and at 223 ms: 0.94, 0.61 and 0.74 clean. Wrong verdicts with the other scorers at 30: 14 of 2,354 with 0.8 of looks right, 0.048 and 0.093 with 0.05 and 0.1 of parts wrong, and the coverage then rises from 0.94 to 0.98 and 0.99, since one FAIL covers a picture.
 - **Four views a quarter of the width apart** are there for every candle, capsule and cashew at every rate, and for 1.00, 0.72 and 0.54 of the boards at 30 frames a second, 173 and 223 ms.
 - **Shared numbers:** on bent boxes, with a scorer that is always right, at most 5 of 1,014 numbers carry a verdict that is untrue of one of their parts. Entry 7's scorer calls a verdict early whose looks were partly another part's, and that is so on 0.05 to 0.09 of the clean pictures at 30 frames a second, all of capsules.
 - **Boxes on nothing:** if the scorer calls nothing bad, 75 numbers on nothing get FAIL on 400 clean pictures at 30 frames a second.
@@ -106,30 +106,30 @@ On a box on nothing every one of them says "not a known part"; beside that stand
 
 | Pictures covered, a frame of no known movement as a view / as none | Asked at 30   | 30 a second, two crops  | 173 ms, one crop | 223 ms, two crops |
 | ------------------------------------------------------------------ | ------------- | ----------------------- | ---------------- | ----------------- |
-| clean                                                              | at least 0.90 | 0.94 / 0.94             | 0.60 / 0.61      | 0.74 / 0.58       |
-| dim-mild                                                           | at least 0.75 | 0.94 / 0.94             | 0.60 / 0.58      | 0.74 / 0.51       |
-| motion-mild                                                        | at least 0.75 | 0.92 / 0.92             | 0.50 / 0.51      | 0.49 / 0.43       |
+| clean                                                              | at least 0.90 | 0.94 / 0.94             | 0.61 / 0.61      | 0.74 / 0.58       |
+| dim-mild                                                           | at least 0.75 | 0.94 / 0.94             | 0.61 / 0.58      | 0.74 / 0.51       |
+| motion-mild                                                        | at least 0.75 | 0.92 / 0.92             | 0.50 / 0.51      | 0.50 / 0.43       |
 | defocus-mild                                                       | at least 0.75 | 0.94 / 0.94             | 0.54 / 0.55      | 0.57 / 0.44       |
-| noise-mild                                                         | at least 0.75 | 0.94 / 0.94             | 0.60 / 0.60      | 0.74 / 0.53       |
+| noise-mild                                                         | at least 0.75 | 0.94 / 0.94             | 0.61 / 0.60      | 0.74 / 0.53       |
 | jpeg-mild                                                          | at least 0.75 | 0.94 / 0.94             | 0.60 / 0.61      | 0.74 / 0.57       |
-| glare-mild                                                         | at least 0.75 | 0.94 / 0.94             | 0.60 / 0.62      | 0.74 / 0.57       |
+| glare-mild                                                         | at least 0.75 | 0.94 / 0.94             | 0.61 / 0.62      | 0.74 / 0.57       |
 | drops-mild                                                         | at least 0.75 | 0.94 / 0.94             | 0.61 / 0.62      | 0.74 / 0.57       |
 | shake-mild                                                         | at least 0.75 | 0.95 / 0.95             | 0.62 / 0.61      | 0.74 / 0.59       |
-| dim-moderate                                                       | at least 0.50 | 0.94 / 0.76             | 0.60 / 0.41      | 0.74 / 0.24       |
+| dim-moderate                                                       | at least 0.50 | 0.94 / 0.76             | 0.61 / 0.41      | 0.74 / 0.25       |
 | motion-moderate                                                    | at least 0.50 | 0.41 / 0.41, **missed** | 0.22 / 0.22      | 0.18 / 0.18       |
 | defocus-moderate                                                   | at least 0.50 | 0.65 / 0.65             | 0.36 / 0.36      | 0.34 / 0.29       |
 | noise-moderate                                                     | at least 0.50 | 0.94 / 0.93             | 0.60 / 0.54      | 0.73 / 0.44       |
 | jpeg-moderate                                                      | at least 0.50 | 0.94 / 0.94             | 0.60 / 0.61      | 0.74 / 0.56       |
-| glare-moderate                                                     | at least 0.50 | 0.94 / 0.94             | 0.56 / 0.58      | 0.71 / 0.55       |
+| glare-moderate                                                     | at least 0.50 | 0.94 / 0.94             | 0.57 / 0.58      | 0.71 / 0.55       |
 | drops-moderate                                                     | at least 0.50 | 0.94 / 0.94             | 0.62 / 0.62      | 0.73 / 0.53       |
-| shake-moderate                                                     | at least 0.50 | 0.59 / 0.59             | 0.53 / 0.41      | 0.73 / 0.40       |
+| shake-moderate                                                     | at least 0.50 | 0.60 / 0.60             | 0.53 / 0.41      | 0.73 / 0.40       |
 | dim-severe                                                         | at most 0.20  | 0.01 / 0.00             | 0.00 / 0.00      | 0.00 / 0.00       |
-| motion-severe                                                      | at most 0.20  | 0.14 / 0.14             | 0.06 / 0.06      | 0.03 / 0.03       |
+| motion-severe                                                      | at most 0.20  | 0.15 / 0.15             | 0.06 / 0.06      | 0.03 / 0.03       |
 | defocus-severe                                                     | at most 0.20  | 0.02 / 0.02             | 0.00 / 0.00      | 0.00 / 0.00       |
-| noise-severe                                                       | at most 0.20  | 0.05 / 0.02             | 0.01 / 0.00      | 0.01 / 0.00       |
+| noise-severe                                                       | at most 0.20  | 0.05 / 0.02             | 0.02 / 0.00      | 0.01 / 0.00       |
 | jpeg-severe                                                        | at most 0.20  | 0.94 / 0.93, **missed** | 0.60 / 0.54      | 0.74 / 0.46       |
-| glare-severe                                                       | at most 0.20  | 0.05 / 0.05             | 0.05 / 0.02      | 0.16 / 0.01       |
-| shake-severe                                                       | at most 0.20  | 0.24 / 0.21, **missed** | 0.43 / 0.04      | 0.60 / 0.04       |
+| glare-severe                                                       | at most 0.20  | 0.05 / 0.05             | 0.05 / 0.02      | 0.16 / 0.02       |
+| shake-severe                                                       | at most 0.20  | 0.24 / 0.21, **missed** | 0.43 / 0.04      | 0.61 / 0.04       |
 | drops-severe                                                       | at least 0.50 | 0.94 / 0.94             | 0.61 / 0.58      | 0.72 / 0.50       |
 
 ### What is fixed before the code
