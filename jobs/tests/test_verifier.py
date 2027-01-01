@@ -296,7 +296,7 @@ def test_sums_come_back_and_add_up(tmp_path: Path) -> None:
     joined = read_sums([tmp_path / "half.npz", tmp_path / "half.npz"])
     assert joined.keys() == kept.keys()
     for key, own in joined.items():
-        assert np.allclose(own.second, 2 * kept[key].second, rtol=1e-5)
+        assert np.array_equal(own.second, 2 * kept[key].second)
         assert own.count.sum() == 2 * kept[key].count.sum()
     crop = blank(fold=3, size=115.0, condition="dim-mild", shape="square")
     assert key_of(crop, 28) == Key("drawn", "square", 28, 3, spoiled=True, small=True)
@@ -306,3 +306,17 @@ def test_a_hole_reaches_two_cells_of_the_fine_map_round_the_defect() -> None:
     gone = np.argwhere(~outside([[80.0, 80.0, 8.0, 8.0]], blank(), 28))
     assert gone.min(axis=0).tolist() == [8, 8]
     assert gone.max(axis=0).tolist() == [12, 12]
+
+
+def test_a_cell_seen_seldom_far_from_nought_still_has_a_covariance(
+    tmp_path: Path,
+) -> None:
+    random = np.random.default_rng(10)
+    key = Key("drawn", "box", 14, THE_FIT, spoiled=False, small=False)
+    own = empty_sums(14)
+    for _ in range(4):
+        maps = 40 + 1e-3 * random.normal(size=(5, 14**2, FEATURES))
+        own.add(maps, np.ones((5, 14**2), dtype=np.bool_))
+    save_sums(tmp_path / "few.npz", {key: own})
+    good = learned(read_sums([tmp_path / "few.npz"])[key].weighing(1.0), "c")
+    assert np.isfinite(good.whitening).all()

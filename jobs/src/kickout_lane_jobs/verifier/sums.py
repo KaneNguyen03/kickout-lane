@@ -25,8 +25,8 @@ Kept = dict[Key, Sums]
 
 
 def save_sums(path: Path, sums: Kept) -> None:
-    arrays: dict[str, NDArray[np.float32]] = {
-        f"{json.dumps(astuple(key))}#{part}": getattr(own, part).astype(np.float32)
+    arrays: dict[str, NDArray[np.float64]] = {
+        f"{json.dumps(astuple(key))}#{part}": getattr(own, part)
         for key, own in sums.items()
         for part in PARTS
     }
@@ -39,8 +39,6 @@ def read_sums(paths: list[Path]) -> Kept:
         with np.load(path) as arrays:
             for name in {key.split("#")[0] for key in arrays.files}:
                 key = Key(*json.loads(name))
-                own = Sums(
-                    *(arrays[f"{name}#{part}"].astype(np.float64) for part in PARTS)
-                )
+                own = Sums(*(arrays[f"{name}#{part}"] for part in PARTS))
                 joined[key] = joined[key].joined(own) if key in joined else own
     return joined

@@ -43,3 +43,5 @@ Plan entry 13 (`docs/plan.md`, section 7), begun on 1 January 2027 (UTC). PyTorc
 **The code of the light readings** is no longer in the tree: the ten first ones stand at `578dd7a`, the walk and the choice at `c6e5d15`, the check of how boards lie at `dd194a9`. Their results are kept, and `data/light-pointer.json` is what is read from now on.
 
 **The second list runs once,** written before it, 16:42 UTC. What it chooses is taken, whatever it is.
+
+**It broke off and was started again.** Run 53168237329 at `70567cb` ended in an error in the looks, before any figure was printed: the sums had been stored in single precision, and the covariance of a cell lost its last digits. They are stored in double precision now. Nothing else changed.
