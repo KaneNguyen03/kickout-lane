@@ -17,8 +17,9 @@ on:
           - what the evidence sees of calibration
           - the evidence on calibration
           - the verifier's list of settings
+          - the verifier's three questions
       shifts:
-        description: For the tracker or the evidence, a run whose reading is taken instead of made again
+        description: For the tracker, the evidence or the verifier's questions, a run whose reading is taken instead of made again
         type: string
         default: ""
 
@@ -362,7 +363,18 @@ jobs:
   verifier-list:
     if: inputs.make == 'the verifier''s list of settings'
     permissions:
+      actions: read
       contents: read
     uses: ./.github/workflows/verifier.yml
     with:
       stage: list
+
+  verifier-questions:
+    if: inputs.make == 'the verifier''s three questions'
+    permissions:
+      actions: read
+      contents: read
+    uses: ./.github/workflows/verifier.yml
+    with:
+      stage: questions
+      sums: ${{ inputs.shifts }}

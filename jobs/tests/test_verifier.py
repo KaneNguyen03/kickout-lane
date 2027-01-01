@@ -4,6 +4,7 @@ from typing import Any
 
 import numpy as np
 import pytest
+from kickout_lane_jobs.verifier.__main__ import light_looks
 from kickout_lane_jobs.verifier.crops import Crop, cells_of, crops_in, inside
 from kickout_lane_jobs.verifier.light import CELLS, light_map, light_on
 from kickout_lane_jobs.verifier.pointer import pointer_in
@@ -198,6 +199,22 @@ def test_the_chosen_pointer_is_read_and_points_at_one_cell() -> None:
         cell, value = pointer.point(drawn_part(random, spot=True))
         assert 0 <= cell < CELLS**2
         assert value > 0
+
+
+def test_light_reads_the_plain_crops_and_no_other(tmp_path: Path) -> None:
+    random = np.random.default_rng(5)
+    drawn = [drawn_part(random, spot=True) for _ in range(2)]
+    prefix = write(
+        tmp_path / "crops",
+        [
+            (about(category="candle"), drawn[0]),
+            (about(category="candle", shape="plain", frame=3), drawn[1]),
+        ],
+    )
+    [look] = light_looks([prefix])
+    cell, value = pointer_in(POINTER, "candle").point(drawn[1])
+    assert (look["frame"], look["shape"]) == (3, "plain")
+    assert look["found"] == {"light": [cell, round(value, 4)]}
 
 
 def maps_like(

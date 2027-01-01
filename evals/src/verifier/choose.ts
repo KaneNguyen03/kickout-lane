@@ -17,11 +17,15 @@ export const SMALLEST_FIRST = [
 export const foldOf = (pair: string) =>
   parseInt(sha256(`${FOLD_SEED}:${pair}`).slice(0, 8), 16) % FOLDS;
 
-type Picture = Pick<Pointed, "pair" | "hit" | "within">;
+export type Picture = {
+  readonly pair: string;
+  readonly hit: Pointed["hit"] | number;
+  readonly within: number | null;
+};
 export type Read = ReadonlyMap<string, readonly Picture[]>;
 
 export const numberOf = (pictures: readonly Picture[]) => {
-  const hits = mean(pictures.map(({ hit }) => (hit ? 1 : 0))) ?? 0;
+  const hits = mean(pictures.map(({ hit }) => Number(hit ?? 0))) ?? 0;
   const within = mean(
     pictures.flatMap((one) => (one.within === null ? [] : [one.within])),
   );
@@ -33,11 +37,27 @@ export const errorOfDifference = (
   other: readonly Picture[],
 ) => {
   const random = streamOf("kickout-lane-verifier-choice-1");
+  const figureOf = (pictures: readonly Picture[]) => {
+    const hits = pictures.map(({ hit }) => Number(hit ?? 0));
+    const within = pictures.map((picture) => picture.within);
+    return (which: readonly number[]) => {
+      let [hit, inside, counted] = [0, 0, 0];
+      for (const i of which) {
+        hit += hits[i] ?? 0;
+        const own = within[i] ?? null;
+        if (own !== null) {
+          inside += own;
+          counted += 1;
+        }
+      }
+      const share = hit / which.length;
+      return counted === 0 ? share : (share + inside / counted) / 2;
+    };
+  };
+  const [figure, rival] = [figureOf(one), figureOf(other)];
   const drawn = Array.from({ length: RESAMPLES }, () => {
     const which = one.map(() => random.integer(one.length));
-    const figure = (pictures: readonly Picture[]) =>
-      numberOf(which.flatMap((i) => pictures[i] ?? []));
-    return figure(one) - figure(other);
+    return figure(which) - rival(which);
   });
   const middle = mean(drawn) ?? 0;
   return Math.sqrt(mean(drawn.map((value) => (value - middle) ** 2)) ?? 0);

@@ -110,7 +110,8 @@ def looks_of(
     good: dict[tuple[str, str, Answers, int | None], Good] = {}
     looks = []
     for prefix in prefixes:
-        for batch in batches(crops_in(prefix), BATCH):
+        deep = (crop for crop in crops_in(prefix) if crop.about["shape"] != "plain")
+        for batch in batches(deep, BATCH):
             maps = maps_of(model, batch)
             for i, crop in enumerate(batch):
                 category, fold = crop.about["category"], crop.about["fold"]
