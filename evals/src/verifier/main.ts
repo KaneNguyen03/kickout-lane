@@ -11,6 +11,7 @@ import {
   type Condition,
 } from "@kickout-lane/core";
 import { entriesOf, shardOf, type Job } from "../harness/choice.ts";
+import { mean } from "../harness/statistics.ts";
 import { files, host, readJson, writeJson } from "../sequences/system.ts";
 import {
   MARGINS,
@@ -22,6 +23,7 @@ import {
   middleLooks,
   type Cut,
 } from "./crops.ts";
+import { SMALLEST_FIRST, choiceOf, type Read } from "./choose.ts";
 import { pointedIn, type Look } from "./hits.ts";
 import {
   FIT_SEED,
@@ -172,11 +174,41 @@ const hits = () => {
   writeJson(option("out", "pointed.json"), pointed);
 };
 
+const choose = () => {
+  const read = rest
+    .filter((path) => path.endsWith(".json") && path !== option("out", ""))
+    .flatMap((path) => readJson<Look[]>(path));
+  const pointed = pointedIn(read, SMALLEST_FIRST, "calibration", CLEAN);
+  const told = Object.fromEntries(
+    ["candle", "capsules", "cashew", "pcb1"].map((category) => {
+      const own: Read = new Map(
+        pointed.map(({ name, pictures }) => [
+          name,
+          pictures.filter((one) => one.category === category),
+        ]),
+      );
+      const choice = choiceOf(own);
+      const rows = [...own].map(([name, pictures]) => {
+        const within = pictures.flatMap((one) =>
+          one.within === null ? [] : [one.within],
+        );
+        return `${name} ${pictures.filter(({ hit }) => hit).length} of ${pictures.length}${within.length > 0 ? `, ${(mean(within) ?? 0).toFixed(3)} within ${within.length}` : ""}`;
+      });
+      say(
+        `${category}: ${rows.join("; ")}\n  folds ${choice.folds.map(({ best, taken }) => `${best} > ${taken}`).join(", ")}; all ${choice.all.best} > ${choice.all.taken}; taken ${choice.taken}`,
+      );
+      return [category, choice];
+    }),
+  );
+  writeJson(option("out", "choice.json"), { choice: told, pointed });
+};
+
 const commands: Readonly<Record<string, () => void | Promise<void>>> = {
   fit,
   looks,
   turn,
   hits,
+  choose,
 };
 const chosen = commands[command];
 if (!chosen) {
