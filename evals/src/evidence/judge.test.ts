@@ -1,0 +1,191 @@
+import type { Look } from "@kickout-lane/core";
+import { describe, expect, it } from "vitest";
+import { entriesOf, type Job } from "../harness/choice.ts";
+import { opaqueName, sceneOf } from "../harness/scenes.ts";
+import { refusalsOf } from "../harness/refusals.ts";
+import { files, readJson } from "../sequences/system.ts";
+import type { Shifts } from "../tracker/shifts.ts";
+import { countsOf, rowOf, type One } from "./count.ts";
+import { LINES, followed, judged } from "./judge.ts";
+import type { Report } from "./report.ts";
+import { RIGHT, SCORERS, type Scorer, type Truth } from "./scorers.ts";
+import type { Seen } from "./seen.ts";
+import { CALIBRATION } from "./tables.ts";
+
+const shiftsOf = new Map(
+  readJson<Shifts[]>("data/tracker-shifts.json").map((one) => [
+    one.sequence,
+    one.shifts,
+  ]),
+);
+const seenAtThePhone = new Map(
+  readJson<{ sequence: string; marks: string; movementKnown: string }[]>(
+    "data/evidence-seen.json",
+  ).map(({ sequence, marks, movementKnown }): [string, Pick<Seen, "at">] => [
+    sequence,
+    {
+      at: {
+        "173 ms": {
+          shifts: shiftsOf.get(sequence)?.["173 ms"] ?? [],
+          marks,
+          movementKnown,
+        },
+      },
+    },
+  ]),
+);
+const clean: readonly Job[] = entriesOf("calibration")
+  .filter(({ category }) => category === "capsules")
+  .map((entry) => ({ entry, condition: { kind: "clean" } }));
+const beltOf = (job: Job, boxes: "true" | "bent") => {
+  const seen = seenAtThePhone.get(opaqueName(job.entry, job.condition));
+  if (!seen) {
+    throw new Error(`${job.entry.id} was not kept`);
+  }
+  return followed(job, boxes, LINES.phone, seen);
+};
+const named = (start: string): Scorer => {
+  const scorer = SCORERS.find(({ name }) => name.startsWith(start));
+  if (!scorer) {
+    throw new Error(`no scorer ${start}`);
+  }
+  return scorer;
+};
+
+describe("the made scorers", () => {
+  const truth: Truth = {
+    id: "drawn",
+    condition: "clean",
+    defective: Array.from({ length: 4000 }, (_, part) => part % 2 === 1),
+    defectInPart: Array.from({ length: 4000 }, (_, part) =>
+      part % 2 === 1 ? [0.1, 0.1, 0.2, 0.2] : null,
+    ),
+  };
+  const isRight = (look: Look, part: number) =>
+    look !== "not a known part" && look.ratio > 0 === (part % 2 === 1);
+  const looks = (scorer: Scorer, times: number) => {
+    const eye = scorer.looking(truth, "here");
+    return truth.defective.map((_, part) =>
+      Array.from({ length: times }, () => eye([part])),
+    );
+  };
+
+  it.each([0.05, 0.1])(
+    "one is wrong about %s of the parts in every look, and points at one place",
+    (share) => {
+      const byPart = looks(named(`wrong about ${share} `), 3);
+      const wrong = byPart.filter(
+        (own, part) => !isRight(own[0] ?? "not a known part", part),
+      );
+      expect(wrong.length / byPart.length).toBeGreaterThan(share * 0.8);
+      expect(wrong.length / byPart.length).toBeLessThan(share * 1.2);
+      for (const own of byPart) {
+        expect(own[1]).toEqual(own[0]);
+        expect(own[2]).toEqual(own[0]);
+      }
+    },
+  );
+
+  it.each([0.9, 0.8])(
+    "one is right in %s of the looks, each by itself",
+    (share) => {
+      const byPart = looks(named(`right in ${share} `), 2);
+      const right = byPart.map((own, part) =>
+        own.map((look) => isRight(look, part)),
+      );
+      const of = (n: number) =>
+        right.filter((own) => own.filter(Boolean).length === n).length /
+        right.length;
+      expect(of(2)).toBeCloseTo(share ** 2, 1);
+      expect(of(0)).toBeCloseTo((1 - share) ** 2, 1);
+    },
+  );
+
+  it("all but one call a box on nothing no known part, and that one calls it bad", () => {
+    for (const scorer of SCORERS) {
+      const look = scorer.looking(truth, "here")([]);
+      if (scorer.name === "calls nothing bad") {
+        expect(look).toMatchObject({ ratio: 1.5 });
+      } else {
+        expect(look).toBe("not a known part");
+      }
+    }
+  });
+
+  it("a box round a good and a bad part shows the bad one", () => {
+    expect(RIGHT.looking(truth, "here")([0, 1])).toEqual({
+      ratio: 1.5,
+      defectInPart: [0.1, 0.1, 0.2, 0.2],
+    });
+  });
+});
+
+describe("what the machine hands in", () => {
+  it("is refused by nobody, and every number leaves with one word", async () => {
+    for (const boxes of ["true", "bent"] as const) {
+      for (const job of clean.slice(0, 6)) {
+        const belt = await beltOf(job, boxes);
+        for (const scorer of SCORERS) {
+          const { handed, numbers } = judged(belt, scorer);
+          expect(
+            refusalsOf(
+              { format: 1, inspector: scorer.name, sequences: [handed] },
+              [sceneOf(job.entry, job.condition)],
+            ),
+          ).toEqual([]);
+          const told = new Set(
+            belt.tracked.flatMap(({ tracks }) =>
+              tracks.map(({ number }) => number),
+            ),
+          );
+          expect(numbers.map(({ number }) => number).sort()).toEqual(
+            [...told].sort(),
+          );
+          for (const { said, lookedAt } of numbers) {
+            expect(said.verdict).toMatch(/^(PASS|FAIL|HOLD)$/);
+            if (said.verdict !== "HOLD") {
+              expect(lookedAt.length).toBeGreaterThanOrEqual(
+                said.verdict === "FAIL" ? 3 : 4,
+              );
+            }
+          }
+        }
+      }
+    }
+  });
+});
+
+describe.runIf(files.existsSync(CALIBRATION))("the published counts", () => {
+  it.each(["true", "bent"] as const)(
+    "come out again for the capsules at the phone's sum, on %s boxes",
+    async (boxes) => {
+      const scorers = [RIGHT, named("wrong about 0.1 ")];
+      const ones = new Map<Scorer, One[]>(
+        scorers.map((scorer) => [scorer, []]),
+      );
+      for (const job of clean) {
+        const belt = await beltOf(job, boxes);
+        for (const [scorer, own] of ones) {
+          own.push(countsOf(judged(belt, scorer), belt.truth, job.entry.pair));
+        }
+      }
+      const { rows } = readJson<Report>(CALIBRATION);
+      for (const [{ name }, own] of ones) {
+        const where = {
+          condition: "clean",
+          category: "capsules",
+          boxes,
+          line: LINES.phone.name,
+          scorer: name,
+        };
+        expect(
+          rows.find((row) =>
+            Object.entries(where).every(
+              ([key, value]) => row.where[key as keyof typeof where] === value,
+            ),
+          ),
+        ).toEqual(JSON.parse(JSON.stringify(rowOf(where, own))));
+      }
+    },
+  );
+});

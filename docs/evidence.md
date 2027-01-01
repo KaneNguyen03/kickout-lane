@@ -132,6 +132,15 @@ On a box on nothing every one of them says "not a known part"; beside that stand
 | shake-severe                                                       | at most 0.20  | 0.24 / 0.21, **missed** | 0.43 / 0.04      | 0.61 / 0.04       |
 | drops-severe                                                       | at least 0.50 | 0.94 / 0.94             | 0.61 / 0.58      | 0.72 / 0.50       |
 
+### What came up while this was written into the code
+
+1 January 2027, 08:44 UTC, before the counts below were made with it.
+
+- **Before its first view a part needs four,** as the plan's entry 11 decided, since nobody knows yet whether it is defective. The sentence above says "the fewest further views that can bring either", and that would be three. Every figure that had been seen was counted with four.
+- **A number that the clock holds keeps its reason** until there is a verdict, also if its third look then says "not a known part". After that look it asks for no more crops, as any other.
+- **A look that could not be a view is not taken,** whoever gives it: of a part that has not moved by a quarter of its width, is not whole or was not found, or in a frame that is held or of no known movement. So a caller who wants to look on after a verdict can do so without the machine's help and cannot break the rule.
+- **A ratio that is no number** makes the sum none. There is no verdict after it, no crop is asked for, and the number leaves as HOLD.
+
 ### What is fixed before the code
 
 Nothing here is chosen by a figure of calibration. If a count shows that one of the plan's numbers cannot work, that is asked and not fitted. The tracker, the choice of crops, the gate and their frozen files do not change. **After this page is pushed: the code, the counts, one reading by people who have not seen the design, one round of mends, and the independent review.** After that only a fault against the words above opens it; whatever else is found is a limit on this page.

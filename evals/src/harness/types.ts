@@ -11,6 +11,9 @@ export const HOLD_REASONS = [
   "too much glare",
   "too compressed",
   "not enough looks",
+  "movement not known",
+  "not sure",
+  "did not move",
 ] as const;
 export type HoldReason = (typeof HOLD_REASONS)[number];
 
