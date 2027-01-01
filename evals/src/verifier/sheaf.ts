@@ -16,6 +16,7 @@ export type About = {
   readonly size: readonly [width: number, height: number];
   readonly box: Box;
   readonly others: readonly Box[];
+  readonly holes: readonly Box[];
 };
 
 const KEPT = 64;

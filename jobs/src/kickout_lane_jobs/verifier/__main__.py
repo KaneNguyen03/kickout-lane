@@ -13,7 +13,7 @@ from kickout_lane_jobs.verifier.pointer import (
 from kickout_lane_jobs.verifier.sums import read_sums, save_sums
 
 CALIBRATION = Path("data/extracted/calibration")
-COMMANDS = ["light-sums", "light-looks", "old-looks", "light-pointer"]
+COMMANDS = ["light-sums", "light-looks", "old-looks", "light-pointer", "join"]
 
 
 def main(arguments: list[str]) -> int:
@@ -27,6 +27,8 @@ def main(arguments: list[str]) -> int:
         save_sums(options.out, light_sums(options.given))
     elif options.command == "light-looks":
         write_looks(options.out, light_looks(options.given, read_sums(options.sums)))
+    elif options.command == "join":
+        save_sums(options.out, read_sums(options.given))
     elif options.command == "old-looks":
         write_looks(options.out, old_looks(options.given, CALIBRATION))
     else:

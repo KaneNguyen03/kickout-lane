@@ -17,6 +17,14 @@ from kickout_lane_jobs.verifier.pointer import (
     light_looks,
     light_sums,
 )
+from kickout_lane_jobs.verifier.settings import (
+    FEATURES,
+    SETTINGS,
+    empty_sums,
+    learned_settings,
+    outside,
+    seen_by,
+)
 from kickout_lane_jobs.verifier.statistics import (
     FORMS,
     RIDGE,
@@ -235,3 +243,58 @@ def test_a_chosen_pointer_comes_back_as_it_was_learned(tmp_path: Path) -> None:
         own = learned(sums["drawn", int(name[-1]) / 10, CELLS], name[6])
         maps = light_map(part(random, spot=True)).reshape(1, -1, 5)
         assert np.allclose(again.unlikeness(maps), own.unlikeness(maps), rtol=1e-3)
+
+
+def features(
+    random: np.random.Generator, cells: int, spot: int | None
+) -> NDArray[np.float32]:
+    maps = random.normal(size=(cells**2, FEATURES)).astype(np.float32)
+    maps += np.linspace(0, 3, cells**2, dtype=np.float32)[:, None]
+    if spot is not None:
+        maps[spot, ::2] += 3
+        maps[spot, 1::2] -= 3
+    return maps
+
+
+def test_the_ten_settings_each_find_a_planted_cell_and_what_is_beside_it() -> None:
+    assert [setting.name for setting in SETTINGS] == [
+        f"{name}-{margin}"
+        for name in ("a14", "a28", "b14", "b28", "c14")
+        for margin in (1, 2)
+    ]
+    random = np.random.default_rng(7)
+    sums = {}
+    for cells in (14, 28):
+        for margin in (0.1, 0.2):
+            own = empty_sums(cells)
+            for _ in range(6):
+                maps = np.stack([features(random, cells, None) for _ in range(25)])
+                own.add(maps, np.ones((25, cells**2), dtype=np.bool_))
+            sums["drawn", margin, cells] = own
+    good = learned_settings(sums)
+    assert len(good) == 10
+    for setting in SETTINGS:
+        row, column = setting.cells // 2, setting.cells // 4
+        maps = features(random, setting.cells, row * setting.cells + column)
+        size = SIDE / setting.cells
+        hole = [column * size, row * size, size, size]
+        shown = np.zeros((SIDE, SIDE, 3), np.uint8)
+        crop = Crop(about(holes=[hole], margin=setting.margin), shown)
+        seen = seen_by(good["drawn", setting.name], maps, crop, setting.cells)
+        assert divmod(seen.cell, setting.cells) == (row, column), setting.name
+        assert seen.beside is not None
+        assert seen.beside < seen.value
+        assert seen.middle < seen.value
+        alone = seen_by(
+            good["drawn", setting.name], maps, Crop(about(), shown), setting.cells
+        )
+        assert alone.beside is None
+        assert alone.value == seen.value
+
+
+def test_a_hole_reaches_two_cells_of_the_fine_map_round_the_defect() -> None:
+    crop = Crop(about(), np.zeros((SIDE, SIDE, 3), np.uint8))
+    left = outside([[80.0, 80.0, 8.0, 8.0]], crop, 28)
+    gone = np.argwhere(~left)
+    assert gone.min(axis=0).tolist() == [8, 8]
+    assert gone.max(axis=0).tolist() == [12, 12]

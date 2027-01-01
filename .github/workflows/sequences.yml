@@ -18,6 +18,7 @@ on:
           - the evidence on calibration
           - the light pointer on calibration
           - which way the boards of the fit lie
+          - the verifier of the fit
       shifts:
         description: For the tracker or the evidence, a run whose reading is taken instead of made again
         type: string
@@ -375,3 +376,11 @@ jobs:
     uses: ./.github/workflows/verifier.yml
     with:
       stage: turn
+
+  verifier-fit:
+    if: inputs.make == 'the verifier of the fit'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/verifier.yml
+    with:
+      stage: fit

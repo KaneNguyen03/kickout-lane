@@ -4,14 +4,13 @@ import type { Box } from "./scene.ts";
 const MIDDLE = [0.3, 0.7] as const;
 const BAND = [8 / 476, 55 / 476] as const;
 const BLUE_ROW = 0.3;
+const BLUER = 20;
 
 export type Pins = { readonly above: number; readonly below: number };
 
 export const pinsOf = (
   { data, width, height }: Rgb,
   [x, , w]: Box,
-  isBlue: (r: number, g: number, b: number) => boolean = (r, _, b) =>
-    b - r > 0.15 * Math.max(b, 1),
 ): Pins | null => {
   const from = Math.max(0, Math.floor(x + MIDDLE[0] * w));
   const to = Math.min(width, Math.floor(x + MIDDLE[1] * w));
@@ -21,13 +20,7 @@ export const pinsOf = (
     (row) => {
       let blue = 0;
       for (let column = from; column < to; column += 1) {
-        blue += isBlue(
-          at(row, column, 0),
-          at(row, column, 1),
-          at(row, column, 2),
-        )
-          ? 1
-          : 0;
+        blue += at(row, column, 2) - at(row, column, 0) > BLUER ? 1 : 0;
       }
       return blue > BLUE_ROW * (to - from);
     },

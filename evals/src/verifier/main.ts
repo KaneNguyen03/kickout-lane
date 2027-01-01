@@ -4,9 +4,10 @@ import {
   cropOf,
   decodeJpeg,
   frameAt,
-  pinsOf,
+  liesPinsUp,
   prepare,
   squareOf,
+  streamOf,
   type Condition,
 } from "@kickout-lane/core";
 import { entriesOf, shardOf, type Job } from "../harness/choice.ts";
@@ -19,9 +20,16 @@ import {
   fitCrops,
   inCrop,
   middleLooks,
+  type Cut,
 } from "./crops.ts";
 import { pointedIn, type Look } from "./hits.ts";
-import { fitPictures, fitPlan, framesToFit, pinsUpOf } from "./pictures.ts";
+import {
+  FIT_SEED,
+  fitPictures,
+  fitPlan,
+  framesToFit,
+  holesOf,
+} from "./pictures.ts";
 import { sheafAt } from "./sheaf.ts";
 
 const [command = "", ...rest] = host.argv.slice(2);
@@ -37,21 +45,45 @@ const ofCategory = ({ category }: { readonly category: string }) =>
   option("category", category) === category;
 const prefix = () => option("out", "crops");
 
+const SPOILED = CONDITIONS.filter(
+  (one) => one.kind !== "clean" && one.level !== "severe",
+);
+const isAsked = (name: string) => rest.includes(`--${name}`);
+
 const fit = () => {
   const sheaf = sheafAt(prefix());
-  const pictures = shard(fitPictures().filter(ofCategory));
+  const pictures = shard(
+    fitPictures()
+      .filter(ofCategory)
+      .filter(({ heldOut }) => heldOut === isAsked("held-out")),
+  );
   for (const picture of pictures) {
-    fitCrops(picture, CLEAN, sheaf);
+    const spoiled =
+      SPOILED[
+        streamOf(FIT_SEED, "spoiled", picture.id).integer(SPOILED.length)
+      ] ?? CLEAN;
+    for (const condition of isAsked("spoiled") ? [CLEAN, spoiled] : [CLEAN]) {
+      fitCrops(picture, condition, sheaf);
+    }
   }
   say(`${sheaf.close()} crops of ${pictures.length} pictures of the fit`);
 };
 
-const jobs = (): readonly Job[] =>
-  shard(
+const jobs = (): readonly Job[] => {
+  const condition = [CLEAN, ...SPOILED].find(
+    (one) => conditionName(one) === option("condition", "clean"),
+  );
+  if (!condition) {
+    throw new Error(
+      `no condition ${option("condition", "clean")} is read here`,
+    );
+  }
+  return shard(
     entriesOf("calibration")
       .filter(ofCategory)
-      .map((entry) => ({ entry, condition: CLEAN })),
+      .map((entry) => ({ entry, condition })),
   );
+};
 
 const WAYS = {
   crops: addCrops,
@@ -60,39 +92,33 @@ const WAYS = {
 
 const looks = async () => {
   const sheaf = sheafAt(prefix());
-  const pinsUp = pinsUpOf();
+  const holes = holesOf();
   const cut = WAYS[option("as", "crops") === "cutouts" ? "cutouts" : "crops"];
-  const add: Parameters<typeof middleLooks>[2] = (image, named, boxes, up) => {
-    cut(sheaf, image, named, boxes, up);
+  const add: Cut = (image, named, boxes, further) => {
+    cut(sheaf, image, named, boxes, further);
   };
   for (const job of jobs()) {
-    const up = pinsUp.get(job.entry.id) === true;
     if (option("frames", "every") === "middle") {
-      middleLooks(job, up, add);
+      middleLooks(job, add);
     } else {
-      await everyLook(job, "true", up, add);
+      await everyLook(
+        job,
+        option("boxes", "true") === "bent" ? "bent" : "true",
+        (part) => holes.get(job.entry.id)?.get(part) ?? [],
+        add,
+      );
     }
   }
   say(`${sheaf.close()} ${option("as", "crops")} of calibration`);
 };
 
 const turn = () => {
-  const ways = {
-    "a seventh of the blue": undefined,
-    "40 of 255": (r: number, _: number, b: number) => b - r > 40,
-    "20 of 255": (r: number, _: number, b: number) => b - r > 20,
-    "a quarter of the blue": (r: number, _: number, b: number) =>
-      b - r > 0.25 * Math.max(b, 1),
-  };
-  const right = new Map<string, [right: number, of: number, up: number]>();
+  const right = new Map<string, readonly [right: number, of: number]>();
   const boards = shard(
     fitPictures().filter(({ category }) => category === "pcb1"),
   );
   boards.forEach((picture, i) => {
-    const spoiled = CONDITIONS.filter(
-      (one) => one.kind !== "clean" && one.level !== "severe",
-    );
-    for (const condition of [CLEAN, spoiled[i % spoiled.length] ?? CLEAN]) {
+    for (const condition of [CLEAN, SPOILED[i % SPOILED.length] ?? CLEAN]) {
       const plan = fitPlan(picture, condition);
       const scaled = prepare(
         decodeJpeg(files.readFileSync(picture.file)),
@@ -112,17 +138,10 @@ const turn = () => {
         for (const margin of MARGINS) {
           const square = squareOf(box, margin);
           const crop = cropOf(image, square);
-          for (const [name, isBlue] of Object.entries(ways)) {
-            const pins = pinsOf(crop, inCrop(box, square, false), isBlue);
-            const isUp = pins !== null && pins.above > pins.below;
-            const key = `${conditionName(condition)}, margin ${margin}, ${name}`;
-            const own = right.get(key) ?? [0, 0, 0];
-            right.set(key, [
-              own[0] + (isUp === picture.pinsUp ? 1 : 0),
-              own[1] + 1,
-              own[2] + (picture.pinsUp ? 1 : 0),
-            ]);
-          }
+          const isUp = liesPinsUp(crop, inCrop(box, square, false));
+          const key = `${conditionName(condition)}, margin ${margin}`;
+          const [found, all] = right.get(key) ?? [0, 0];
+          right.set(key, [found + (isUp === picture.pinsUp ? 1 : 0), all + 1]);
         }
       }
     }

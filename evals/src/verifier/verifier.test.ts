@@ -14,7 +14,7 @@ import { sceneOf } from "../harness/scenes.ts";
 import { sightOf } from "../harness/sight.ts";
 import { addCrops } from "./crops.ts";
 import { placeOf, pointedBy, type Look } from "./hits.ts";
-import { fitPictures, fitPlan, framesToFit, pinsUpOf } from "./pictures.ts";
+import { fitPictures, fitPlan, framesToFit, holesOf } from "./pictures.ts";
 import type { About, sheafAt } from "./sheaf.ts";
 
 const CLEAN = { kind: "clean" } as const;
@@ -50,7 +50,7 @@ describe("the crops that are written", () => {
 
   it("name the part's box and its near neighbours in the crop's own pixels", () => {
     const { all, sheaf } = kept();
-    addCrops(sheaf, image, named, boxes, false);
+    addCrops(sheaf, image, named, boxes, { pinsUp: false });
     expect(all.map(({ about }) => about.margin)).toEqual([0.1, 0.2]);
     const [first] = all;
     expect(first?.about.region).toEqual([470, 220, 120, 120]);
@@ -68,10 +68,10 @@ describe("the crops that are written", () => {
 
   it("turn box and neighbours with the board, and a place turns back", () => {
     const { all, sheaf } = kept();
-    addCrops(sheaf, image, named, boxes, true);
+    addCrops(sheaf, image, named, boxes, { pinsUp: true });
     const [turned] = all;
     const { all: straight, sheaf: other } = kept();
-    addCrops(other, image, named, boxes, false);
+    addCrops(other, image, named, boxes, { pinsUp: false });
     const brightest = ({ data }: Rgb) => {
       let best = 0;
       for (let i = 0; i < data.length; i += 3) {
@@ -100,7 +100,10 @@ describe("the crops that are written", () => {
 
   it("show a part smaller at the same size of crop, and never larger", () => {
     const { all, sheaf } = kept();
-    addCrops(sheaf, image, named, boxes, false, [null, 50, 5000]);
+    addCrops(sheaf, image, named, boxes, {
+      pinsUp: false,
+      sizes: [null, 50, 5000],
+    });
     expect(all.map(({ about }) => about.seenAt)).toEqual([
       120, 60, 120, 140, 70, 140,
     ]);
@@ -129,7 +132,6 @@ describe("the pictures of the fit", () => {
       expect(share).toBeLessThan(0.25);
     }
     expect(pictures.filter(({ pinsUp }) => pinsUp)).toHaveLength(786);
-    expect([...pinsUpOf().values()].filter(Boolean)).toHaveLength(794);
   });
 
   it("are read in three frames in which as many parts as can be are whole", () => {
@@ -144,6 +146,54 @@ describe("the pictures of the fit", () => {
         );
         expect(whole.length).toBe(picture.parts.length);
       }
+    }
+  });
+});
+
+describe("the hole where the defect was", () => {
+  const holes = holesOf();
+  const entries = entriesOf("calibration");
+
+  it("is the defect of each defective part, and no other part has one", () => {
+    for (const entry of entries.filter(({ label }) => label === "anomaly")) {
+      entry.parts.forEach((_, part) => {
+        const own = holes.get(entry.id)?.get(part) ?? [];
+        expect(own.length > 0, entry.id).toBe(entry.defective[part]);
+        for (const hole of own) {
+          expect(entry.defects).toContainEqual(hole);
+        }
+      });
+    }
+  });
+
+  it("lies at the same place of the part in the normal partner of a cashew or a board", () => {
+    const withHole = entries.filter(
+      ({ id, label }) =>
+        label === "normal" && (holes.get(id)?.get(0) ?? []).length > 0,
+    );
+    expect(new Set(withHole.map(({ category }) => category))).toEqual(
+      new Set(["cashew", "pcb1"]),
+    );
+    expect(withHole.length).toBeGreaterThan(90);
+    const inPart = ([x, y, w, h]: Box, [u, v, p, q]: Box) => [
+      (x - u) / p,
+      (y - v) / q,
+      w / p,
+      h / q,
+    ];
+    for (const entry of withHole) {
+      const other = entries.find(
+        ({ pair, label }) => pair === entry.pair && label === "anomaly",
+      );
+      const [mine, theirs] = [entry, other].map((one) => {
+        const [box] = one?.parts ?? [];
+        const [hole] = holes.get(one?.id ?? "")?.get(0) ?? [];
+        return box && hole ? inPart(hole, box) : [];
+      });
+      expect(mine).toHaveLength(4);
+      mine?.forEach((value, i) => {
+        expect(value).toBeCloseTo(theirs?.[i] ?? NaN, 6);
+      });
     }
   });
 });

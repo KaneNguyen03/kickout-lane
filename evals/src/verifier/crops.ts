@@ -6,6 +6,8 @@ import {
   decodeJpeg,
   frameAt,
   liesInside,
+  liesPinsUp,
+  place,
   prepare,
   resample,
   squareOf,
@@ -57,13 +59,18 @@ const rounded = (box: Box) =>
 const meets = ([x, y, w, h]: Box) =>
   x < CROP_SIDE && y < CROP_SIDE && x + w > 0 && y + h > 0;
 
+export type Further = {
+  readonly pinsUp: boolean | "read";
+  readonly sizes?: readonly (number | null)[];
+  readonly holes?: readonly Box[];
+};
+
 export const addCrops = (
   sheaf: Sheaf,
   image: Rgb,
   named: Named,
   boxes: readonly Box[],
-  isTurned: boolean,
-  sizes: readonly (number | null)[] = [null],
+  { pinsUp, sizes = [null], holes = [] }: Further,
 ) => {
   const box = boxes[named.at];
   if (!box) {
@@ -81,6 +88,11 @@ export const addCrops = (
               height: CROP_SIDE,
             })
           : cropOf(image, square);
+      const isTurned =
+        pinsUp === "read"
+          ? liesPinsUp(crop, inCrop(box, square, false))
+          : pinsUp;
+      const here = (one: Box) => inCrop(one, square, isTurned);
       sheaf.add(
         {
           ...named,
@@ -88,12 +100,13 @@ export const addCrops = (
           region: [square.left, square.top, square.size, square.size],
           seenAt: Math.min(seenAt, square.size),
           turned: isTurned,
-          box: rounded(inCrop(box, square, isTurned)),
+          box: rounded(here(box)),
           others: boxes
             .filter((_, other) => other !== named.at)
-            .map((other) => inCrop(other, square, isTurned))
+            .map(here)
             .filter(meets)
             .map(rounded),
+          holes: holes.map(here).map(rounded),
         },
         isTurned ? turned(crop) : crop,
       );
@@ -141,19 +154,19 @@ export const fitCrops = (
           heldOut: picture.heldOut,
         },
         boxes,
-        picture.pinsUp,
-        [null, smaller],
+        { pinsUp: picture.pinsUp, sizes: [null, smaller] },
       );
     });
   }
 };
 
-type Cut = (
+export type Cut = (
   image: Rgb,
   named: Named,
   boxes: readonly Box[],
-  pinsUp: boolean,
+  further: Further,
 ) => void;
+type Hole = (part: number) => readonly Box[];
 
 const nameOf = (
   { entry, condition }: Job,
@@ -173,7 +186,7 @@ const nameOf = (
 export const everyLook = async (
   job: Job,
   kind: Kind,
-  pinsUp: boolean,
+  holeIn: Hole,
   cuts: Cut,
 ) => {
   const { entry } = job;
@@ -184,10 +197,11 @@ export const everyLook = async (
     liesInside(box) && box[2] >= NARROWEST;
   for (const index of await LINES.phone.at.worked(plan)) {
     const handed = belt.frames.get(index)?.handed ?? [];
-    const image = handed.some(isLook)
-      ? frameAt(plan, scaled, boxesOf(entry), index).image
+    const shown = handed.some(isLook)
+      ? frameAt(plan, scaled, boxesOf(entry), index)
       : null;
-    if (!image) {
+    const image = shown?.image;
+    if (!shown || !image) {
       continue;
     }
     handed.forEach((one, at) => {
@@ -196,14 +210,19 @@ export const everyLook = async (
           image,
           nameOf(job, index, at, one.of),
           handed.map(({ box }) => box),
-          pinsUp,
+          {
+            pinsUp: entry.category === "pcb1" ? "read" : false,
+            holes: one.of
+              .flatMap(holeIn)
+              .map((hole) => place(hole, entry, scaled, shown.pose).box),
+          },
         );
       }
     });
   }
 };
 
-export const middleLooks = (job: Job, pinsUp: boolean, cuts: Cut) => {
+export const middleLooks = (job: Job, cuts: Cut) => {
   const { entry, condition } = job;
   const plan = jobPlan(job);
   const scaled = prepare(decodeEntry(entry), plan);
@@ -219,7 +238,7 @@ export const middleLooks = (job: Job, pinsUp: boolean, cuts: Cut) => {
         image,
         nameOf(job, index, part, [part]),
         parts.map(({ box }) => box),
-        pinsUp,
+        { pinsUp: entry.category === "pcb1" ? "read" : false },
       );
     }
   });
@@ -261,6 +280,7 @@ export const addCutouts = (
       turned: false,
       box: [0, 0, cutout.width, cutout.height],
       others: [],
+      holes: [],
     },
     cutout,
   );
