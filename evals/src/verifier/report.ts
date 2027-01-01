@@ -6,7 +6,7 @@ import {
   settledIn,
   type Questions,
 } from "./answered.ts";
-import type { Figures } from "./figures.ts";
+import { AFTER, LEVELS, type Figures } from "./figures.ts";
 import { SUMS } from "./inspect.ts";
 import { LEARNED, type Learned } from "./learned.ts";
 import { CATEGORIES, RUNS, runOf, type Runs } from "./runs.ts";
@@ -42,7 +42,6 @@ export const readReport = () => ({
 });
 type Report = ReturnType<typeof readReport>;
 
-const LEVELS = ["clean", "mild", "moderate"] as const;
 const NONE = "–";
 const two = (value: number | null | undefined) =>
   value === null || value === undefined ? NONE : value.toFixed(2);
@@ -131,8 +130,8 @@ const PHONE = SUMS[0]?.name ?? "";
 
 export const partTable = (report: Report): Table => [
   [
-    "Parts as they were tracked, at 173 ms",
-    "Tracked",
+    "Parts at 173 ms",
+    "Looked at, each at one part",
     "Sum reached a side",
     "Was what it said",
     "Of those called bad",
@@ -183,6 +182,61 @@ export const looksTable = (report: Report): Table => [
   ],
   ...levels(report, PHONE, ({ byLooks }) => byLooks.map(share)),
 ];
+
+export const signsTable = ({ figures }: Report): Table => [
+  [
+    "Sums with the right sign when nothing stops, of the same parts",
+    "Parts",
+    ...AFTER.map((looks) => `after ${looks} looks`),
+  ],
+  ...CATEGORIES.flatMap((category) =>
+    LEVELS.flatMap((level) => {
+      const signs = own(figures, category).signs[level];
+      if (!signs) {
+        throw new Error(`${category} has no signs on ${level} belts`);
+      }
+      return (["good", "defective"] as const).map((side) => [
+        `${category}, ${level}, ${side}`,
+        String(signs[side].parts),
+        ...signs[side].right.map(String),
+      ]);
+    }),
+  ),
+];
+
+export const wholeTable = ({ verdicts }: Report): Table => {
+  const { rows } = readJson<{
+    rows: { set: string; category: string; subset: string; auroc: number }[];
+  }>("data/background.json");
+  return [
+    [
+      "AUROC of whole pictures, clean, 30 a second, 100 pictures",
+      ...CATEGORIES,
+    ],
+    [
+      "each by its highest part [95%]",
+      ...inAll((category) => {
+        const [found] = own(verdicts, category).wholePictures;
+        return found
+          ? `${two(found.value)} [${two(found.low)}, ${two(found.high)}]`
+          : NONE;
+      }),
+    ],
+    [
+      "the background alone, without the part",
+      ...inAll((category) =>
+        two(
+          rows.find(
+            (row) =>
+              row.category === category &&
+              row.subset === "the turns, calibration" &&
+              row.set === "cloth not matched on, and the part's own colour",
+          )?.auroc,
+        ),
+      ),
+    ],
+  ];
+};
 
 export const wordTable = ({ verdicts }: Report, line: string): Table => {
   const conditions = own(verdicts, CATEGORIES[0]).words.filter(
@@ -300,16 +354,26 @@ export const ratioTable = ({ learned }: Report): Table => [
 export const nothingTable = ({ figures }: Report): Table => {
   const ranked = (
     found:
-      | { readonly auroc: number | null; readonly of: readonly number[] }
+      | {
+          readonly auroc: number | null;
+          readonly between: readonly [number, number] | null;
+          readonly of: readonly number[];
+        }
       | undefined,
-  ) => (found ? `${two(found.auroc)} (${found.of.join(" and ")})` : NONE);
+  ) =>
+    found
+      ? `${two(found.auroc)} [${(found.between ?? []).map(two).join(", ")}] (${found.of.join(" and ")})`
+      : NONE;
   const names = [
     "good parts of defective pictures against those of normal ones",
     "defective pictures without their defect against normal ones",
     "normal ones of the rare session against the others",
   ] as const;
   return [
-    ["AUROC by the part, clean (parts)", ...CATEGORIES],
+    [
+      "AUROC by the part, clean [95%, drawn by pictures] (parts)",
+      ...CATEGORIES,
+    ],
     ...names.map((name) => [
       `no defect: ${name}`,
       ...inAll((category) =>
@@ -500,6 +564,7 @@ export const everyTable = (report = readReport()): readonly Table[] => [
   sumTable(report),
   leastTable(report),
   looksTable(report),
+  signsTable(report),
   ...SUMS.map(({ name }) => wordTable(report, name)),
   bentTable(report),
   barTable(report),
@@ -510,4 +575,5 @@ export const everyTable = (report = readReport()): readonly Table[] => [
   worthTable(report),
   sizeTable(report),
   strangeTable(report),
+  wholeTable(report),
 ];

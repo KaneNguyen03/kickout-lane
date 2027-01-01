@@ -25,8 +25,9 @@ on:
           - the network's statistics
           - the look, tried on calibration
           - the one look at test
+          - the look at test, counted again
       shifts:
-        description: For the tracker, the evidence or the verifier's questions, a run whose reading is taken instead of made again
+        description: For the tracker, the evidence, the verifier's questions or the look counted again, a run whose reading is taken instead of made again
         type: string
         default: ""
 
@@ -449,3 +450,14 @@ jobs:
     with:
       stage: look
       set: test
+
+  look-counted:
+    if: inputs.make == 'the look at test, counted again'
+    permissions:
+      actions: read
+      contents: read
+    uses: ./.github/workflows/look.yml
+    with:
+      stage: count
+      set: test
+      scores: ${{ inputs.shifts }}

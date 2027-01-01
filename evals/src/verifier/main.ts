@@ -45,7 +45,14 @@ import type { Seen } from "../evidence/seen.ts";
 import { opaqueName } from "../harness/scenes.ts";
 import { figuresFrom } from "./figures.ts";
 import { framesAskedFor, inspected, type Inspected } from "./inspect.ts";
-import { LEARNED, learnedFrom, type Learned } from "./learned.ts";
+import {
+  LEARNED,
+  kindOf,
+  learnedFrom,
+  taughtBy,
+  type Fitted,
+  type Learned,
+} from "./learned.ts";
 import { dealtOut, pointingsFrom } from "./points.ts";
 import { everyTable } from "./report.ts";
 import { RUNS, askedOf, runOf, runsFrom, shapesOf } from "./runs.ts";
@@ -55,6 +62,7 @@ import { verdictsFrom } from "./verdicts.ts";
 const [command = "", ...rest] = host.argv.slice(2);
 const option = (name: string, fallback: string) =>
   rest[rest.indexOf(`--${name}`) + 1 || rest.length] ?? fallback;
+const CATEGORIES = ["candle", "capsules", "cashew", "pcb1"];
 const isAsked = (name: string) => rest.includes(`--${name}`);
 const listOf = (name: string, fallback: string) =>
   option(name, fallback).split(",");
@@ -189,23 +197,42 @@ const inspect = async () => {
   );
 };
 
+const short = (value: number) => Number(value.toPrecision(6));
+const shortened = ({ slope, height, limit }: Fitted): Fitted => ({
+  slope: short(slope),
+  height: short(height),
+  limit: short(limit),
+});
+
 const learn = () => {
-  const category = option("category", "");
-  const { all, folds, what } = runOf(category);
-  const [held, looked] = [true, false].map((isHeld) =>
-    given()
-      .filter(
-        (path) => (path.split("/").pop() ?? "").startsWith("held-") === isHeld,
-      )
-      .flatMap((path) => readJson<Look[]>(path)),
-  );
-  const learned = learnedFrom(category, looked ?? [], held ?? [], {
-    all,
-    folds,
-    what,
+  const lines = CATEGORIES.map((category) => {
+    const paths = given().filter((path) =>
+      (path.split("/").pop() ?? "").includes(`-${category}-`),
+    );
+    const byKind = new Map<string, Look[]>();
+    for (const path of paths) {
+      const kind = kindOf(path, category);
+      const own = byKind.get(kind) ?? [];
+      byKind.set(kind, own);
+      for (const look of taughtBy(kind, readJson<Look[]>(path))) {
+        own.push(look);
+      }
+    }
+    if (byKind.size !== SPOILED.length + 2) {
+      throw new Error(`${byKind.size} kinds of files teach ${category}`);
+    }
+    const heldOut = byKind.get("held") ?? [];
+    byKind.delete("held");
+    const { folds, all } = learnedFrom(
+      category,
+      [...byKind.values()].flat(),
+      heldOut,
+      runOf(category),
+    );
+    const own = { folds: folds.map(shortened), all: shortened(all) };
+    return `"${category}": ${JSON.stringify(own)}`;
   });
-  say(JSON.stringify(learned));
-  writeJson(option("out", "learned.json"), { [category]: learned });
+  files.writeFileSync(option("out", LEARNED), `{\n${lines.join(",\n")}\n}\n`);
 };
 
 const figures = () => {
@@ -269,6 +296,26 @@ const time = () => {
       `${category}, ${size} px: ${(nearestRank(took, 0.5) ?? 0).toFixed(2)} ms, p95 ${(nearestRank(took, 0.95) ?? 0).toFixed(2)} ms, ${TIMES} crops`,
     );
   }
+};
+
+const turnsOfBoards = () => {
+  const turnedIn = new Map(
+    readJson<{ images: { id: string; turned: boolean | null }[] }>(
+      "data/manifest.json",
+    ).images.map(({ id, turned }) => [id, turned === true]),
+  );
+  const found = [CLEAN, ...SPOILED].map(conditionName).map((name) => {
+    const looks = given()
+      .filter((path) =>
+        (path.split("/").pop() ?? "").startsWith(`${name}-pcb1-`),
+      )
+      .flatMap((path) => readJson<Look[]>(path));
+    const wrong = looks.filter(
+      ({ picture, turned }) => turned !== turnedIn.get(picture),
+    ).length;
+    return [name, [wrong, looks.length]] as const;
+  });
+  writeJson(option("out", "turns.json"), Object.fromEntries(found));
 };
 
 const verdicts = () => {
@@ -357,8 +404,6 @@ const point = () => {
   writeJson(option("out", "points.json"), points);
 };
 
-const CATEGORIES = ["candle", "capsules", "cashew", "pcb1"];
-
 const keep = (path: string, read: Questions["read"]) => {
   const run = Number(option("run", ""));
   const lines = Object.entries(read).map(
@@ -433,6 +478,7 @@ const commands: Readonly<Record<string, () => void | Promise<void>>> = {
   learn,
   figures,
   points,
+  "turns-of-boards": turnsOfBoards,
   time,
   verdicts,
   tries,

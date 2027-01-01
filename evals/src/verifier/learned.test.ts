@@ -1,13 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { entriesOf } from "../harness/choice.ts";
 import { foldOf } from "./choose.ts";
+import { foldFor } from "./crops.ts";
 import type { Look } from "./hits.ts";
 import {
   aurocOf,
+  kindOf,
   learnedFrom,
   limitFrom,
   rightOfTheSure,
   samplesOf,
+  taughtBy,
   toldOf,
 } from "./learned.ts";
 
@@ -173,5 +176,64 @@ describe("what is counted of looks", () => {
     expect(aurocOf([3, 2], [1, 2])).toBe((1 + 1 + 1 + 0.5) / 4);
     expect(aurocOf([1], [2])).toBe(0);
     expect(aurocOf([], [2])).toBeNull();
+  });
+});
+
+describe("a picture of another set", () => {
+  const [test] = entriesOf("test");
+  const [own] = entries("candle", "anomaly");
+
+  it("has no fold, and is told by what is frozen", () => {
+    expect(test && foldFor(test)).toBeNull();
+    expect(own && foldFor(own)).toBe(foldOf(own?.pair ?? ""));
+    const fitted = (slope: number) => ({ slope, height: 0, limit: 99 });
+    const learned = {
+      folds: [1, 2, 3, 4, 5].map(fitted),
+      all: fitted(10),
+    };
+    const at = (fold: number | null) =>
+      toldOf(
+        look({ fold, found: { a: [0, 1, 0], b: [0, 1, 0] } }),
+        [0, 0, 1, 1],
+        RUN,
+        learned,
+      ).ratio;
+    expect(at(1)).toBe(2);
+    expect(at(null)).toBe(10);
+  });
+
+  it("stops the count when it is not among those that are read", () => {
+    const stranger = look({ picture: test?.id ?? "", found: { a: [0, 1] } });
+    const count = (from?: Parameters<typeof samplesOf>[3]) =>
+      samplesOf([stranger], "candle", () => "a", from);
+    expect(() => count()).toThrow("is none of the pictures that are read");
+    expect(() => count(test ? [test] : [])).not.toThrow();
+  });
+});
+
+describe("the files that teach the ratio", () => {
+  it("are the 17 conditions and the held-out fifth, by name", () => {
+    expect(kindOf("a/b/dim-mild-candle-0-1.json", "candle")).toBe("dim-mild");
+    expect(kindOf("held-candle-0-1.json", "candle")).toBe("held");
+    for (const name of ["bent", "sizes", "turns", "painted", "dim-severe"]) {
+      expect(() => kindOf(`x/${name}-candle-0-1.json`, "candle")).toThrow(
+        "does not learn from",
+      );
+    }
+    expect(() => kindOf("x/clean-cashew-0-1.json", "candle")).toThrow();
+  });
+
+  it("hold no look that is turned, made smaller, of another condition or without its fold", () => {
+    expect(taughtBy("clean", [look({})])).toHaveLength(1);
+    for (const other of [
+      look({ turn: 90 }),
+      look({ size: 80 }),
+      look({ condition: "dim-mild" }),
+      look({ fold: null }),
+    ]) {
+      expect(() => taughtBy("clean", [look({}), other])).toThrow("is turned");
+    }
+    expect(taughtBy("held", [look({ size: 80, fold: null })])).toHaveLength(1);
+    expect(() => taughtBy("held", [look({ fold: 1 })])).toThrow();
   });
 });

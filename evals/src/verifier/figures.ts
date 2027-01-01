@@ -1,12 +1,20 @@
-import { conditionName, type Box, type Condition } from "@kickout-lane/core";
+import {
+  NO_EVIDENCE,
+  conditionName,
+  withLook,
+  type Box,
+  type Condition,
+} from "@kickout-lane/core";
 import { truthOf } from "../evidence/scorers.ts";
 import { entriesOf } from "../harness/choice.ts";
-import { mean, nearestRank } from "../harness/statistics.ts";
+import { bootstrap, mean, nearestRank } from "../harness/statistics.ts";
+import type { Entry } from "../sequences/catalogue.ts";
 import { CLEAN, SPOILED } from "./answered.ts";
 import { cellsOf, pointedIn, type Look } from "./hits.ts";
 import {
   WITH_ITSELF,
   aurocOf,
+  entryFrom,
   isStrange,
   readOf,
   rightOfTheSure,
@@ -18,9 +26,11 @@ import type { Run } from "./runs.ts";
 
 const RARE_FROM = 462;
 export const LEAST_SIDES = [0.05, 0.1, 0.2, Infinity] as const;
+export const AFTER = [2, 3, 4, 5, 6] as const;
+const ENOUGH = Math.max(...AFTER);
+export const LEVELS = ["clean", "mild", "moderate"] as const;
 
-type Part = {
-  readonly key: string;
+export type Part = {
   readonly bad: boolean;
   readonly anomalous: boolean;
   readonly least: number | null;
@@ -28,153 +38,282 @@ type Part = {
   readonly values: readonly number[];
   readonly besides: readonly number[];
   readonly ratios: readonly number[];
+  readonly sums: readonly number[];
 };
 type Share = readonly [count: number, of: number];
-
-const truths = (category: string) =>
-  new Map(
-    entriesOf("calibration")
-      .filter((entry) => entry.category === category)
-      .map((entry) => [
-        entry.id,
-        { entry, truth: truthOf({ entry, condition: CLEAN }) },
-      ]),
-  );
+export type Files = Readonly<Record<string, readonly Look[]>>;
+export type Reader = {
+  readonly category: string;
+  readonly run: Run;
+  readonly learned: Learned;
+  readonly entries: readonly Entry[];
+};
 
 export const leastOf = (defect: Box | null) =>
   defect && Math.min(defect[2], defect[3]);
 export const groupOf = (least: number) =>
   LEAST_SIDES.findIndex((most) => least <= most + 1e-9);
 
-export const figuresFrom = (
-  category: string,
-  files: Readonly<Record<string, readonly Look[]>>,
+const single = (looks: readonly Look[]) =>
+  looks.filter(({ of }) => of.length === 1);
+const isBadIn = (entries: readonly Entry[]) => {
+  const entryOf = entryFrom(entries);
+  return ({ picture, of }: Look) => {
+    const { label, defective } = entryOf(picture);
+    return label === "anomaly" && defective[of[0] ?? -1] === true;
+  };
+};
+
+export const partsIn = (
+  looks: readonly Look[],
+  { run, learned, entries }: Reader,
+): readonly Part[] => {
+  const entryOf = entryFrom(entries);
+  const isBad = isBadIn(entries);
+  const parts = new Map<string, Look[]>();
+  for (const look of single(looks)) {
+    const key = `${look.picture}, ${look.of[0] ?? -1}`;
+    const own = parts.get(key) ?? [];
+    parts.set(key, own);
+    own.push(look);
+  }
+  return [...parts.values()].flatMap((own) => {
+    const inTurn = [...own].sort((a, b) => a.frame - b.frame);
+    const [first] = inTurn;
+    if (!first) {
+      return [];
+    }
+    const entry = entryOf(first.picture);
+    const bad = isBad(first);
+    const read = inTurn.map((look) => readOf(look, run, learned));
+    const ratios = read.map(({ found, by }) => ratioOf(by, found[1]));
+    let evidence = NO_EVIDENCE;
+    return [
+      {
+        picture: first.picture,
+        anomalous: entry.label === "anomaly",
+        bad,
+        least: bad
+          ? leastOf(
+              truthOf({ entry, condition: CLEAN }).defectInPart[
+                first.of[0] ?? -1
+              ] ?? null,
+            )
+          : null,
+        values: read.map(({ found }) => found[1]),
+        besides: read.flatMap(({ found }) =>
+          typeof found[3] === "number" ? [found[3]] : [],
+        ),
+        ratios,
+        sums: read.map(({ found, by }, i) => {
+          evidence = withLook(
+            evidence,
+            isStrange(found, by)
+              ? "not a known part"
+              : { ratio: ratios[i] ?? 0, defectInPart: null },
+          );
+          return evidence.sum;
+        }),
+      },
+    ];
+  });
+};
+
+export const signsIn = (parts: readonly Part[]) => {
+  const enough = parts.filter(({ sums }) => sums.length >= ENOUGH);
+  const counted = (bad: boolean) => {
+    const own = enough.filter((part) => part.bad === bad);
+    return {
+      parts: own.length,
+      right: AFTER.map(
+        (looks) =>
+          own.filter(({ sums }) => {
+            const sum = sums[looks - 1] ?? 0;
+            return bad ? sum > 0 : sum < 0;
+          }).length,
+      ),
+    };
+  };
+  return { good: counted(false), defective: counted(true) };
+};
+type Signs = ReturnType<typeof signsIn>;
+const added = (all: readonly Signs[]): Signs => {
+  const one = (side: keyof Signs) => ({
+    parts: all.reduce((sum, own) => sum + own[side].parts, 0),
+    right: AFTER.map((_, i) =>
+      all.reduce((sum, own) => sum + (own[side].right[i] ?? 0), 0),
+    ),
+  });
+  return { good: one("good"), defective: one("defective") };
+};
+export const signsByLevel = (files: Files, reader: Reader) =>
+  Object.fromEntries(
+    LEVELS.map((level) => [
+      level,
+      added(
+        [CLEAN, ...SPOILED]
+          .map(conditionName)
+          .filter((name) => name.endsWith(level))
+          .map((name) => signsIn(partsIn(files[name] ?? [], reader))),
+      ),
+    ]),
+  );
+
+export const sureIn = (
+  looks: readonly Look[],
+  { category, run, learned, entries }: Reader,
+) => {
+  const folds = [...new Set(looks.map(({ fold }) => fold))];
+  return rightOfTheSure(
+    folds.flatMap((fold) => {
+      const own = looks.filter((look) => look.fold === fold);
+      const by =
+        fold === null ? learned.all : (learned.folds[fold] ?? learned.all);
+      return samplesOf(
+        own,
+        category,
+        (look) => readOf(look, run, learned).name,
+        entries,
+      ).map((sample) => ({ ...sample, ratio: ratioOf(by, sample.score) }));
+    }),
+  );
+};
+
+export const strangeIn = (
+  looks: readonly Look[],
+  { run, learned, entries }: Reader,
+) => {
+  const isBad = isBadIn(entries);
+  return {
+    good: strangeOf(
+      single(looks).filter((look) => !isBad(look)),
+      run,
+      learned,
+    ),
+    bad: strangeOf(single(looks).filter(isBad), run, learned),
+  };
+};
+const strangeOf = (
+  looks: readonly Look[],
   run: Run,
   learned: Learned,
-) => {
-  const known = truths(category);
-  const clean = files["clean"] ?? [];
-  const nameOf = (look: Look) => readOf(look, run, learned).name;
+): Share => [
+  looks.filter((look) => {
+    const { found, by } = readOf(look, run, learned);
+    return isStrange(found, by);
+  }).length,
+  looks.length,
+];
 
-  const partsIn = (looks: readonly Look[]): readonly Part[] => {
-    const parts = new Map<string, Look[]>();
-    for (const look of looks) {
-      const [part, ...more] = look.of;
-      if (part !== undefined && more.length === 0) {
-        const key = `${look.picture}, ${part}`;
-        const own = parts.get(key) ?? [];
-        parts.set(key, own);
-        own.push(look);
-      }
-    }
-    return [...parts].flatMap(([key, own]) => {
-      const [first] = own;
-      const one = known.get(first?.picture ?? "");
-      const part = first?.of[0];
-      if (!first || !one || part === undefined) {
-        return [];
-      }
-      const read = own.map((look) => readOf(look, run, learned));
-      return [
-        {
-          key,
-          picture: first.picture,
-          anomalous: one.entry.label === "anomaly",
-          bad: one.truth.defective[part] === true,
-          least: leastOf(one.truth.defectInPart[part] ?? null),
-          values: read.map(({ found }) => found[1]),
-          besides: read.flatMap(({ found }) =>
-            typeof found[3] === "number" ? [found[3]] : [],
-          ),
-          ratios: read.map(({ found, by }) => ratioOf(by, found[1])),
-        },
-      ];
-    });
+const meanOf = (part: Part, what: "values" | "besides" | "ratios") =>
+  mean(part[what]);
+export const ranked = (
+  over: readonly Part[],
+  under: readonly Part[],
+  overBy: "values" | "besides" = "values",
+  underBy: "values" | "besides" = overBy,
+) => {
+  const sides = [
+    ...over.map((part) => ({
+      picture: part.picture,
+      isOver: true,
+      value: meanOf(part, overBy),
+    })),
+    ...under.map((part) => ({
+      picture: part.picture,
+      isOver: false,
+      value: meanOf(part, underBy),
+    })),
+  ].flatMap(({ value, ...one }) => (value === null ? [] : [{ ...one, value }]));
+  const auroc = (all: typeof sides) =>
+    aurocOf(
+      all.flatMap(({ isOver, value }) => (isOver ? [value] : [])),
+      all.flatMap(({ isOver, value }) => (isOver ? [] : [value])),
+    );
+  const byPicture = new Map<string, typeof sides>();
+  for (const one of sides) {
+    byPicture.set(one.picture, [...(byPicture.get(one.picture) ?? []), one]);
+  }
+  return {
+    auroc: auroc(sides),
+    between: bootstrap([...byPicture.values()], (drawn) => auroc(drawn.flat())),
+    of: [
+      sides.filter(({ isOver }) => isOver).length,
+      sides.filter(({ isOver }) => !isOver).length,
+    ] as const,
   };
-  const parts = partsIn(clean);
-  const means = (
-    which: readonly Part[],
-    what: "values" | "besides" | "ratios",
-  ) =>
-    which.flatMap((part) => {
-      const own = mean(part[what]);
-      return own === null ? [] : [own];
-    });
-  const ranked = (over: readonly number[], under: readonly number[]) => ({
-    auroc: aurocOf(over, under),
-    of: [over.length, under.length] as const,
-  });
+};
+
+export const withoutADefectIn = (category: string, parts: readonly Part[]) => {
   const bad = parts.filter((part) => part.bad);
   const good = parts.filter((part) => !part.bad);
   const normal = good.filter(({ anomalous }) => !anomalous);
-  const numberOf = (picture: string) => Number(picture.split("/").pop());
-  const isRare = ({ picture }: Part) => numberOf(picture) > RARE_FROM;
-
-  const sure = Object.fromEntries(
-    Object.entries(files)
-      .filter(([name]) =>
-        [CLEAN, ...SPOILED].some((one) => conditionName(one) === name),
-      )
-      .map(([name, looks]) => {
-        const own = learned.folds.flatMap((by, fold) =>
-          samplesOf(
-            looks.filter((look) => look.fold === fold),
-            category,
-            nameOf,
-          ).map((sample) => ({
-            ...sample,
-            ratio: ratioOf(by, sample.score),
-          })),
-        );
-        return [name, rightOfTheSure(own)];
-      }),
-  );
-
-  const strangeIn = (looks: readonly Look[]): Share => [
-    looks.filter((look) => {
-      const { found, by } = readOf(look, run, learned);
-      return isStrange(found, by);
-    }).length,
-    looks.length,
-  ];
-  const isBad = ({ picture, of }: Look) =>
-    known.get(picture)?.truth.defective[of[0] ?? -1] === true;
-  const single = (looks: readonly Look[]) =>
-    looks.filter(({ of }) => of.length === 1);
-  const strange = {
-    good: Object.fromEntries(
-      Object.keys(sure).map((name) => [
-        name,
-        strangeIn(single(files[name] ?? []).filter((look) => !isBad(look))),
-      ]),
-    ),
-    bad: Object.fromEntries(
-      Object.keys(sure).map((name) => [
-        name,
-        strangeIn(single(files[name] ?? []).filter(isBad)),
-      ]),
-    ),
-    of: {
-      "a box on nothing": strangeIn(
-        (files["bent"] ?? []).filter(({ of }) => of.length === 0),
+  const isRare = ({ picture }: Part) =>
+    Number(picture.split("/").pop()) > RARE_FROM;
+  if (!WITH_ITSELF.includes(category)) {
+    return {
+      "good parts of defective pictures against those of normal ones": ranked(
+        good.filter(({ anomalous }) => anomalous),
+        normal,
       ),
-      "a box round two parts": strangeIn(
-        (files["bent"] ?? []).filter(({ of }) => of.length > 1),
-      ),
-      ...Object.fromEntries(
-        [
-          ...new Set((files["tries"] ?? []).map(({ condition }) => condition)),
-        ].map((kind) => [
-          kind,
-          strangeIn(
-            (files["tries"] ?? []).filter(
-              ({ condition }) => condition === kind,
-            ),
+    };
+  }
+  return {
+    "defective pictures without their defect against normal ones": ranked(
+      bad,
+      normal,
+      "besides",
+    ),
+    ...(category === "cashew"
+      ? {
+          "normal ones of the rare session against the others": ranked(
+            normal.filter(isRare),
+            normal.filter((part) => !isRare(part)),
           ),
-        ]),
-      ),
-    },
+        }
+      : {}),
   };
+};
+
+export const ofSize = (
+  clean: readonly Look[],
+  sizes: readonly Look[],
+  size: number,
+) => {
+  const own = sizes.filter((look) => look.size === size);
+  if (sizes.length > 0 && own.length !== clean.length) {
+    throw new Error(
+      `${clean.length} looks were cut at ${size} px and ${own.length} came back`,
+    );
+  }
+  return own;
+};
+
+export const figuresFrom = (
+  category: string,
+  files: Files,
+  run: Run,
+  learned: Learned,
+  entries: readonly Entry[] = entriesOf("calibration").filter(
+    (entry) => entry.category === category,
+  ),
+) => {
+  const reader: Reader = { category, run, learned, entries };
+  const clean = files["clean"] ?? [];
+  const parts = partsIn(clean, reader);
+  const bad = parts.filter((part) => part.bad);
+  const good = parts.filter((part) => !part.bad);
+  const normal = good.filter(({ anomalous }) => !anomalous);
+  const conditions = [CLEAN, ...SPOILED]
+    .map(conditionName)
+    .filter((name) => files[name]);
+  const perCondition = <T>(count: (looks: readonly Look[]) => T) =>
+    Object.fromEntries(
+      conditions.map((name) => [name, count(files[name] ?? [])]),
+    );
+  const strange = perCondition((looks) => strangeIn(looks, reader));
+  const bent = files["bent"] ?? [];
+  const tries = files["tries"] ?? [];
 
   const asOne = (look: Look): Look => {
     const { name, found } = readOf(look, run, learned);
@@ -188,25 +327,23 @@ export const figuresFrom = (
     const within = pictures.flatMap((one) =>
       one.within === null ? [] : [one.within],
     );
+    const ratios = partsIn(looks, reader)
+      .filter((part) => !part.bad)
+      .map((part) => meanOf(part, "ratios") ?? 0);
     return {
       hits: pictures.filter(({ hit }) => hit).length,
       of: pictures.length,
       chance: mean(pictures.map(({ chance }) => chance ?? 0)),
       within: mean(within),
       withinOf: within.length,
-      goodCalledBad: (() => {
-        const ratios = partsIn(looks)
-          .filter((part) => !part.bad)
-          .map((part) => mean(part.ratios) ?? 0);
-        return [
-          ratios.filter((ratio) => ratio > 0).length,
-          ratios.length,
-        ] as const;
-      })(),
+      goodCalledBad: [
+        ratios.filter((ratio) => ratio > 0).length,
+        ratios.length,
+      ] as const,
     };
   };
   const bySize = (size: number) =>
-    (files["sizes"] ?? []).filter((look) => look.size === size);
+    hitsOf(ofSize(clean, files["sizes"] ?? [], size));
 
   const painted = (() => {
     const before = new Map(
@@ -259,49 +396,52 @@ export const figuresFrom = (
 
   return {
     category,
-    sure,
-    strange,
-    withoutADefect: WITH_ITSELF.includes(category)
-      ? {
-          "defective pictures without their defect against normal ones": ranked(
-            means(bad, "besides"),
-            means(normal, "besides"),
-          ),
-          ...(category === "cashew"
-            ? {
-                "normal ones of the rare session against the others": ranked(
-                  means(normal.filter(isRare), "values"),
-                  means(
-                    normal.filter((part) => !isRare(part)),
-                    "values",
-                  ),
-                ),
-              }
-            : {}),
-        }
-      : {
-          "good parts of defective pictures against those of normal ones":
-            ranked(
-              means(
-                good.filter(({ anomalous }) => anomalous),
-                "values",
-              ),
-              means(normal, "values"),
+    sure: perCondition((looks) => sureIn(looks, reader)),
+    strange: {
+      good: Object.fromEntries(
+        Object.entries(strange).map(([name, { good: own }]) => [name, own]),
+      ),
+      bad: Object.fromEntries(
+        Object.entries(strange).map(([name, { bad: own }]) => [name, own]),
+      ),
+      of: {
+        "a box on nothing": strangeOf(
+          bent.filter(({ of }) => of.length === 0),
+          run,
+          learned,
+        ),
+        "a box round two parts": strangeOf(
+          bent.filter(({ of }) => of.length > 1),
+          run,
+          learned,
+        ),
+        ...Object.fromEntries(
+          [...new Set(tries.map(({ condition }) => condition))].map((kind) => [
+            kind,
+            strangeOf(
+              tries.filter(({ condition }) => condition === kind),
+              run,
+              learned,
             ),
-        },
+          ]),
+        ),
+      },
+    },
+    signs: signsByLevel(files, reader),
+    withoutADefect: withoutADefectIn(category, parts),
     theHole: WITH_ITSELF.includes(category)
       ? {
-          withTheDefect: ranked(means(bad, "values"), means(bad, "besides")),
-          alone: ranked(means(normal, "values"), means(normal, "besides")),
-          claimed: mean(means(normal, "ratios")),
+          withTheDefect: ranked(bad, bad, "values", "besides"),
+          alone: ranked(normal, normal, "values", "besides"),
+          claimed: mean(normal.flatMap((part) => meanOf(part, "ratios") ?? [])),
         }
       : null,
     painted,
     hits: {
       own: hitsOf(clean),
-      160: hitsOf(bySize(160)),
-      115: hitsOf(bySize(115)),
-      80: hitsOf(bySize(80)),
+      160: bySize(160),
+      115: bySize(115),
+      80: bySize(80),
     },
     turned: files["turns"]
       ? Object.fromEntries(

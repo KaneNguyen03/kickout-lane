@@ -1,4 +1,4 @@
-import { mean } from "../harness/statistics.ts";
+import { bootstrap, mean } from "../harness/statistics.ts";
 import {
   FOLDS,
   errorOfDifference,
@@ -55,6 +55,22 @@ const loses = ({ gain, error }: Difference) => gain < 0 && -gain >= error;
 
 export type At = (where: Where) => readonly Picture[];
 export const overLevels = (read: At) => averaged(LEVELS.map(read));
+
+export const setAgainst = (
+  own: readonly Picture[],
+  other: readonly Picture[],
+  by: "hit" | "within",
+) => {
+  const pairs = own.flatMap((picture, i) => {
+    const [a, b] = [picture[by], other[i]?.[by] ?? null];
+    return a === null || b === null ? [] : [Number(a) - Number(b)];
+  });
+  return {
+    difference: mean(pairs),
+    between: bootstrap(pairs, mean),
+    pictures: pairs.length,
+  };
+};
 
 export const askedAgain = (
   clean: At,

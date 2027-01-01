@@ -150,10 +150,9 @@ const inspect = async () => {
     atThePhone.push(...looks.filter(({ frame }) => worked.has(frame)));
   }
   writeRows(rows);
-  files.writeFileSync(
-    option("phone", "phone.json"),
-    JSON.stringify(atThePhone),
-  );
+  if (rest.includes("--phone")) {
+    files.writeFileSync(option("phone", ""), JSON.stringify(atThePhone));
+  }
 };
 
 const report = () => {
@@ -183,7 +182,6 @@ const report = () => {
             rows: readAll<Inspected>("verdicts"),
             byWhatRuns: byCondition("runs"),
             byTheOther: byCondition("other"),
-            bent: readAll<Look>("runs-bent"),
             sizes: readAll<Look>("runs-sizes"),
           },
           readersOf(own),

@@ -9,6 +9,9 @@ on:
       set:
         default: calibration
         type: string
+      scores:
+        default: ""
+        type: string
 
 permissions: {}
 
@@ -116,11 +119,13 @@ jobs:
         if: inputs.set == 'test'
         run: |
           set -euo pipefail
-          before="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=look-at-test" --jq .total_count)"
-          if [ "$before" != 0 ]; then
-            echo "test has been looked at: an earlier run left its report"
-            exit 1
-          fi
+          for left in scores-of-test look-at-test; do
+            before="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=$left" --jq .total_count)"
+            if [ "$before" != 0 ]; then
+              echo "test has been read: an earlier run left $left"
+              exit 1
+            fi
+          done
 
   read:
     if: inputs.stage == 'look'
@@ -187,11 +192,14 @@ jobs:
               at="crops/$part"
               to="$QUARTER-$part.json"
               verdicts() {
-                local name="$1"
+                local name="$1" phone=()
                 shift
+                if [ "$name" != bent ]; then
+                  phone=(--phone "out/unread-$CATEGORY-runs-$name.$to")
+                fi
                 $look crops "${shard[@]}" --reader runs --seen "$at-seen.json" --out "$at" "$@"
                 read_by "$runs" "$at" "$at-looks.json"
-                $look inspect "${shard[@]}" --seen "$at-seen.json" --looks "$at-looks.json" --phone "out/unread-$CATEGORY-runs-$name.$to" --out "out/unread-$CATEGORY-verdicts.$name-$to" "$@"
+                $look inspect "${shard[@]}" --seen "$at-seen.json" --looks "$at-looks.json" "${phone[@]}" --out "out/unread-$CATEGORY-verdicts.$name-$to" "$@"
                 rm "$at-looks.json"
               }
               for condition in "${conditions[@]}"; do
@@ -211,18 +219,121 @@ jobs:
           for pid in "${pids[@]}"; do
             wait "$pid"
           done
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      - name: to the last steps, where nobody can read them
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
-          name: unread-${{ matrix.category }}-${{ matrix.quarter }}
-          path: out/
-          retention-days: 1
+          path: out
+          key: look-${{ github.run_id }}-${{ inputs.set }}-${{ matrix.category }}-${{ matrix.quarter }}
 
-  report:
+  scores:
     if: inputs.stage == 'look'
     needs: read
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: out
+          key: look-${{ github.run_id }}-${{ inputs.set }}-candle-0
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: out
+          key: look-${{ github.run_id }}-${{ inputs.set }}-candle-1
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: out
+          key: look-${{ github.run_id }}-${{ inputs.set }}-candle-2
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: out
+          key: look-${{ github.run_id }}-${{ inputs.set }}-candle-3
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: out
+          key: look-${{ github.run_id }}-${{ inputs.set }}-capsules-0
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: out
+          key: look-${{ github.run_id }}-${{ inputs.set }}-capsules-1
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: out
+          key: look-${{ github.run_id }}-${{ inputs.set }}-capsules-2
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: out
+          key: look-${{ github.run_id }}-${{ inputs.set }}-capsules-3
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: out
+          key: look-${{ github.run_id }}-${{ inputs.set }}-cashew-0
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: out
+          key: look-${{ github.run_id }}-${{ inputs.set }}-cashew-1
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: out
+          key: look-${{ github.run_id }}-${{ inputs.set }}-cashew-2
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: out
+          key: look-${{ github.run_id }}-${{ inputs.set }}-cashew-3
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: out
+          key: look-${{ github.run_id }}-${{ inputs.set }}-pcb1-0
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: out
+          key: look-${{ github.run_id }}-${{ inputs.set }}-pcb1-1
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: out
+          key: look-${{ github.run_id }}-${{ inputs.set }}-pcb1-2
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: out
+          key: look-${{ github.run_id }}-${{ inputs.set }}-pcb1-3
+          fail-on-cache-miss: true
+      - name: all scores of all four categories are there
+        run: |
+          set -euo pipefail
+          found="$(find out -name 'unread-*.json' | wc -l)"
+          if [ "$found" != 3392 ]; then
+            echo "$found files of 3392"
+            exit 1
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: scores-of-${{ inputs.set }}
+          path: out/
+          retention-days: 90
+
+  count:
+    if: "!cancelled() && (inputs.stage == 'count' || (inputs.stage == 'look' && needs.scores.result == 'success'))"
+    needs: scores
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     permissions:
+      actions: read
       contents: read
     env:
       SET: ${{ inputs.set }}
@@ -236,9 +347,10 @@ jobs:
       - run: npm ci
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
-          pattern: unread-*
+          name: scores-of-${{ inputs.set }}
           path: unread/
-          merge-multiple: true
+          run-id: ${{ inputs.scores || github.run_id }}
+          github-token: ${{ github.token }}
       - name: the whole report, or none
         run: |
           mkdir -p out

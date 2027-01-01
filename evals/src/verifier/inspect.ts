@@ -133,7 +133,7 @@ const handedWith = (
 
 const partsOf = (
   { numbers }: Judged,
-  { truth }: Followed,
+  { truth, belt }: Followed,
   answers: Answers,
 ): readonly OfAPart[] =>
   numbers.flatMap(({ said, looks, lookedAt }) => {
@@ -151,10 +151,11 @@ const partsOf = (
       NO_EVIDENCE,
     );
     const own = views(told);
-    const defect = truth.defectInPart[part] ?? null;
+    const bad = belt.defective[part] === true;
+    const defect = bad ? (truth.defectInPart[part] ?? null) : null;
     return [
       {
-        bad: truth.defective[part] === true,
+        bad,
         least: defect && Math.min(defect[2], defect[3]),
         word: said.verdict,
         stood: sum >= THRESHOLD ? "bad" : sum <= -THRESHOLD ? "good" : null,

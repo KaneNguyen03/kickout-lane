@@ -1,6 +1,8 @@
-import type { Box, Look as Said } from "@kickout-lane/core";
+import { conditionName, type Box, type Look as Said } from "@kickout-lane/core";
 import { entriesOf } from "../harness/choice.ts";
 import { nearestRank } from "../harness/statistics.ts";
+import type { Entry } from "../sequences/catalogue.ts";
+import { CLEAN, SPOILED } from "./answered.ts";
 import { FOLDS } from "./choose.ts";
 import { cellsOf, placeOf, type Found, type Look } from "./hits.ts";
 import {
@@ -24,24 +26,27 @@ export type Learned = {
   readonly all: Fitted;
 };
 
-const defectiveIn = (category: string) =>
-  new Map(
-    entriesOf("calibration")
-      .filter((entry) => entry.category === category)
-      .map((entry) => [
-        entry.id,
-        entry.label === "anomaly" ? entry.defective : null,
-      ]),
-  );
+export const entryFrom = (entries: readonly Entry[]) => {
+  const byId = new Map(entries.map((entry) => [entry.id, entry]));
+  return (picture: string): Entry => {
+    const entry = byId.get(picture);
+    if (!entry) {
+      throw new Error(`${picture} is none of the pictures that are read`);
+    }
+    return entry;
+  };
+};
 
 export const samplesOf = (
   looks: readonly Look[],
   category: string,
   nameOf: (look: Look) => string,
+  entries: readonly Entry[] = entriesOf("calibration"),
 ): readonly Sample[] => {
-  const defective = defectiveIn(category);
+  const entryOf = entryFrom(entries);
   return looks.flatMap((look): readonly Sample[] => {
-    const parts = defective.get(look.picture);
+    const { label, defective } = entryOf(look.picture);
+    const parts = label === "anomaly" ? defective : null;
     const found = look.found[nameOf(look)];
     const [part, ...more] = look.of;
     if (!parts || !found || part === undefined || more.length > 0) {
@@ -67,6 +72,33 @@ export const limitFrom = (middles: readonly number[]) => {
     throw new Error("no look was held out");
   }
   return limit;
+};
+
+const TAUGHT_BY = [CLEAN, ...SPOILED].map(conditionName);
+
+export const kindOf = (path: string, category: string) => {
+  const name = path.split("/").pop() ?? "";
+  const kind = name.split(`-${category}-`)[0] ?? "";
+  if (kind === name || (kind !== "held" && !TAUGHT_BY.includes(kind))) {
+    throw new Error(`the ratio of ${category} does not learn from ${name}`);
+  }
+  return kind;
+};
+
+export const taughtBy = (kind: string, looks: readonly Look[]) => {
+  const other = looks.find(
+    ({ turn, size, condition, fold }) =>
+      turn !== 0 ||
+      (kind === "held"
+        ? fold !== null
+        : size !== null || condition !== kind || fold === null),
+  );
+  if (other) {
+    throw new Error(
+      `a look at ${other.picture} among ${kind} is turned, made smaller or of another kind`,
+    );
+  }
+  return looks;
 };
 
 export const learnedFrom = (

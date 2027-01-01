@@ -258,6 +258,27 @@ def test_light_learns_from_plain_crops_of_its_own_source_and_no_held_out() -> No
         assert abs(noisy - clean).max() > 1
 
 
+@pytest.mark.parametrize("category", ["capsules", "cashew", "pcb1"])
+def test_light_keeps_a_hundredth_of_the_mean_variance_of_its_five(
+    category: str,
+) -> None:
+    sums = Sums.empty(CELLS**2, 5, each=True)
+    random = np.random.default_rng(14)
+    spread = np.array([40.0, 1.0, 1.0, 5.0, 0.1])
+    maps = random.normal(0, 1, (400, CELLS**2, 5)) * spread
+    sums.add(maps.astype(np.float32), np.ones((400, CELLS**2), dtype=np.bool_))
+    fold = THE_FIT if FORMS[category].from_the_fit else 0
+    kept = {Key(category, "plain", CELLS, fold, False, False): sums}
+    whitening = pointer_from(kept, category, False, None).good.whitening
+    steady = np.linalg.inv(whitening @ whitening.transpose(0, 2, 1))
+    seen = maps.astype(np.float32).astype(np.float64)
+    away = seen - seen.mean(axis=0)
+    covariance = np.einsum("ncf,ncg->cfg", away, away) / 400
+    added = steady - covariance
+    middle = np.trace(covariance, axis1=1, axis2=2) / 5
+    assert np.allclose(added, 0.01 * middle[:, None, None] * np.eye(5), atol=1e-6)
+
+
 def test_light_learns_nothing_from_the_fold_that_is_left_out() -> None:
     kept = light_kept(np.random.default_rng(11))
     for category in ("candle", "cashew", "pcb1"):

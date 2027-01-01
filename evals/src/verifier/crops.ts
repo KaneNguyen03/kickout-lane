@@ -23,6 +23,7 @@ import {
 } from "@kickout-lane/core";
 import { LINES } from "../evidence/judge.ts";
 import type { Job } from "../harness/choice.ts";
+import type { Entry } from "../sequences/catalogue.ts";
 import { boxesOf, decodeEntry, planFor } from "../sequences/make.ts";
 import { files } from "../sequences/system.ts";
 import { beltOf, type Kind } from "../tracker/boxes.ts";
@@ -247,6 +248,9 @@ export const fitCrops = (
   }
 };
 
+export const foldFor = ({ set, pair }: Pick<Entry, "set" | "pair">) =>
+  set === "calibration" ? foldOf(pair) : null;
+
 export const everyLook = async (
   job: Job,
   kind: Kind,
@@ -283,7 +287,7 @@ export const everyLook = async (
             at,
             of: one.of,
             heldOut: false,
-            fold: foldOf(entry.pair),
+            fold: foldFor(entry),
           },
           handed.map(({ box }) => box),
           {

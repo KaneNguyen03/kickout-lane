@@ -12,6 +12,7 @@ import {
   lettersOf,
   overLevels,
   runsWhere,
+  setAgainst,
   type Answers,
   type At,
   type Difference,
@@ -215,6 +216,7 @@ const settle = (rows: Rows, lightRows: Rows, category: string) => {
     folds,
     backbone,
     light,
+    frozen: deepAt(answers.taken.setting, taken, spoiled.backbone),
     spoiled,
     taken: { setting: answers.taken.setting, answers: taken },
     used,
@@ -454,6 +456,21 @@ export const runsTable = ({ deep, light } = readBoth()): Table => [
         return own === undefined ? "" : `${own} / ${figure(at(other)) ?? ""}`;
       }),
     ];
+    const differs = (
+      name: string,
+      by: "hit" | "within",
+      at: (read: At) => readonly Picture[],
+    ) => [
+      `${name} [95%]`,
+      ...settled.map(({ backbone, light: other }) => {
+        const { difference, between } = setAgainst(at(backbone), at(other), by);
+        const signed = (value: number) =>
+          `${value > 0 ? "+" : ""}${value.toFixed(3)}`;
+        return difference === null || !between
+          ? ""
+          : `${signed(difference)} [${between.map(signed).join(", ")}]`;
+      }),
+    ];
     return [
       both("hits of 50, clean", hits, (read) => read("clean")),
       both("the eight mild conditions", hits, (read) => read("mild")),
@@ -469,6 +486,22 @@ export const runsTable = ({ deep, light } = readBoth()): Table => [
       [
         "the paired difference (standard error)",
         ...settled.map(({ told }) => shown(told)),
+      ],
+      differs("hits, clean: the paired difference", "hit", (read) =>
+        read("clean"),
+      ),
+      differs("within the photograph, clean", "within", (read) =>
+        read("clean"),
+      ),
+      differs("hits, over three levels", "hit", overLevels),
+      differs("within the photograph, over three levels", "within", overLevels),
+      [
+        "the backbone as it is frozen: hits clean, mild and moderate",
+        ...settled.map(({ frozen }) =>
+          (["clean", "mild", "moderate"] as const)
+            .map((where) => hits(frozen(where)))
+            .join(", "),
+        ),
       ],
       ["**what runs**", ...settled.map(({ runs }) => `**${runs}**`)],
     ];

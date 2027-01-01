@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { entriesOf } from "../harness/choice.ts";
 import { foldOf } from "./choose.ts";
-import { figuresFrom, groupOf } from "./figures.ts";
+import { figuresFrom, groupOf, ofSize, partsIn, signsIn } from "./figures.ts";
 import type { Found, Look } from "./hits.ts";
 import type { Inspected, OfAPart } from "./inspect.ts";
 import type { Learned } from "./learned.ts";
@@ -84,18 +84,21 @@ describe("the figures of looks", () => {
     expect(figures.withoutADefect).toEqual({
       "defective pictures without their defect against normal ones": {
         auroc: 1,
+        between: [1, 1],
         of: [50, 50],
       },
       "normal ones of the rare session against the others": {
         auroc: 1,
+        between: [1, 1],
         of: [19, 31],
       },
     });
   });
 
   it("read the hole with the defect and alone", () => {
-    expect(figures.theHole?.withTheDefect).toEqual({ auroc: 1, of: [50, 50] });
-    expect(figures.theHole?.alone).toEqual({ auroc: 1, of: [50, 50] });
+    const whole = { auroc: 1, between: [1, 1], of: [50, 50] };
+    expect(figures.theHole?.withTheDefect).toEqual(whole);
+    expect(figures.theHole?.alone).toEqual(whole);
     expect(figures.theHole?.claimed).toBeCloseTo((19 * 1.6 - 31) / 50, 10);
   });
 
@@ -132,6 +135,125 @@ describe("the figures of looks", () => {
     expect([0.05, 0.051, 0.1, 0.2, 0.21, 1.4].map(groupOf)).toEqual([
       0, 1, 1, 2, 3, 3,
     ]);
+  });
+});
+
+describe("the signs of the sums when nothing stops", () => {
+  const entry = entriesOf("calibration").find(
+    ({ category, label }) => category === "cashew" && label === "anomaly",
+  );
+  const normal = entriesOf("calibration").find(
+    ({ category, label }) => category === "cashew" && label === "normal",
+  );
+  const looksAt = (
+    picture: string,
+    scores: readonly number[],
+    middle = 0,
+  ): Look[] =>
+    scores.map((score, i) => ({
+      picture,
+      category: "cashew",
+      condition: "clean",
+      frame: 100 - 10 * i,
+      at: 0,
+      of: [0],
+      fold: 0,
+      shape: "plain",
+      region: [0, 0, 10, 10],
+      size: null,
+      turned: false,
+      turn: 0,
+      found: { "light y": [0, score, middle, null] },
+    }));
+  const reader = {
+    category: "cashew",
+    run: RUN,
+    learned: LEARNED,
+    entries: [entry, normal].flatMap((one) => one ?? []),
+  };
+  const signs = (looks: readonly Look[]) => signsIn(partsIn(looks, reader));
+  const backwards = (scores: readonly number[]) => [...scores].reverse();
+
+  it("follow the same parts from the second look to the sixth, in their order, clipped", () => {
+    const own = signs([
+      ...looksAt(entry?.id ?? "", backwards([6, 3.6, 3.6, 3.6, 99, 99, 1])),
+      ...looksAt(normal?.id ?? "", backwards([4, 4, 7, 7, 4, 4])),
+    ]);
+    expect(own.defective).toEqual({ parts: 1, right: [0, 0, 0, 0, 0] });
+    expect(own.good).toEqual({ parts: 1, right: [1, 1, 0, 0, 1] });
+    const late = signs(
+      looksAt(entry?.id ?? "", backwards([4, 4, 5.9, 5.9, 7, 7])),
+    );
+    expect(late.defective).toEqual({ parts: 1, right: [0, 0, 0, 1, 1] });
+  });
+
+  it("leave out a part with five looks, and a strange look gives the sum nothing", () => {
+    expect(
+      signs(looksAt(entry?.id ?? "", [9, 9, 9, 9, 9])).defective.parts,
+    ).toBe(0);
+    expect(
+      signs(looksAt(entry?.id ?? "", [9, 9, 9, 9, 9, 9], 4)).defective,
+    ).toEqual({ parts: 1, right: [0, 0, 0, 0, 0] });
+  });
+});
+
+describe("one truth, and no picture that nobody knows", () => {
+  const capsules = entriesOf("calibration").filter(
+    ({ category, label }) => category === "capsules" && label === "anomaly",
+  );
+  const lookAt = (picture: string, part: number): Look => ({
+    picture,
+    category: "capsules",
+    condition: "clean",
+    frame: 60,
+    at: part,
+    of: [part],
+    fold: 0,
+    shape: "square",
+    region: [0, 0, 10, 10],
+    size: null,
+    turned: false,
+    turn: 0,
+    found: { "light y": [0, 6, 1, null] },
+  });
+  const looks = capsules.flatMap(({ id, parts }) =>
+    parts.map((_, part) => lookAt(id, part)),
+  );
+
+  it("a part is defective when the manifest says so, and not when it lies nearest", () => {
+    const { wrongInAll, goodWrongInAll } = figuresFrom(
+      "capsules",
+      { clean: looks },
+      RUN,
+      LEARNED,
+    );
+    expect(wrongInAll.reduce((sum, [, of]) => sum + of, 0)).toBe(46);
+    expect(goodWrongInAll[1]).toBe(looks.length - 46);
+    const marked = capsules.filter(({ defective }) => !defective.some(Boolean));
+    expect(marked.map(({ id }) => id.split("/").pop())).toEqual([
+      "040",
+      "046",
+      "063",
+      "064",
+    ]);
+  });
+
+  it("a picture that is not among those read stops the count", () => {
+    expect(() =>
+      figuresFrom(
+        "capsules",
+        { clean: [lookAt("capsules/anomaly/999", 0)] },
+        RUN,
+        LEARNED,
+      ),
+    ).toThrow("capsules/anomaly/999 is none of the pictures");
+  });
+
+  it("a size from which looks are missing stops it too", () => {
+    const small = looks.map((look) => ({ ...look, size: 80 }));
+    expect(ofSize(looks, small, 80)).toHaveLength(looks.length);
+    expect(() => ofSize(looks, small.slice(1), 80)).toThrow("came back");
+    expect(() => ofSize(looks, small, 160)).toThrow("0 came back");
   });
 });
 

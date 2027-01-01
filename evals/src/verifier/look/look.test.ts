@@ -7,12 +7,8 @@ import {
   settledIn,
   type Questions,
 } from "../answered.ts";
-import { figuresFrom } from "../figures.ts";
-import type { Found, Look } from "../hits.ts";
-import type { Learned } from "../learned.ts";
 import { lettersOf } from "../questions.ts";
 import { runOf } from "../runs.ts";
-import { knownOf, strangeIn, sureIn, withoutADefect } from "./figures.ts";
 import {
   AMENDMENT,
   ENTRIES,
@@ -158,76 +154,6 @@ describe("who reads", () => {
   });
 });
 
-describe("the figures of the look", () => {
-  const ratio = { slope: 1, height: -5, limit: 3 };
-  const learned: Learned = { folds: [], all: ratio };
-  const run = { what: "light", folds: [], all: "light" };
-
-  it.each(["candle", "capsules", "cashew", "pcb1"])(
-    "are counted as calibration's were: %s",
-    (category) => {
-      const entries = entriesOf("calibration").filter(
-        (entry) => entry.category === category,
-      );
-      let drawn = 1;
-      const next = () => {
-        drawn = (drawn * 48271) % 2147483647;
-        return drawn / 2147483647;
-      };
-      const looks = entries.flatMap((entry) =>
-        entry.parts.flatMap((_, part) =>
-          [0, 1].map((again): Look => {
-            const found: Found = [
-              0,
-              10 * next(),
-              3.2 * next(),
-              next() < 0.9 ? 8 * next() : null,
-            ];
-            return {
-              picture: entry.id,
-              category,
-              condition: "clean",
-              frame: 60 + again,
-              at: part,
-              of: next() < 0.05 ? [part, part + 1] : [part],
-              fold: null,
-              shape: "plain",
-              region: [0, 0, 10, 10],
-              size: null,
-              turned: false,
-              turn: 0,
-              found: { light: found },
-            };
-          }),
-        ),
-      );
-      const known = knownOf(entries);
-      const before = figuresFrom(category, { clean: looks }, run, {
-        folds: [ratio],
-        all: ratio,
-      });
-      const strange = strangeIn(looks, known, run, learned);
-      expect(strange.good).toEqual(before.strange.good["clean"]);
-      expect(strange.defective).toEqual(before.strange.bad["clean"]);
-      expect(withoutADefect(category, looks, known, run, learned)).toEqual(
-        before.withoutADefect,
-      );
-      const inAFold = looks.map((look) => ({ ...look, fold: 0 }));
-      const sure = figuresFrom(category, { clean: inAFold }, run, {
-        folds: [ratio],
-        all: ratio,
-      }).sure["clean"];
-      const own = sureIn(category, looks, known, run, learned);
-      expect(own).toMatchObject({
-        looks: sure?.looks,
-        sure: sure?.sure,
-        right: sure?.right,
-      });
-      expect(own.share).toBeCloseTo(sure?.share ?? -1, 10);
-    },
-  );
-});
-
 describe("a look that breaks off", () => {
   const entries = entriesOf("calibration").filter(
     ({ category }) => category === "cashew",
@@ -239,7 +165,6 @@ describe("a look that breaks off", () => {
     rows: [],
     byWhatRuns: {},
     byTheOther: {},
-    bent: [],
     sizes: [],
   };
   const report = (read: Read) => () =>

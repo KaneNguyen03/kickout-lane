@@ -8,10 +8,11 @@ import {
 import { entriesOf } from "../harness/choice.ts";
 import { GROWTH } from "../harness/score.ts";
 import { mean, nearestRank } from "../harness/statistics.ts";
+import type { Entry } from "../sequences/catalogue.ts";
 import { planFor } from "../sequences/make.ts";
 import { CLEAN } from "./answered.ts";
 import { cellsOf, placeOf, type Look } from "./hits.ts";
-import { readOf, type Learned } from "./learned.ts";
+import { entryFrom, readOf, type Learned } from "./learned.ts";
 import type { Run } from "./runs.ts";
 
 export type Pointing = {
@@ -62,9 +63,12 @@ export const pointingsFrom = (
   looks: readonly Look[],
   run: Run,
   learned: Learned,
+  entries: readonly Entry[] = entriesOf("calibration"),
 ): readonly Pointing[] => {
+  const entryOf = entryFrom(entries);
   const byPicture = new Map<string, { look: Look; value: number }>();
   for (const look of looks) {
+    entryOf(look.picture);
     const value = readOf(look, run, learned).found[1];
     if (
       look.of.length === 1 &&
@@ -73,7 +77,7 @@ export const pointingsFrom = (
       byPicture.set(look.picture, { look, value });
     }
   }
-  return entriesOf("calibration").flatMap((entry) => {
+  return entries.flatMap((entry) => {
     const best = byPicture.get(entry.id)?.look;
     if (entry.category !== category || entry.label !== "anomaly" || !best) {
       return [];
