@@ -230,3 +230,97 @@ Before the change it was another: the plainest reading for candles, cashews and 
 The ten were read on 50 defective pictures a category, right boxes, clean belts, a verdict on every one. The review's recipe comes out at 28, 23 and 19 on one middle frame, where the review has 29, 22 and 20, and its plainest reading at 36, 34 and 30 for 39, 35 and 31. The best of ten flatters itself on calibration, which makes it the harder rival there; on test it has no such help.
 
 > These results come from still photographs that this project sets in motion and degrades on purpose. They show how the inspector behaves under that controlled noise, not how robust it is on a real production line or through a real camera.
+
+## The second list
+
+Run once, on 1 January 2027, 16:56 UTC (run 53169369059, `evals/results/verifier/second-list.json`). Read on the 50 defective pictures of calibration a category, right boxes, clean belts, every look at 173 ms, a point on every one. A picture of a fold is read with statistics that saw none of its fold. In bold what the rule takes: the folds agree for candles and capsules, and where they do not, the smaller of the two.
+
+| Hits of 50 (within the photograph) | candle                                      | capsules                                                   | cashew                                            | pcb1                                                 |
+| ---------------------------------- | ------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------- | ---------------------------------------------------- |
+| a14-box                            | 29 (0.897)                                  | 2 (0.566)                                                  | 10                                                | 17                                                   |
+| a14-square                         | 29 (0.883)                                  | 4 (0.554)                                                  | 11                                                | 18                                                   |
+| a28-box                            | 25 (0.833)                                  | 2 (0.525)                                                  | 12                                                | 15                                                   |
+| a28-square                         | 24 (0.823)                                  | 2 (0.508)                                                  | 24                                                | 25                                                   |
+| b14-box                            | 31 (0.892)                                  | 2 (0.590)                                                  | 14                                                | 22                                                   |
+| b14-square                         | 30 (0.873)                                  | 4 (0.569)                                                  | 12                                                | 24                                                   |
+| b28-box                            | 31 (0.883)                                  | 2 (0.524)                                                  | 23                                                | 24                                                   |
+| b28-square                         | 32 (0.872)                                  | 3 (0.498)                                                  | 25                                                | 28                                                   |
+| p28-box                            | 28 (0.878)                                  | 3 (0.549)                                                  | **31**                                            | 29                                                   |
+| p28-square                         | 29 (0.873)                                  | 4 (0.562)                                                  | 32                                                | **33**                                               |
+| c14-box                            | **38 (0.963)**                              | 4 (0.697)                                                  | 30                                                | 37                                                   |
+| c14-square                         | 36 (0.952)                                  | **6 (0.722)**                                              | 24                                                | 28                                                   |
+| what the five folds took           | c14-box, c14-box, c14-box, c14-box, c14-box | c14-square, c14-square, c14-square, c14-square, c14-square | p28-box, p28-square, p28-box, p28-box, p28-square | c14-box, c14-box, p28-square, p28-square, p28-square |
+
+> These results come from still photographs that this project sets in motion and degrades on purpose. They show how the inspector behaves under that controlled noise, not how robust it is on a real production line or through a real camera.
+
+## The three questions
+
+Run 53173963528, `evals/results/verifier/questions.json`, on the same pictures: clean at both sizes, and under the 16 mild and moderate conditions. The figures are gains of the number that chose, with their standard errors. A question that no fold needed is not printed. Of 50 pictures one won and none lost is +0.020 with an error of 0.0198, which the rule counts as a win.
+
+| Fold: its setting               | 1. spoiled frames too: under the 16 conditions | clean          | 2. the own size alone | 3. light beside the features | Its answers                                   |
+| ------------------------------- | ---------------------------------------------- | -------------- | --------------------- | ---------------------------- | --------------------------------------------- |
+| candle 1: c14-box               | +0.130 (0.020)                                 | -0.054 (0.028) | +0.012 (0.009)        | 0.000 (0.000)                | clean; own size; features alone               |
+| candle 2: c14-box               | +0.126 (0.021)                                 | -0.045 (0.026) | +0.020 (0.012)        | 0.000 (0.000)                | clean; own size; features alone               |
+| candle 3: c14-box               | +0.125 (0.020)                                 | -0.055 (0.027) | +0.010 (0.008)        | 0.000 (0.000)                | clean; own size; features alone               |
+| candle 4: c14-box               | +0.122 (0.021)                                 | -0.042 (0.027) | +0.022 (0.012)        | 0.000 (0.000)                | clean; own size; features alone               |
+| candle 5: c14-box               | +0.110 (0.019)                                 | -0.039 (0.025) | +0.014 (0.011)        | 0.000 (0.000)                | clean; own size; features alone               |
+| **candle, taken: c14-box**      |                                                |                |                       |                              | **clean; own size; features alone**           |
+| capsules 1: c14-square          | +0.021 (0.011)                                 | -0.020 (0.012) | +0.003 (0.002)        | -0.001 (0.001)               | clean; own size; features alone               |
+| capsules 2: c14-square          | +0.018 (0.013)                                 | -0.022 (0.013) | +0.005 (0.002)        | -0.001 (0.002)               | clean; own size; features alone               |
+| capsules 3: c14-square          | +0.024 (0.011)                                 | -0.009 (0.004) | +0.002 (0.002)        | -0.001 (0.001)               | clean; own size; features alone               |
+| capsules 4: c14-square          | +0.015 (0.012)                                 | -0.020 (0.014) | +0.002 (0.002)        | -0.001 (0.004)               | clean; both sizes; features alone             |
+| capsules 5: c14-square          | +0.013 (0.012)                                 | -0.022 (0.013) | +0.001 (0.002)        | -0.002 (0.002)               | clean; both sizes; features alone             |
+| **capsules, taken: c14-square** |                                                |                |                       |                              | **clean; both sizes; features alone**         |
+| cashew 1: p28-box               | +0.070 (0.018)                                 | -0.049 (0.033) | 0.000 (0.000)         | +0.024 (0.024)               | clean; both sizes; with light                 |
+| cashew 2: p28-square            | +0.071 (0.014)                                 | 0.000 (0.000)  | -0.013 (0.013)        | 0.000 (0.000)                | clean and spoiled; both sizes; features alone |
+| cashew 3: p28-box               | +0.057 (0.019)                                 | -0.070 (0.039) | -0.012 (0.012)        | 0.000 (0.033)                | clean; both sizes; features alone             |
+| cashew 4: p28-box               | +0.054 (0.020)                                 | -0.077 (0.042) | -0.013 (0.013)        | -0.026 (0.025)               | clean; both sizes; features alone             |
+| cashew 5: p28-square            | +0.067 (0.016)                                 | 0.000 (0.000)  | -0.013 (0.013)        | 0.000 (0.000)                | clean and spoiled; both sizes; features alone |
+| **cashew, taken: p28-box**      |                                                |                |                       |                              | **clean; both sizes; features alone**         |
+| pcb1 1: c14-box                 | +0.197 (0.025)                                 | +0.025 (0.044) | +0.012 (0.022)        | 0.000 (0.000)                | clean and spoiled; both sizes; features alone |
+| pcb1 2: c14-box                 | +0.199 (0.026)                                 | +0.024 (0.052) | +0.024 (0.023)        | -0.024 (0.024)               | clean and spoiled; own size; features alone   |
+| pcb1 3: p28-square              | +0.072 (0.025)                                 | -0.053 (0.036) | +0.026 (0.026)        | 0.000 (0.000)                | clean; own size; features alone               |
+| pcb1 4: p28-square              | +0.064 (0.024)                                 | -0.049 (0.048) | +0.024 (0.025)        | +0.024 (0.025)               | clean; both sizes; features alone             |
+| pcb1 5: p28-square              | +0.058 (0.025)                                 | -0.051 (0.052) | +0.038 (0.029)        | +0.051 (0.034)               | clean and spoiled; own size; with light       |
+| **pcb1, taken: p28-square**     |                                                |                |                       |                              | **clean; both sizes; features alone**         |
+
+**Nothing changes.** Candles learn from the own size alone, which wins by one or two pictures; everywhere else the folds disagree or say no.
+
+### Light beside it
+
+**By hits the verifier beats light in no category by more than a standard error.** Within the photograph it does, on clean belts, for candles and for capsules, and for capsules under the 16 conditions too. The light pointer is the one of `data/light-pointer.json`, which learned from the normal partners of these pictures too; with the partners left out it hits 39, 4, 35 and 34 on clean belts.
+
+| The setting that was taken, beside the light pointer | Hits of 50 | Light's | Paired difference (standard error) | Within the photograph | Light's | Paired difference (standard error) |
+| ---------------------------------------------------- | ---------- | ------- | ---------------------------------- | --------------------- | ------- | ---------------------------------- |
+| candle, clean                                        | 38         | 37      | +0.020 (0.060)                     | 0.963 of 50           | 0.900   | +0.063 (0.025)                     |
+| candle, mean of the 16 conditions                    | 22.9       | 31.5    | -0.171 (0.036)                     | 0.796 of 50           | 0.832   | -0.036 (0.023)                     |
+| capsules, clean                                      | 6          | 4       | +0.040 (0.040)                     | 0.722 of 41           | 0.574   | +0.147 (0.037)                     |
+| capsules, mean of the 16 conditions                  | 3.9        | 4.1     | -0.004 (0.032)                     | 0.671 of 41           | 0.590   | +0.080 (0.033)                     |
+| cashew, clean                                        | 31         | 35      | -0.080 (0.062)                     |                       |         |                                    |
+| cashew, mean of the 16 conditions                    | 27.9       | 29.6    | -0.035 (0.041)                     |                       |         |                                    |
+| pcb1, clean                                          | 33         | 35      | -0.040 (0.094)                     |                       |         |                                    |
+| pcb1, mean of the 16 conditions                      | 24.3       | 26.6    | -0.045 (0.065)                     |                       |         |                                    |
+
+**What was taken breaks down in dim light, in glare and, for candles, in noise.** On mildly dim belts it hits 5 of 50 candles and none of 50 boards, in mild glare 11 candles and 5 cashews, in mild noise 13 candles. The quality gate does not stand in the way: under mild and moderate dim light, mild glare and mild noise it holds back 1 of 37,328 frames worked at 173 ms, over all 400 sequences of calibration. Light breaks down in dim light too, and less in glare and noise. Statistics from clean and spoiled frames mend most of it and cost three candles, a capsule, three cashews and two boards of 50 on clean belts. The first question, as it was written, lets no such loss through, so the clean ones stay.
+
+| Hits of 50: as taken / the same from clean and spoiled frames / light | candle       | capsules  | cashew       | pcb1         |
+| --------------------------------------------------------------------- | ------------ | --------- | ------------ | ------------ |
+| clean                                                                 | 38 / 35 / 37 | 6 / 5 / 4 | 31 / 28 / 35 | 33 / 31 / 35 |
+| dim-mild                                                              | 5 / 30 / 21  | 1 / 6 / 4 | 37 / 37 / 18 | 0 / 23 / 5   |
+| dim-moderate                                                          | 6 / 28 / 4   | 1 / 6 / 3 | 20 / 36 / 2  | 0 / 15 / 7   |
+| motion-mild                                                           | 37 / 34 / 41 | 3 / 3 / 5 | 35 / 32 / 35 | 31 / 29 / 34 |
+| motion-moderate                                                       | 26 / 31 / 34 | 2 / 2 / 4 | 35 / 35 / 33 | 30 / 30 / 34 |
+| defocus-mild                                                          | 37 / 34 / 41 | 5 / 5 / 4 | 35 / 33 / 35 | 34 / 31 / 34 |
+| defocus-moderate                                                      | 30 / 34 / 40 | 4 / 4 / 4 | 36 / 36 / 35 | 33 / 31 / 34 |
+| noise-mild                                                            | 13 / 31 / 32 | 2 / 5 / 4 | 32 / 30 / 35 | 29 / 27 / 34 |
+| noise-moderate                                                        | 4 / 24 / 28  | 1 / 2 / 4 | 28 / 31 / 33 | 20 / 22 / 31 |
+| jpeg-mild                                                             | 25 / 27 / 35 | 6 / 5 / 5 | 29 / 28 / 34 | 31 / 31 / 32 |
+| jpeg-moderate                                                         | 19 / 23 / 29 | 2 / 2 / 4 | 28 / 28 / 32 | 20 / 21 / 21 |
+| glare-mild                                                            | 11 / 30 / 29 | 8 / 5 / 4 | 5 / 29 / 28  | 29 / 31 / 14 |
+| glare-moderate                                                        | 8 / 27 / 18  | 4 / 8 / 4 | 3 / 28 / 18  | 0 / 26 / 5   |
+| drops-mild                                                            | 37 / 35 / 38 | 6 / 5 / 4 | 31 / 28 / 34 | 34 / 33 / 35 |
+| drops-moderate                                                        | 37 / 35 / 38 | 5 / 5 / 4 | 31 / 28 / 33 | 33 / 31 / 35 |
+| shake-mild                                                            | 37 / 34 / 38 | 6 / 4 / 4 | 30 / 28 / 35 | 34 / 32 / 35 |
+| shake-moderate                                                        | 35 / 35 / 38 | 6 / 5 / 4 | 31 / 27 / 34 | 31 / 29 / 35 |
+
+> These results come from still photographs that this project sets in motion and degrades on purpose. They show how the inspector behaves under that controlled noise, not how robust it is on a real production line or through a real camera.

@@ -1,0 +1,303 @@
+import { CONDITIONS, conditionName, type Condition } from "@kickout-lane/core";
+import { entriesOf } from "../harness/choice.ts";
+import { mean } from "../harness/statistics.ts";
+import { readJson } from "../sequences/system.ts";
+import type { Table } from "../tracker/against.ts";
+import { type Picture, type choiceOf } from "./choose.ts";
+import {
+  allAnswers,
+  averaged,
+  lettersOf,
+  type Difference,
+  type Where,
+} from "./questions.ts";
+
+export const QUESTIONS = "evals/results/verifier/questions.json";
+const SECOND_LIST = "evals/results/verifier/second-list.json";
+export const CLEAN: Condition = { kind: "clean" };
+export const SPOILED = CONDITIONS.filter(
+  (one) => one.kind !== "clean" && one.level !== "severe",
+);
+const CATEGORIES = ["candle", "capsules", "cashew", "pcb1"] as const;
+const LIGHT = "light";
+
+export type Row = {
+  readonly hits: string;
+  readonly within: readonly (number | null)[];
+};
+type Rows = Readonly<Record<string, Row>>;
+export type Questions = {
+  readonly run: number;
+  readonly read: Readonly<Record<string, Rows>>;
+};
+export type Point = {
+  readonly condition: string;
+  readonly far: boolean;
+  readonly name: string;
+  readonly pictures: readonly {
+    readonly picture: string;
+    readonly hit: boolean | null;
+    readonly within: number | null;
+  }[];
+};
+
+const keyOf = (name: string, condition: string, far: boolean) =>
+  `${name}, ${condition}${far ? ", far" : ""}`;
+const keysFor = (name: string, where: Where) =>
+  where === "spoiled"
+    ? SPOILED.map((condition) => keyOf(name, conditionName(condition), false))
+    : [keyOf(name, conditionName(CLEAN), where === "far")];
+const defective = (category: string) =>
+  entriesOf("calibration").filter(
+    (entry) => entry.category === category && entry.label === "anomaly",
+  );
+
+export const rowsFrom = (points: readonly Point[], category: string): Rows => {
+  const entries = defective(category);
+  const byKey = new Map<string, Map<string, Point["pictures"][number]>>();
+  for (const { name, condition, far, pictures } of points) {
+    const key = keyOf(name, condition, far);
+    const own = byKey.get(key) ?? new Map<string, Point["pictures"][number]>();
+    byKey.set(key, own);
+    for (const one of pictures) {
+      if (one.picture.startsWith(`${category}/`)) {
+        own.set(one.picture, one);
+      }
+    }
+  }
+  return Object.fromEntries(
+    [...byKey]
+      .filter(([, own]) => own.size > 0)
+      .map(([key, own]) => {
+        const read = entries.map(({ id }) => {
+          const one = own.get(id);
+          if (!one) {
+            throw new Error(`${id} was not read: ${key}`);
+          }
+          return one;
+        });
+        return [
+          key,
+          {
+            hits: read.map(({ hit }) => (hit ? "1" : "0")).join(""),
+            within: read.some(({ within }) => within !== null)
+              ? read.map(({ within }) =>
+                  within === null ? null : Number(within.toFixed(4)),
+                )
+              : [],
+          },
+        ];
+      }),
+  );
+};
+
+const readerOf = (rows: Rows, category: string) => {
+  const pairs = defective(category).map(({ pair }) => pair);
+  const kept = new Map<string, readonly Picture[]>();
+  return (name: string, where: Where): readonly Picture[] => {
+    const known =
+      kept.get(`${name} ${where}`) ??
+      averaged(
+        keysFor(name, where).map((key) => {
+          const row = rows[key];
+          if (!row) {
+            throw new Error(`${category} has no reading ${key}`);
+          }
+          return pairs.map((pair, i) => ({
+            pair,
+            hit: Number(row.hits[i]),
+            within: row.within[i] ?? null,
+          }));
+        }),
+      );
+    kept.set(`${name} ${where}`, known);
+    return known;
+  };
+};
+
+export const answeredIn = (rows: Rows, category: string) => {
+  const choice = readJson<{
+    readonly choice: Readonly<Record<string, ReturnType<typeof choiceOf>>>;
+  }>(SECOND_LIST).choice[category];
+  if (!choice) {
+    throw new Error(`no setting was chosen for ${category}`);
+  }
+  const read = readerOf(rows, category);
+  const used = new Set<string>();
+  const answers = allAnswers(
+    (setting, asked, where) => {
+      const name = `${setting} ${lettersOf(asked)}`;
+      keysFor(name, where).forEach((key) => used.add(key));
+      return read(name, where);
+    },
+    choice.folds.map(({ taken }) => taken),
+    choice.taken,
+  );
+  const taken = `${answers.taken.setting} ${lettersOf(answers.taken.answers)}`;
+  for (const name of [taken, LIGHT]) {
+    for (const where of ["clean", "spoiled"] as const) {
+      keysFor(name, where).forEach((key) => used.add(key));
+    }
+  }
+  return { answers, taken, used };
+};
+
+const shown = ({ gain, error }: Difference) =>
+  `${gain > 0 ? "+" : ""}${gain.toFixed(3)} (${error.toFixed(3)})`;
+const word = (answer: boolean, yes: string, no: string) => (answer ? yes : no);
+
+export const questionTable = (
+  read = readJson<Questions>(QUESTIONS).read,
+): Table => [
+  [
+    "Fold: its setting",
+    "1. spoiled frames too: under the 16 conditions",
+    "clean",
+    "2. the own size alone",
+    "3. light beside the features",
+    "Its answers",
+  ],
+  ...CATEGORIES.flatMap((category) => {
+    const { answers } = answeredIn(read[category] ?? {}, category);
+    const said = ({
+      spoiled,
+      bothSizes,
+      light,
+    }: (typeof answers)["taken"]["answers"]) =>
+      `${word(spoiled, "clean and spoiled", "clean")}; ${word(bothSizes, "both sizes", "own size")}; ${word(light, "with light", "features alone")}`;
+    return [
+      ...answers.folds.map(({ setting, answers: own, told }, fold) => [
+        `${category} ${fold + 1}: ${setting}`,
+        shown(told.noisy),
+        shown(told.clean),
+        shown(told.sizes),
+        shown(told.light),
+        said(own),
+      ]),
+      [
+        `**${category}, taken: ${answers.taken.setting}**`,
+        "",
+        "",
+        "",
+        "",
+        `**${said(answers.taken.answers)}**`,
+      ],
+    ];
+  }),
+];
+
+const paired = (own: readonly number[], other: readonly number[]) => {
+  const each = own.map((value, i) => value - (other[i] ?? 0));
+  const gain = mean(each) ?? 0;
+  const error =
+    Math.sqrt(each.reduce((sum, value) => sum + (value - gain) ** 2, 0)) /
+    each.length;
+  return shown({ gain, error });
+};
+
+export const lightTable = (
+  read = readJson<Questions>(QUESTIONS).read,
+): Table => [
+  [
+    "The setting that was taken, beside the light pointer",
+    "Hits of 50",
+    "Light's",
+    "Paired difference (standard error)",
+    "Within the photograph",
+    "Light's",
+    "Paired difference (standard error)",
+  ],
+  ...CATEGORIES.flatMap((category) => {
+    const rows = read[category] ?? {};
+    const { taken } = answeredIn(rows, category);
+    const at = readerOf(rows, category);
+    return (["clean", "spoiled"] as const).map((where) => {
+      const [own, light] = [at(taken, where), at(LIGHT, where)];
+      const hits = (pictures: readonly Picture[]) =>
+        pictures.map(({ hit }) => Number(hit));
+      const sum = (values: readonly number[]) =>
+        values.reduce((total, value) => total + value, 0);
+      const pairs = own.flatMap(({ within }, i) => {
+        const other = light[i]?.within ?? null;
+        return within === null || other === null
+          ? []
+          : [[within, other] as const];
+      });
+      const [inside, beside] = [0, 1].map((side) =>
+        pairs.map((pair) => pair[side] ?? 0),
+      ) as [number[], number[]];
+      return [
+        `${category}, ${where === "clean" ? "clean" : "mean of the 16 conditions"}`,
+        sum(hits(own)).toFixed(where === "clean" ? 0 : 1),
+        sum(hits(light)).toFixed(where === "clean" ? 0 : 1),
+        paired(hits(own), hits(light)),
+        ...(pairs.length === 0
+          ? ["", "", ""]
+          : [
+              `${(mean(inside) ?? 0).toFixed(3)} of ${pairs.length}`,
+              (mean(beside) ?? 0).toFixed(3),
+              paired(inside, beside),
+            ]),
+      ];
+    });
+  }),
+];
+
+export const conditionTable = (
+  read = readJson<Questions>(QUESTIONS).read,
+): Table => [
+  [
+    "Hits of 50: as taken / the same from clean and spoiled frames / light",
+    ...CATEGORIES,
+  ],
+  ...[CLEAN, ...SPOILED].map((condition) => [
+    conditionName(condition),
+    ...CATEGORIES.map((category) => {
+      const rows = read[category] ?? {};
+      const { answers, taken } = answeredIn(rows, category);
+      const spoiled = `${answers.taken.setting} ${lettersOf({ ...answers.taken.answers, spoiled: true, bothSizes: true })}`;
+      return [taken, spoiled, LIGHT]
+        .map((name) => {
+          const row = rows[keyOf(name, conditionName(condition), false)];
+          if (!row) {
+            throw new Error(`${category} has no reading ${name}`);
+          }
+          return [...row.hits].filter((hit) => hit === "1").length;
+        })
+        .join(" / ");
+    }),
+  ]),
+];
+
+type List = {
+  readonly pictures: readonly string[];
+  readonly every: Readonly<Record<string, Row>>;
+  readonly choice: Readonly<Record<string, ReturnType<typeof choiceOf>>>;
+};
+
+export const secondListTable = (list = readJson<List>(SECOND_LIST)): Table => [
+  ["Hits of 50 (within the photograph)", ...CATEGORIES],
+  ...Object.entries(list.every).map(([name, { hits, within }]) => [
+    name,
+    ...CATEGORIES.map((category) => {
+      const own = list.pictures.flatMap((picture, i) =>
+        picture.startsWith(`${category}/`) ? [i] : [],
+      );
+      const count = own.filter((i) => hits[i] === "1").length;
+      const inside = mean(
+        own.flatMap((i) => {
+          const value = within[i] ?? null;
+          return value === null ? [] : [value];
+        }),
+      );
+      const text = `${count}${inside === null ? "" : ` (${inside.toFixed(3)})`}`;
+      return list.choice[category]?.taken === name ? `**${text}**` : text;
+    }),
+  ]),
+  [
+    "what the five folds took",
+    ...CATEGORIES.map((category) =>
+      (list.choice[category]?.folds ?? []).map(({ taken }) => taken).join(", "),
+    ),
+  ],
+];

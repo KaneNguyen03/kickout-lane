@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { files, readJson, sha256 } from "../sequences/system.ts";
+import {
+  conditionTable,
+  lightTable,
+  questionTable,
+  secondListTable,
+} from "./answered.ts";
 import { CHOSEN_POINTER, pointerTable } from "./tables.ts";
 import { hitsIn, walkTable } from "./walk.ts";
 
@@ -32,6 +38,23 @@ describe("what is written of the light pointer", () => {
     const walk = walkTable().map((row) => row.join("|"));
     expect(walk.filter((row) => !rows.includes(row))).toEqual([]);
     expect(walk).toHaveLength(22);
+  });
+
+  it("the page holds the second list, what each fold answered and how light does beside it", () => {
+    const rows = rowsOf(page);
+    const tables = [
+      secondListTable(),
+      questionTable(),
+      lightTable(),
+      conditionTable(),
+    ];
+    expect(tables.map((table) => table.length)).toEqual([14, 25, 9, 18]);
+    expect(
+      tables
+        .flat()
+        .map((row) => row.join("|"))
+        .filter((row) => !rows.includes(row)),
+    ).toEqual([]);
   });
 
   it("the strongest step on the part's own box was chosen, the first of two as strong", () => {

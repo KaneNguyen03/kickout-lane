@@ -1,15 +1,23 @@
-import {
-  CONDITIONS,
-  conditionName,
-  streamOf,
-  type Condition,
-} from "@kickout-lane/core";
+import { conditionName, streamOf } from "@kickout-lane/core";
 import { entriesOf, shardOf, type Job } from "../harness/choice.ts";
 import { mean } from "../harness/statistics.ts";
 import { files, host, readJson, writeJson } from "../sequences/system.ts";
+import {
+  CLEAN,
+  QUESTIONS,
+  SPOILED,
+  answeredIn,
+  conditionTable,
+  lightTable,
+  questionTable,
+  rowsFrom,
+  secondListTable,
+  type Point,
+  type Questions,
+} from "./answered.ts";
 import { SMALLEST_FIRST, choiceOf, type Read } from "./choose.ts";
 import { addCrops, everyLook, fitCrops, type Cut } from "./crops.ts";
-import { pointedIn, type Look, type Pointed } from "./hits.ts";
+import { pointedIn, type Look } from "./hits.ts";
 import {
   FIT_SEED,
   farOf,
@@ -17,13 +25,6 @@ import {
   holesOf,
   normalPictures,
 } from "./pictures.ts";
-import {
-  allAnswers,
-  averaged,
-  lettersOf,
-  type Difference,
-  type Where,
-} from "./questions.ts";
 import { sheafAt, type Shape, type Sheaf } from "./sheaf.ts";
 
 const [command = "", ...rest] = host.argv.slice(2);
@@ -33,10 +34,6 @@ const isAsked = (name: string) => rest.includes(`--${name}`);
 const say = (text: string) => {
   files.writeFileSync(1, `${text}\n`);
 };
-const CLEAN: Condition = { kind: "clean" };
-const SPOILED = CONDITIONS.filter(
-  (one) => one.kind !== "clean" && one.level !== "severe",
-);
 const shard = <T>(all: readonly T[]) =>
   shardOf(all, Number(option("shard", "0")), Number(option("of", "1")));
 const ofCategory = ({ category }: { readonly category: string }) =>
@@ -138,13 +135,6 @@ const given = () =>
     (path, i) => path.endsWith(".json") && !rest[i - 1]?.startsWith("--"),
   );
 
-type Point = {
-  readonly condition: string;
-  readonly far: boolean;
-  readonly name: string;
-  readonly pictures: readonly Pointed[];
-};
-
 const point = () => {
   const read = given().flatMap((path) => readJson<Look[]>(path));
   const points = [CLEAN, ...SPOILED].flatMap((condition) =>
@@ -167,69 +157,36 @@ const point = () => {
 
 const questions = () => {
   const points = given().flatMap((path) => readJson<Point[]>(path));
-  const choices = readJson<{
-    readonly choice: Readonly<Record<string, ReturnType<typeof choiceOf>>>;
-  }>(option("choice", "evals/results/verifier/second-list.json")).choice;
-  const told = Object.fromEntries(
-    Object.entries(choices).map(([category, { folds, taken }]) => {
-      const expected = entriesOf("calibration").filter(
-        (entry) => entry.category === category && entry.label === "anomaly",
-      );
-      const readAt = (name: string, condition: Condition, far: boolean) => {
-        const own = new Map(
-          points
-            .filter(
-              (one) =>
-                one.name === name &&
-                one.condition === conditionName(condition) &&
-                one.far === far,
-            )
-            .flatMap(({ pictures }) => pictures)
-            .map((picture) => [picture.picture, picture]),
-        );
-        return expected.map(({ id }) => {
-          const picture = own.get(id);
-          if (!picture) {
-            throw new Error(
-              `${name} was not read on ${id}, ${conditionName(condition)}${far ? ", far" : ""}`,
-            );
-          }
-          return picture;
-        });
-      };
-      const kept = new Map<string, ReturnType<typeof averaged>>();
-      const read = (name: string, where: Where) => {
-        const key = `${name} ${where}`;
-        const known =
-          kept.get(key) ??
-          averaged(
-            where === "spoiled"
-              ? SPOILED.map((condition) => readAt(name, condition, false))
-              : [readAt(name, CLEAN, where === "far")],
-          );
-        kept.set(key, known);
-        return known;
-      };
-      const answers = allAnswers(
-        (setting, asked, where) =>
-          read(`${setting} ${lettersOf(asked)}`, where),
-        folds.map((fold) => fold.taken),
-        taken,
-      );
-      const shown = ({ gain, error }: Difference) =>
-        `${gain.toFixed(3)} (${error.toFixed(3)})`;
-      for (const [fold, one] of answers.folds.entries()) {
-        say(
-          `${category} ${fold} ${one.setting}: spoiled ${shown(one.told.noisy)}, clean ${shown(one.told.clean)}; own size ${shown(one.told.sizes)}; light ${shown(one.told.light)}: ${lettersOf(one.answers)}`,
-        );
-      }
-      say(
-        `${category} taken: ${answers.taken.setting} ${lettersOf(answers.taken.answers)}`,
-      );
-      return [category, answers];
-    }),
+  const read = ["candle", "capsules", "cashew", "pcb1"].map((category) => {
+    const rows = rowsFrom(points, category);
+    const { used } = answeredIn(rows, category);
+    return [
+      category,
+      Object.fromEntries(Object.entries(rows).filter(([key]) => used.has(key))),
+    ] as const;
+  });
+  const asked: Questions = {
+    run: Number(option("run", "")),
+    read: Object.fromEntries(read),
+  };
+  const lines = read.map(
+    ([category, rows]) =>
+      `"${category}": {\n${Object.entries(rows)
+        .map(([key, row]) => `"${key}": ${JSON.stringify(row)}`)
+        .join(",\n")}\n}`,
   );
-  writeJson(option("out", "answers.json"), told);
+  files.writeFileSync(
+    option("out", QUESTIONS),
+    `{\n"run": ${asked.run},\n"read": {\n${lines.join(",\n")}\n}\n}\n`,
+  );
+  for (const table of [
+    secondListTable(),
+    questionTable(asked.read),
+    lightTable(asked.read),
+    conditionTable(asked.read),
+  ]) {
+    say(table.map((row) => `| ${row.join(" | ")} |`).join("\n"));
+  }
 };
 
 const commands: Readonly<Record<string, () => void | Promise<void>>> = {
