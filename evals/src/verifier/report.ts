@@ -31,6 +31,7 @@ export type Checks = {
   >;
   readonly bare: Readonly<Record<string, Figures["hits"]["own"]>>;
   readonly time: readonly string[];
+  readonly turnsOfBoards: Readonly<Record<string, readonly [number, number]>>;
 };
 type Of<T> = Readonly<Record<string, T>>;
 

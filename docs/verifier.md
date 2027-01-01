@@ -8,24 +8,24 @@ Plan entry 13. The question: **what does a crop of a part say about the part, an
 
 ## The answer
 
-1 January 2027, on calibration alone: 50 defective and 50 normal pictures a category, each read by what the four other folds chose and learned. **Test has not been looked at,** and the rule was changed twice after calibration had been seen, so test may well come out lower. Hits, gates and words are of right boxes on clean belts where nothing else is said.
+1 January 2027, on calibration alone: 50 defective and 50 normal pictures a category. The network's setting, its answers to the three questions, light's answer to the first of them, the ratio and the limit come from folds: each picture is read by what the four others gave, with statistics that have not seen its own. **Two choices do not come from folds: light's form, and which of the two runs.** They were made on all 50 defective pictures, the ones that are then read. Chosen by folds among the same ten steps in their order, light's form is the same in every fold for the three categories where light runs (39, 35 and 34 hits of candles, cashews and boards from clean frames), and for capsules it gives 2 hits in place of 4. **Test has not been looked at,** and the rule was changed three times after calibration had been seen, so test may well come out lower. Hits, gates and words are of right boxes on clean belts where nothing else is said.
 
-**1. More looks do not make the word surer, and for candles it gets worse.** Of the candles whose sum reached a side after at most four looks at 173 ms, 243 of 264 were what it said; after five or more 11 of 21. Cashews: 38 of 45, then 29 of 36. Capsules look better with more, 27 of 46 and then 54 of 58, because nearly all of them are good. Boards hardly ever get a fifth look. The reason is the same in all four: **0.95 or more of the ratio's spread lies between parts and not between looks at one part.** What is wrong at the first look is wrong at the fifth, and the machine adds the five up as if they were independent.
+**1. More looks do not make the word surer.** From 0.95 to 1.00 of the ratio's spread lies between parts and not between looks at one part, so what is wrong at the first look is wrong at the sixth. Followed on the same parts when nothing stops, as many sums have the right sign after six looks as after two: 315 and 315 of 344 good candles and 37 and 36 of 56 defective ones; 47 and 47 of 50 good cashews and 30 and 29 of 50 defective ones; 32 and 32 of 42 good boards and 25 and 25 of 43 defective ones. Of the defective parts 19 of 56 candles, 26 of 46 capsules, 16 of 50 cashews and 17 of 49 boards are called good in every look at 173 ms. The machine adds the looks up as if they were independent. **Its own count looks worse than that,** 243 of 264 candles right after at most four looks and 11 of 21 after five or more, and that is the stopping and not the looking: a part gets no more crops once it has a verdict, so one with five looks is one that four had left open.
 
 **2. What runs, and what it is worth:**
 
-- **Candles: light.** It points at 38 of 50 defects, the network would at 36. Both gates of entry 7 are met. But of 36 defective candles that got a verdict at 173 ms, 11 were passed, and of 8 with a defect of at most a tenth of the part whose sum reached a side, 5 were called good.
-- **Cashews: light.** It points at 35 of 50, the network would at 28. The gate of the peak is met, narrowly. Of 38 defective cashews with a verdict 11 were passed.
-- **Boards: light.** It points at 35 of 50, the network would at 32, **and the gate of the peak is missed:** it asks for the word FAIL too, and the machine fails only 17 of 49 defective boards at 30 frames a second. At 173 ms 24 of 100 boards get a verdict at all. A look that claims 1.5 is right in 0.64, where 0.82 was asked for.
-- **Capsules: the network, and it is of no use.** It points at 5 of 50, light would at 4. Both gates are missed. At 173 ms it fails 24 good capsules and no defective one, and of its 159 looks that claim 1.5 on clean belts none is right.
+- **Candles: light.** It points at 38 of 50 defects, the network as the rule chose it at 36. In the count light points at more and the network ranks the defective part higher within the photograph (0.947 against 0.908); neither difference is clear of nought. Both gates of entry 7 are met. But of 36 defective candles that got a verdict at 173 ms, 11 were passed, and of 8 with a defect of at most a tenth of the part whose sum reached a side, 5 were called good.
+- **Cashews: light.** It points at 35 of 50, the network as chosen at 28. The gate of the peak is met by the least count that meets it, 22 of 50. Of 38 defective cashews with a verdict 11 were passed.
+- **Boards: light.** It points at 35 of 50, the network as chosen at 32, **and the gate of the peak is missed,** so nothing is claimed of it: the gate asks for the word FAIL too, and the machine fails only 17 of 49 defective boards at 30 frames a second. At 173 ms 24 of 100 boards get a verdict at all. A look at a defective board, taken once as it is and once without the defect's cells, is right in 0.64 where it claims 1.5, and 0.82 was asked for.
+- **Capsules: the network, and it is of no use.** It points at 5 of 50, light at 4. Both gates are missed, so neither claim is open. At 173 ms it fails 24 good capsules and no defective one, and of its 159 looks in the defective pictures that claim 1.5 on clean belts none is right.
 
-**3. No category may say PASS.** The worst of the 51 counts of defective parts passed is 0.61 or more in every category, and even candles are over the bar of 0.10 in 41 of them.
+**3. No category may say PASS.** The worst of the 51 counts of defective parts passed is 0.61 or more in every category. Over the bar of 0.10 are 41 counts for candles, 14 for capsules, 49 for cashews and 16 for boards. **The word FAIL has no bar,** and for capsules it falls on good parts alone at 173 ms.
 
-**4. Poor light is not held back, and it changes the words.** In dim light more defective parts are passed: at 30 frames a second 27 of 54 candles with a verdict under mild and all 21 boards under moderate dim light. Under moderate compression 206 of 269 good candles with a verdict are failed, and under moderate noise 591 of 601 good capsules. The quality gate lets those frames through.
+**4. Poor light is not held back, and it changes the words.** In dim light more defective candles, cashews and boards are passed: at 30 frames a second 27 of 54 candles with a verdict under mild and all 21 boards under moderate dim light. Under moderate compression 206 of 269 good candles with a verdict are failed, and under moderate noise 591 of 601 good capsules. The quality gate lets those frames through.
 
-**5. A part has to lie the way the photographs show it.** Turned by 90 or 180 degrees candles fall from 38 to 29 hits, and every good cashew is called bad. Capsules are no better. Boards are brought pins down by what the crop shows, which went wrong in 49 of 11,952 looks, all of them in moderately dim light.
+**5. A cashew has to lie the way the photographs show it.** Turned by 90 or 180 degrees cashews fall from 35 hits to 3, and every good one is called bad. It was the crop that was turned, and the lamp with it. So candles, which are round in their boxes, fall from 38 to 29 perhaps by the side that the light comes from and not by how they lie. What a part does that turns under a lamp that stays was not seen. Boards are brought pins down by what the crop shows, which went wrong in 49 of the 704 looks in moderately dim light and in none of the 11,248 others.
 
-**6. "Not a known part" holds for cashews and boards, and not for capsules.** Another category's part is always thrown out. But a capsules' crop of bare belt or bare cloth is not, in 4,788 of 4,789 tries, nor is a candle's of bare belt in any of 600.
+**6. "Not a known part" holds for cashews and boards, and not for capsules.** Another category's part is always thrown out. But a capsules' crop of bare belt or bare cloth is not, in 4,788 of 4,789 tries, nor is a candle's of bare belt in any of 600. And it costs some broken cashews: 27 of 450 looks at defective ones are thrown out on clean belts, and 1 of 445 at good ones.
 
 | On calibration, clean belts                                   | candle                    | capsules                  | cashew                    | pcb1                      |
 | ------------------------------------------------------------- | ------------------------- | ------------------------- | ------------------------- | ------------------------- |
@@ -37,79 +37,108 @@ Plan entry 13. The question: **what does a crop of a part say about the part, an
 | a look that claims 1.5 is right, both sides weighed alike     | 0.97                      | 0.00                      | 0.90                      | 0.64                      |
 | may say PASS                                                  | no                        | no                        | no                        | no                        |
 
-The point is counted at 173 ms on every look, whatever the word; the gates at 30 frames a second with two crops, with the machine's word and the part's mean ratio. "The other" is read on the same pictures in the same folds; the paired difference stands in "The first question again" below. The gate within the photograph asks for 44 pictures of capsules, and calibration has 41 with good parts beside the defective one.
+The point is counted at 173 ms on every look, whatever the word; the gates at 30 frames a second with two crops, with the machine's word and the part's mean ratio. "The other" is read on the same pictures; the paired differences of these clean hits, and of the clean figure within the photograph, stand with their intervals in "The first question again" below. The gate within the photograph asks for 44 pictures of capsules, and calibration has 41: in 4 the manifest lays the defect on no part, and in 5 the defective capsule touches another.
 
-**What was expected** and written down before: capsules miss 0.85, and cashews and boards miss the bar. Both came so, and candles miss the bar as well. That the plainest statistics would win for capsules, and that the limit of "not a known part" would throw out many of calibration's cashews, did not: it was the largest statistics, and 1 of 445 looks at good cashews.
+**What was expected** and written down before. Capsules miss 0.85: they do. Cashews and boards miss the bar for PASS: they do, and so do the two others. The plainest statistics win for capsules: no, the largest did. "The limit of 'not a known part' throws out more of calibration's cashews than of the fit's": of all of them yes, 28 of 895 looks against 0.005 of the fit's; of the good ones alone no, 1 of 445. By then the statistics of cashews had learned from calibration's own normal pictures, which the expectation did not know.
 
 > These results come from still photographs that this project sets in motion and degrades on purpose. They show how the inspector behaves under that controlled noise, not how robust it is on a real production line or through a real camera.
 
 ### By part
 
-A part is counted as it was tracked, by each number whose looks were all at one and the same part. Its sum "reached a side" when it lay beyond 2.94 at the last look. The word needs more than the sum: FAIL three places that agree, PASS four looks that say good. Mild and moderate pool eight conditions each, so a part stands there up to eight times.
+These are parts that were looked at: each number whose looks were all at one and the same part. Of the 1,837 capsules on the belts at 173 ms 1,497 are held for "not enough looks", so most of them stand in no row. A part is defective when the manifest says so. Its sum "reached a side" when it lay beyond 2.94 at the last look. The word needs more than the sum: FAIL three places that agree, PASS four looks that say good. Mild and moderate pool eight conditions each, so a part stands there up to eight times.
 
-| Parts as they were tracked, at 173 ms | Tracked | Sum reached a side | Was what it said | Of those called bad | Of those called good |
-| ------------------------------------- | ------- | ------------------ | ---------------- | ------------------- | -------------------- |
-| candle, clean                         | 341     | 285                | 254 of 285       | 25 of 45            | 229 of 240           |
-| candle, mild                          | 2326    | 1709               | 1552 of 1709     | 161 of 242          | 1391 of 1467         |
-| candle, moderate                      | 1628    | 978                | 819 of 978       | 111 of 231          | 708 of 747           |
-| capsules, clean                       | 419     | 104                | 81 of 104        | 1 of 24             | 80 of 80             |
-| capsules, mild                        | 3212    | 634                | 486 of 634       | 5 of 153            | 481 of 481           |
-| capsules, moderate                    | 2591    | 323                | 204 of 323       | 5 of 124            | 199 of 199           |
-| cashew, clean                         | 100     | 81                 | 67 of 81         | 27 of 30            | 40 of 51             |
-| cashew, mild                          | 800     | 659                | 526 of 659       | 188 of 208          | 338 of 451           |
-| cashew, moderate                      | 758     | 457                | 361 of 457       | 138 of 153          | 223 of 304           |
-| pcb1, clean                           | 100     | 25                 | 19 of 25         | 14 of 20            | 5 of 5               |
-| pcb1, mild                            | 800     | 197                | 148 of 197       | 97 of 139           | 51 of 58             |
-| pcb1, moderate                        | 759     | 141                | 101 of 141       | 70 of 105           | 31 of 36             |
+| Parts at 173 ms    | Looked at, each at one part | Sum reached a side | Was what it said | Of those called bad | Of those called good |
+| ------------------ | --------------------------- | ------------------ | ---------------- | ------------------- | -------------------- |
+| candle, clean      | 341                         | 285                | 254 of 285       | 25 of 45            | 229 of 240           |
+| candle, mild       | 2326                        | 1709               | 1552 of 1709     | 161 of 242          | 1391 of 1467         |
+| candle, moderate   | 1628                        | 978                | 819 of 978       | 111 of 231          | 708 of 747           |
+| capsules, clean    | 419                         | 104                | 80 of 104        | 0 of 24             | 80 of 80             |
+| capsules, mild     | 3212                        | 634                | 482 of 634       | 1 of 153            | 481 of 481           |
+| capsules, moderate | 2591                        | 323                | 203 of 323       | 4 of 124            | 199 of 199           |
+| cashew, clean      | 100                         | 81                 | 67 of 81         | 27 of 30            | 40 of 51             |
+| cashew, mild       | 800                         | 659                | 526 of 659       | 188 of 208          | 338 of 451           |
+| cashew, moderate   | 758                         | 457                | 361 of 457       | 138 of 153          | 223 of 304           |
+| pcb1, clean        | 100                         | 25                 | 18 of 25         | 13 of 20            | 5 of 5               |
+| pcb1, mild         | 800                         | 197                | 141 of 197       | 90 of 139           | 51 of 58             |
+| pcb1, moderate     | 759                         | 141                | 96 of 141        | 65 of 105           | 31 of 36             |
 
 | Was what its sum said, of the parts that reached a side | 173 ms, one crop | 223 ms, two crops | 30 a second, two crops |
 | ------------------------------------------------------- | ---------------- | ----------------- | ---------------------- |
 | candle, clean                                           | 254 of 285       | 322 of 357        | 345 of 391             |
 | candle, mild                                            | 1552 of 1709     | 1912 of 2100      | 2786 of 3105           |
 | candle, moderate                                        | 819 of 978       | 1037 of 1238      | 1466 of 1867           |
-| capsules, clean                                         | 81 of 104        | 105 of 128        | 1002 of 1174           |
-| capsules, mild                                          | 486 of 634       | 602 of 765        | 6570 of 7863           |
-| capsules, moderate                                      | 204 of 323       | 230 of 373        | 3221 of 4625           |
+| capsules, clean                                         | 80 of 104        | 104 of 128        | 1001 of 1174           |
+| capsules, mild                                          | 482 of 634       | 597 of 765        | 6560 of 7863           |
+| capsules, moderate                                      | 203 of 323       | 226 of 373        | 3212 of 4625           |
 | cashew, clean                                           | 67 of 81         | 49 of 59          | 71 of 87               |
 | cashew, mild                                            | 526 of 659       | 413 of 511        | 554 of 698             |
 | cashew, moderate                                        | 361 of 457       | 271 of 329        | 446 of 573             |
-| pcb1, clean                                             | 19 of 25         | 14 of 19          | 35 of 44               |
-| pcb1, mild                                              | 148 of 197       | 107 of 143        | 277 of 357             |
-| pcb1, moderate                                          | 101 of 141       | 75 of 107         | 193 of 263             |
+| pcb1, clean                                             | 18 of 25         | 13 of 19          | 34 of 44               |
+| pcb1, mild                                              | 141 of 197       | 100 of 143        | 270 of 357             |
+| pcb1, moderate                                          | 96 of 141        | 70 of 107         | 189 of 263             |
 
-**What is called good mostly is good because most parts are.** Of the candles 344 of 400 are, and of the capsules 1,791 of 1,837. So the two sides have to be read apart: of the capsules called bad 1 of 24 was.
+**The two sides have to be read apart.** Of the capsules 1,791 of 1,837 are good, so what is called good there mostly is, and of the 24 called bad none was defective. For candles the verifier adds something: of those called good 229 of 240 are, where 249 of the 285 that reached a side are good.
 
-By the defect's size and by the number of looks, both at 173 ms:
+By the defect's size, and by the number of looks that the machine came to ask for, both at 173 ms:
 
 | Defective parts whose sum reached a side, right, by the defect's least side as a share of the part's | to 0.05    | to 0.1    | to 0.2   | more       |
 | ---------------------------------------------------------------------------------------------------- | ---------- | --------- | -------- | ---------- |
 | candle, clean                                                                                        | 2 of 4     | 1 of 4    | 6 of 12  | 16 of 16   |
 | candle, mild                                                                                         | 9 of 28    | 3 of 24   | 44 of 80 | 105 of 105 |
 | candle, moderate                                                                                     | 8 of 19    | 2 of 11   | 28 of 45 | 73 of 75   |
-| capsules, clean                                                                                      | –          | –         | –        | 1 of 1     |
-| capsules, mild                                                                                       | –          | 1 of 1    | –        | 4 of 4     |
-| capsules, moderate                                                                                   | –          | 1 of 1    | –        | 4 of 4     |
+| capsules, clean                                                                                      | –          | –         | –        | –          |
+| capsules, mild                                                                                       | –          | 1 of 1    | –        | –          |
+| capsules, moderate                                                                                   | –          | 1 of 1    | –        | 3 of 3     |
 | cashew, clean                                                                                        | 15 of 17   | 8 of 13   | 3 of 6   | 1 of 2     |
 | cashew, mild                                                                                         | 108 of 124 | 51 of 101 | 25 of 55 | 4 of 21    |
 | cashew, moderate                                                                                     | 79 of 90   | 37 of 74  | 21 of 40 | 1 of 15    |
-| pcb1, clean                                                                                          | 2 of 2     | 9 of 9    | 1 of 1   | 2 of 2     |
-| pcb1, mild                                                                                           | 15 of 16   | 62 of 65  | 8 of 10  | 12 of 13   |
-| pcb1, moderate                                                                                       | 10 of 10   | 46 of 48  | 6 of 8   | 8 of 9     |
+| pcb1, clean                                                                                          | 2 of 2     | 8 of 8    | 1 of 1   | 2 of 2     |
+| pcb1, mild                                                                                           | 15 of 16   | 55 of 58  | 8 of 10  | 12 of 13   |
+| pcb1, moderate                                                                                       | 10 of 10   | 41 of 43  | 6 of 8   | 8 of 9     |
 
 | Parts whose sum reached a side, right, by the number of looks | 2        | 3          | 4            | 5          | 6        | 7 or more  |
 | ------------------------------------------------------------- | -------- | ---------- | ------------ | ---------- | -------- | ---------- |
 | candle, clean                                                 | 2 of 2   | 43 of 54   | 198 of 208   | 6 of 12    | 1 of 3   | 4 of 6     |
 | candle, mild                                                  | 43 of 45 | 270 of 327 | 1109 of 1173 | 72 of 89   | 25 of 30 | 33 of 45   |
 | candle, moderate                                              | 23 of 25 | 166 of 214 | 586 of 632   | 25 of 43   | 4 of 14  | 15 of 50   |
-| capsules, clean                                               | –        | 1 of 15    | 26 of 31     | 11 of 12   | 9 of 9   | 34 of 37   |
-| capsules, mild                                                | –        | 6 of 84    | 168 of 200   | 83 of 95   | 59 of 67 | 170 of 188 |
-| capsules, moderate                                            | –        | 2 of 53    | 78 of 109    | 38 of 56   | 23 of 28 | 63 of 77   |
+| capsules, clean                                               | –        | 0 of 15    | 26 of 31     | 11 of 12   | 9 of 9   | 34 of 37   |
+| capsules, mild                                                | –        | 2 of 84    | 168 of 200   | 83 of 95   | 59 of 67 | 170 of 188 |
+| capsules, moderate                                            | –        | 1 of 53    | 78 of 109    | 38 of 56   | 23 of 28 | 63 of 77   |
 | cashew, clean                                                 | –        | 18 of 19   | 20 of 26     | 12 of 15   | 8 of 11  | 9 of 10    |
 | cashew, mild                                                  | –        | 131 of 138 | 186 of 242   | 100 of 129 | 63 of 89 | 46 of 61   |
 | cashew, moderate                                              | 3 of 3   | 101 of 111 | 141 of 191   | 58 of 74   | 29 of 39 | 29 of 39   |
-| pcb1, clean                                                   | –        | 10 of 15   | 8 of 9       | 1 of 1     | –        | –          |
-| pcb1, mild                                                    | 1 of 1   | 71 of 103  | 67 of 81     | 9 of 12    | –        | –          |
-| pcb1, moderate                                                | 7 of 8   | 50 of 75   | 37 of 44     | 7 of 14    | –        | –          |
+| pcb1, clean                                                   | –        | 9 of 15    | 8 of 9       | 1 of 1     | –        | –          |
+| pcb1, mild                                                    | 1 of 1   | 65 of 103  | 66 of 81     | 9 of 12    | –        | –          |
+| pcb1, moderate                                                | 6 of 8   | 46 of 75   | 37 of 44     | 7 of 14    | –        | –          |
+
+**The second of these tables sets easy parts beside hard ones,** since the machine stops at a verdict. All 24 wrong capsules are good ones called bad, and 15 of them stand at three looks, where PASS is not yet possible. What further looks do to a part shows only where nothing stops. Here are the same parts each time, all that have at least six looks at 173 ms, and how many of their sums lie on the right side of nought. These looks follow each other frame by frame as the phone works them, closer together than the machine's own views, and a look that is called strange gives the sum nothing:
+
+| Sums with the right sign when nothing stops, of the same parts | Parts | after 2 looks | after 3 looks | after 4 looks | after 5 looks | after 6 looks |
+| -------------------------------------------------------------- | ----- | ------------- | ------------- | ------------- | ------------- | ------------- |
+| candle, clean, good                                            | 344   | 315           | 317           | 317           | 315           | 315           |
+| candle, clean, defective                                       | 56    | 37            | 36            | 36            | 36            | 36            |
+| candle, mild, good                                             | 2752  | 2561          | 2575          | 2570          | 2572          | 2575          |
+| candle, mild, defective                                        | 448   | 278           | 277           | 277           | 277           | 277           |
+| candle, moderate, good                                         | 2752  | 2201          | 2203          | 2209          | 2203          | 2207          |
+| candle, moderate, defective                                    | 448   | 277           | 277           | 275           | 277           | 280           |
+| capsules, clean, good                                          | 1724  | 1428          | 1436          | 1436          | 1440          | 1445          |
+| capsules, clean, defective                                     | 46    | 16            | 16            | 16            | 15            | 15            |
+| capsules, mild, good                                           | 13793 | 10674         | 10731         | 10762         | 10779         | 10790         |
+| capsules, mild, defective                                      | 368   | 157           | 155           | 151           | 148           | 152           |
+| capsules, moderate, good                                       | 13795 | 8890          | 8898          | 8914          | 8920          | 8928          |
+| capsules, moderate, defective                                  | 368   | 172           | 168           | 166           | 168           | 171           |
+| cashew, clean, good                                            | 50    | 47            | 47            | 47            | 47            | 47            |
+| cashew, clean, defective                                       | 50    | 30            | 29            | 29            | 29            | 29            |
+| cashew, mild, good                                             | 400   | 375           | 375           | 376           | 376           | 376           |
+| cashew, mild, defective                                        | 400   | 221           | 220           | 221           | 220           | 219           |
+| cashew, moderate, good                                         | 400   | 360           | 362           | 364           | 363           | 363           |
+| cashew, moderate, defective                                    | 400   | 190           | 189           | 192           | 190           | 188           |
+| pcb1, clean, good                                              | 42    | 32            | 32            | 32            | 32            | 32            |
+| pcb1, clean, defective                                         | 43    | 25            | 25            | 25            | 25            | 25            |
+| pcb1, mild, good                                               | 337   | 264           | 267           | 265           | 266           | 266           |
+| pcb1, mild, defective                                          | 344   | 187           | 185           | 185           | 184           | 182           |
+| pcb1, moderate, good                                           | 338   | 257           | 257           | 258           | 254           | 254           |
+| pcb1, moderate, defective                                      | 342   | 181           | 182           | 182           | 178           | 177           |
 
 ### The machine's words
 
@@ -189,7 +218,7 @@ For each of the three sums: how many good parts are failed and how many defectiv
 | counts over the bar                                          | 41                                   | 14                                   | 49                              | 16                             |
 | counts with no verdict on a defective part                   | 4                                    | 22                                   | 0                               | 0                              |
 
-A count with no verdict on a defective part says nothing and is not under the bar by merit: for capsules there are 22 of them.
+A count with no verdict on a defective part says nothing and is not under the bar by merit: for capsules there are 22 of them. Of equal counts the first stands here: under moderate dim light the boards are passed in 5 of 5, 1 of 1 and 21 of 21. **For the word FAIL there is no bar.** On clean belts it falls on 24, 24 and 159 good capsules at the three sums, and on 0, 1 and 10 defective ones.
 
 ### What a look is worth
 
@@ -200,56 +229,60 @@ A count with no verdict on a defective part says nothing and is not under the ba
 | slope in the five folds           | 0.179 to 0.193 | 0.031 to 0.215 | 0.110 to 0.141 | 0.130 to 0.327 |
 | limit of the median cell          | 4.91           | 22.34          | 3.14           | 3.18           |
 
-**The ratio is a straight line in the score,** so the highest score claims the most. Where a few good parts score higher than most defective ones, as some boards and capsules do, it claims most where it is wrong most. At 173 ms:
+**The ratio is a straight line in the score,** so the highest score claims the most. Where a few good parts score higher than most defective ones, as some boards and capsules do, it claims most where it is wrong most.
+
+**What is counted in the next table are looks in the 50 defective pictures alone.** For candles and capsules these are the defective parts against the good ones beside them. For cashews and boards each look at a defective part stands there twice, once with its highest cell and once with the defect's cells left out, and no good cashew or board is in it. So the four columns are not alike, and 0.64 says nothing of a sure word about a good board. At 173 ms:
 
 | Looks that claim 1.5: right, both sides weighed alike (looks that claim it) | candle             | capsules             | cashew            | pcb1              |
 | --------------------------------------------------------------------------- | ------------------ | -------------------- | ----------------- | ----------------- |
 | clean                                                                       | 0.97 (661 of 2084) | 0.00 (159 of 10848)  | 0.90 (185 of 866) | 0.64 (107 of 690) |
-| defocus-mild                                                                | 0.99 (738 of 2084) | 0.00 (99 of 10848)   | 0.88 (158 of 866) | 0.64 (107 of 690) |
-| defocus-moderate                                                            | 0.98 (754 of 2084) | 0.00 (65 of 10848)   | 0.91 (99 of 866)  | 0.65 (75 of 690)  |
 | dim-mild                                                                    | 1.00 (224 of 2084) | 0.00 (16 of 10848)   | 1.00 (31 of 866)  | 0.63 (19 of 690)  |
 | dim-moderate                                                                | 1.00 (75 of 2084)  | 0.00 (1 of 10848)    | – (0 of 866)      | – (0 of 690)      |
-| drops-mild                                                                  | 0.97 (656 of 2076) | 0.00 (158 of 10846)  | 0.90 (185 of 866) | 0.64 (107 of 688) |
-| drops-moderate                                                              | 0.97 (669 of 2079) | 0.08 (159 of 10822)  | 0.90 (184 of 866) | 0.64 (107 of 684) |
-| glare-mild                                                                  | 0.98 (611 of 2084) | 0.00 (89 of 10848)   | 0.92 (123 of 866) | 0.64 (71 of 690)  |
-| glare-moderate                                                              | 0.98 (414 of 2084) | 0.00 (57 of 10848)   | 0.91 (72 of 866)  | 0.60 (56 of 690)  |
-| jpeg-mild                                                                   | 0.98 (333 of 2084) | 0.00 (178 of 10848)  | 0.90 (183 of 866) | 0.64 (107 of 690) |
-| jpeg-moderate                                                               | 0.80 (615 of 2084) | 0.39 (244 of 10848)  | 0.90 (181 of 866) | 0.63 (113 of 690) |
 | motion-mild                                                                 | 0.98 (765 of 2084) | 0.00 (113 of 10848)  | 0.88 (158 of 866) | 0.64 (106 of 690) |
 | motion-moderate                                                             | 0.95 (623 of 2084) | 0.00 (73 of 10848)   | 0.86 (105 of 866) | 0.55 (88 of 690)  |
+| defocus-mild                                                                | 0.99 (738 of 2084) | 0.00 (99 of 10848)   | 0.88 (158 of 866) | 0.64 (107 of 690) |
+| defocus-moderate                                                            | 0.98 (754 of 2084) | 0.00 (65 of 10848)   | 0.91 (99 of 866)  | 0.65 (75 of 690)  |
 | noise-mild                                                                  | 0.98 (337 of 2084) | 0.00 (177 of 10848)  | 0.90 (185 of 866) | 0.64 (107 of 690) |
 | noise-moderate                                                              | 0.97 (342 of 2084) | 0.59 (1213 of 10848) | 0.90 (182 of 866) | 0.64 (107 of 690) |
+| jpeg-mild                                                                   | 0.98 (333 of 2084) | 0.00 (178 of 10848)  | 0.90 (183 of 866) | 0.64 (107 of 690) |
+| jpeg-moderate                                                               | 0.80 (615 of 2084) | 0.39 (244 of 10848)  | 0.90 (181 of 866) | 0.63 (113 of 690) |
+| glare-mild                                                                  | 0.98 (611 of 2084) | 0.00 (89 of 10848)   | 0.92 (123 of 866) | 0.64 (71 of 690)  |
+| glare-moderate                                                              | 0.98 (414 of 2084) | 0.00 (57 of 10848)   | 0.91 (72 of 866)  | 0.60 (56 of 690)  |
+| drops-mild                                                                  | 0.97 (656 of 2076) | 0.00 (158 of 10846)  | 0.90 (185 of 866) | 0.64 (107 of 688) |
+| drops-moderate                                                              | 0.97 (669 of 2079) | 0.08 (159 of 10822)  | 0.90 (184 of 866) | 0.64 (107 of 684) |
 | shake-mild                                                                  | 0.96 (654 of 2084) | 0.00 (173 of 10829)  | 0.90 (185 of 860) | 0.64 (109 of 684) |
 | shake-moderate                                                              | 0.97 (642 of 2087) | 0.00 (163 of 10794)  | 0.90 (185 of 858) | 0.64 (107 of 682) |
 
 | At 173 ms, clean, every look                                  | candle        | capsules      | cashew        | pcb1          |
 | ------------------------------------------------------------- | ------------- | ------------- | ------------- | ------------- |
 | defective parts called good in every look, least side to 0.05 | 5 of 12       | –             | 2 of 17       | 4 of 6        |
-| defective parts called good in every look, least side to 0.1  | 5 of 6        | 6 of 9        | 7 of 16       | 5 of 21       |
+| defective parts called good in every look, least side to 0.1  | 5 of 6        | 5 of 8        | 7 of 16       | 5 of 20       |
 | defective parts called good in every look, least side to 0.2  | 9 of 18       | 7 of 11       | 5 of 11       | 6 of 14       |
-| defective parts called good in every look, least side more    | 0 of 20       | 14 of 29      | 2 of 6        | 2 of 9        |
-| good parts called bad in every look                           | 22 of 344     | 232 of 1725   | 3 of 50       | 9 of 50       |
-| of the ratio's spread, between parts: defective and good      | 1.00 and 0.98 | 0.99 and 0.95 | 1.00 and 0.99 | 1.00 and 1.00 |
-| good parts of three looks or more: three places agree         | 237 of 270    | 276 of 298    | 47 of 50      | 44 of 50      |
-| and all three are called bad                                  | 27 of 270     | 46 of 298     | 3 of 50       | 9 of 50       |
+| defective parts called good in every look, least side more    | 0 of 20       | 14 of 27      | 2 of 6        | 2 of 9        |
+| good parts called bad in every look                           | 22 of 344     | 234 of 1728   | 3 of 50       | 10 of 51      |
+| of the ratio's spread, between parts: defective and good      | 1.00 and 0.98 | 0.97 and 0.95 | 1.00 and 0.99 | 1.00 and 1.00 |
+| good parts of three looks or more: three places agree         | 237 of 270    | 277 of 299    | 47 of 50      | 45 of 51      |
+| and all three are called bad                                  | 27 of 270     | 47 of 299     | 3 of 50       | 10 of 51      |
 
-**A false defect stays in its place.** A false peak that wandered would agree in three looks in 0.01 to 0.10 of parts, as the rule reckoned. In fact the places agree in most good parts, for what light finds strange on a good part is on the part. So three agreeing places hold back next to none of the good parts whose sum says bad: of 20 such candles all 20 are failed, and of 6 boards all 6.
+**A false defect stays in its place.** A false peak that wandered would agree in three looks in 0.01 to 0.10 of parts, as the rule reckoned. In fact the places agree in most good parts: what is strange on a good part lies at the same place of its box in every look. So three agreeing places hold back next to none of the good parts whose sum says bad: of 20 such candles all 20 are failed, and of 7 boards all 7.
 
 ### Without a defect, and the hole
 
-| AUROC by the part, clean (parts)                                             | candle             | capsules           | cashew           | pcb1             |
-| ---------------------------------------------------------------------------- | ------------------ | ------------------ | ---------------- | ---------------- |
-| no defect: good parts of defective pictures against those of normal ones     | 0.51 (144 and 200) | 0.54 (862 and 863) | –                | –                |
-| no defect: defective pictures without their defect against normal ones       | –                  | –                  | 0.57 (48 and 48) | 0.54 (49 and 49) |
-| no defect: normal ones of the rare session against the others                | –                  | –                  | 0.51 (19 and 31) | –                |
-| the same photograph with its defect against itself without                   | –                  | –                  | 0.80 (50 and 48) | 0.78 (50 and 49) |
-| the hole alone: a normal part against itself with the same hole              | –                  | –                  | 0.53 (50 and 48) | 0.52 (50 and 49) |
-| mean ratio of a normal part, which knows no hole                             | –                  | –                  | -0.48            | -0.02            |
-| defect painted over: the highest other cell moves by, median and p95         | –                  | –                  | 0.01 and 0.05    | 0.02 and 2.06    |
-| its spread over the looks                                                    | –                  | –                  | 6.65             | 4.30             |
-| AUROC by the look with the defect's own cells as they were, and painted over | –                  | –                  | 0.78 and 0.78    | 0.77 and 0.73    |
+| AUROC by the part, clean [95%, drawn by pictures] (parts)                    | candle                          | capsules                        | cashew                        | pcb1                          |
+| ---------------------------------------------------------------------------- | ------------------------------- | ------------------------------- | ----------------------------- | ----------------------------- |
+| no defect: good parts of defective pictures against those of normal ones     | 0.51 [0.44, 0.58] (144 and 200) | 0.54 [0.49, 0.58] (865 and 863) | –                             | –                             |
+| no defect: defective pictures without their defect against normal ones       | –                               | –                               | 0.57 [0.46, 0.68] (48 and 48) | 0.54 [0.42, 0.65] (49 and 49) |
+| no defect: normal ones of the rare session against the others                | –                               | –                               | 0.51 [0.34, 0.68] (19 and 31) | –                             |
+| the same photograph with its defect against itself without                   | –                               | –                               | 0.80 [0.73, 0.87] (50 and 48) | 0.77 [0.70, 0.85] (49 and 49) |
+| the hole alone: a normal part against itself with the same hole              | –                               | –                               | 0.53 [0.51, 0.56] (50 and 48) | 0.52 [0.50, 0.55] (50 and 49) |
+| mean ratio of a normal part, which knows no hole                             | –                               | –                               | -0.48                         | -0.02                         |
+| defect painted over: the highest other cell moves by, median and p95         | –                               | –                               | 0.01 and 0.05                 | 0.02 and 2.06                 |
+| its spread over the looks                                                    | –                               | –                               | 6.65                          | 4.30                          |
+| AUROC by the look with the defect's own cells as they were, and painted over | –                               | –                               | 0.78 and 0.78                 | 0.77 and 0.73                 |
 
-None of the comparisons without a defect is over 0.6, so the score does not know the session, as far as 19 to 863 parts a side can show. The hole alone gives 0.53 and 0.52, and the defect 0.80 and 0.78. For cashews and boards this says that the verifier points at a defect in 35 of 50, and not that it tells a broken one from a whole one. Two defective cashews are broken all over and have no cells outside the defect. One board's defect stands in the manifest as lying on no part (`pcb1/anomaly/004`): it teaches nothing here, and entry 7's scorer counts that board among the good ones, which is why it has 51 and 49.
+**None of these comparisons shows that the score knows the session,** and none is over 0.6. But the intervals reach 0.68, and for the cashews of the rare session it could hardly show: light was taught by good cashews of both sessions. The hole alone gives 0.53 and 0.52, and the defect 0.80 and 0.77. For cashews and boards this says that the verifier points at a defect in 35 of 50, and not that it tells a broken one from a whole one.
+
+Two defective cashews (`095` and `099`) are broken all over and have no cells outside the defect: they teach the ratio nothing, and are in no row of looks that claim 1.5. **In five pictures the manifest lays the defect on no part:** `pcb1/anomaly/004` and `capsules/anomaly/040`, `046`, `063` and `064`. Every table of this page counts their parts as good, which is why there are 51 good boards and 49 defective ones, and 46 defective capsules. The board teaches the ratio nothing; the parts of the four capsule pictures stand on its good side.
 
 A defect reaches light's other cells only through the part's middle colour and the cells next to it. Painted over, the other cells of cashews hardly move; for boards a few move by half their spread, and the AUROC falls from 0.77 to 0.73.
 
@@ -264,30 +297,30 @@ A defect reaches light's other cells only through the part's middle colour and t
 | within the same margin of VisA's mask                   | 38     | 4        | 33     | 32   |
 | on the mask itself                                      | 28     | 4        | 23     | 24   |
 
-**On the mask itself the points land less often than in its box,** 28, 4, 23 and 24 of 50. Entry 7's rule counts the box that VisA's mask fills, with a margin of 1/56 of the part, and a thin defect that lies aslant leaves much of its box whole.
+**On the mask itself the points land less often than in its box,** 28, 4, 23 and 24 of 50. Most of that is the margin of 1/56 of the part that entry 7's rule gives: 10, 0, 10 and 8 points lie beside the mask by less than that. Only 0, 2, 2 and 3 lie in a part of the box that the mask leaves empty.
 
 | Hits of 50 (within the photograph); good parts called bad by their mean ratio | candle                | capsules               | cashew      | pcb1         |
 | ----------------------------------------------------------------------------- | --------------------- | ---------------------- | ----------- | ------------ |
-| the own size                                                                  | 38 (0.91); 29 of 344  | 5 (0.71); 282 of 1725  | 35; 3 of 50 | 35; 11 of 50 |
-| 160 px                                                                        | 39 (0.90); 24 of 344  | 5 (0.72); 264 of 1725  | 34; 3 of 50 | 35; 8 of 50  |
-| 115 px                                                                        | 39 (0.90); 20 of 344  | 5 (0.72); 230 of 1725  | 33; 3 of 50 | 36; 8 of 50  |
-| 80 px                                                                         | 39 (0.92); 16 of 344  | 6 (0.74); 210 of 1725  | 33; 3 of 50 | 34; 7 of 50  |
-| turned by 90 degrees                                                          | 29 (0.80); 143 of 344 | 3 (0.50); 1619 of 1725 | 3; 50 of 50 | –            |
-| turned by 180 degrees                                                         | 29 (0.82); 121 of 344 | 1 (0.54); 1415 of 1725 | 3; 50 of 50 | –            |
+| the own size                                                                  | 38 (0.91); 29 of 344  | 5 (0.71); 284 of 1728  | 35; 3 of 50 | 35; 12 of 51 |
+| 160 px                                                                        | 39 (0.90); 24 of 344  | 5 (0.72); 266 of 1728  | 34; 3 of 50 | 35; 9 of 51  |
+| 115 px                                                                        | 39 (0.90); 20 of 344  | 5 (0.72); 232 of 1728  | 33; 3 of 50 | 36; 9 of 51  |
+| 80 px                                                                         | 39 (0.92); 16 of 344  | 6 (0.74); 212 of 1728  | 33; 3 of 50 | 34; 8 of 51  |
+| turned by 90 degrees                                                          | 29 (0.80); 143 of 344 | 3 (0.50); 1622 of 1728 | 3; 50 of 50 | –            |
+| turned by 180 degrees                                                         | 29 (0.82); 121 of 344 | 1 (0.54); 1418 of 1728 | 3; 50 of 50 | –            |
 | ground outside the box painted in its middle colour                           | –                     | 0 (0.48)               | –           | –            |
 
-Smaller parts cost light nothing down to 80 px. **Capsules were learned with their cloth:** when all that lies outside the part's box gets one colour, all but one of 862 good capsules are called bad and nothing is hit. Light never sees outside the box, but it does see the corners of the box, and on another ground than VisA's cloth nothing is known of it.
+Smaller parts cost light at most two hits of 50 down to 80 px. **On ground of one flat colour all but one of 862 good capsules are called bad,** and nothing is hit. Such a ground has no grain and a hard rim, and another cloth was not tried. Light never sees outside the box, but it does see the corners of the box, and on another ground than VisA's cloth nothing is known of it.
 
 ### "Not a known part"
 
 | Looks called "not a known part" | candle       | capsules       | cashew       | pcb1         |
 | ------------------------------- | ------------ | -------------- | ------------ | ------------ |
-| good parts, clean               | 0 of 3575    | 37 of 20479    | 1 of 445     | 0 of 352     |
-| good parts, mild                | 5 of 28597   | 200 of 163809  | 18 of 3558   | 0 of 2814    |
-| good parts, moderate            | 488 of 28601 | 9756 of 163732 | 173 of 3558  | 4 of 2813    |
-| defective parts, clean          | 0 of 584     | 0 of 578       | 27 of 450    | 0 of 352     |
-| defective parts, mild           | 1 of 4669    | 9 of 4623      | 197 of 3597  | 0 of 2812    |
-| defective parts, moderate       | 164 of 4672  | 327 of 4619    | 490 of 3597  | 26 of 2809   |
+| good parts, clean               | 0 of 3575    | 37 of 20512    | 1 of 445     | 0 of 359     |
+| good parts, mild                | 5 of 28597   | 200 of 164073  | 18 of 3558   | 0 of 2870    |
+| good parts, moderate            | 488 of 28601 | 9765 of 163996 | 173 of 3558  | 5 of 2869    |
+| defective parts, clean          | 0 of 584     | 0 of 545       | 27 of 450    | 0 of 345     |
+| defective parts, mild           | 1 of 4669    | 9 of 4359      | 197 of 3597  | 0 of 2756    |
+| defective parts, moderate       | 164 of 4672  | 318 of 4355    | 490 of 3597  | 25 of 2753   |
 | a box on nothing                | 84 of 255    | 0 of 239       | 203 of 203   | 239 of 239   |
 | a box round two parts           | –            | 4 of 877       | –            | –            |
 | fingers over it                 | 595 of 600   | 624 of 2604    | 150 of 150   | 138 of 150   |
@@ -296,18 +329,27 @@ Smaller parts cost light nothing down to 80 px. **Capsules were learned with the
 | cloth alone                     | –            | 1 of 2190      | –            | –            |
 | a board upside down             | –            | –              | –            | 150 of 150   |
 
-Cloth alone was found for capsules only: in the other categories no place of a part's size was free. No two candles overlap enough to be boxed together. Fingers over a capsule are seen in 624 of 2,604.
+Cloth alone was found for capsules only: in the other categories no place of a part's size was free. No two candles overlap enough to be boxed together. Fingers over a capsule are seen in 624 of 2,604. Why the word fails for capsules is a guess: the limit is taken from held-out looks of which half are spoiled and half are small, while the capsules' statistics know clean frames alone, and it lies at 22.3, where the two folds that had learned from spoiled frames have 14.7 and 14.6.
+
+### Whole pictures
+
+| AUROC of whole pictures, clean, 30 a second, 100 pictures | candle            | capsules          | cashew            | pcb1              |
+| --------------------------------------------------------- | ----------------- | ----------------- | ----------------- | ----------------- |
+| each by its highest part [95%]                            | 0.85 [0.77, 0.92] | 0.53 [0.42, 0.65] | 0.78 [0.67, 0.87] | 0.76 [0.67, 0.85] |
+| the background alone, without the part                    | 0.71              | 0.83              | 0.85              | 0.86              |
+
+**A figure of whole pictures does not show that a defect was found,** since the photographs of the two labels differ apart from it ([data.md](data.md), "The background"). It stands here because test prints it too.
 
 > These results come from still photographs that this project sets in motion and degrades on purpose. They show how the inspector behaves under that controlled noise, not how robust it is on a real production line or through a real camera.
 
 ## What later entries must know
 
-- **Entry 14.** The network is exported for capsules alone. What runs in the three others is five numbers a cell, and they need code of their own in the browser: the change to L\*a\*b\* and the shrinking to 112 × 112 and 28 × 28 are OpenCV's here, and the browser's must give the same cells. The statistics of light are `data/light-pointer.json`. Those of capsules come from the sums of run 53169369059 and are written into the repository at the freeze.
-- **A crop costs time.** The core's 224 × 224 crop takes 3.6, 2.9, 4.8 and 7.8 ms at the median for a candle, a capsule, a cashew and a board at their usual size (p95 4.5, 3.1, 4.9 and 8.2; 300 crops each in Node on a runner with an AMD EPYC 7763). That is no phone. Light needs no such crop.
+- **Entry 14.** The network is exported for capsules alone. What runs in the three others is five numbers a cell, and they need code of their own in the browser: the change to L\*a\*b\* and the shrinking to 112 × 112 and 28 × 28 are OpenCV's here, and the browser's must give the same cells. **Light's covariance keeps 0.01 of the mean variance of its five numbers on its diagonal,** and not of each number's own as the network's does. Its statistics are `data/light-pointer.json`, the network's `data/network-capsules.json`, in 32 bits: 16 were tried, and with a covariance for each cell some numbers do not fit.
+- **A crop costs time.** The core's 224 × 224 crop takes 3.6, 2.9, 4.8 and 7.8 ms at the median for a candle, a capsule, a cashew and a board at their usual size (p95 4.5, 3.1, 4.9 and 8.2; 300 crops each in Node on a runner with an AMD EPYC 7763). That is no phone. For candles and cashews light needs no such crop. **A board needs it, the dearest of the four,** for which way it lies is read from it (`core/src/turn.ts`), and that code has to go to the browser too.
 - **Entry 15.** Boxes that are bent cost candles most: 120 of 294 good ones with a verdict are failed at 30 frames a second, where right boxes fail 27 of 336. A box on nothing is thrown out for cashews and boards, and is taken for a capsule every time.
 - **Entry 16.** The words of this page are of boxes from the truth. Pooled over categories they say nothing, since capsules are 1,837 of the 2,437 parts.
-- **Entry 18.** No category may say PASS, and Kane sees what they say instead. The screen says which categories a network looks at and which a map of light and colour, and does not call the whole a neural network.
-- **Entries 19 and 25.** The page says which way a part has to lie: a cashew and a candle as VisA's photographs show them. On another ground than VisA's cloth nothing has been tried but one flat colour round capsules, which ruined them.
+- **Entry 18.** No category may say PASS, and Kane sees what they say instead. Kane sees too what a category says whose word FAIL falls on good parts alone, as the capsules' does at 173 ms. The screen says which categories a network looks at and which a map of light and colour, and does not call the whole a neural network.
+- **Entries 19 and 25.** The page says that a cashew has to lie as VisA's photographs show it. For a candle it may be the side of the light that counts. On another ground than VisA's cloth nothing has been tried but one flat colour round capsules, and there all were called bad.
 
 ## The rule
 
@@ -324,6 +366,8 @@ Cloth alone was found for capsules only: in the other categories no place of a p
 | the bar for the word PASS, read not set | calibration                                                                                                                       |
 
 **No picture of calibration is left that has seen neither setting nor ratio, so every figure of calibration comes from five folds.** A defective picture, its normal partner and their duplicates lie in one fold (seed `kickout-lane-verifier-folds-1`). Setting and ratio are found on four folds, and the fifth is read with them. What is frozen is found on all five.
+
+**What this leaves out** (third change). Light's form and which of the two runs were chosen on all 50 defective pictures, not by folds. The looks from which a fold's setting and ratio come were each read without their own fold, so with statistics that hold the normal pictures of the fold that is then read; none of its defective ones. And the table is the network's: the light that runs learned from calibration's 50 normal pictures for candles, cashews and boards, and from the fit for capsules.
 
 **If the folds choose different settings, the smallest of those chosen is taken,** and there is no further count (coordinator).
 
@@ -377,7 +421,7 @@ A square of 0.3 of the part's sides round the middle of the highest cell, in the
 
 ### "Not a known part"
 
-A defect is strange in a few cells, another thing in most. The word comes from the **median cell** of the part's box, when it is over the limit that 0.005 of the looks at the held-out fifth of the fit pass. It is tried on boxes on nothing and round two parts as entry 11 bends them, parts of the three other categories, boards upside down, belt and cloth alone, and drawn fingers over a third to two thirds of a part, which are no hand. Printed are the share of looks that say so, and the good and the defective parts that are thrown out.
+A defect is strange in a few cells, another thing in most. The word comes from the **median cell** of the part's box, when it is over the limit that 0.005 of the looks at the held-out fifth of the fit pass: clean and under one mild or moderate condition drawn for the picture, at the own size and at a smaller one, every look once. It is tried on boxes on nothing and round two parts as entry 11 bends them, parts of the three other categories, boards upside down, belt and cloth alone, and drawn fingers over a third to two thirds of a part, which are no hand. Printed are the share of looks that say so, and the good and the defective parts that are thrown out.
 
 **A nut lies any way** (coordinator). For candles, capsules and cashews the looks are made again with the part turned by 90 and 180 degrees. If the setting that wins cannot bear it, the page says which way a part has to lie.
 
@@ -399,7 +443,7 @@ Decided by the coordinator. **The site says PASS for a category only if at most 
 
 ### The light pointer
 
-It knows lightness and colour and nothing else, and it is the strongest that can be built on calibration. It gets the same pictures, crops and statistics as the verifier, so that only the features differ: five numbers a cell of a 28 × 28 map, those of the recipe in [evals/harness.md](evals/harness.md). Ten candidates:
+It knows lightness and colour and nothing else, and it is the strongest that can be built on calibration. It gets the same pictures, crops and statistics as the verifier, so that only the features differ (not so for the form that was chosen in the end: see the note under change 4 below): five numbers a cell of a 28 × 28 map, those of the recipe in [evals/harness.md](evals/harness.md). Ten candidates:
 
 | Candidate                                                                                                        | Learned from          |
 | ---------------------------------------------------------------------------------------------------------------- | --------------------- |
@@ -489,8 +533,11 @@ The whole walk, on every look at 173 ms at 50 defective pictures a category, rig
 2. **The fit's frames come from a part's whole way.** Of eight frames spread evenly over the way of the photograph, a part is taken in the first, the middle and the last of those that show it whole.
 3. **The wide margin goes.** In its place stands a second crop: **the part's box** with 0.1 of its width and its height round it, stretched to the square.
 4. **The statistics learn from the fit and from calibration's normal pictures, and the two weigh alike,** whatever their numbers. So does the light pointer. In the folds the normal pictures of the fold that is read are left out of the statistics, for both.
+
+   **Note of the third change.** The light that was chosen from the walk, and that runs, follows neither this nor the sentence above that only the features differ. It learns from one source alone, calibration's normal pictures for three categories and the fit for capsules, on the part's plain box and from frames of its own choice. So every difference between light and the network on this page is one between two whole readers, and not between two kinds of features.
+
 5. **The plain form joins the list,** p: a mean and each number's own spread for each cell, no smoothing.
-6. A covariance gets 0.01 of each number's own variance on its diagonal, and no longer of their mean, so that numbers of any scale can stand in one statistic.
+6. A covariance gets 0.01 of each number's own variance on its diagonal, and no longer of their mean, so that numbers of any scale can stand in one statistic. This is the network's. Light keeps 0.01 of the mean variance of its five numbers, as it was chosen and counted.
 
 **Twelve settings,** the smallest first, and of two crops the stretched one: a14, a28, b14, b28, p28 and c14, each on the part's box and on the square. Then **three questions** for the setting that was chosen, in this order, each answered by the number that chose, and each changing something only if it wins by more than a standard error. Fifteen settings in all.
 
@@ -546,7 +593,7 @@ No feature, no score and no peak of the verifier. Of the light pointer the table
 
 **Its form was chosen** at 16:20 UTC of the same day, with the one change of the rule and before the second list was run, from clean frames alone: SHA-256 `a26045f8ce0352e9204c42e49cefd664298758ae28cd786a38ce70ad496ff573`. It is the strongest step of the walk on the part's own box, the first of two as strong: for candles each number's own spread, learned from calibration's normal pictures on the belt (39 of 50); for cashews and boards the full covariance, from the same pictures at both sizes (35 and 34); for capsules the full covariance, smoothed, from the fit (4). These hits are counted with the partners of a picture's fold left out. The pointer for test learns from all 50 normal pictures of calibration a category, or from the fit. **No reading of light points at a capsule's defect,** so to beat it there says little.
 
-Before the change it was another: the plainest reading for candles, cashews and boards (35, 34 and 29), SHA-256 `b409695f8b86c9da93d356891253cb2820bae2f403b8df1b2af040dd7c7192de`, chosen from the ten below and made by run 53155867138. Those 35, 34 and 29 were counted on pictures whose normal partners it had learned from. Leaving the partners out costs it nothing for candles and cashews and two boards.
+Before the change it was another: the plainest reading for candles, cashews and boards (35, 34 and 29), SHA-256 `b409695f8b86c9da93d356891253cb2820bae2f403b8df1b2af040dd7c7192de`, chosen from the ten below and made by run 53155867138. Those 35, 34 and 29 were counted on pictures whose normal partners it had learned from. The walk read that form once more and hit 30 boards, one picture more (`pcb1/anomaly/082`), and from there leaving the partners out costs two boards, and nothing for candles and cashews.
 
 | Hits of 50 on calibration, clean: on every look at 173 ms / on one middle frame | candle  | capsules | cashew  | pcb1    | Within the photograph, candle / capsules |
 | ------------------------------------------------------------------------------- | ------- | -------- | ------- | ------- | ---------------------------------------- |
@@ -635,7 +682,7 @@ Run 53173963528, `evals/results/verifier/questions.json`, on the same pictures: 
 | pcb1, clean                                          | 33         | 35      | -0.040 (0.094)                     |                       |         |                                    |
 | pcb1, mean of the 16 conditions                      | 24.3       | 26.6    | -0.045 (0.065)                     |                       |         |                                    |
 
-**What was taken breaks down in dim light, in glare and, for candles, in noise.** On mildly dim belts it hits 5 of 50 candles and none of 50 boards, in mild glare 11 candles and 5 cashews, in mild noise 13 candles. The quality gate does not stand in the way: under mild and moderate dim light, mild glare and mild noise it holds back 1 of 37,328 frames worked at 173 ms, over all 400 sequences of calibration. Light breaks down in dim light too, and less in glare and noise. Statistics from clean and spoiled frames mend most of it and cost three candles, a capsule, three cashews and two boards of 50 on clean belts. The first question, as it was written, lets no such loss through, so the clean ones stay.
+**What was taken breaks down in dim light for candles, capsules and boards, in glare for candles and cashews, and in noise for candles.** On mildly dim belts it hits 5 of 50 candles and none of 50 boards, in mild glare 11 candles and 5 cashews, in mild noise 13 candles. Cashews stand mild dim light well, with 37. The quality gate does not stand in the way: under mild and moderate dim light, mild glare and mild noise it holds back 1 of 37,328 frames worked at 173 ms, over all 400 sequences of calibration. Light breaks down in dim light too, for cashews as well, and in mild glare it hits 14 boards where the network hits 29; in noise it holds. Statistics from clean and spoiled frames mend most of it and cost three candles, a capsule, three cashews and two boards of 50 on clean belts. The first question, as it was written, lets no such loss through, so the clean ones stay. In the table below the middle figure for candles was learned at both sizes, as the first question was asked, and the first one at the own size alone.
 
 | Hits of 50: as taken / the same from clean and spoiled frames / light | candle       | capsules  | cashew       | pcb1         |
 | --------------------------------------------------------------------- | ------------ | --------- | ------------ | ------------ |
@@ -694,20 +741,27 @@ The gains are of the mean over clean, mild and moderate frames, with their stand
 
 **Spoiled frames help light in three categories, in every fold.** They help the backbone in every fold for candles alone; elsewhere its folds disagree, and it stays with clean ones.
 
-Then each picture is read with what its fold took from the four others, and the two are set against each other. Hits are means over the conditions of a level. Candles and capsules have 50 and 41 pictures with good parts beside the defective one.
+Then each picture is read with what its fold took from the four others, and the two are set against each other. Hits are means over the conditions of a level. Within the photograph there are 50 pictures of candles and the 41 of capsules whose defective part stands in a box of its own. The intervals are drawn by photographs (2,000 draws with the seed `kickout-lane-bootstrap-1`).
 
-| On the held-out folds: the backbone / light | candle         | capsules         | cashew         | pcb1           |
-| ------------------------------------------- | -------------- | ---------------- | -------------- | -------------- |
-| hits of 50, clean                           | 36.0 / 38.0    | 5.0 / 4.0        | 28.0 / 35.0    | 32.0 / 35.0    |
-| the eight mild conditions                   | 32.6 / 37.0    | 4.0 / 4.3        | 29.0 / 33.9    | 30.3 / 33.1    |
-| the eight moderate ones                     | 30.1 / 34.9    | 3.1 / 3.9        | 28.3 / 33.0    | 25.9 / 29.1    |
-| within the photograph, clean                | 0.947 / 0.908  | 0.714 / 0.574    |                |                |
-| the eight mild conditions                   | 0.914 / 0.884  | 0.692 / 0.587    |                |                |
-| the eight moderate ones                     | 0.881 / 0.867  | 0.663 / 0.594    |                |                |
-| the number over three levels                | 0.786 / 0.810  | 0.385 / 0.333    | 0.568 / 0.679  | 0.588 / 0.648  |
-| the paired difference (standard error)      | -0.023 (0.037) | +0.052 (0.025)   | -0.111 (0.058) | -0.061 (0.078) |
-| **what runs**                               | **light**      | **the backbone** | **light**      | **light**      |
+| On the held-out folds: the backbone / light                 | candle                  | capsules                | cashew                  | pcb1                    |
+| ----------------------------------------------------------- | ----------------------- | ----------------------- | ----------------------- | ----------------------- |
+| hits of 50, clean                                           | 36.0 / 38.0             | 5.0 / 4.0               | 28.0 / 35.0             | 32.0 / 35.0             |
+| the eight mild conditions                                   | 32.6 / 37.0             | 4.0 / 4.3               | 29.0 / 33.9             | 30.3 / 33.1             |
+| the eight moderate ones                                     | 30.1 / 34.9             | 3.1 / 3.9               | 28.3 / 33.0             | 25.9 / 29.1             |
+| within the photograph, clean                                | 0.947 / 0.908           | 0.714 / 0.574           |                         |                         |
+| the eight mild conditions                                   | 0.914 / 0.884           | 0.692 / 0.587           |                         |                         |
+| the eight moderate ones                                     | 0.881 / 0.867           | 0.663 / 0.594           |                         |                         |
+| the number over three levels                                | 0.786 / 0.810           | 0.385 / 0.333           | 0.568 / 0.679           | 0.588 / 0.648           |
+| the paired difference (standard error)                      | -0.023 (0.037)          | +0.052 (0.025)          | -0.111 (0.058)          | -0.061 (0.078)          |
+| hits, clean: the paired difference [95%]                    | -0.040 [-0.180, +0.100] | +0.020 [-0.040, +0.080] | -0.140 [-0.280, 0.000]  | -0.060 [-0.220, +0.100] |
+| within the photograph, clean [95%]                          | +0.038 [-0.010, +0.092] | +0.140 [+0.070, +0.217] |                         |                         |
+| hits, over three levels [95%]                               | -0.074 [-0.192, +0.041] | 0.000 [-0.058, +0.055]  | -0.111 [-0.224, +0.007] | -0.061 [-0.205, +0.092] |
+| within the photograph, over three levels [95%]              | +0.028 [-0.015, +0.073] | +0.105 [+0.043, +0.175] |                         |                         |
+| the backbone as it is frozen: hits clean, mild and moderate | 36.0, 32.6, 30.1        | 6.0, 4.6, 3.1           | 31.0, 29.3, 26.5        | 33.0, 27.8, 20.9        |
+| **what runs**                                               | **light**               | **the backbone**        | **light**               | **light**               |
 
-**What this says.** On these photographs a map of 28 × 28 cells with five numbers of light and colour points at the defect of a candle, a cashew and a board at least as well as a small network does, and better in the count of every level. That does not show that the network knows nothing more: the differences of candles and boards are smaller than their standard errors. For capsules the network wins by its ranking within the photograph and not by pointing, where both fail.
+**What this says.** On these photographs a map of 28 × 28 cells with five numbers of light and colour points at the defect of a candle, a cashew and a board at least as well as the network does that the rule chose, and hits more in the count at every level. It does not say that a small network can do no better: the two readers differ in who taught them and in the crop as well as in the features, and how much of the difference that makes was not counted. For candles the two disagree: light points at more, and the network ranks the defective part higher within the photograph at every level, each by little more than a standard error. For capsules the network wins by its ranking and not by pointing, where over the three levels both hit 4.0 of 50.
+
+**What test is held against.** The network that test reads is the frozen one and not the folds' mixture, and for boards and cashews the two differ: the last row but one of the table has its hits on these same pictures, 33.0, 27.8 and 20.9 boards and 31.0, 29.3 and 26.5 cashews.
 
 > These results come from still photographs that this project sets in motion and degrades on purpose. They show how the inspector behaves under that controlled noise, not how robust it is on a real production line or through a real camera.

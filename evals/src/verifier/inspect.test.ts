@@ -134,6 +134,21 @@ describe("the verifier behind the machine", () => {
     }
   });
 
+  it("takes the manifest's word on which part is defective, and not the nearest part", async () => {
+    const entry = entriesOf("calibration").find(
+      ({ id }) => id === "capsules/anomaly/063",
+    );
+    if (!entry) {
+      throw new Error("no such picture");
+    }
+    const job: Job = { entry, condition: { kind: "clean" } };
+    expect(truthOf(job).defective.some(Boolean)).toBe(true);
+    const [row] = await looksAt(job, (_, cell) => [cell, 12, 1]);
+    expect(row?.parts.length).toBeGreaterThan(0);
+    expect(row?.parts.some(({ bad }) => bad)).toBe(false);
+    expect(row?.parts.every(({ least }) => least === null)).toBe(true);
+  });
+
   it("refuses a look that was never made", async () => {
     const [job] = jobs;
     const at = job && seen.get(opaqueName(job.entry, job.condition));

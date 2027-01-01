@@ -4,7 +4,7 @@ Written on 1 January 2027 (UTC), while the page and the rule were being read, in
 
 ## What it prints
 
-The eight rows of "What one look at test prints" in [verifier.md](../verifier.md), for each category, in one file, and nothing else. A test holds the names in the report to the rows of that table. The counting is the page's own code where that code knows no set (the verdicts by part, the words, the gates, the hits). Where calibration was written into it, it is counted again in `look/figures.ts`, and a test holds both to the same figures on drawn looks.
+The ten rows of "What one look at test prints" in [verifier.md](../verifier.md), as the third change of the rule left them, for each category, in one file, and nothing else. A test holds the names in the report to the rows of that table. The counting is the page's own: calibration and test go through the same functions of `figures.ts`, `verdicts.ts`, `hits.ts` and `learned.ts`. **A picture of test has no fold,** so it is told by what is frozen, and a picture that is not among those read stops the count. Tests hold both with made-up looks.
 
 ## When it refuses
 
@@ -12,18 +12,26 @@ Every command of it asks first, and for test it goes on only if all of this hold
 
 - The plan has the amendment "the verifier is frozen", and the amendment names **every file that the look reaches** with the hash that the file has now. The list is not kept by hand: it is followed from the three entry points through every import, in TypeScript and in Python, and the results, the statistics, the locks and the workflow are added to it. A new import is a file that the plan does not name, so it closes test.
 - `evals/results/verifier/test.json` is not there.
-- No earlier run has left a report of test (`look-at-test`). The first job asks GitHub for it, before anything of test is read.
+- No earlier run has left scores or a report of test (`scores-of-test`, `look-at-test`). The first job asks GitHub for them, before anything of test is read.
 
 Until the freeze there is no such amendment, and test stays closed.
 
+## How it runs
+
+1. **The first job** asks whether test may be read.
+2. **16 jobs read,** four for each category. Light is read from `data/light-pointer.json` and the network from `data/network-….json`, whose hashes the refusal has checked. They print how far they are and no score. They upload nothing: what they read goes to the next job through the workflow's own cache, which no person can download.
+3. **One job waits for all 16,** and only when all 3,392 files of all four categories are there does it upload them together, as `scores-of-test`, for 90 days.
+4. **One last job counts,** from those scores, makes the whole report in memory, writes it once, uploads it as `look-at-test` and prints it.
+
 ## What it leaves behind when it breaks off
 
-| It breaks off               | What is left                                                                                                                                | What is done                                                                                   |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| in the first job            | nothing: no picture of test was read                                                                                                        | the cause is mended, and a changed file needs the freeze again                                 |
-| while the pictures are read | readings of single looks and parts on the runners, and for one day as artefacts named `unread-…`; no count, in no log                       | nobody opens them; the run is started again with the same hashes, and the log of looks says so |
-| while the report is counted | the same. The report is made whole in memory and written once, so an error leaves none; its message names a picture or a file and no figure | the same                                                                                       |
-| after the report is written | the whole report: as the artefact `look-at-test` for 90 days, and in the log of the last step, which runs even if the upload fails          | **it was the look.** It is not run again, and the first job would refuse                       |
+| It breaks off                | What is left                                                                                                            | What is done                                                                                        |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| in the first job             | nothing: no picture of test was read                                                                                    | the cause is mended, and a changed file needs the freeze again                                      |
+| while the pictures are read  | scores in the workflow's cache, which nobody can download; none printed, none uploaded                                  | the run is started again with the same hashes, and the log of looks says so                         |
+| when the scores are gathered | the same, for they are uploaded whole or not at all                                                                     | the same                                                                                            |
+| while the report is counted  | `scores-of-test`, whole, and no figure: the report is written once, and an error names a picture or a file and no count | "the look at test, counted again", from the same scores with the same hashes; nothing is read again |
+| after the report is written  | the whole report, as `look-at-test` and in the log of the last step, which runs even if the upload fails                | **it was the look.** The first job refuses another                                                  |
 
 There is no state with a part of the figures out.
 
@@ -41,3 +49,5 @@ The look prints both readers in all four categories, so there is a file for each
 | 1 January 2027, 21:00 to 21:02 UTC, run 53198967389 at `678ddb5` | the same in 32 bits                                                                                  | **Taken.** The highest cell moves in none of 2,304, 5,932, 276 and 624 looks (candles, capsules, cashews, boards), and no score is off by more than 0.00002 of itself. They are the four files in `data/`.                                                                                              |
 
 **The trial,** written before it, 21:04 UTC. The whole look on calibration, with what would be frozen, to see that it runs through, that its report has the rows and no others, and how long it takes. **Its figures are of no worth and are printed nowhere:** setting, statistics and ratio have seen these pictures. Two of its counts can be held against the page all the same, since neither rests on what was learned: how many parts and looks there are.
+
+That trial, run 53199425912 at `6075b39`, was stopped at 21:37 UTC, before any report: the reading had come back, and the code it ran was about to change. **It is made again** with the code after the third change, run 53203637384 at `4fa88ef`.

@@ -3,5 +3,6 @@
 "dealtOut": {"candle":0.97,"capsules":0.43,"cashew":3.9,"pcb1":4.73},
 "masks": {"candle":{"pictures":50,"box":38,"grown":38,"mask":28},"capsules":{"pictures":50,"box":6,"grown":4,"mask":4},"cashew":{"pictures":50,"box":35,"grown":33,"mask":23},"pcb1":{"pictures":50,"box":35,"grown":32,"mask":24}},
 "bare": {"capsules":{"hits":0,"of":50,"chance":0.030009,"within":0.483498,"withinOf":41,"goodCalledBad":[861,862]}},
-"time": ["Model name: AMD EPYC 7763 64-Core Processor","candle, 227 px: 3.58 ms, p95 4.46 ms, 300 crops","capsules, 142 px: 2.89 ms, p95 3.10 ms, 300 crops","cashew, 343 px: 4.80 ms, p95 4.93 ms, 300 crops","pcb1, 558 px: 7.79 ms, p95 8.19 ms, 300 crops"]
+"time": ["Model name: AMD EPYC 7763 64-Core Processor","candle, 227 px: 3.58 ms, p95 4.46 ms, 300 crops","capsules, 142 px: 2.89 ms, p95 3.10 ms, 300 crops","cashew, 343 px: 4.80 ms, p95 4.93 ms, 300 crops","pcb1, 558 px: 7.79 ms, p95 8.19 ms, 300 crops"],
+"turnsOfBoards": {"clean":[0,704],"dim-mild":[0,704],"dim-moderate":[49,704],"motion-mild":[0,704],"motion-moderate":[0,704],"defocus-mild":[0,704],"defocus-moderate":[0,704],"noise-mild":[0,704],"noise-moderate":[0,704],"jpeg-mild":[0,704],"jpeg-moderate":[0,704],"glare-mild":[0,704],"glare-moderate":[0,704],"drops-mild":[0,702],"drops-moderate":[0,700],"shake-mild":[0,700],"shake-moderate":[0,698]}
 }

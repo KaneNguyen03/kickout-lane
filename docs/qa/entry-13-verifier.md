@@ -133,3 +133,15 @@ Each fault was planted alone in the code or the results, its tests were run, and
 **Two of them were green at first.** Nothing tested that a fold chooses its setting without its own pictures, and the test that light is read without its fold compared the code with itself. Both have a test of their own now, and both turn red. A third, paint that takes nothing from two sides, was no fault on plain ground and was replaced by one that leaves the defect where it is.
 
 **The count by other code.** What runs in each category was counted a second time in Python from the raw readings, with its own folds, its own weights and its own draws: the same answers in every fold, and differences of -0.023, +0.052, -0.111 and -0.061 as on the page.
+
+## The mends after the reading
+
+Three people who had not seen the design read `53db3da`, and one more tried to refute what they found. No published count came back wrong. The third change of the rule was pushed at 21:18 UTC (`a120644`), before the code.
+
+**The ratio was learned once more,** by a command that takes its files by name, the 17 conditions and the held-out fifth, and refuses a look that is turned, made smaller or of another condition: `node evals/src/verifier/main.ts learn <the 1,152 files of run 53181310766> --out learned.json`. **It comes out as the committed `evals/results/verifier/learned.json`, byte for byte.**
+
+**The tables by part take the manifest's word.** In five pictures the manifest lays the defect on no part, and these tables had taken the part nearest to it. The counts were made again from the scores and the verdicts that are kept, and the machine's run is repeated with the new code to hold them against it (run 53203628158).
+
+**What is new was counted by other code too,** in Python from the raw scores, verdicts and readings: 208 groups of counts (the signs of the sums, the strange looks, the parts by sum and level, the parts wrong in every look, the spread between parts), the paired differences with their intervals by its own draws, the comparisons without a defect, the hits of the frozen network, light's form chosen by folds (39, 2, 35 and 34) and the whole pictures. None differs, and the intervals agree to 0.01.
+
+**The boards' turn** is in `evals/results/verifier/checks.json` now: 49 of 704 looks wrong in moderately dim light, none of 11,248 elsewhere (`main.ts turns-of-boards`).
