@@ -122,3 +122,4 @@ Each was put into the code alone, the tests were run with a limit on memory and 
 | 53105493290 | `0fdc2cd` | the picture's shift, the gate's marks and whether a movement is known, for calibration's 10,000 sequences at four schedules, and how alike two crops are |
 | 53114846630 | `e1a1c6f` | nothing: cancelled when the machine was changed                                                                                                          |
 | 53115587426 | `9ab16fe` | `evals/results/evidence/calibration.json`, from the reading of the first                                                                                 |
+| 53122342694 | `1b230db` | "time of the tracker" on eight runners, each frame worked with the choice of crops alone and with the verdicts: the times on the page                    |

@@ -399,6 +399,32 @@ Made by `node evals/src/evidence/main.ts tables` from `evals/results/evidence/ca
 | time p50, clean                     | at most 15   | 14     | yes |
 | time p95, clean                     | at most 45   | 29     | yes |
 
+## What it costs
+
+Milliseconds a frame in Chrome on eight GitHub runners (run 53122342694 on `1b230db`), 200 frames at 6 a second on the drawn belt of [tracker.md](tracker.md). Every frame was worked twice, in turns: by the tracker with the choice of crops, and by the tracker with the verdicts, which make that choice themselves. There each frame has two crops, the looks never agree, so that no part is ever done, and the word of every number is asked for as the screen would. The slowest runner in each cell; "4×" is S1's throttle, and no phone.
+
+| Slowest of eight runners                              | Even belt, p50 / p95 | Even belt, at 4× | Shaken by up to 25 px, p50 / p95 | Shaken by up to 25 px, at 4× |
+| ----------------------------------------------------- | -------------------- | ---------------- | -------------------------------- | ---------------------------- |
+| 18 on the belt: tracker and choice of crops           | 0.22 / 0.46          | 0.54 / 1.05      | 0.13 / 0.18                      | 0.65 / 1.28                  |
+| 18 on the belt: tracker, choice of crops and verdicts | 0.25 / 0.50          | 0.63 / 1.05      | 0.14 / 0.19                      | 0.68 / 1.11                  |
+| 40 on the belt: tracker and choice of crops           | 0.42 / 0.82          | 1.90 / 3.11      | 0.43 / 0.90                      | 1.90 / 2.53                  |
+| 40 on the belt: tracker, choice of crops and verdicts | 0.44 / 0.84          | 2.01 / 3.11      | 0.46 / 0.88                      | 1.96 / 2.73                  |
+
+**With 18 parts the whole row stays in the plan's 1 and 2 ms: 0.50 at the 95th percentile, and 1.11 at 4×.** With 40 it is 0.88 and 3.11, and at 4× that is over it, as it is without the verdicts. At the median the verdicts add at most 0.02 ms with 18 parts and 0.05 with 40, and 0.14 and 0.16 at 4×. At the 95th percentile what they add is lost in the spread between two takes of the same frame: in 14 of 64 pairs the tracker with the verdicts was the faster one. These runners were faster than those of entry 11, where the tracker alone took up to 0.60 and 1.34 with 18 parts; the most that the verdicts added here, 0.05 and 0.09, would fit there too.
+
+## What of the counting is used again
+
+`evals/src/evidence/` has 1,664 lines at `0488c93`.
+
+| Part                                                | Lines | What for                                                                                                                                                                                                                          |
+| --------------------------------------------------- | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `judge.ts`, `count.ts`, `scorers.ts`, `seen.ts`     | 668   | **for entry 16 to use again:** how the machine's words become a hand-in that the harness takes, what is counted of it, the made scorers to set the real one beside, and the reading of shift, gate and movement without a picture |
+| `judge.test.ts`, `seen.test.ts`                     | 364   | the tests of these                                                                                                                                                                                                                |
+| `report.ts`, `tables.ts`, `main.ts`, `page.test.ts` | 557   | **for this page alone,** and to count once more if the machine changes                                                                                                                                                            |
+| `alike.ts`                                          | 75    | **for one question of the rule,** whether SSIM finds a new view. It is answered; only `seen.ts` still calls it                                                                                                                    |
+
+Entry 16 has the locator's boxes and the verifier's looks in place of the truth's and the made ones, so of `judge.ts` it takes the second half.
+
 ## What later entries must know
 
 - **How it is called.** `verdictsOf()` once for each run. For every worked frame `choose(tracked, at, { word, notKnown }, crops)` with what the tracker and the gate said, which answers with the numbers that get a crop; `looked(number, look)` for each of them; `told(number)` for the screen; `leave(ended)` for the tracks that ended, and `leave(tracker.end())` when the run does. `evals/src/evidence/judge.ts` does all of it.
@@ -412,7 +438,7 @@ Made by `node evals/src/evidence/main.ts tables` from `evals/results/evidence/ca
   - **The switch is yours:** whether a part with a verdict gets the crops that nobody else wants. Today it gets none, so nothing is ever revised; the transition is there and held by its tests. More looks help only where looks err by themselves.
   - Moderate motion will miss its floor, and the early verdicts will be red as soon as the boxes are as bent as here (answers 6 and 7). Read the second by category before blaming the evidence.
   - Put the wrong verdicts beside every coverage.
-- **Entry 17, the browser runtime.** A second crop is no gain by itself: it costs cashews and boards their verdicts (answer 3). Time the machine with what is left of the tracker's row; it has not been timed.
+- **Entry 17, the browser runtime.** A second crop is no gain by itself: it costs cashews and boards their verdicts (answer 3). With 18 parts the tracker and the verdicts stay in their row of the plan's budget, and with 40 at 4× they do not ([above](#what-it-costs)).
 - **Entry 18, the replay inspector.** A phone does not inspect capsules. Of the boards at most 0.72 at 173 ms and 0.54 at 223 can be passed, for the others have no four views a quarter of their width apart. Show the sum as evidence, never as "19 to 1".
 - **Entries 19 and 25.** A part that is held still never gets a verdict. Tell the visitor to move it, and draw the cashew across the picture by its own width at least.
 
