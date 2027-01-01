@@ -50,7 +50,7 @@ The look prints both readers in all four categories, so there is a file for each
 
 **The trial,** written before it, 21:04 UTC. The whole look on calibration, with what would be frozen, to see that it runs through, that its report has the rows and no others, and how long it takes. **Its figures are of no worth and are printed nowhere:** setting, statistics and ratio have seen these pictures. Two of its counts can be held against the page all the same, since neither rests on what was learned: how many parts and looks there are.
 
-That trial, run 53199425912 at `6075b39`, was stopped at 21:37 UTC, before any report: the reading had come back, and the code it ran was about to change. **It is made again** with the code after the third change, run 53203637384 at `4fa88ef`.
+That trial, run 53199425912 at `6075b39`, was stopped at 21:37 UTC, before any report: the reading had come back, and the code it ran was about to change. **It was made again** with the code after the third change, run 53203637384 at `4fa88ef`, 21:39 to 23:30 UTC, **and it ran through.** All 3,392 files came together before anything was uploaded, and the last job wrote the report once. It has the ten rows in their order for each category and no others. What it counts of is what the page counts of: the parts in all 51 rows of words, the looks at good and at defective parts under each condition, the looks that claim or do not claim 1.5, and the parts with at least six looks are the same numbers in all four categories. The longest of the 16 reading jobs took 94 minutes of the 340 that it may. Its figures are kept nowhere.
 
 ## Every gate of the look and of the mends red once
 

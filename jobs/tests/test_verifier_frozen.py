@@ -23,6 +23,7 @@ from kickout_lane_jobs.verifier.settings import (
     seen_by,
 )
 from kickout_lane_jobs.verifier.sums import THE_FIT, Kept, Key
+from numpy.typing import NDArray
 
 SIDE = 224
 
@@ -61,8 +62,9 @@ def test_a_network_written_out_sees_as_it_did(
     places = setting.cells**2
     mixing = np.eye(FEATURES) + random.normal(0, 0.1, (FEATURES, FEATURES))
 
-    def drawn(crops: int) -> Any:
-        return 3 + random.normal(0, 1, (crops, places, FEATURES)) @ mixing
+    def drawn(crops: int) -> NDArray[np.float64]:
+        values = random.normal(0, 1, (crops, places, FEATURES)) @ mixing
+        return np.asarray(3 + values, dtype=np.float64)
 
     kept: Kept = {}
     for fold, (spoiled, small, more) in product(

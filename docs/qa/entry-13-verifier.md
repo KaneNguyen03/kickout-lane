@@ -140,7 +140,7 @@ Three people who had not seen the design read `53db3da`, and one more tried to r
 
 **The ratio was learned once more,** by a command that takes its files by name, the 17 conditions and the held-out fifth, and refuses a look that is turned, made smaller or of another condition: `node evals/src/verifier/main.ts learn <the 1,152 files of run 53181310766> --out learned.json`. **It comes out as the committed `evals/results/verifier/learned.json`, byte for byte.**
 
-**The tables by part take the manifest's word.** In five pictures the manifest lays the defect on no part, and these tables had taken the part nearest to it. The counts were made again from the scores and the verdicts that are kept, and the machine's run is repeated with the new code to hold them against it (run 53203628158).
+**The tables by part take the manifest's word.** In five pictures the manifest lays the defect on no part, and these tables had taken the part nearest to it. The counts were made again from the scores and the verdicts that are kept, and the machine's run was repeated with the new code to hold them against it (run 53203628158 at `4fa88ef`, 21:39 to 22:58 UTC): **every count of `evals/results/verifier/verdicts.json` comes out the same,** in all four categories.
 
 **What is new was counted by other code too,** in Python from the raw scores, verdicts and readings: 208 groups of counts (the signs of the sums, the strange looks, the parts by sum and level, the parts wrong in every look, the spread between parts), the paired differences with their intervals by its own draws, the comparisons without a defect, the hits of the frozen network, light's form chosen by folds (39, 2, 35 and 34) and the whole pictures. None differs, and the intervals agree to 0.01.
 
