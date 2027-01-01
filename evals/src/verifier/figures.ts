@@ -17,7 +17,7 @@ import { ratioOf } from "./ratio.ts";
 import type { Run } from "./runs.ts";
 
 const RARE_FROM = 462;
-export const LEAST_SIDES = [0.05, 0.1, 0.2, 1] as const;
+export const LEAST_SIDES = [0.05, 0.1, 0.2, Infinity] as const;
 
 type Part = {
   readonly key: string;

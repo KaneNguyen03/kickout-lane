@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any
 
 from kickout_lane_jobs.verifier.crops import crops_in, left_out_for, write_looks
+from kickout_lane_jobs.verifier.masks import hits_on_masks
 from kickout_lane_jobs.verifier.pointer import (
     FORMS,
     Pointer,
@@ -15,6 +16,8 @@ from kickout_lane_jobs.verifier.pointer import (
 )
 from kickout_lane_jobs.verifier.sums import Kept, read_sums, save_sums
 
+MANIFEST = Path("data/manifest.json")
+VISA = Path("data/extracted/visa")
 ARMS = {"light n": False, "light y": True}
 
 
@@ -50,7 +53,9 @@ def light_pointers(kept: Kept) -> dict[str, Any]:
 
 def main(arguments: list[str]) -> int:
     parser = argparse.ArgumentParser(prog="verifier")
-    parser.add_argument("command", choices=["join", "light-sums", "light", "pointers"])
+    parser.add_argument(
+        "command", choices=["join", "light-sums", "light", "pointers", "masks"]
+    )
     parser.add_argument("given", nargs="+", type=Path)
     parser.add_argument("--sums", nargs="*", type=Path, default=[])
     parser.add_argument("--each-fold", action="store_true")
@@ -64,6 +69,14 @@ def main(arguments: list[str]) -> int:
     elif options.command == "light":
         kept = read_sums(options.sums)
         write_looks(options.out, light_looks(options.given, kept, options.each_fold))
+    elif options.command == "masks":
+        pointings = [
+            one
+            for path in options.given
+            for one in json.loads(path.read_text(encoding="utf-8"))
+        ]
+        hits = hits_on_masks(pointings, MANIFEST, VISA)
+        options.out.write_text(json.dumps(hits, indent=1) + "\n", encoding="utf-8")
     else:
         pointers = light_pointers(read_sums(options.given))
         options.out.write_text(json.dumps(pointers) + "\n", encoding="utf-8")

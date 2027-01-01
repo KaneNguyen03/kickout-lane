@@ -82,6 +82,54 @@ export const paintedOver = (image: Rgb, boxes: readonly Box[]): Rgb => {
   return out;
 };
 
+const medianOf = (counts: Uint32Array, of: number) => {
+  let seen = 0;
+  for (let value = 0; value < counts.length; value += 1) {
+    seen += counts[value] ?? 0;
+    if (2 * seen >= of) {
+      return value;
+    }
+  }
+  return 0;
+};
+
+const ROUND_A_PART = 1 / 4;
+
+export const bareOf = (image: Rgb, box: Box): Rgb => {
+  const out = copyOf(image);
+  const [x, y, w, h] = box;
+  const by = ROUND_A_PART * Math.max(w, h);
+  const near = wholePixels([x - by, y - by, w + 2 * by, h + 2 * by], image);
+  const own = wholePixels(box, image);
+  const isOwn = (column: number, row: number) =>
+    column >= own.left &&
+    column < own.right &&
+    row >= own.top &&
+    row < own.bottom;
+  const counts = [0, 1, 2].map(() => new Uint32Array(256));
+  let of = 0;
+  for (let row = near.top; row < near.bottom; row += 1) {
+    for (let column = near.left; column < near.right; column += 1) {
+      if (!isOwn(column, row)) {
+        of += 1;
+        counts.forEach((count, c) => {
+          const value = image.data[(row * image.width + column) * 3 + c] ?? 0;
+          count[value] = (count[value] ?? 0) + 1;
+        });
+      }
+    }
+  }
+  const colour = counts.map((count) => medianOf(count, of));
+  for (let row = 0; row < image.height; row += 1) {
+    for (let column = 0; column < image.width; column += 1) {
+      if (!isOwn(column, row)) {
+        out.data.set(colour, (row * image.width + column) * 3);
+      }
+    }
+  }
+  return out;
+};
+
 const SKINS = [
   [224, 172, 144],
   [198, 134, 102],

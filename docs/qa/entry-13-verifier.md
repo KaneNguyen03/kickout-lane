@@ -83,3 +83,7 @@ Plan entry 13 (`docs/plan.md`, section 7), begun on 1 January 2027 (UTC). PyTorc
 - **Its sum reached a side** when the sum of its clipped ratios lies beyond the threshold of 2.94 at its last look. Whether the word followed is counted beside it, for FAIL needs three agreeing places too and PASS four looks that say good.
 - **A part's score** for the gate within the photograph is the mean of its ratios before the clip, over all looks so far. **Its peak** is the place of a look in the frame of that look, and its height the ratio, so that the highest ratio of a picture points.
 - **The bar for PASS** is read over clean belts and the 16 conditions at each of the three sums, 51 counts a category, as the share of passed parts among the defective ones that got PASS or FAIL.
+
+## The last checks on calibration
+
+**What the run reads,** written before it, 19:39 UTC. The one point of each of the 50 defective pictures a category, from the clean looks of run 53181310766, held to VisA's own mask: on a pixel of it, and within the margin that entry 7 gives its box. The defective capsules again with all that lies outside the part's box painted in the middle colour of what lies near, for the capsules' crop alone shows ground outside the box; light sees the box and nothing else. And the time of one 224 × 224 crop by the core's code in Node on a runner. The peaks dealt out need no run: each picture's point, by its place in its part's box, is laid on every part of every other picture of the category.

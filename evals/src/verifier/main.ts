@@ -1,7 +1,15 @@
-import { conditionName, streamOf } from "@kickout-lane/core";
+import {
+  CROP_SIDE,
+  FRAME,
+  blank,
+  conditionName,
+  cropOf,
+  squareOf,
+  streamOf,
+} from "@kickout-lane/core";
 import { entriesOf, shardOf, type Job } from "../harness/choice.ts";
-import { mean } from "../harness/statistics.ts";
-import { files, host, readJson, writeJson } from "../sequences/system.ts";
+import { mean, nearestRank } from "../harness/statistics.ts";
+import { files, host, now, readJson, writeJson } from "../sequences/system.ts";
 import {
   CLEAN,
   LIGHT_AGAIN,
@@ -31,15 +39,17 @@ import {
   holesOf,
   normalPictures,
 } from "./pictures.ts";
-import { paintedOver } from "./change.ts";
+import { bareOf, paintedOver } from "./change.ts";
 import { sheafAt, type Shape, type Sheaf, type Turn } from "./sheaf.ts";
 import type { Seen } from "../evidence/seen.ts";
 import { opaqueName } from "../harness/scenes.ts";
 import { figuresFrom } from "./figures.ts";
 import { framesAskedFor, inspected, type Inspected } from "./inspect.ts";
 import { LEARNED, learnedFrom, type Learned } from "./learned.ts";
+import { dealtOut, pointingsFrom } from "./points.ts";
 import { RUNS, askedOf, runOf, runsFrom, shapesOf } from "./runs.ts";
 import { tryCrops } from "./trials.ts";
+import { verdictsFrom } from "./verdicts.ts";
 
 const [command = "", ...rest] = host.argv.slice(2);
 const option = (name: string, fallback: string) =>
@@ -66,7 +76,11 @@ const cutsInto = (sheaf: Sheaf): Cut => {
     addCrops(
       sheaf,
       shapes,
-      isAsked("painted") ? paintedOver(image, holes) : image,
+      isAsked("painted")
+        ? paintedOver(image, holes)
+        : isAsked("bare")
+          ? bareOf(image, boxes[named.at] ?? [0, 0, 0, 0])
+          : image,
       named,
       boxes,
       { ...further, turns },
@@ -211,6 +225,54 @@ const figures = () => {
     option("out", "figures.json"),
     figuresFrom(category, byKind, runOf(category), learned),
   );
+};
+
+const points = () => {
+  const category = option("category", "");
+  const learned = readJson<Record<string, Learned>>(LEARNED)[category];
+  if (!learned) {
+    throw new Error(`nothing was learned for ${category}`);
+  }
+  const pointings = pointingsFrom(
+    category,
+    given().flatMap((path) => readJson<Look[]>(path)),
+    runOf(category),
+    learned,
+  );
+  const onTheBox = pointings.filter(({ isOnTheBox }) => isOnTheBox).length;
+  say(
+    `${category}: ${onTheBox} of ${pointings.length} on the box, ${dealtOut(pointings).toFixed(2)} when dealt out`,
+  );
+  writeJson(option("out", "points.json"), pointings);
+};
+
+const TIMES = 300;
+const time = () => {
+  const random = streamOf("kickout-lane-crop-time-1");
+  const image = blank(FRAME.width, FRAME.height);
+  for (let i = 0; i < image.data.length; i += 1) {
+    image.data[i] = random.integer(256);
+  }
+  const sizes = { candle: 227, capsules: 142, cashew: 343, pcb1: 558 };
+  for (const [category, size] of Object.entries(sizes)) {
+    const took = Array.from({ length: TIMES + 20 }, (_, i) => {
+      const from = now();
+      cropOf(
+        image,
+        squareOf([100 + (i % 50), 60, size, size * 0.7], 0.1),
+        CROP_SIDE,
+      );
+      return now() - from;
+    }).slice(20);
+    say(
+      `${category}, ${size} px: ${(nearestRank(took, 0.5) ?? 0).toFixed(2)} ms, p95 ${(nearestRank(took, 0.95) ?? 0).toFixed(2)} ms, ${TIMES} crops`,
+    );
+  }
+};
+
+const verdicts = () => {
+  const rows = given().flatMap((path) => readJson<Inspected[]>(path));
+  writeJson(option("out", "verdicts.json"), verdictsFrom(rows));
 };
 
 const looks = async () => {
@@ -368,6 +430,9 @@ const commands: Readonly<Record<string, () => void | Promise<void>>> = {
   inspect,
   learn,
   figures,
+  points,
+  time,
+  verdicts,
   tries,
   choose,
   point,

@@ -6,7 +6,13 @@ import {
   type Rgb,
 } from "@kickout-lane/core";
 import { describe, expect, it } from "vitest";
-import { paintedOver, quartered, quarteredBox, withFingers } from "./change.ts";
+import {
+  bareOf,
+  paintedOver,
+  quartered,
+  quarteredBox,
+  withFingers,
+} from "./change.ts";
 import { addCrops } from "./crops.ts";
 import { placeOf } from "./hits.ts";
 import type { About, Sheaf } from "./sheaf.ts";
@@ -113,6 +119,18 @@ describe("a defect that is painted over", () => {
     const image = filled(50, 50, 90);
     draw(image, [0, 0, 10, 10], 0);
     expect(at(paintedOver(image, [[-5, -5, 15, 15]]), 0, 0)).toBe(90);
+  });
+});
+
+describe("a part on bare ground", () => {
+  it("keeps its own pixels, and all the rest gets the middle colour of what lies near", () => {
+    const image = filled(200, 150, 70);
+    draw(image, [50, 50, 40, 30], 200);
+    draw(image, [95, 55, 3, 3], 250);
+    const out = bareOf(image, [50, 50, 40, 30]);
+    expect(at(out, 60, 60)).toBe(200);
+    expect(at(out, 96, 56)).toBe(70);
+    expect(at(out, 0, 0)).toBe(70);
   });
 });
 

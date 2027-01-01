@@ -2,11 +2,13 @@ import json
 from pathlib import Path
 from typing import Any
 
+import cv2
 import numpy as np
 import pytest
 from kickout_lane_jobs.verifier.__main__ import light_looks, light_pointers
 from kickout_lane_jobs.verifier.crops import Crop, cells_of, crops_in, inside
 from kickout_lane_jobs.verifier.light import CELLS, light_map, light_on
+from kickout_lane_jobs.verifier.masks import hits_on_masks
 from kickout_lane_jobs.verifier.pointer import (
     FORMS,
     light_sums,
@@ -326,6 +328,28 @@ def test_a_pointer_written_out_points_as_it_did(tmp_path: Path) -> None:
         assert again.smooth == own.smooth
         assert again.point(part)[0] == own.point(part)[0]
         assert again.point(part)[1] == pytest.approx(own.point(part)[1], rel=1e-3)
+
+
+def test_a_point_is_held_to_the_mask_itself(tmp_path: Path) -> None:
+    mask = np.zeros((100, 200), dtype=np.uint8)
+    mask[40:60, 100:120] = 1
+    cv2.imwrite(str(tmp_path / "mask.png"), mask)
+    manifest = tmp_path / "manifest.json"
+    image = {"id": "a", "mask": "mask.png", "parts": [{"box": [0, 0, 112, 90]}]}
+    manifest.write_text(json.dumps({"images": [image]}), encoding="utf-8")
+
+    def counted(x: float, y: float) -> dict[str, int]:
+        one = {
+            "picture": "a",
+            "category": "drawn",
+            "at": [x / 200, y / 100],
+            "isOnTheBox": True,
+        }
+        return hits_on_masks([one], manifest, tmp_path)["drawn"]
+
+    assert counted(110, 50) == {"pictures": 1, "box": 1, "grown": 1, "mask": 1}
+    assert counted(121, 50) == {"pictures": 1, "box": 1, "grown": 1, "mask": 0}
+    assert counted(125, 50) == {"pictures": 1, "box": 1, "grown": 0, "mask": 0}
 
 
 def maps_like(

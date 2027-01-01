@@ -653,3 +653,115 @@ jobs:
           name: verdicts-${{ matrix.category }}-${{ matrix.quarter }}
           path: out/
           retention-days: 14
+
+  bare:
+    if: inputs.stage == 'checks'
+    needs: pictures
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      actions: read
+      contents: read
+    env:
+      PYTHONPATH: jobs/src:jobs/backbone/src
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26.13.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.13.13"
+          enable-cache: false
+      - run: npm ci
+      - run: uv sync
+      - run: uv sync --project jobs/backbone
+      - name: weights
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/model.safetensors" https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k/resolve/76b303ec28c466e9df37f4745dfb7aef20ab87ae/model.safetensors
+          echo "46d2c063b18125884c48937afa4c49e18128869e52e8db96df48bf0a4d7ff697  $RUNNER_TEMP/model.safetensors" | sha256sum -c
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: data/extracted/calibration
+          key: calibration-${{ hashFiles('data/manifest.json') }}
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: sums-capsules-*
+          path: sums/
+          merge-multiple: true
+          run-id: 53169369059
+          github-token: ${{ github.token }}
+      - name: capsules on bare ground
+        run: |
+          set -euo pipefail
+          mkdir -p out crops
+          main="node evals/src/verifier/main.ts"
+          $main asked-that-run --category capsules --out asked.json
+          uv run --locked python -m kickout_lane_jobs.verifier join sums/*.npz --out sums.npz
+          pids=()
+          for part in 0 1 2 3; do
+            (
+              set -e
+              $main looks --defective --bare --category capsules --shapes square --shard "$part" --of 4 --out "crops/$part"
+              uv run --locked --project jobs/backbone python -m kickout_lane_backbone.verifier looks "crops/$part" --weights "$RUNNER_TEMP/model.safetensors" --sums sums.npz --asked asked.json --out "out/bare-capsules-0-$part.json"
+            ) &
+            pids+=("$!")
+          done
+          for pid in "${pids[@]}"; do
+            wait "$pid"
+          done
+      - name: time of a crop
+        run: |
+          lscpu | grep "Model name" | tee out/time.txt
+          node evals/src/verifier/main.ts time | tee -a out/time.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: bare
+          path: out/
+          retention-days: 14
+
+  masks:
+    if: inputs.stage == 'checks'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26.13.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.13.13"
+          enable-cache: false
+      - run: npm ci
+      - run: uv sync
+      - run: npm run dataset -- fetch
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: scores-*
+          path: scores/
+          merge-multiple: true
+          run-id: 53181310766
+          github-token: ${{ github.token }}
+      - name: points on masks
+        run: |
+          set -euo pipefail
+          mkdir -p out points
+          for category in candle capsules cashew pcb1; do
+            node evals/src/verifier/main.ts points --category "$category" scores/clean-"$category"-*.json --out "points/$category.json" | tee -a out/points.txt
+          done
+          uv run --locked python -m kickout_lane_jobs.verifier masks points/*.json --out out/masks.json
+          cat out/masks.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: masks
+          path: out/
+          retention-days: 14
