@@ -10,9 +10,12 @@ import {
   smallestStep,
   streamOf,
   trackerOf,
+  verdictsOf,
   type Box,
   type EngineFor,
   type Line,
+  type Look,
+  type Tracked,
 } from "@kickout-lane/core";
 import { followPage } from "../src/line/page.ts";
 import { framesOfCamera, framesOfVideo } from "../src/line/sources.ts";
@@ -249,27 +252,57 @@ const checks = {
           ? [[x, Math.max(0, top), width, 0.9 * tall]]
           : [];
       }).flat();
-    const tracker = trackerOf(TRACKING);
     const looks = looksOf();
-    const took: number[] = [];
+    const verdicts = verdictsOf();
+    const withTheCrops = {
+      tracker: trackerOf(TRACKING),
+      took: [] as number[],
+      then: (tracked: Tracked) => {
+        looks.choose(tracked, null, 1).forEach((number) => {
+          looks.looked(number, 4);
+        });
+        looks.leave(tracked.ended);
+      },
+    };
+    const withTheMachine = {
+      tracker: trackerOf(TRACKING),
+      took: [] as number[],
+      then: (tracked: Tracked, at: number, look: Look) => {
+        verdicts
+          .choose(tracked, at, { word: null, notKnown: [] }, 2)
+          .forEach((number) => {
+            verdicts.looked(number, look);
+            looksTaken += 1;
+          });
+        tracked.tracks.forEach(({ number }) => verdicts.told(number));
+        verdicts.leave(tracked.ended);
+      },
+    };
+    let looksTaken = 0;
+    const inTurn = [withTheCrops, withTheMachine];
+    const places = streamOf("defects that never agree", parts);
     let boxes = 0;
     for (let step = -30; step < steps; step += 1) {
       const given = boxesAt(step + 30);
-      const start = now();
-      const tracked = tracker.step((step + 30) * 167, given, {
+      const at = (step + 30) * 167;
+      const shift = {
         dx: 100 + offsetAt(step + 30, 0) - offsetAt(step + 29, 0),
         dy: offsetAt(step + 30, 1) - offsetAt(step + 29, 1),
         sure: 2,
-      });
-      looks.choose(tracked, null, 1).forEach((number) => {
-        looks.looked(number, 4);
-      });
-      looks.leave(tracked.ended);
-      const end = now();
-      if (step >= 0) {
-        took.push(end - start);
-        boxes += given.length;
+      };
+      const neverAgrees: Look = {
+        ratio: 1.5,
+        defectInPart: [places.uniform(), places.uniform(), 0.01, 0.01],
+      };
+      for (const { tracker, took, then } of inTurn.reverse()) {
+        const start = now();
+        then(tracker.step(at, given, shift), at, neverAgrees);
+        const end = now();
+        if (step >= 0) {
+          took.push(end - start);
+        }
       }
+      boxes += step >= 0 ? given.length : 0;
       if (step % 20 === 0) {
         await sleep(0);
       }
@@ -278,8 +311,10 @@ const checks = {
       parts,
       by,
       boxes: boxes / steps,
+      looks: looksTaken / (steps + 30),
       clockStep: smallestStep(now),
-      tracker: spreadOf(took),
+      tracker: spreadOf(withTheCrops.took),
+      withTheMachine: spreadOf(withTheMachine.took),
     };
   },
   videoToTheEnd: async (where: string, ms: number) => {

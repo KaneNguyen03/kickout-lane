@@ -13,5 +13,6 @@ Test logs, one per plan entry. Each entry adds `entry-NN-<name>.md` with the com
 - [entry-09-scheduler.md](entry-09-scheduler.md): plan entry 9, the frame scheduler: the properties written first, the broken schedulers, the line in Chrome, the bends, the attacks, what it rests on.
 - [entry-10-quality.md](entry-10-quality.md): plan entry 10, the quality gate: the log of looks at calibration and test, and what each changed.
 - [entry-11-tracker.md](entry-11-tracker.md): plan entry 11, the tracker and who gets the crops: the log of looks, the broken trackers, what was wrong on the way.
+- [entry-12-evidence.md](entry-12-evidence.md): plan entry 12, evidence and the state machine: first three tests that entry 11 was owed.
 
 `privacy-signoff.md` does not exist yet. Kane creates it before the first frame, clip or photograph that he or a visitor took is committed, listing each file he signs off by its path and SHA-256 (`AGENTS.md` rule 6).
