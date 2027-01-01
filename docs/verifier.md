@@ -82,7 +82,7 @@ A defect is strange in a few cells, another thing in most. The word comes from t
 
 Every figure by category, held out, with its count; a mean of the four never alone.
 
-1. **Right about a part, first** (coordinator). Of the parts whose sum of ratios reached either side by entry 12's machine, how many were what it said: by category, by the defect's least side (to 0.05, 0.1, 0.2, more) and by the number of looks. If it gets worse with more looks, the page says so before anything else.
+1. **Right about a part, first** (coordinator; on clean belts and for each level). Of the parts whose sum of ratios reached either side by entry 12's machine, how many were what it said: by category, by the defect's least side (to 0.05, 0.1, 0.2, more) and by the number of looks. If it gets worse with more looks, the page says so before anything else.
 2. **The two gates of entry 7,** with the machine's own words, and pointing alone beside the light pointer's on the same pictures, with the paired difference and its interval. Within the photograph the paired difference to the light reader. A part's score is its mean ratio before the clip, since the sum ties at the clip.
 3. **Wrong in all its looks:** the share of defective parts that are wrong in every look, by category and least side, and how much of the ratio's spread lies between parts.
 4. **Right about a look:** of looks that say 1.5, how many were right, by condition. At least 0.82 should be.
@@ -118,16 +118,16 @@ The strongest of each category by hits on calibration is taken, the first of two
 
 Nothing else is counted there.
 
-| What                                                                                                                       | Where                                                                        |
-| -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| **the answer of a category:** the gate of the peak, and for candles and capsules the gate within the photograph            | clean, 30 frames a second with two crops, right boxes                        |
-| pointing alone, the light pointer's, and their paired difference; within the photograph the difference to the light reader | the same                                                                     |
-| defective parts passed and good parts failed of those with a verdict, and those without                                    | clean and the 16 conditions, the three sums, right boxes; clean on bent ones |
-| right about a part by least side and number of looks; right about a look                                                   | the same                                                                     |
-| hits by size                                                                                                               | clean, 173 ms, right boxes; own size, 160, 115 and 80 px                     |
-| the three comparisons without a defect                                                                                     | clean, 173 ms                                                                |
-| good and defective parts called "not a known part"                                                                         | clean and the 16 conditions, 173 ms                                          |
-| the AUROC of whole pictures beside the background's figure                                                                 | clean                                                                        |
+| What                                                                                                                                            | Where                                                                        |
+| ----------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| **the answer of a category:** the gate of the peak, and for candles and capsules the gate within the photograph                                 | clean, 30 frames a second with two crops, right boxes                        |
+| pointing alone by the backbone and by light in all four categories, whichever runs, and their paired difference; within the photograph the same | clean, and over the three levels, 173 ms, right boxes                        |
+| defective parts passed and good parts failed of those with a verdict, and those without                                                         | clean and the 16 conditions, the three sums, right boxes; clean on bent ones |
+| right about a part by least side and number of looks; right about a look                                                                        | the same                                                                     |
+| hits by size                                                                                                                                    | clean, 173 ms, right boxes; own size, 160, 115 and 80 px                     |
+| the three comparisons without a defect                                                                                                          | clean, 173 ms                                                                |
+| good and defective parts called "not a known part"                                                                                              | clean and the 16 conditions, 173 ms                                          |
+| the AUROC of whole pictures beside the background's figure                                                                                      | clean                                                                        |
 
 ### The order
 
@@ -196,6 +196,19 @@ The folds go through all of it, and the page prints what each fold answered. If 
 **The light pointer is chosen anew,** among its ten and the steps of the walk, with the partners left out of what they learned. Its hash changes, before any look at test.
 
 **What a loss means, written before the run.** If the verifier does not beat the light pointer in a category, the coordinator gets the paired difference, and nothing is mended. What then runs in that category, the backbone or light, is decided before the freeze. The first answer of this page says where a map of light and colour does as well.
+
+### The second change
+
+1 January 2027, 18:08 UTC, pushed before its code and before its count, and decided by the coordinator. **It is the second change made after calibration had been seen,** and the last: after it nothing in the crop, the map, the statistics or the choice moves again, and what looks wrong then is a limit.
+
+**What showed it.** With statistics from clean frames the setting that was taken hits 5 of 50 candles and none of 50 boards on mildly dim belts, and the quality gate lets those frames through. Statistics from clean and spoiled frames hit 30 and 23. The first question had asked for a gain under the 16 conditions and for no loss on clean belts, so a loss of three pictures on clean belts outweighed everything else. But the inspector gives its words in every frame that the gate lets through, and the ratio is fitted on clean, mild and moderate ones alike. All of "The three questions" below had been seen when this was written, and so the backbone's new answer can nearly be read from it. Not seen was light with spoiled frames.
+
+1. **The first question is asked again, once, by another number.** It is the mean of three levels that weigh alike: clean, the eight mild conditions and the eight moderate ones, each the mean of what the category's gates look at. Statistics from clean and spoiled frames are taken if they win by more than one standard error. Each fold keeps its setting and its answers to questions 2 and 3. If the folds disagree, the clean ones stay.
+2. **The light pointer is asked the same,** in the same way and in all four categories: its form and its pictures stay, and only the spoiled frames come in, one mild or moderate condition drawn for each picture as for the verifier. Partners are left out by folds. If its answer is yes anywhere, its hash changes, before any look at test.
+3. **What runs is settled by this rule.** In a category the backbone runs if that same number is above light's by more than one standard error of the paired difference. Each picture is read with what its fold took from the four others: the setting and the three answers, and for light its one answer. **Otherwise light runs:** it needs no model, and nothing was shown for the other.
+4. **Both are printed in all four categories,** whichever runs, on calibration and in the one look at test, on clean belts and over the three levels, with the paired difference. What runs is what the ratio, the place, the gates and the bar for PASS are about.
+5. **The first answer of this page** says for each category in plain words what runs, at how many of 50 defects it points, and where light does as well as the network or better. No sentence here or on the site calls the whole of it a neural network when light runs in part of it.
+6. **Two more figures for a visitor:** the table of parts is printed for clean belts and for each level, and the good parts that are failed are printed for each of the 16 conditions, since a good part in poor light may look strange all over.
 
 ### What had been seen before
 

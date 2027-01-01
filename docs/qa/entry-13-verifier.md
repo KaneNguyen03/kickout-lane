@@ -53,4 +53,6 @@ Plan entry 13 (`docs/plan.md`, section 7), begun on 1 January 2027 (UTC). PyTorc
 
 **What the run reads,** written before it, 17:30 UTC: the 50 defective pictures of calibration a category, clean at both sizes and under the 16 conditions at their own size, with the setting that each fold took. All eight sets of answers are read in one run, since a later question depends on the answer before it. Only those that the order of the rule asks for decide, and the others are not printed. `evals/results/verifier/asked.json` names the settings. The light pointer is read beside them, as it was chosen, with the partners in what it learned from.
 
+**The recipe's one middle frame** is, for each part, the middle one of all frames of the belt at 30 a second in which the part is whole (`middleOf` in `evals/src/harness/sight.ts`).
+
 **One picture won and none lost is a win by this rule:** of 50 pictures that is 0.020 against a standard error of 0.0198. The rule was written so, and it stays.
