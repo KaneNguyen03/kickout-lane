@@ -604,6 +604,37 @@ Each gets a test on drawn belts, and at least one broken tracker that it catches
 
 **What it gave,** run 53048471524, 22:46 UTC: "always by both" again, with a least IoU of 0.3, 500 ms, the first box and 533 ms. The greatest sum of IoU is better by 0.0009 and no tie, so it is taken, and the pairing moves from the evaluation into the core as it was counted. Carrying the elected shift is better by 0.015 and is taken. The cost is 0.107, where the tracker that was frozen first had 0.170. After that one more thing was changed in the code of the choice, and it moves no figure: `choice.json` names the cells in which the tracker at the end lies under a simple one, and no longer those of its form before the last two steps. Run 53052500674 then made the whole choice again with the files as they are frozen.
 
+### One step more, after the second reading
+
+1 January 2027, 00:45 UTC. Three readers who had not seen the design read the head `ffc99ab`, a fourth tried to refute what they had found, and the coordinator decided what follows. They found no fault against the words of this rule. They found the cause of the worst figures on the page.
+
+**The cause.** A part that has just been found for the second time reads its speed over one interval, and the whole throw of the camera goes into it. For capsules under severe shake at 6 frames a second on right boxes that speed lies 40 px a worked frame (median) from the speed of those that have been found five times or more, 21 px at the third find, 4 at the fourth and 2 at the fifth; on a clean belt it is 1 px at the second and less after that. So the parts disagree with each other, and no one shift fits them all. Nothing in the rule said that such a speed is worth less than one that was read over half a second.
+
+**The step: from when on does a track go by its own speed?** It is asked for the winner alone, after the form and before the pairing: first what a track expects, then who gets which box, then what a track without a box carries. Three values, the simplest first:
+
+1. **at once,** as until now;
+2. **once it was read over half the window** of the chosen time, or over the longest time that any track has, if nobody has half;
+3. **once it was read over the longest time that any track has.**
+
+Until then the track goes by the median of those that are so far, for each axis by itself. Somebody always is, for the longest time is one of theirs; where nobody else is, that one is the track itself, and it goes by its own. The same cost decides, a tie with the best goes to the simpler value, and a value that breaks a property is not taken. Then the pairing and the carried shift are asked as before, of what this step gave.
+
+Four readings that the words leave open, settled here:
+
+- **"Read over"** is the time between the two sights from which the speed on that axis was last read. An axis that a side tells nothing of keeps its speed and that time.
+- **"Goes by"** holds for everything that a track expects: where it is looked for, which free side of a box is believed (change 7), and the median itself, which a track without a speed and the belt as a whole take in the election. It is then the median of those alone that are so far.
+- **The choice of crops** is still told the track's own speed, as its rule says.
+- **The step is asked of a form that knows the others' speeds,** for the other three have no median to go by.
+
+**This is a new rule and no mend, and its figures had been seen.** The readers counted it with the numbers that were frozen: the cost goes from 0.1068 to 0.0937 with the second value and to 0.0923 with the third. Of the capsules under severe shake on right boxes 0.87 and 0.84 keep their number at 7.5 and 6 frames a second as frozen, 0.95 and 0.95 with the second, 0.97 and 0.97 with the third; on bent boxes 0.63 and 0.61, 0.73 and 0.74, 0.77 and 0.78. Those that share a number at 6 on right boxes go from 154 to 32 and to 17. It had been seen too that with the third value the greatest sum of IoU becomes a tie with the best pair first (0.0001), so that the pairing may go back.
+
+**What speaks against it had been seen as well.** On drawn belts a part that runs at 1.6 times the belt's speed, with one box in ten missed, is lost on 67 of 200 as frozen, on 69 with the second value and on 79 with the third. And it buys right numbers and hardly any looks: at the phone's sum under severe shake 0.210 of the capsules get enough as frozen and 0.212 with the third. Two parts under one number is what this rule calls the worse mistake, and that is the reason to ask.
+
+**A test goes with it,** on a belt that is shaken harder than that of property 16, by 25 px and more, with a tracker without the step as the broken one. It is not among the properties that drop a form, for the forms are asked before the step. If nothing holds there for certain, the page says so.
+
+**The whole choice is then made once more,** by the same grids, the same cost and the same reasons to drop a candidate, and this time the picture's shift of calibration is read anew in the same run, for that way will be gone on test.
+
+**This is the last change of the rule before the look at test.** Calibration has been looked at so often by now that its figures are those of a tracker fitted to it. After this freeze the tracker is opened again only for a fault against the rule's own words. Whatever else is found, by whomever, is a limit on the page.
+
 ### Films that are drawn and not guessed
 
 A photograph on a belt runs evenly on a straight path. These do not, and are made of boxes alone: a hand that brings one part, turns back and stops; a belt that stops for a second and runs on; a belt that goes by steps; two parts at different speeds, one overtaking the other; a part taken away and another laid on its place after 100 to 900 ms; a row of like parts whose shift the picture reads one place wrong and calls sure. No candidate is chosen by them. What they show stands on the page.
