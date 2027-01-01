@@ -4,6 +4,12 @@ from typing import Any
 
 import numpy as np
 import pytest
+from kickout_lane_jobs.verifier.chosen import (
+    IN_ORDER,
+    chosen_pointers,
+    pointer_in,
+    strongest,
+)
 from kickout_lane_jobs.verifier.crops import Crop, cells_of, crops_in, inside
 from kickout_lane_jobs.verifier.light import CELLS, light_map
 from kickout_lane_jobs.verifier.old_form import Plain, by_the_recipe, plainest, spot
@@ -14,6 +20,7 @@ from kickout_lane_jobs.verifier.pointer import (
 from kickout_lane_jobs.verifier.statistics import (
     FORMS,
     RIDGE,
+    Good,
     Sums,
     highest,
     learned,
@@ -198,3 +205,33 @@ def test_a_spot_is_found_by_its_light_alone() -> None:
     cell, value = spot(shown, -1)
     assert divmod(cell, CELLS) == (62 * 28 // 90, 12 * 28 // 60)
     assert value == pytest.approx(-30, abs=1)
+
+
+def test_the_strongest_pointer_is_taken_and_the_first_of_two_as_strong() -> None:
+    assert len(IN_ORDER) == 10
+    hits = dict.fromkeys(IN_ORDER, 3)
+    assert strongest(hits) == "the recipe"
+    assert strongest(hits | {"light-c-2": 4, "the darkest spot": 4}) == "light-c-2"
+
+
+def test_a_chosen_pointer_comes_back_as_it_was_learned(tmp_path: Path) -> None:
+    random = np.random.default_rng(6)
+    crops = [
+        (about(margin=margin), part(random, spot=False))
+        for _ in range(30)
+        for margin in (0.1, 0.2)
+    ]
+    sums = light_sums([write(tmp_path / "fit", crops)])
+    for name in ("light-a-2", "light-c-1"):
+        pointed = [
+            {"name": other, "pictures": [{"category": "drawn", "hit": other == name}]}
+            for other in IN_ORDER
+        ]
+        told = chosen_pointers(pointed, sums, tmp_path)
+        assert told["drawn"]["name"] == name
+        (tmp_path / "pointer.json").write_text(json.dumps(told), encoding="utf-8")
+        again = pointer_in(tmp_path / "pointer.json", "drawn")
+        assert isinstance(again, Good)
+        own = learned(sums["drawn", int(name[-1]) / 10, CELLS], name[6])
+        maps = light_map(part(random, spot=True)).reshape(1, -1, 5)
+        assert np.allclose(again.unlikeness(maps), own.unlikeness(maps), rtol=1e-3)
