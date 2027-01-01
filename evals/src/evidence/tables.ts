@@ -16,6 +16,24 @@ import { WITH_EVERY_SCORER, type Report, type Where } from "./report.ts";
 import { OF_NOTHING, OF_PARTS, RIGHT } from "./scorers.ts";
 
 export const CALIBRATION = "evals/results/evidence/calibration.json";
+export const TIME = "evals/results/evidence/time.json";
+
+type Took = { readonly p50: number; readonly p95: number };
+export type Timed = {
+  readonly commit: string;
+  readonly files: Readonly<Record<string, string>>;
+  readonly runners: readonly {
+    readonly runner: string;
+    readonly processor: string;
+    readonly rows: readonly {
+      readonly throttle: number;
+      readonly parts: number;
+      readonly by: number;
+      readonly tracker: Took;
+      readonly withTheMachine: Took;
+    }[];
+  }[];
+};
 
 const SHOWN = [LINES.phone, LINES.second, LINES.camera];
 const BOXES = [
@@ -308,8 +326,53 @@ const gatesTable = ({ gates }: Report): Table => [
     ]),
 ];
 
+const timeTable = ({ runners }: Timed): Table => {
+  const all = runners.flatMap(({ rows }) => rows);
+  const slowest = (
+    what: "tracker" | "withTheMachine",
+    on: { parts: number; by: number; throttle: number },
+    rank: keyof Took,
+  ) =>
+    Math.max(
+      ...all.flatMap((row) =>
+        row.parts === on.parts &&
+        row.by === on.by &&
+        row.throttle === on.throttle
+          ? [row[what][rank]]
+          : [],
+      ),
+    );
+  return [
+    [
+      "Slowest of eight runners",
+      "Even belt, p50 / p95",
+      "Even belt, at 4×",
+      "Shaken by up to 25 px, p50 / p95",
+      "Shaken by up to 25 px, at 4×",
+    ],
+    ...[18, 40].flatMap((parts) =>
+      (
+        [
+          ["tracker", "tracker and choice of crops"],
+          ["withTheMachine", "tracker, choice of crops and verdicts"],
+        ] as const
+      ).map(([what, called]) => [
+        `${parts} on the belt: ${called}`,
+        ...[0, 25].flatMap((by) =>
+          [1, 4].map((throttle) =>
+            (["p50", "p95"] as const)
+              .map((rank) => two(slowest(what, { parts, by, throttle }, rank)))
+              .join(" / "),
+          ),
+        ),
+      ]),
+    ),
+  ];
+};
+
 export const tablesOf = (
   report = readJson<Report>(CALIBRATION),
+  time = readJson<Timed>(TIME),
 ): readonly Table[] => {
   const find = finder(report);
   return [
@@ -319,5 +382,6 @@ export const tablesOf = (
     numbersTable(find),
     conditionsTable(find, report),
     gatesTable(report),
+    timeTable(time),
   ];
 };

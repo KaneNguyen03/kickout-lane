@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { files, readJson } from "../sequences/system.ts";
+import { files, readJson, sha256 } from "../sequences/system.ts";
 import { verdictsIn } from "./count.ts";
 import { BENCH, type Report } from "./report.ts";
 import { RIGHT } from "./scorers.ts";
-import { CALIBRATION, tablesOf } from "./tables.ts";
+import { CALIBRATION, TIME, tablesOf, type Timed } from "./tables.ts";
 
 const report = readJson<Report>(CALIBRATION);
 
@@ -49,6 +49,20 @@ describe("what is written of the evidence", () => {
     for (const { counts } of of("always right")) {
       expect(counts.passedThoughBad + counts.failedThoughGood).toBe(0);
     }
+  });
+
+  it("the time was taken with the tracker and the machine that are here", () => {
+    const { commit, files: timed, runners } = readJson<Timed>(TIME);
+    expect(commit).toMatch(/^[0-9a-f]{40}$/);
+    expect(runners).toHaveLength(8);
+    expect(timed).toEqual(
+      Object.fromEntries(
+        ["track", "tracking", "crops", "evidence", "verdict"].map((name) => [
+          `core/src/${name}.ts`,
+          sha256(files.readFileSync(`core/src/${name}.ts`)),
+        ]),
+      ),
+    );
   });
 
   it("the gates are read on right boxes at 30 frames a second, as the table beside them", () => {
