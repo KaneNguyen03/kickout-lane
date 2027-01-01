@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import * as core from "@kickout-lane/core";
 import { coreWith, type Bend } from "../schedule/bent.ts";
-import { properties, type Line } from "./properties.ts";
+import { askedOfTheWinner, properties, type Line } from "./properties.ts";
+
+const asked = [...properties, askedOfTheWinner];
 
 const lineOf = (from: typeof core): Line => ({
   ...from,
@@ -10,7 +12,7 @@ const lineOf = (from: typeof core): Line => ({
 });
 
 const propertyNamed = (start: string) => {
-  const found = properties.find(({ name }) => name.startsWith(start));
+  const found = asked.find(({ name }) => name.startsWith(start));
   if (!found) {
     throw new Error(`no property ${start}`);
   }
@@ -225,7 +227,7 @@ const broken: readonly (Bend & {
 ];
 
 describe("the properties of a tracker", () => {
-  it.each(properties.map(({ name, holds }) => [name, holds] as const))(
+  it.each(asked.map(({ name, holds }) => [name, holds] as const))(
     "%s",
     (_, holds) => {
       holds(lineOf(core));

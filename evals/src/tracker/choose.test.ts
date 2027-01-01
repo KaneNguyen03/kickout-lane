@@ -188,6 +188,74 @@ describe("the choice, on counts whose answer is known", () => {
     expect((await worth(12)).taken.numbers.carries).toBe(false);
   });
 
+  const byOwnSpeed = (
+    costs: Readonly<Record<Candidate["numbers"]["ownSpeed"], number>>,
+    breaking?: Breaking,
+  ) =>
+    choice(
+      countingBy((candidate, { noise }) => [
+        place(candidate) === 3
+          ? costs[candidate.numbers.ownSpeed] + noise
+          : 20 + noise,
+        0,
+      ]),
+      breaking,
+    );
+  const asked = "from when on a track goes by its own speed";
+
+  it("asks after the form and before the pairing from when on a track goes by its own speed", async () => {
+    const { taken, rounds } = await byOwnSpeed({
+      "at once": 9,
+      "after half the window": 6,
+      "after the longest": 3,
+    });
+    expect(taken.numbers.ownSpeed).toBe("after the longest");
+    expect(rounds.slice(-4).map(({ step }) => step)).toEqual([
+      "the form",
+      asked,
+      "the pairing",
+      "the shift that a track without a box carries",
+    ]);
+    expect(
+      rounds
+        .at(-1)
+        ?.rows.map(({ name }) => name)
+        .join(),
+    ).toMatch(/^others.*after the longest.*others.*after the longest/);
+  });
+
+  it("gives a tie there to the simpler value, and does not take one that breaks a property", async () => {
+    const tied = await byOwnSpeed({
+      "at once": 9,
+      "after half the window": 3,
+      "after the longest": 3,
+    });
+    expect(tied.taken.numbers.ownSpeed).toBe("after half the window");
+    const broken = await byOwnSpeed(
+      { "at once": 9, "after half the window": 6, "after the longest": 3 },
+      ({ numbers }) =>
+        numbers.ownSpeed === "after the longest" ? ["it loses a number"] : [],
+    );
+    expect(broken.taken.numbers.ownSpeed).toBe("after half the window");
+    const worse = await byOwnSpeed({
+      "at once": 3,
+      "after half the window": 6,
+      "after the longest": 9,
+    });
+    expect(worse.taken.numbers.ownSpeed).toBe("at once");
+  });
+
+  it("asks it only of a form that knows the others' speeds", async () => {
+    const { taken, rounds } = await choice(
+      countingBy((candidate, { noise }) => [
+        candidate.form === "own" ? noise : 20,
+        0,
+      ]),
+    );
+    expect(taken.form).toBe("own");
+    expect(rounds.map(({ step }) => step)).not.toContain(asked);
+  });
+
   it("does not take a step that breaks a property", async () => {
     const { taken, rounds } = await choice(
       countingBy((candidate, { noise }) => [

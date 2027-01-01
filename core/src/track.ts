@@ -33,6 +33,7 @@ export type Tracking = {
   readonly coast: number;
   readonly begins: 1 | 2;
   readonly speedOver: number;
+  readonly ownSpeed: "at once" | "after half the window" | "after the longest";
   readonly carries: boolean;
 };
 
@@ -59,6 +60,8 @@ export type Pair = {
 export type Pairing = (pairs: readonly Pair[]) => readonly Pair[];
 
 type Axis = 0 | 1;
+type Times = readonly [across: number, down: number];
+type Common = { readonly speed: KnownSpeed; readonly ownFrom: Times };
 type Size = readonly [width: number | null, height: number | null];
 type Sight = { readonly at: number; readonly box: Box };
 type Known = {
@@ -71,6 +74,7 @@ type Known = {
   seen: readonly Sight[];
   times: number;
   speed: KnownSpeed;
+  readOver: Times;
   carried: Speed;
   size: Size;
 };
@@ -377,6 +381,7 @@ export const trackerOf = ({
   coast,
   begins,
   speedOver,
+  ownSpeed,
   carries,
 }: Tracking): Tracker => {
   const paired: Pairing = pairing === "greatest sum" ? greatestSum : bestFirst;
@@ -385,33 +390,55 @@ export const trackerOf = ({
   let times: readonly number[] = [];
   const voting = nowhere();
 
-  const commonSpeed = (): KnownSpeed => {
+  const commonSpeed = (): Common => {
+    const ownFrom = (axis: Axis) => {
+      const longest = Math.max(
+        0,
+        ...known.map(({ readOver }) => readOver[axis]),
+      );
+      return {
+        "at once": 0,
+        "after half the window": Math.min(speedOver / 2, longest),
+        "after the longest": longest,
+      }[ownSpeed];
+    };
+    const from: Times = [ownFrom(0), ownFrom(1)];
     const along = (axis: Axis) => {
-      const speeds = known.flatMap(({ speed }) => speed[axis] ?? []);
+      const speeds = known.flatMap(({ speed, readOver }) =>
+        readOver[axis] >= from[axis] - ROUNDING ? (speed[axis] ?? []) : [],
+      );
       return speeds.length === 0 ? null : middleOf(speeds);
     };
-    return [along(0), along(1)];
+    return { speed: [along(0), along(1)], ownFrom: from };
   };
 
-  const expectedOf = (speed: KnownSpeed, common: KnownSpeed, axis: Axis) =>
-    speed[axis] ?? (form.guess === "others" ? common[axis] : null);
+  const expectedOf = (
+    { speed, readOver }: Known,
+    common: Common,
+    axis: Axis,
+  ) => {
+    const own =
+      readOver[axis] >= common.ownFrom[axis] - ROUNDING ? speed[axis] : null;
+    return own ?? (form.guess === "others" ? common.speed[axis] : null);
+  };
 
   const placeOf = (
-    { last, speed, size, carried }: Known,
+    track: Known,
     at: number,
-    common: KnownSpeed,
+    common: Common,
     [across, down]: Speed,
     into = nowhere(),
   ) => {
+    const { last, size, carried } = track;
     const passed = at - last.at;
     const moved = (axis: Axis) =>
-      (form.guess === "still" ? 0 : (expectedOf(speed, common, axis) ?? 0)) *
+      (form.guess === "still" ? 0 : (expectedOf(track, common, axis) ?? 0)) *
         passed +
       carried[axis];
     return placeInto(into, last.box, moved(0) + across, moved(1) + down, size);
   };
 
-  const placesAt = (at: number, common: KnownSpeed, extra: Speed) =>
+  const placesAt = (at: number, common: Common, extra: Speed) =>
     known.map((track) => placeOf(track, at, common, extra));
 
   const pairsAt = (at: number, places: readonly Place[], lined: Lined) => {
@@ -432,7 +459,7 @@ export const trackerOf = ({
     shift: Speed,
     at: number,
     lined: Lined,
-    common: KnownSpeed,
+    common: Common,
     belt: Speed,
     voters: readonly Known[],
     toBeat: number,
@@ -485,7 +512,7 @@ export const trackerOf = ({
     voters: readonly Known[],
     boxes: readonly Box[],
     picture: Shift | null,
-    common: KnownSpeed,
+    common: Common,
     belt: Speed,
   ): readonly Speed[] => {
     const longestSeen = [...voters]
@@ -513,19 +540,22 @@ export const trackerOf = ({
     at: number,
     lined: Lined,
     picture: Shift | null,
-    common: KnownSpeed,
+    common: Common,
   ): Speed => {
     const last = times.at(-1);
     if (
       known.length === 0 ||
       last === undefined ||
       form.election === "never" ||
-      (form.election === "first" && !common.includes(null))
+      (form.election === "first" && !common.speed.includes(null))
     ) {
       return NOWHERE;
     }
     const passed = at - last;
-    const belt: Speed = [(common[0] ?? 0) * passed, (common[1] ?? 0) * passed];
+    const belt: Speed = [
+      (common.speed[0] ?? 0) * passed,
+      (common.speed[1] ?? 0) * passed,
+    ];
     const voters = known.filter(
       (track) => inViewAt(placeOf(track, at, common, NOWHERE)) >= SURELY_SEEN,
     );
@@ -553,25 +583,28 @@ export const trackerOf = ({
   const speedOf = (
     track: Known,
     now: Sight,
-    common: KnownSpeed,
-  ): KnownSpeed => {
+    common: Common,
+  ): Pick<Known, "speed" | "readOver"> => {
     const from =
       track.seen.find(({ at }) => at >= now.at - speedOver) ?? track.last;
     const passed = now.at - from.at;
     if (passed <= 0) {
-      return track.speed;
+      return track;
     }
     const along = (axis: Axis) => {
-      const expected = expectedOf(track.speed, common, axis);
+      const expected = expectedOf(track, common, axis);
       const moved = movedAlong(
         from.box,
         now.box,
         axis,
         expected === null ? null : expected * passed,
       );
-      return moved === null ? track.speed[axis] : moved / passed;
+      return moved === null
+        ? ([track.speed[axis], track.readOver[axis]] as const)
+        : ([moved / passed, passed] as const);
     };
-    return [along(0), along(1)];
+    const [across, down] = [along(0), along(1)];
+    return { speed: [across[0], down[0]], readOver: [across[1], down[1]] };
   };
 
   const sizeFrom = (size: Size, box: Box): Size => {
@@ -592,12 +625,15 @@ export const trackerOf = ({
     seen: [{ at, box }],
     times: 1,
     speed: [null, null],
+    readOver: [0, 0],
     carried: NOWHERE,
     size: sizeFrom([null, null], box),
   });
 
-  const see = (track: Known, now: Sight, common: KnownSpeed) => {
-    track.speed = speedOf(track, now, common);
+  const see = (track: Known, now: Sight, common: Common) => {
+    const { speed, readOver } = speedOf(track, now, common);
+    track.speed = speed;
+    track.readOver = readOver;
     track.size = sizeFrom(track.size, now.box);
     track.seen = [
       ...track.seen.filter(({ at }) => at >= now.at - speedOver),

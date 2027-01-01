@@ -26,6 +26,8 @@ const BREATH = 5;
 const MUCH_LARGER = 1.5;
 const SHAKEN = 25;
 const SHAKEN_FOR_NUMBERS = 15;
+const SHAKEN_HARDER = 25;
+const BELTS_SHAKEN_HARDER = 100;
 const CLEAR = [60, 140];
 
 const holds = (truth: boolean, what: string) => {
@@ -142,10 +144,36 @@ const mirrored = (axis: 0 | 1, handed: readonly Handed[]) =>
 const gapsOf = (coast: number, apart: number) =>
   Math.floor((coast + 1e-6) / timeOf(apart));
 
-export const properties: readonly {
+const wholeViewsKeepOneNumber = (line: Line, count: number, by: number) => {
+  for (const { film, random } of belts("shaken", count, (own) =>
+    beltOfParts(own, { gap: CLEAR, lanes: 1 + own.integer(3) }),
+  )) {
+    const moved = shaken(film, random, by);
+    for (const apart of APART) {
+      const seen = shown(line.trackerOf(), moved, everyNth(film.frames, apart));
+      oneNumberEach(
+        seen.map((one) => ({
+          ...one,
+          numberOf: new Map(
+            [...one.numberOf].filter(([part]) => {
+              const { w = 0, middleAt } = moved.parts[part] ?? {};
+              const [x = 0] = middleAt?.(one.frame) ?? [];
+              return x >= w / 2 && x <= FRAME.width - w / 2;
+            }),
+          ),
+        })),
+        `every ${apart}, shaken`,
+      );
+    }
+  }
+};
+
+type Property = {
   readonly name: string;
   readonly holds: (line: Line) => void;
-}[] = [
+};
+
+export const properties: readonly Property[] = [
   {
     name: "a box belongs to one track at most, and a track takes one box a frame",
     holds: (line) => {
@@ -684,31 +712,7 @@ export const properties: readonly {
   {
     name: "on a belt that is shaken anew in every frame all whole views of a part carry one number, of those that come in as well",
     holds: (line) => {
-      for (const { film, random } of belts("shaken", BELTS, (own) =>
-        beltOfParts(own, { gap: CLEAR, lanes: 1 + own.integer(3) }),
-      )) {
-        const moved = shaken(film, random, SHAKEN_FOR_NUMBERS);
-        for (const apart of APART) {
-          const seen = shown(
-            line.trackerOf(),
-            moved,
-            everyNth(film.frames, apart),
-          );
-          oneNumberEach(
-            seen.map((one) => ({
-              ...one,
-              numberOf: new Map(
-                [...one.numberOf].filter(([part]) => {
-                  const { w = 0, middleAt } = moved.parts[part] ?? {};
-                  const [x = 0] = middleAt?.(one.frame) ?? [];
-                  return x >= w / 2 && x <= FRAME.width - w / 2;
-                }),
-              ),
-            })),
-            `every ${apart}, shaken`,
-          );
-        }
-      }
+      wholeViewsKeepOneNumber(line, BELTS, SHAKEN_FOR_NUMBERS);
     },
   },
   {
@@ -758,6 +762,13 @@ export const properties: readonly {
     },
   },
 ];
+
+export const askedOfTheWinner: Property = {
+  name: "on a belt that is shaken harder, by 25 px on each axis, all whole views of a part still carry one number",
+  holds: (line) => {
+    wholeViewsKeepOneNumber(line, BELTS_SHAKEN_HARDER, SHAKEN_HARDER);
+  },
+};
 
 export const brokenBy = (line: Line): readonly string[] =>
   properties.flatMap(({ name, holds: ask }) => {

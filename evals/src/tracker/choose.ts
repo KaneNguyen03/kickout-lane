@@ -2,6 +2,7 @@ import { streamOf } from "@kickout-lane/core";
 import { CATEGORIES } from "../quality/report.ts";
 import {
   CENTRE,
+  FORMS,
   GRID,
   SIMPLEST_FIRST,
   START,
@@ -286,14 +287,17 @@ export const chosen = async (
     return note(withNumbers(form, { begins, speedOver }, from));
   };
 
-  const formOf = async (candidates: readonly Candidate[]) => {
-    const { pool, note } = await ranked("the form", candidates);
-    const dropped = new Map(
+  const brokenAmong = (candidates: readonly Candidate[]) =>
+    new Map(
       candidates.flatMap((candidate) => {
         const broken = breaking(candidate);
         return broken.length > 0 ? [[nameOf(candidate), broken]] : [];
       }),
     );
+
+  const formOf = async (candidates: readonly Candidate[]) => {
+    const { pool, note } = await ranked("the form", candidates);
+    const dropped = brokenAmong(candidates);
     const isLeft = (candidate: Candidate) => !dropped.has(nameOf(candidate));
     const simple = [0, 1].filter((i) =>
       candidates.slice(i, i + 1).some(isLeft),
@@ -332,30 +336,44 @@ export const chosen = async (
     );
   }
   const form = await formOf(own);
-  const orElse = async (step: string, plain: Candidate, other: Candidate) => {
-    const { rows, note } = await ranked(step, [plain, other]);
-    const broken = breaking(other);
-    const better = rows[0]?.tied === false && rows[0].more > 0;
-    return note(
-      better && broken.length === 0 ? other : plain,
-      broken.length > 0 ? { [nameOf(other)]: broken } : {},
+  const simplestOf = async (step: string, candidates: readonly Candidate[]) => {
+    const { pool, note } = await ranked(step, candidates);
+    const dropped = brokenAmong(candidates);
+    const rows = comparedToBest(
+      pool,
+      candidates.map(nameOf),
+      new Set(dropped.keys()),
     );
+    const [simplest] = candidates.filter((_, i) => rows[i]?.tied);
+    if (!simplest) {
+      throw new Error(`${step}: every candidate breaks a property`);
+    }
+    return note(simplest, Object.fromEntries(dropped), rows);
   };
+  const expecting =
+    FORMS[form.form]?.guess === "others"
+      ? await simplestOf(
+          "from when on a track goes by its own speed",
+          GRID.ownSpeed.map((ownSpeed) => ({
+            ...form,
+            numbers: { ...form.numbers, ownSpeed },
+          })),
+        )
+      : form;
   const paired =
     form.form === CENTRE
-      ? form
-      : await orElse("the pairing", form, { ...form, pairing: "greatest sum" });
+      ? expecting
+      : await simplestOf("the pairing", [
+          expecting,
+          { ...expecting, pairing: "greatest sum" },
+        ]);
   const taken =
     form.form === CENTRE
       ? paired
-      : await orElse("the shift that a track without a box carries", paired, {
-          ...paired,
-          numbers: { ...paired.numbers, carries: true },
-        });
-  const broken = breaking(taken);
-  if (broken.length > 0) {
-    throw new Error(`what is taken breaks a property: ${broken.join("; ")}`);
-  }
+      : await simplestOf("the shift that a track without a box carries", [
+          paired,
+          { ...paired, numbers: { ...paired.numbers, carries: true } },
+        ]);
   const besideTheSimple = [...own.slice(0, 2), taken];
   const underAnySimple = underTheSimple(
     pooled(await counting(besideTheSimple), besideTheSimple.length),

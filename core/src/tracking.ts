@@ -7,5 +7,6 @@ export const TRACKING: Tracking = {
   coast: 500,
   begins: 1,
   speedOver: 533,
+  ownSpeed: "at once",
   carries: true,
 };

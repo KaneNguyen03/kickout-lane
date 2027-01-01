@@ -20,6 +20,7 @@ export const START: Numbers = {
   coast: 333,
   begins: 1,
   speedOver: 267,
+  ownSpeed: "at once",
   carries: false,
   reach: 100,
 };
@@ -28,6 +29,7 @@ export const GRID = {
   coast: [200, 333, 500, 750, 1000],
   begins: [1, 2],
   speedOver: [133, 267, 533],
+  ownSpeed: ["at once", "after half the window", "after the longest"],
   reach: [50, 100, 150, 200, 300],
 } as const;
 
@@ -141,7 +143,7 @@ export const trackerFor = ({
 export const nameOf = ({
   form: name,
   pairing,
-  numbers: { least, reach, coast, begins, speedOver, carries },
+  numbers: { least, reach, coast, begins, speedOver, ownSpeed, carries },
 }: Candidate) =>
   [
     name,
@@ -149,6 +151,7 @@ export const nameOf = ({
     `coast ${coast}`,
     `begins ${begins}`,
     ...(name === CENTRE || name === STILL ? [] : [`speed over ${speedOver}`]),
+    ...(ownSpeed === "at once" ? [] : [`own speed ${ownSpeed}`]),
     ...(pairing === "greatest sum" ? [pairing] : []),
     ...(carries ? ["carries the shift"] : []),
   ].join(", ");

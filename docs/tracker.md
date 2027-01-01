@@ -606,7 +606,7 @@ Each gets a test on drawn belts, and at least one broken tracker that it catches
 
 ### One step more, after the second reading
 
-1 January 2027, 00:45 UTC. Three readers who had not seen the design read the head `ffc99ab`, a fourth tried to refute what they had found, and the coordinator decided what follows. They found no fault against the words of this rule. They found the cause of the worst figures on the page.
+1 January 2027, 00:40 UTC. Three readers who had not seen the design read the head `ffc99ab`, a fourth tried to refute what they had found, and the coordinator decided what follows. They found no fault against the words of this rule. They found the cause of the worst figures on the page.
 
 **The cause.** A part that has just been found for the second time reads its speed over one interval, and the whole throw of the camera goes into it. For capsules under severe shake at 6 frames a second on right boxes that speed lies 40 px a worked frame (median) from the speed of those that have been found five times or more, 21 px at the third find, 4 at the fourth and 2 at the fifth; on a clean belt it is 1 px at the second and less after that. So the parts disagree with each other, and no one shift fits them all. Nothing in the rule said that such a speed is worth less than one that was read over half a second.
 
