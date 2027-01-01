@@ -10,18 +10,13 @@ NUMBERS = 5
 ROUND = 5
 
 
-def light_map(
-    pixels: Pixels, own: Mask | None = None, whole_numbers: bool = False
-) -> NDArray[np.float32]:
-    lab = cv2.cvtColor(pixels, cv2.COLOR_RGB2LAB)
-    if not whole_numbers:
-        lab = lab.astype(np.float32)
+def light_map(pixels: Pixels, own: Mask | None = None) -> NDArray[np.float32]:
+    lab = cv2.cvtColor(pixels, cv2.COLOR_RGB2LAB).astype(np.float32)
     fine = cv2.resize(lab, (FINE, FINE), interpolation=cv2.INTER_AREA)
-    light = fine[..., 0].astype(np.float32)
+    light = fine[..., 0]
     step = FINE // CELLS
     blocks = light.reshape(CELLS, step, CELLS, step)
-    coarse = cv2.resize(fine, (CELLS, CELLS), interpolation=cv2.INTER_AREA)
-    colour = coarse.astype(np.float32)
+    colour = cv2.resize(fine, (CELLS, CELLS), interpolation=cv2.INTER_AREA)
     within = np.ones((CELLS, CELLS), dtype=np.bool_) if own is None else own
     middle = np.median(colour[within], axis=0)
     around = cv2.blur(colour[..., 0], (ROUND, ROUND), borderType=cv2.BORDER_REFLECT)

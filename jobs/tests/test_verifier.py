@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 from kickout_lane_jobs.verifier.crops import Crop, cells_of, crops_in, inside
 from kickout_lane_jobs.verifier.light import CELLS, light_map
-from kickout_lane_jobs.verifier.old_form import Plain, by_the_recipe, plainest
+from kickout_lane_jobs.verifier.old_form import Plain, by_the_recipe, plainest, spot
 from kickout_lane_jobs.verifier.pointer import (
     light_looks,
     light_sums,
@@ -186,3 +186,15 @@ def test_the_old_forms_point_at_a_planted_spot_too() -> None:
         cell = int(reading(plain, shown).argmax())
         assert 18 <= cell // CELLS <= 21
         assert 7 <= cell % CELLS <= 10
+
+
+def test_a_spot_is_found_by_its_light_alone() -> None:
+    shown = np.full((90, 60, 3), 100, dtype=np.uint8)
+    shown[20:27, 40:47] = 200
+    shown[60:67, 10:17] = 30
+    cell, value = spot(shown, 1)
+    assert divmod(cell, CELLS) == (22 * 28 // 90, 42 * 28 // 60)
+    assert value == pytest.approx(200, abs=1)
+    cell, value = spot(shown, -1)
+    assert divmod(cell, CELLS) == (62 * 28 // 90, 12 * 28 // 60)
+    assert value == pytest.approx(-30, abs=1)

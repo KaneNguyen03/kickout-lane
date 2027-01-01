@@ -92,15 +92,16 @@ Decided by the coordinator. **The site says PASS for a category only if at most 
 
 ### The light pointer
 
-It knows lightness and colour and nothing else, and it is the strongest that can be built on calibration. It gets the same pictures, crops and statistics as the verifier, so that only the features differ: five numbers a cell of a 28 × 28 map, those of the recipe in [evals/harness.md](evals/harness.md). Eight candidates:
+It knows lightness and colour and nothing else, and it is the strongest that can be built on calibration. It gets the same pictures, crops and statistics as the verifier, so that only the features differ: five numbers a cell of a 28 × 28 map, those of the recipe in [evals/harness.md](evals/harness.md). Ten candidates:
 
 | Candidate                                                                                                        | Learned from          |
 | ---------------------------------------------------------------------------------------------------------------- | --------------------- |
 | the review's recipe, to show that the pictures are read as the review read them (29, 22 and 20 of 50)            | calibration's normals |
 | the plainest tilted reading in its old form (39, 35 and 31 of 50)                                                | calibration's normals |
 | the statistics a, b and c on the five numbers, c at 28 × 28 since five numbers weigh little, margins 0.1 and 0.2 | the fit               |
+| the brightest and the darkest spot of a part, entry 7's blind pointers                                           | nothing               |
 
-The strongest of each category by hits on calibration is taken, the first of two as strong, and pushed with its hash before the verifier is fitted. Its hits are of pointing alone, for it fails every part. It has no gate. **"More than light and colour" is claimed from the paired difference to it on test, where its interval lies above nought, and from nothing else.**
+The strongest of each category by hits on calibration is taken, the first of two as strong, and pushed with its hash before the verifier is fitted. Its hits are of pointing alone, for it fails every part. It has no gate. The hits are read on every look at 173 ms, as the verifier's are. (The last two candidates were added at 14:57 UTC, after two runs: the other eight hit at most 4 of calibration's 50 capsule pictures, and the harness page says that the brightest spot had hit 0.16 of test's. A rival that is known to be stronger may not be left out.) **"More than light and colour" is claimed from the paired difference to it on test, where its interval lies above nought, and from nothing else.**
 
 ### What a missed gate means, and a run that breaks off
 

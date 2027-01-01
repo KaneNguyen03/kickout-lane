@@ -13,6 +13,7 @@ from kickout_lane_jobs.verifier.old_form import (
     by_the_recipe,
     learned_plain,
     plainest,
+    spot,
 )
 from kickout_lane_jobs.verifier.statistics import (
     FORMS,
@@ -26,6 +27,7 @@ from kickout_lane_jobs.verifier.sums import Key
 
 BATCH = 256
 OLD_FORMS = {"the recipe": by_the_recipe, "the plainest": plainest}
+SPOTS = {"the brightest spot": 1, "the darkest spot": -1}
 
 
 def named(key: Key, form: str) -> str:
@@ -116,19 +118,17 @@ def light_looks(prefixes: list[Path], sums: dict[Key, Sums]) -> list[dict[str, A
 
 
 def old_looks(prefixes: list[Path], folder: Path) -> list[dict[str, Any]]:
-    plain: dict[tuple[str, bool], Plain] = {}
+    plain: dict[str, Plain] = {}
     looks = []
     for prefix in prefixes:
         for crop in crops_in(prefix):
             category = crop.about["category"]
-            found = {}
-            for whole_numbers, added in ((False, ""), (True, ", whole numbers")):
-                key = (category, whole_numbers)
-                if key not in plain:
-                    plain[key] = learned_plain(folder, *key)
-                for name, reading in OLD_FORMS.items():
-                    heat = reading(plain[key], crop.pixels)
-                    found[f"{name}{added}"] = highest(heat, EVERYWHERE)
+            if category not in plain:
+                plain[category] = learned_plain(folder, category)
+            found = {
+                name: highest(reading(plain[category], crop.pixels), EVERYWHERE)
+                for name, reading in OLD_FORMS.items()
+            } | {name: spot(crop.pixels, sign) for name, sign in SPOTS.items()}
             looks.append(about_crop(crop) | found_in(found))
     return looks
 
