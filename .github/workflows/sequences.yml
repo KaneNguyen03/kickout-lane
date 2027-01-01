@@ -18,6 +18,7 @@ on:
           - the evidence on calibration
           - the verifier's list of settings
           - the verifier's three questions
+          - light with spoiled frames
       shifts:
         description: For the tracker, the evidence or the verifier's questions, a run whose reading is taken instead of made again
         type: string
@@ -35,7 +36,7 @@ env:
 
 jobs:
   calibration:
-    if: "!startsWith(inputs.make, 'time of') && !contains(inputs.make, 'the verifier')"
+    if: "!startsWith(inputs.make, 'time of') && !contains(inputs.make, 'the verifier') && !startsWith(inputs.make, 'light')"
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     permissions:
@@ -378,3 +379,12 @@ jobs:
     with:
       stage: questions
       sums: ${{ inputs.shifts }}
+
+  light-again:
+    if: inputs.make == 'light with spoiled frames'
+    permissions:
+      actions: read
+      contents: read
+    uses: ./.github/workflows/verifier.yml
+    with:
+      stage: light

@@ -252,7 +252,6 @@ jobs:
           uv run --locked python -m kickout_lane_jobs.verifier join sums/*.npz --out sums.npz
           mkdir -p out crops
           deep="uv run --locked --project jobs/backbone python -m kickout_lane_backbone.verifier"
-          light="uv run --locked python -m kickout_lane_jobs.verifier light"
           shapes="$(node evals/src/verifier/main.ts shapes --category "$CATEGORY")"
           mapfile -t conditions < <(node evals/src/verifier/main.ts conditions)
           read_one() {
@@ -261,18 +260,17 @@ jobs:
             local at="crops/$part-$name"
             node evals/src/verifier/main.ts looks --defective --category "$CATEGORY" --shard "$((QUARTER * 4 + part))" --of 16 --out "$at" "$@"
             $deep looks "$at" --weights "$RUNNER_TEMP/model.safetensors" --sums sums.npz --asked evals/results/verifier/asked.json --out "$at-deep.json"
-            $light "$at" --out "$at-light.json"
             rm "$at.bin" "$at.jsonl"
-            node evals/src/verifier/main.ts point "$at-deep.json" "$at-light.json" --out "out/$CATEGORY-$QUARTER-$part-$name.json"
+            node evals/src/verifier/main.ts point "$at-deep.json" --out "out/$CATEGORY-$QUARTER-$part-$name.json"
           }
           pids=()
           for part in 0 1 2 3; do
             (
               set -e
-              read_one "$part" clean --shapes "$shapes,plain"
+              read_one "$part" clean --shapes "$shapes"
               read_one "$part" far --far --shapes "$shapes"
               for i in "${!conditions[@]}"; do
-                read_one "$part" "spoiled-$i" --condition "${conditions[$i]}" --shapes "$shapes,plain"
+                read_one "$part" "spoiled-$i" --condition "${conditions[$i]}" --shapes "$shapes"
               done
             ) &
             pids+=("$!")
@@ -283,5 +281,169 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: points-${{ matrix.category }}-${{ matrix.quarter }}
+          path: out/
+          retention-days: 14
+
+  light-sums:
+    if: inputs.stage == 'light'
+    needs: pictures
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    strategy:
+      matrix:
+        include:
+          - { category: candle, source: normals }
+          - { category: cashew, source: normals }
+          - { category: pcb1, source: normals }
+          - { category: capsules, source: fit-0 }
+          - { category: capsules, source: fit-1 }
+          - { category: capsules, source: fit-2 }
+          - { category: capsules, source: fit-3 }
+    env:
+      CATEGORY: ${{ matrix.category }}
+      SOURCE: ${{ matrix.source }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26.13.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.13.13"
+          enable-cache: false
+      - run: npm ci
+      - run: uv sync
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: data/extracted/fit
+          key: fit-${{ hashFiles('data/manifest.json') }}
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: data/extracted/calibration
+          key: calibration-${{ hashFiles('data/manifest.json') }}
+          fail-on-cache-miss: true
+      - name: light's sums
+        run: |
+          set -euo pipefail
+          mkdir -p out crops
+          pids=()
+          for part in 0 1 2 3; do
+            (
+              set -e
+              if [ "$SOURCE" = normals ]; then
+                node evals/src/verifier/main.ts fit --normals --for-light --shapes plain --category "$CATEGORY" --shard "$part" --of 4 --out "crops/$part"
+              else
+                node evals/src/verifier/main.ts fit --for-light --shapes plain --category "$CATEGORY" --shard "$((${SOURCE#fit-} * 4 + part))" --of 16 --out "crops/$part"
+              fi
+              uv run --locked python -m kickout_lane_jobs.verifier light-sums "crops/$part" --out "out/light-sums-$CATEGORY-$SOURCE-$part.npz"
+            ) &
+            pids+=("$!")
+          done
+          for pid in "${pids[@]}"; do
+            wait "$pid"
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: light-sums-${{ matrix.category }}-${{ matrix.source }}
+          path: out/
+          retention-days: 14
+
+  light-pointers:
+    if: inputs.stage == 'light'
+    needs: light-sums
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.13.13"
+          enable-cache: false
+      - run: uv sync
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: light-sums-*
+          path: sums/
+          merge-multiple: true
+      - run: |
+          mkdir -p out
+          uv run --locked python -m kickout_lane_jobs.verifier pointers sums/*.npz --out out/light-pointers.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: light-pointers
+          path: out/
+          retention-days: 14
+
+  light-looks:
+    if: inputs.stage == 'light'
+    needs: light-sums
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    strategy:
+      matrix:
+        category: [candle, capsules, cashew, pcb1]
+        quarter: [0, 1, 2, 3]
+    env:
+      CATEGORY: ${{ matrix.category }}
+      QUARTER: ${{ matrix.quarter }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26.13.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.13.13"
+          enable-cache: false
+      - run: npm ci
+      - run: uv sync
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: data/extracted/calibration
+          key: calibration-${{ hashFiles('data/manifest.json') }}
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: light-sums-${{ matrix.category }}-*
+          path: sums/
+          merge-multiple: true
+      - name: light's looks
+        run: |
+          set -euo pipefail
+          mkdir -p out crops
+          mapfile -t conditions < <(echo clean; node evals/src/verifier/main.ts conditions)
+          pids=()
+          for part in 0 1 2 3; do
+            (
+              set -e
+              for condition in "${conditions[@]}"; do
+                at="crops/$part-$condition"
+                node evals/src/verifier/main.ts looks --defective --shapes plain --category "$CATEGORY" --condition "$condition" --shard "$((QUARTER * 4 + part))" --of 16 --out "$at"
+                uv run --locked python -m kickout_lane_jobs.verifier light "$at" --sums sums/*.npz --out "$at-light.json"
+                rm "$at.bin" "$at.jsonl"
+                node evals/src/verifier/main.ts point "$at-light.json" --out "out/$CATEGORY-$QUARTER-$part-$condition.json"
+              done
+            ) &
+            pids+=("$!")
+          done
+          for pid in "${pids[@]}"; do
+            wait "$pid"
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: light-points-${{ matrix.category }}-${{ matrix.quarter }}
           path: out/
           retention-days: 14

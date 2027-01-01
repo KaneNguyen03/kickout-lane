@@ -4,10 +4,15 @@ from typing import Any
 
 import numpy as np
 import pytest
-from kickout_lane_jobs.verifier.__main__ import light_looks
+from kickout_lane_jobs.verifier.__main__ import light_looks, light_pointers
 from kickout_lane_jobs.verifier.crops import Crop, cells_of, crops_in, inside
 from kickout_lane_jobs.verifier.light import CELLS, light_map, light_on
-from kickout_lane_jobs.verifier.pointer import pointer_in
+from kickout_lane_jobs.verifier.pointer import (
+    FORMS,
+    light_sums,
+    pointer_from,
+    pointer_in,
+)
 from kickout_lane_jobs.verifier.settings import (
     AT_FIRST,
     DEEP,
@@ -201,20 +206,85 @@ def test_the_chosen_pointer_is_read_and_points_at_one_cell() -> None:
         assert value > 0
 
 
-def test_light_reads_the_plain_crops_and_no_other(tmp_path: Path) -> None:
-    random = np.random.default_rng(5)
+def light_kept(random: np.random.Generator) -> Kept:
+    def seen(shade: int, **more: object) -> Crop:
+        picture = drawn_part(random, spot=False).astype(np.int16)
+        picture[20:60, 20:60] += shade
+        pixels = np.clip(picture, 0, 255).astype(np.uint8)
+        return Crop(about(shape="plain", **more), pixels)
+
+    return light_sums(
+        crop
+        for category in FORMS
+        for fold in (None, 0, 1)
+        for _ in range(4)
+        for crop in (
+            seen(0, category=category, fold=fold),
+            seen(0, category=category, fold=fold, size=80.0),
+            seen(40, category=category, fold=fold, condition="dim-mild"),
+            seen(90, category=category, fold=fold, heldOut=True),
+            Crop(about(category=category, fold=fold), drawn_part(random, spot=True)),
+        )
+    )
+
+
+def test_light_learns_from_plain_crops_of_its_own_source_and_no_held_out() -> None:
+    kept = light_kept(np.random.default_rng(6))
+    assert {key.shape for key in kept} == {"plain"}
+    assert {key.fold for key in kept} == {THE_FIT, 0, 1}
+    assert all(own.count.max() == 4 for own in kept.values())
+    for category, form in FORMS.items():
+        without = {
+            key: own
+            for key, own in kept.items()
+            if key.category != category
+            or (
+                (key.fold == THE_FIT) == form.from_the_fit
+                and (form.both_sizes or not key.small)
+            )
+        }
+        for spoiled in (False, True):
+            own = pointer_from(kept, category, spoiled, None).good
+            same = pointer_from(without, category, spoiled, None).good
+            assert np.array_equal(own.mean, same.mean)
+            assert np.array_equal(own.whitening, same.whitening)
+        clean, noisy = (
+            pointer_from(kept, category, spoiled, None).good.mean
+            for spoiled in (False, True)
+        )
+        assert abs(noisy - clean).max() > 1
+
+
+def test_light_is_read_by_both_arms_with_its_own_fold_left_out(tmp_path: Path) -> None:
+    random = np.random.default_rng(7)
+    kept = light_kept(random)
     drawn = [drawn_part(random, spot=True) for _ in range(2)]
     prefix = write(
         tmp_path / "crops",
         [
-            (about(category="candle"), drawn[0]),
-            (about(category="candle", shape="plain", frame=3), drawn[1]),
+            (about(category="candle", fold=1), drawn[0]),
+            (about(category="candle", fold=1, shape="plain", frame=3), drawn[1]),
         ],
     )
-    [look] = light_looks([prefix])
-    cell, value = pointer_in(POINTER, "candle").point(drawn[1])
+    [look] = light_looks([prefix], kept)
     assert (look["frame"], look["shape"]) == (3, "plain")
-    assert look["found"] == {"light": [cell, round(value, 4)]}
+    for name, spoiled in (("light n", False), ("light y", True)):
+        cell, value = pointer_from(kept, "candle", spoiled, 1).point(drawn[1])
+        assert look["found"][name] == [cell, round(value, 4)]
+
+
+def test_a_pointer_written_out_points_as_it_did(tmp_path: Path) -> None:
+    random = np.random.default_rng(8)
+    kept = light_kept(random)
+    path = tmp_path / "pointers.json"
+    path.write_text(json.dumps(light_pointers(kept)["light y"]), encoding="utf-8")
+    for category in FORMS:
+        own = pointer_from(kept, category, True, None)
+        again = pointer_in(path, category)
+        part = drawn_part(random, spot=True)
+        assert again.smooth == own.smooth
+        assert again.point(part)[0] == own.point(part)[0]
+        assert again.point(part)[1] == pytest.approx(own.point(part)[1], rel=1e-3)
 
 
 def maps_like(

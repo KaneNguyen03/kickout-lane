@@ -17,6 +17,7 @@ import { placeOf, pointedBy, type Look } from "./hits.ts";
 import {
   fitPictures,
   fitPlan,
+  framesForLight,
   framesToFit,
   holesOf,
   lookedAtIn,
@@ -143,6 +144,23 @@ describe("the crops that are written", () => {
     expect(only?.image.data[(50 * 100 + 21) * 3]).toBe(255);
     expect(only?.about.box).toEqual([0, 0, 100, 60]);
   });
+
+  it("as the plain box is shrunk and drawn out again to its own pixels, and says so", () => {
+    const { all, sheaf } = kept();
+    addCrops(sheaf, ["plain"], image, named, boxes, {
+      pinsUp: false,
+      sizes: [null, 40, 99.8],
+    });
+    expect(all.map(({ about }) => about.size)).toEqual([null, 40, null]);
+    expect(all.map(({ image: { width, height } }) => [width, height])).toEqual(
+      Array.from({ length: 3 }, () => [100, 60]),
+    );
+    const spot = (50 * 100 + 21) * 3;
+    expect(all[2]?.image.data).toEqual(all[0]?.image.data);
+    expect(all[1]?.image.data[spot]).toBeLessThan(
+      all[0]?.image.data[spot] ?? 0,
+    );
+  });
 });
 
 describe("the pictures of the fit", () => {
@@ -164,6 +182,19 @@ describe("the pictures of the fit", () => {
       expect(share).toBeLessThan(0.25);
     }
     expect(pictures.filter(({ pinsUp }) => pinsUp)).toHaveLength(786);
+  });
+
+  it("show light three frames in the middle, in which most parts are whole", () => {
+    for (const picture of pictures.filter((_, i) => i % 300 === 0)) {
+      const plan = fitPlan(picture, CLEAN);
+      const frames = framesForLight(plan, picture.parts);
+      const all = [...new Set(frames.flat())].sort((a, b) => a - b);
+      expect(all, picture.id).toHaveLength(3);
+      expect(frames).toHaveLength(picture.parts.length);
+      const middle = all[1] ?? 0;
+      const half = plan.path.frames / 2;
+      expect(Math.abs(middle - half)).toBeLessThan(plan.path.frames / 4);
+    }
   });
 
   it("show each part where it comes, in the middle and where it goes, whole each time", () => {

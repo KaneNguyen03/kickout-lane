@@ -98,15 +98,21 @@ const plainOf = (image: Rgb, { left, top, width, height }: Region): Rgb => {
   return { width, height, data };
 };
 
-const cutAs = (
-  image: Rgb,
-  shape: Shape,
-  region: Region,
-  share: number,
-): Rgb => {
-  if (shape === "plain") {
-    return plainOf(image, region);
-  }
+const plainAt = (image: Rgb, region: Region, longest: number): Rgb => {
+  const plain = plainOf(image, region);
+  const { width, height } = plain;
+  const longer = Math.max(width, height);
+  const scaled = (side: number) =>
+    Math.max(1, Math.round((side * longest) / longer));
+  return longest < longer
+    ? resample(
+        resample(plain, { width: scaled(width), height: scaled(height) }),
+        { width, height },
+      )
+    : plain;
+};
+
+const cutAs = (image: Rgb, region: Region, share: number): Rgb => {
   if (share >= 1) {
     return cropOf(image, region);
   }
@@ -143,8 +149,16 @@ export const addCrops = (
   for (const shape of shapes) {
     const region = regionFor[shape](box);
     for (const size of sizes) {
-      const share = size === null ? 1 : size / Math.max(box[2], box[3]);
-      const crop = cutAs(image, shape, region, share);
+      const longer = Math.max(region.width, region.height);
+      const longest = Math.min(longer, Math.round(size ?? longer));
+      const crop =
+        shape === "plain"
+          ? plainAt(image, region, longest)
+          : cutAs(
+              image,
+              region,
+              size === null ? 1 : size / Math.max(box[2], box[3]),
+            );
       const here = (one: Box) =>
         rounded(inCrop(one, region, isTurned, [crop.width, crop.height]));
       sheaf.add(
@@ -152,7 +166,7 @@ export const addCrops = (
           ...named,
           shape,
           region: [region.left, region.top, region.width, region.height],
-          size,
+          size: shape === "plain" && longest === longer ? null : size,
           turned: isTurned,
           box: here(box),
           shown: here(THE_FRAME),
@@ -175,9 +189,14 @@ export type Cut = (
   further: Further,
 ) => void;
 
-export const fitCrops = (picture: Picture, condition: Condition, cuts: Cut) => {
+export const fitCrops = (
+  picture: Picture,
+  condition: Condition,
+  cuts: Cut,
+  framesFrom: typeof framesToFit = framesToFit,
+) => {
   const plan = fitPlan(picture, condition);
-  const frames = framesToFit(plan, picture.parts);
+  const frames = framesFrom(plan, picture.parts);
   const scaled = prepare(decodeJpeg(files.readFileSync(picture.file)), plan);
   for (const { frame, parts: asked } of lookedAtIn(frames)) {
     const { image, parts } = frameAt(

@@ -56,3 +56,7 @@ Plan entry 13 (`docs/plan.md`, section 7), begun on 1 January 2027 (UTC). PyTorc
 **The recipe's one middle frame** is, for each part, the middle one of all frames of the belt at 30 a second in which the part is whole (`middleOf` in `evals/src/harness/sight.ts`).
 
 **One picture won and none lost is a win by this rule:** of 50 pictures that is 0.020 against a standard error of 0.0198. The rule was written so, and it stays.
+
+## The second change, and light with spoiled frames
+
+**What the run does,** written before it, 18:12 UTC. Light's learning is back in the tree (`jobs/src/kickout_lane_jobs/verifier/pointer.py`), since light may now run in a category. Its form, its pictures and its frames are those of `data/light-pointer.json`, and the run writes that pointer again from clean frames. **If it does not come out as the committed one, the run counts for nothing.** Beside it stands the same pointer with one spoiled frame for each clean one. Both are read on the 50 defective pictures a category, clean and under the 16 conditions, each with its fold left out. The backbone's readings are those of run 53173963528 and are not made again.

@@ -18,6 +18,7 @@ import { foldOf } from "./choose.ts";
 export const FIT_SEED = "kickout-lane-fit-1";
 export const HELD_OUT = 5;
 const FRAMES_A_PICTURE = 8;
+const LIGHTS_FRAMES = [1 / 4, 1 / 2, 3 / 4] as const;
 
 export type Picture = {
   readonly id: string;
@@ -151,6 +152,34 @@ export const framesToFit = (
       ]),
     ];
   });
+};
+
+export const framesForLight = (
+  plan: Plan,
+  parts: readonly Box[],
+): readonly (readonly number[])[] => {
+  const scaled = scaledSize(plan.photo, plan.path);
+  const shown = Array.from({ length: plan.path.frames }, (_, frame) => ({
+    frame,
+    boxes: parts.map(
+      (box) => place(box, plan.photo, scaled, planPose(plan, frame)).box,
+    ),
+  })).filter(({ frame }) => !plan.dropped[frame]);
+  const wholeIn = ({ boxes }: (typeof shown)[number]) =>
+    boxes.filter(liesInside).length;
+  const most = Math.max(0, ...shown.map(wholeIn));
+  const best = shown.filter((one) => most > 0 && wholeIn(one) === most);
+  const taken = new Set(
+    LIGHTS_FRAMES.flatMap(
+      (share) => best[Math.floor(share * best.length)] ?? [],
+    ),
+  );
+  return parts.map((_, part) =>
+    [...taken].flatMap(({ frame, boxes }) => {
+      const box = boxes[part];
+      return box && liesInside(box) && box[2] >= NARROWEST ? [frame] : [];
+    }),
+  );
 };
 
 export const lookedAtIn = (frames: readonly (readonly number[])[]) =>

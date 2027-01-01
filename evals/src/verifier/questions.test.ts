@@ -2,9 +2,14 @@ import { describe, expect, it } from "vitest";
 import { foldOf } from "./choose.ts";
 import {
   allAnswers,
+  agreedOn,
   answersFor,
+  askedAgain,
   averaged,
   lettersOf,
+  overLevels,
+  runsWhere,
+  type At,
   type Reader,
 } from "./questions.ts";
 
@@ -100,5 +105,66 @@ describe("the three questions after the choice", () => {
       [{ pair: "a", hit: false, within: null }],
     ]);
     expect(one).toEqual({ pair: "a", hit: 0.5, within: 0.5 });
+  });
+});
+
+const at =
+  (hits: Readonly<Record<"clean" | "mild" | "moderate", number>>): At =>
+  (where) =>
+    Array.from({ length: COUNT }, (_, i) => ({
+      pair: `pair ${i}`,
+      hit: Number(i < (hits[where as keyof typeof hits] ?? 0)),
+      within: null,
+    }));
+
+describe("the first question asked again, and what runs", () => {
+  it("weighs clean, mild and moderate alike", () => {
+    const own = overLevels(at({ clean: 50, mild: 25, moderate: 0 }));
+    expect(own.reduce((sum, { hit }) => sum + Number(hit), 0)).toBeCloseTo(
+      25,
+      10,
+    );
+  });
+
+  it("takes spoiled frames when the three levels together win, though clean belts lose", () => {
+    const clean = at({ clean: 38, mild: 25, moderate: 20 });
+    const gains = at({ clean: 35, mild: 33, moderate: 30 });
+    const loses = at({ clean: 20, mild: 27, moderate: 22 });
+    expect(askedAgain(clean, gains, every).spoiled).toBe(true);
+    expect(askedAgain(clean, loses, every).spoiled).toBe(false);
+    expect(askedAgain(clean, clean, every).spoiled).toBe(false);
+    expect(askedAgain(clean, gains, every).told.gain).toBeCloseTo(
+      (35 - 38 + 33 - 25 + 30 - 20) / 150,
+      10,
+    );
+  });
+
+  it("needs every fold to agree", () => {
+    expect(agreedOn([true, true, true])).toBe(true);
+    expect(agreedOn([true, false, true])).toBe(false);
+    expect(agreedOn([])).toBe(false);
+  });
+
+  it("lets the backbone run only where it beats light by more than a standard error", () => {
+    const some = (hit: (i: number) => boolean) =>
+      Array.from({ length: COUNT }, (_, i) => ({
+        pair: `pair ${i}`,
+        hit: Number(hit(i)),
+        within: null,
+      }));
+    const light = some((i) => i < 30);
+    expect(
+      runsWhere(
+        some((i) => i < 40),
+        light,
+      ).runs,
+    ).toBe("the backbone");
+    expect(runsWhere(light, light).runs).toBe("light");
+    expect(
+      runsWhere(
+        some((i) => i >= 5 && i < 36),
+        light,
+      ).runs,
+    ).toBe("light");
   });
 });

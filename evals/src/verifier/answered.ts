@@ -3,16 +3,23 @@ import { entriesOf } from "../harness/choice.ts";
 import { mean } from "../harness/statistics.ts";
 import { readJson } from "../sequences/system.ts";
 import type { Table } from "../tracker/against.ts";
-import { type Picture, type choiceOf } from "./choose.ts";
+import { foldOf, numberOf, type Picture, type choiceOf } from "./choose.ts";
 import {
+  agreedOn,
   allAnswers,
+  askedAgain,
   averaged,
   lettersOf,
+  overLevels,
+  runsWhere,
+  type Answers,
+  type At,
   type Difference,
   type Where,
 } from "./questions.ts";
 
 export const QUESTIONS = "evals/results/verifier/questions.json";
+export const LIGHT_AGAIN = "evals/results/verifier/light-again.json";
 const SECOND_LIST = "evals/results/verifier/second-list.json";
 export const CLEAN: Condition = { kind: "clean" };
 export const SPOILED = CONDITIONS.filter(
@@ -43,10 +50,17 @@ export type Point = {
 
 const keyOf = (name: string, condition: string, far: boolean) =>
   `${name}, ${condition}${far ? ", far" : ""}`;
+const conditionsAt = (where: Where) =>
+  where === "clean" || where === "far"
+    ? [CLEAN]
+    : SPOILED.filter(
+        (one) =>
+          where === "spoiled" || (one.kind !== "clean" && one.level === where),
+      );
 const keysFor = (name: string, where: Where) =>
-  where === "spoiled"
-    ? SPOILED.map((condition) => keyOf(name, conditionName(condition), false))
-    : [keyOf(name, conditionName(CLEAN), where === "far")];
+  conditionsAt(where).map((condition) =>
+    keyOf(name, conditionName(condition), where === "far"),
+  );
 const defective = (category: string) =>
   entriesOf("calibration").filter(
     (entry) => entry.category === category && entry.label === "anomaly",
@@ -140,6 +154,72 @@ export const answeredIn = (rows: Rows, category: string) => {
     }
   }
   return { answers, taken, used };
+};
+
+const ARMS = { clean: "light n", spoiled: "light y" } as const;
+
+export const settledIn = (rows: Rows, lightRows: Rows, category: string) => {
+  const { answers } = answeredIn(rows, category);
+  const [read, readLight] = [
+    readerOf(rows, category),
+    readerOf(lightRows, category),
+  ];
+  const used = new Set<string>();
+  const deepAt =
+    (setting: string, own: Answers, spoiled: boolean): At =>
+    (where) => {
+      const name = `${setting} ${lettersOf({ ...own, spoiled })}`;
+      keysFor(name, where).forEach((key) => used.add(key));
+      return read(name, where);
+    };
+  const lightAt =
+    (spoiled: boolean): At =>
+    (where) =>
+      readLight(spoiled ? ARMS.spoiled : ARMS.clean, where);
+  const folds = answers.folds.map(({ setting, answers: own }, fold) => {
+    const keep = (pair: string) => foldOf(pair) !== fold;
+    return {
+      setting,
+      answers: own,
+      deep: askedAgain(
+        deepAt(setting, own, false),
+        deepAt(setting, own, true),
+        keep,
+      ),
+      light: askedAgain(lightAt(false), lightAt(true), keep),
+    };
+  });
+  const heldOut = (at: (fold: number) => At | null): At => {
+    const ofFold = folds.map((_, fold) => at(fold));
+    return (where) =>
+      defective(category).map(({ id, pair }, i) => {
+        const one = ofFold[foldOf(pair)]?.(where)[i];
+        if (!one) {
+          throw new Error(`no fold reads ${id}`);
+        }
+        return one;
+      });
+  };
+  const backbone = heldOut((fold) => {
+    const own = folds[fold];
+    return own ? deepAt(own.setting, own.answers, own.deep.spoiled) : null;
+  });
+  const light = heldOut((fold) => lightAt(folds[fold]?.light.spoiled === true));
+  const spoiled = {
+    backbone: agreedOn(folds.map(({ deep }) => deep.spoiled)),
+    light: agreedOn(folds.map((one) => one.light.spoiled)),
+  };
+  const taken = { ...answers.taken.answers, spoiled: spoiled.backbone };
+  deepAt(answers.taken.setting, taken, spoiled.backbone)("spoiled");
+  return {
+    folds,
+    backbone,
+    light,
+    spoiled,
+    taken: { setting: answers.taken.setting, answers: taken },
+    used,
+    ...runsWhere(overLevels(backbone), overLevels(light)),
+  };
 };
 
 const shown = ({ gain, error }: Difference) =>
@@ -300,4 +380,85 @@ export const secondListTable = (list = readJson<List>(SECOND_LIST)): Table => [
       (list.choice[category]?.folds ?? []).map(({ taken }) => taken).join(", "),
     ),
   ],
+];
+
+const readBoth = () => ({
+  deep: readJson<Questions>(QUESTIONS).read,
+  light: readJson<Questions>(LIGHT_AGAIN).read,
+});
+
+export const againTable = ({ deep, light } = readBoth()): Table => [
+  [
+    "Fold: its setting",
+    "The backbone with spoiled frames, over three levels",
+    "Light with spoiled frames",
+    "Its answers",
+  ],
+  ...CATEGORIES.flatMap((category) => {
+    const { folds, spoiled, taken } = settledIn(
+      deep[category] ?? {},
+      light[category] ?? {},
+      category,
+    );
+    const said = (backbone: boolean, other: boolean) =>
+      `the backbone ${word(backbone, "from clean and spoiled", "from clean")}, light ${word(other, "from clean and spoiled", "from clean")}`;
+    return [
+      ...folds.map((one, fold) => [
+        `${category} ${fold + 1}: ${one.setting}`,
+        shown(one.deep.told),
+        shown(one.light.told),
+        said(one.deep.spoiled, one.light.spoiled),
+      ]),
+      [
+        `**${category}, taken: ${taken.setting}**`,
+        "",
+        "",
+        `**${said(spoiled.backbone, spoiled.light)}**`,
+      ],
+    ];
+  }),
+];
+
+export const runsTable = ({ deep, light } = readBoth()): Table => [
+  ["On the held-out folds: the backbone / light", ...CATEGORIES],
+  ...(() => {
+    const settled = CATEGORIES.map((category) =>
+      settledIn(deep[category] ?? {}, light[category] ?? {}, category),
+    );
+    const hits = (pictures: readonly Picture[]) =>
+      pictures.reduce((sum, { hit }) => sum + Number(hit), 0).toFixed(1);
+    const within = (pictures: readonly Picture[]) =>
+      mean(
+        pictures.flatMap((one) => (one.within === null ? [] : [one.within])),
+      )?.toFixed(3);
+    const both = (
+      name: string,
+      figure: (pictures: readonly Picture[]) => string | undefined,
+      at: (read: At) => readonly Picture[],
+    ) => [
+      name,
+      ...settled.map(({ backbone, light: other }) => {
+        const own = figure(at(backbone));
+        return own === undefined ? "" : `${own} / ${figure(at(other)) ?? ""}`;
+      }),
+    ];
+    return [
+      both("hits of 50, clean", hits, (read) => read("clean")),
+      both("the eight mild conditions", hits, (read) => read("mild")),
+      both("the eight moderate ones", hits, (read) => read("moderate")),
+      both("within the photograph, clean", within, (read) => read("clean")),
+      both("the eight mild conditions", within, (read) => read("mild")),
+      both("the eight moderate ones", within, (read) => read("moderate")),
+      both(
+        "the number over three levels",
+        (own) => numberOf(own).toFixed(3),
+        overLevels,
+      ),
+      [
+        "the paired difference (standard error)",
+        ...settled.map(({ told }) => shown(told)),
+      ],
+      ["**what runs**", ...settled.map(({ runs }) => `**${runs}**`)],
+    ];
+  })(),
 ];

@@ -4,14 +4,18 @@ import { mean } from "../harness/statistics.ts";
 import { files, host, readJson, writeJson } from "../sequences/system.ts";
 import {
   CLEAN,
+  LIGHT_AGAIN,
   QUESTIONS,
+  againTable,
   SPOILED,
   answeredIn,
   conditionTable,
   lightTable,
   questionTable,
   rowsFrom,
+  runsTable,
   secondListTable,
+  settledIn,
   type Point,
   type Questions,
 } from "./answered.ts";
@@ -22,6 +26,8 @@ import {
   FIT_SEED,
   farOf,
   fitPictures,
+  framesForLight,
+  framesToFit,
   holesOf,
   normalPictures,
 } from "./pictures.ts";
@@ -62,7 +68,12 @@ const fit = () => {
     for (const condition of isAsked("clean-only")
       ? [CLEAN]
       : [CLEAN, spoiled]) {
-      fitCrops(picture, condition, cutsInto(sheaf));
+      fitCrops(
+        picture,
+        condition,
+        cutsInto(sheaf),
+        isAsked("for-light") ? framesForLight : framesToFit,
+      );
     }
   }
   say(`${sheaf.close()} crops of ${pictures.length} normal pictures`);
@@ -155,37 +166,71 @@ const point = () => {
   writeJson(option("out", "points.json"), points);
 };
 
-const questions = () => {
-  const points = given().flatMap((path) => readJson<Point[]>(path));
-  const read = ["candle", "capsules", "cashew", "pcb1"].map((category) => {
-    const rows = rowsFrom(points, category);
-    const { used } = answeredIn(rows, category);
-    return [
-      category,
-      Object.fromEntries(Object.entries(rows).filter(([key]) => used.has(key))),
-    ] as const;
-  });
-  const asked: Questions = {
-    run: Number(option("run", "")),
-    read: Object.fromEntries(read),
-  };
-  const lines = read.map(
+const CATEGORIES = ["candle", "capsules", "cashew", "pcb1"];
+
+const keep = (path: string, read: Questions["read"]) => {
+  const run = Number(option("run", ""));
+  const lines = Object.entries(read).map(
     ([category, rows]) =>
       `"${category}": {\n${Object.entries(rows)
         .map(([key, row]) => `"${key}": ${JSON.stringify(row)}`)
         .join(",\n")}\n}`,
   );
   files.writeFileSync(
-    option("out", QUESTIONS),
-    `{\n"run": ${asked.run},\n"read": {\n${lines.join(",\n")}\n}\n}\n`,
+    path,
+    `{\n"run": ${run},\n"read": {\n${lines.join(",\n")}\n}\n}\n`,
   );
+};
+
+const lightAgain = () => {
+  const points = given().flatMap((path) => readJson<Point[]>(path));
+  keep(
+    option("out", LIGHT_AGAIN),
+    Object.fromEntries(
+      CATEGORIES.map((category) => [category, rowsFrom(points, category)]),
+    ),
+  );
+};
+
+const questions = () => {
+  const points = given().flatMap((path) => readJson<Point[]>(path));
+  const light = readJson<Questions>(LIGHT_AGAIN).read;
+  const read = Object.fromEntries(
+    CATEGORIES.map((category) => {
+      const rows = rowsFrom(points, category);
+      const used = new Set([
+        ...answeredIn(rows, category).used,
+        ...settledIn(rows, light[category] ?? {}, category).used,
+      ]);
+      return [
+        category,
+        Object.fromEntries(
+          Object.entries(rows).filter(([key]) => used.has(key)),
+        ),
+      ] as const;
+    }),
+  );
+  keep(option("out", QUESTIONS), read);
+};
+
+const tables = () => {
   for (const table of [
     secondListTable(),
-    questionTable(asked.read),
-    lightTable(asked.read),
-    conditionTable(asked.read),
+    questionTable(),
+    lightTable(),
+    conditionTable(),
+    againTable(),
+    runsTable(),
   ]) {
-    say(table.map((row) => `| ${row.join(" | ")} |`).join("\n"));
+    say(
+      table
+        .flatMap((row, i) => [
+          `| ${row.join(" | ")} |`,
+          ...(i === 0 ? [`|${" --- |".repeat(row.length)}`] : []),
+        ])
+        .join("\n"),
+    );
+    say("");
   }
 };
 
@@ -195,6 +240,8 @@ const commands: Readonly<Record<string, () => void | Promise<void>>> = {
   choose,
   point,
   questions,
+  "light-again": lightAgain,
+  tables,
   shapes: () => {
     const asked = readJson<Record<string, readonly { setting: string }[]>>(
       "evals/results/verifier/asked.json",
