@@ -19,6 +19,7 @@ on:
           - the light pointer on calibration
           - which way the boards of the fit lie
           - the verifier of the fit
+          - the walk between two light pointers
       shifts:
         description: For the tracker or the evidence, a run whose reading is taken instead of made again
         type: string
@@ -36,7 +37,7 @@ env:
 
 jobs:
   calibration:
-    if: "!startsWith(inputs.make, 'time of') && !contains(inputs.make, 'light pointer') && !contains(inputs.make, 'of the fit')"
+    if: "!startsWith(inputs.make, 'time of') && !contains(inputs.make, 'light pointer') && !contains(inputs.make, 'of the fit') && !contains(inputs.make, 'the walk')"
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     permissions:
@@ -384,3 +385,11 @@ jobs:
     uses: ./.github/workflows/verifier.yml
     with:
       stage: fit
+
+  light-walk:
+    if: inputs.make == 'the walk between two light pointers'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/verifier.yml
+    with:
+      stage: light walk

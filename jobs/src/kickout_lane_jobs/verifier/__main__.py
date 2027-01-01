@@ -11,9 +11,18 @@ from kickout_lane_jobs.verifier.pointer import (
     write_looks,
 )
 from kickout_lane_jobs.verifier.sums import read_sums, save_sums
+from kickout_lane_jobs.verifier.walk import read_walk, save_walk, walk_looks, walk_sums
 
 CALIBRATION = Path("data/extracted/calibration")
-COMMANDS = ["light-sums", "light-looks", "old-looks", "light-pointer", "join"]
+COMMANDS = [
+    "light-sums",
+    "light-looks",
+    "old-looks",
+    "light-pointer",
+    "join",
+    "walk-sums",
+    "walk-looks",
+]
 
 
 def main(arguments: list[str]) -> int:
@@ -21,12 +30,21 @@ def main(arguments: list[str]) -> int:
     parser.add_argument("command", choices=COMMANDS)
     parser.add_argument("given", nargs="+", type=Path)
     parser.add_argument("--sums", nargs="*", type=Path, default=[])
+    parser.add_argument("--folds", type=Path)
     parser.add_argument("--out", type=Path, required=True)
     options = parser.parse_args(arguments)
     if options.command == "light-sums":
         save_sums(options.out, light_sums(options.given))
     elif options.command == "light-looks":
         write_looks(options.out, light_looks(options.given, read_sums(options.sums)))
+    elif options.command == "walk-sums":
+        save_walk(options.out, walk_sums(options.given))
+    elif options.command == "walk-looks":
+        folds = json.loads(options.folds.read_text(encoding="utf-8"))
+        write_looks(
+            options.out,
+            walk_looks(options.given, read_walk(options.sums), CALIBRATION, folds),
+        )
     elif options.command == "join":
         save_sums(options.out, read_sums(options.given))
     elif options.command == "old-looks":

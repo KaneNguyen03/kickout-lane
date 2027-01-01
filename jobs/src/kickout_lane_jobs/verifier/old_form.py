@@ -45,13 +45,17 @@ class Plain:
     spread: NDArray[np.float32]
 
 
-def learned_plain(folder: Path, category: str) -> Plain:
+def learned_plain(
+    folder: Path, category: str, left_out: frozenset[str] = frozenset()
+) -> Plain:
     listed: list[dict[str, Any]] = json.loads(
         (folder / "calibration.json").read_text(encoding="utf-8")
     )
     maps = []
     for item in listed:
         if item["category"] != category or item["label"] != "normal":
+            continue
+        if item["id"] in left_out:
             continue
         picture = decode((folder / item["file"]).read_bytes())
         if picture is None:

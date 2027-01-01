@@ -23,7 +23,7 @@ import {
   middleLooks,
   type Cut,
 } from "./crops.ts";
-import { SMALLEST_FIRST, choiceOf, type Read } from "./choose.ts";
+import { SMALLEST_FIRST, choiceOf, foldOf, type Read } from "./choose.ts";
 import { pointedIn, type Look } from "./hits.ts";
 import {
   FIT_SEED,
@@ -31,6 +31,7 @@ import {
   fitPlan,
   framesToFit,
   holesOf,
+  normalPictures,
 } from "./pictures.ts";
 import { sheafAt } from "./sheaf.ts";
 
@@ -52,10 +53,22 @@ const SPOILED = CONDITIONS.filter(
 );
 const isAsked = (name: string) => rest.includes(`--${name}`);
 
+const WAYS = {
+  crops: addCrops,
+  cutouts: addCutouts,
+} as const;
+const cutsInto = (sheaf: ReturnType<typeof sheafAt>): Cut => {
+  const cut = WAYS[option("as", "crops") === "cutouts" ? "cutouts" : "crops"];
+  return (image, named, boxes, further) => {
+    cut(sheaf, image, named, boxes, further);
+  };
+};
+
 const fit = () => {
   const sheaf = sheafAt(prefix());
+  const all = isAsked("normals") ? normalPictures() : fitPictures();
   const pictures = shard(
-    fitPictures()
+    all
       .filter(ofCategory)
       .filter(({ heldOut }) => heldOut === isAsked("held-out")),
   );
@@ -65,7 +78,7 @@ const fit = () => {
         streamOf(FIT_SEED, "spoiled", picture.id).integer(SPOILED.length)
       ] ?? CLEAN;
     for (const condition of isAsked("spoiled") ? [CLEAN, spoiled] : [CLEAN]) {
-      fitCrops(picture, condition, sheaf);
+      fitCrops(picture, condition, cutsInto(sheaf));
     }
   }
   say(`${sheaf.close()} crops of ${pictures.length} pictures of the fit`);
@@ -87,18 +100,10 @@ const jobs = (): readonly Job[] => {
   );
 };
 
-const WAYS = {
-  crops: addCrops,
-  cutouts: addCutouts,
-} as const;
-
 const looks = async () => {
   const sheaf = sheafAt(prefix());
   const holes = holesOf();
-  const cut = WAYS[option("as", "crops") === "cutouts" ? "cutouts" : "crops"];
-  const add: Cut = (image, named, boxes, further) => {
-    cut(sheaf, image, named, boxes, further);
-  };
+  const add = cutsInto(sheaf);
   for (const job of jobs()) {
     if (option("frames", "every") === "middle") {
       middleLooks(job, add);
@@ -203,12 +208,22 @@ const choose = () => {
   writeJson(option("out", "choice.json"), { choice: told, pointed });
 };
 
+const folds = () => {
+  writeJson(
+    option("out", "folds.json"),
+    Object.fromEntries(
+      entriesOf("calibration").map(({ id, pair }) => [id, foldOf(pair)]),
+    ),
+  );
+};
+
 const commands: Readonly<Record<string, () => void | Promise<void>>> = {
   fit,
   looks,
   turn,
   hits,
   choose,
+  folds,
 };
 const chosen = commands[command];
 if (!chosen) {

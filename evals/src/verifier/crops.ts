@@ -32,6 +32,7 @@ import {
   jobPlan,
   type Picture,
 } from "./pictures.ts";
+import { foldOf } from "./choose.ts";
 import type { About, sheafAt } from "./sheaf.ts";
 
 export const MARGINS = [0.1, 0.2] as const;
@@ -39,7 +40,14 @@ export const MARGINS = [0.1, 0.2] as const;
 type Sheaf = ReturnType<typeof sheafAt>;
 type Named = Pick<
   About,
-  "picture" | "category" | "condition" | "frame" | "at" | "of" | "heldOut"
+  | "picture"
+  | "category"
+  | "condition"
+  | "frame"
+  | "at"
+  | "of"
+  | "heldOut"
+  | "fold"
 >;
 
 export const inCrop = (
@@ -114,11 +122,13 @@ export const addCrops = (
   }
 };
 
-export const fitCrops = (
-  picture: Picture,
-  condition: Condition,
-  sheaf: Sheaf,
-) => {
+export type Cut = (
+  image: Rgb,
+  named: Named,
+  boxes: readonly Box[],
+  further: Further,
+) => void;
+export const fitCrops = (picture: Picture, condition: Condition, cuts: Cut) => {
   const plan = fitPlan(picture, condition);
   const scaled = prepare(decodeJpeg(files.readFileSync(picture.file)), plan);
   for (const index of framesToFit(plan, picture.parts)) {
@@ -141,8 +151,7 @@ export const fitCrops = (
       const smaller = Math.exp(
         random.between(Math.log(NARROWEST), Math.log(longer)),
       );
-      addCrops(
-        sheaf,
+      cuts(
         image,
         {
           picture: picture.id,
@@ -152,6 +161,7 @@ export const fitCrops = (
           at: part,
           of: [part],
           heldOut: picture.heldOut,
+          fold: picture.fold,
         },
         boxes,
         { pinsUp: picture.pinsUp, sizes: [null, smaller] },
@@ -160,12 +170,6 @@ export const fitCrops = (
   }
 };
 
-export type Cut = (
-  image: Rgb,
-  named: Named,
-  boxes: readonly Box[],
-  further: Further,
-) => void;
 type Hole = (part: number) => readonly Box[];
 
 const nameOf = (
@@ -181,6 +185,7 @@ const nameOf = (
   at,
   of,
   heldOut: false,
+  fold: foldOf(entry.pair),
 });
 
 export const everyLook = async (
@@ -265,23 +270,45 @@ export const addCutouts = (
   image: Rgb,
   named: Named,
   boxes: readonly Box[],
+  { pinsUp, sizes = [null] }: Further,
 ) => {
   const box = boxes[named.at];
   if (!box) {
     throw new Error(`${named.picture} has no box ${named.at}`);
   }
   const { region, image: cutout } = cutoutOf(image, box);
-  sheaf.add(
-    {
-      ...named,
-      margin: 0,
-      region,
-      seenAt: Math.max(cutout.width, cutout.height),
-      turned: false,
-      box: [0, 0, cutout.width, cutout.height],
-      others: [],
-      holes: [],
-    },
-    cutout,
-  );
+  const longer = Math.max(cutout.width, cutout.height);
+  const square = squareOf(box, MARGINS[0]);
+  const isTurned =
+    pinsUp === "read"
+      ? liesPinsUp(cropOf(image, square), inCrop(box, square, false))
+      : pinsUp;
+  for (const size of sizes) {
+    const seenAt = Math.min(longer, Math.round(size ?? longer));
+    const scaled = (side: number) =>
+      Math.max(1, Math.round((side * seenAt) / longer));
+    const shown =
+      seenAt < longer
+        ? resample(
+            resample(cutout, {
+              width: scaled(cutout.width),
+              height: scaled(cutout.height),
+            }),
+            { width: cutout.width, height: cutout.height },
+          )
+        : cutout;
+    sheaf.add(
+      {
+        ...named,
+        margin: 0,
+        region,
+        seenAt,
+        turned: isTurned,
+        box: [0, 0, cutout.width, cutout.height],
+        others: [],
+        holes: [],
+      },
+      isTurned ? turned(shown) : shown,
+    );
+  }
 };

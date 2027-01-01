@@ -9,10 +9,11 @@ import {
   type Condition,
   type Plan,
 } from "@kickout-lane/core";
-import type { Job } from "../harness/choice.ts";
+import { entriesOf, type Job } from "../harness/choice.ts";
 import { targetSize, scaledBox } from "../sequences/catalogue.ts";
 import { planFor } from "../sequences/make.ts";
 import { readJson, sha256 } from "../sequences/system.ts";
+import { foldOf } from "./choose.ts";
 
 export const FIT_SEED = "kickout-lane-fit-1";
 export const HELD_OUT = 5;
@@ -27,6 +28,7 @@ export type Picture = {
   readonly parts: readonly Box[];
   readonly pinsUp: boolean;
   readonly heldOut: boolean;
+  readonly fold: number | null;
 };
 
 type Listed = {
@@ -74,8 +76,24 @@ export const fitPictures = (): readonly Picture[] =>
         parts: image.parts.map(({ box }) => scaledBox(box, source, size)),
         pinsUp: image.turned === true,
         heldOut: isHeldOut(image),
+        fold: null,
       };
     });
+
+export const normalPictures = (): readonly Picture[] =>
+  entriesOf("calibration")
+    .filter(({ label }) => label === "normal")
+    .map((entry) => ({
+      id: entry.id,
+      category: entry.category,
+      file: entry.file,
+      width: entry.width,
+      height: entry.height,
+      parts: entry.parts,
+      pinsUp: listed().some(({ id, turned }) => id === entry.id && turned),
+      heldOut: false,
+      fold: foldOf(entry.pair),
+    }));
 
 export const fitPlan = (
   picture: Pick<Picture, "id" | "width" | "height">,

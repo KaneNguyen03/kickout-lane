@@ -13,6 +13,7 @@ export type About = {
   readonly seenAt: number;
   readonly turned: boolean;
   readonly heldOut: boolean;
+  readonly fold: number | null;
   readonly size: readonly [width: number, height: number];
   readonly box: Box;
   readonly others: readonly Box[];

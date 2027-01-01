@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 from typing import Any
 
+import cv2
 import numpy as np
 import pytest
 from kickout_lane_jobs.verifier.chosen import (
@@ -35,6 +36,14 @@ from kickout_lane_jobs.verifier.statistics import (
     smoothed,
 )
 from kickout_lane_jobs.verifier.sums import read_sums, save_sums
+from kickout_lane_jobs.verifier.walk import (
+    WALK,
+    read_walk,
+    save_walk,
+    sums_for,
+    walk_looks,
+    walk_sums,
+)
 from numpy.typing import NDArray
 
 SIDE = 224
@@ -53,6 +62,7 @@ def about(**more: object) -> dict[str, Any]:
         "seenAt": SIDE,
         "turned": False,
         "heldOut": False,
+        "fold": None,
         "size": [SIDE, SIDE],
         "box": [20.0, 20.0, 184.0, 184.0],
         "others": [],
@@ -298,3 +308,63 @@ def test_a_hole_reaches_two_cells_of_the_fine_map_round_the_defect() -> None:
     gone = np.argwhere(~left)
     assert gone.min(axis=0).tolist() == [8, 8]
     assert gone.max(axis=0).tolist() == [12, 12]
+
+
+def test_the_walk_leaves_the_fold_of_the_picture_out_and_ends_at_the_spot(
+    tmp_path: Path,
+) -> None:
+    random = np.random.default_rng(8)
+    listed, folds, crops = [], {}, []
+    for i in range(12):
+        name = f"drawn/normal/{i}"
+        folds[name] = i % 3
+        picture = part(random, spot=False)
+        cv2.imwrite(str(tmp_path / f"{i}.png"), picture[..., ::-1])
+        box = {"box": [20, 20, 184, 184]}
+        listed.append(
+            {
+                "id": name,
+                "category": "drawn",
+                "label": "normal",
+                "file": f"{i}.png",
+                "parts": [box],
+            }
+        )
+    (tmp_path / "calibration.json").write_text(json.dumps(listed), encoding="utf-8")
+
+    def both(fold: int | None, spot: bool) -> list[Any]:
+        shown = part(random, spot)
+        cutout = np.ascontiguousarray(shown[20:204, 20:204])
+        small = {"region": [0, 0, 184, 184], "seenAt": 184, "size": [184, 184]}
+        rows = [
+            (about(fold=fold), shown),
+            (about(fold=fold, seenAt=90), shown),
+            (about(fold=fold, margin=0, box=[0, 0, 184, 184], **small), cutout),
+        ]
+        smaller = small | {"seenAt": 90}
+        rows.append(
+            (about(fold=fold, margin=0, box=[0, 0, 184, 184], **smaller), cutout)
+        )
+        return rows
+
+    for fold in (None, 0, 1, 2):
+        for _ in range(12):
+            crops += both(fold, spot=False)
+    save_walk(tmp_path / "walk.npz", walk_sums([write(tmp_path / "learn", crops)]))
+    sums = read_walk([tmp_path / "walk.npz"])
+    by_name = {step.name: step for step in WALK}
+    counts = {
+        name: sums_for(by_name[name], sums, "drawn", 1).count.max()
+        for name in ("3 on the belt", "4 from the fit", "4b from both", "5 and smaller")
+    }
+    assert list(counts.values()) == [24, 12, 36, 24]
+    shown = write(tmp_path / "looks", both(1, spot=True)[::2])
+    found: dict[str, int] = {}
+    for look in walk_looks([shown], sums, tmp_path, folds):
+        for name, (cell, _) in look["found"].items():
+            found[name] = cell
+            x, y = (cell % CELLS + 0.5) / CELLS, (cell // CELLS + 0.5) / CELLS
+            side, start = (184, 20) if look["margin"] == 0 else (224, 0)
+            assert 56 <= start + x * side <= 80, name
+            assert 146 <= start + y * side <= 170, name
+    assert len(found) == len(WALK) + 2

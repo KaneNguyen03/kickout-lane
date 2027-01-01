@@ -37,6 +37,7 @@ const named = {
   at: 0,
   of: [0],
   heldOut: false,
+  fold: null,
 };
 
 describe("the crops that are written", () => {
