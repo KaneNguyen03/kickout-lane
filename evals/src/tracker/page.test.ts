@@ -43,13 +43,11 @@ describe("what is frozen and what is written of the tracker", () => {
     );
     expect(taken.numbers).toMatchObject(
       Object.fromEntries(
-        Object.entries(TRACKING).filter(
-          ([name]) => name !== "form" && name !== "pairing",
-        ),
+        Object.entries(TRACKING).filter(([name]) => name !== "form"),
       ),
     );
     expect(FORMS[taken.form]).toEqual(TRACKING.form);
-    expect(taken.pairing).toBe(TRACKING.pairing);
+    expect(taken.pairing).toBe("best first");
     expect(report.beside.chosen).toEqual(taken);
     expect(report.commit).toMatch(/^[0-9a-f]{40}$/);
     expect(report.frozen).toEqual(hashes);

@@ -2430,19 +2430,27 @@
    "taken": "always by both, least 0.3, coast 500, begins 1, speed over 533"
   },
   {
-   "step": "the pairing",
+   "step": "from when on a track goes by its own speed",
    "rows": [
     {
      "name": "always by both, least 0.3, coast 500, begins 1, speed over 533",
      "cost": 0.12283219628231169,
-     "more": 0.0008963326899153606,
-     "low": 0.000134898188727417,
-     "high": 0.0019278789034394145,
+     "more": 0.016689267565705462,
+     "low": 0.011948282033280966,
+     "high": 0.02123609787365298,
      "tied": false
     },
     {
-     "name": "always by both, least 0.3, coast 500, begins 1, speed over 533, greatest sum",
-     "cost": 0.12193586359239633,
+     "name": "always by both, least 0.3, coast 500, begins 1, speed over 533, own speed after half the window",
+     "cost": 0.11072380662317403,
+     "more": 0.004580877906567804,
+     "low": 0.0029862568215818786,
+     "high": 0.006177190806431879,
+     "tied": false
+    },
+    {
+     "name": "always by both, least 0.3, coast 500, begins 1, speed over 533, own speed after the longest",
+     "cost": 0.10614292871660623,
      "more": 0,
      "low": 0,
      "high": 0,
@@ -2450,22 +2458,45 @@
     }
    ],
    "dropped": {},
-   "taken": "always by both, least 0.3, coast 500, begins 1, speed over 533, greatest sum"
+   "taken": "always by both, least 0.3, coast 500, begins 1, speed over 533, own speed after the longest"
+  },
+  {
+   "step": "the pairing",
+   "rows": [
+    {
+     "name": "always by both, least 0.3, coast 500, begins 1, speed over 533, own speed after the longest",
+     "cost": 0.10614292871660623,
+     "more": 0,
+     "low": 0,
+     "high": 0,
+     "tied": true
+    },
+    {
+     "name": "always by both, least 0.3, coast 500, begins 1, speed over 533, own speed after the longest, greatest sum",
+     "cost": 0.1061500712701367,
+     "more": 0.000007142553530473106,
+     "low": -0.0009148428121674157,
+     "high": 0.0009606624607597369,
+     "tied": true
+    }
+   ],
+   "dropped": {},
+   "taken": "always by both, least 0.3, coast 500, begins 1, speed over 533, own speed after the longest"
   },
   {
    "step": "the shift that a track without a box carries",
    "rows": [
     {
-     "name": "always by both, least 0.3, coast 500, begins 1, speed over 533, greatest sum",
-     "cost": 0.12193586359239633,
-     "more": 0.015106937059890704,
-     "low": 0.011291040435698022,
-     "high": 0.018895593779611086,
+     "name": "always by both, least 0.3, coast 500, begins 1, speed over 533, own speed after the longest",
+     "cost": 0.10614292871660623,
+     "more": 0.014024939859577562,
+     "low": 0.009408033861538559,
+     "high": 0.018837743689436068,
      "tied": false
     },
     {
-     "name": "always by both, least 0.3, coast 500, begins 1, speed over 533, greatest sum, carries the shift",
-     "cost": 0.10682892653250563,
+     "name": "always by both, least 0.3, coast 500, begins 1, speed over 533, own speed after the longest, carries the shift",
+     "cost": 0.09211798885702867,
      "more": 0,
      "low": 0,
      "high": 0,
@@ -2473,7 +2504,7 @@
     }
    ],
    "dropped": {},
-   "taken": "always by both, least 0.3, coast 500, begins 1, speed over 533, greatest sum, carries the shift"
+   "taken": "always by both, least 0.3, coast 500, begins 1, speed over 533, own speed after the longest, carries the shift"
   }
  ],
  "own": [
@@ -2485,6 +2516,7 @@
     "coast": 200,
     "begins": 2,
     "speedOver": 267,
+    "ownSpeed": "at once",
     "carries": false,
     "reach": 150
    }
@@ -2497,6 +2529,7 @@
     "coast": 200,
     "begins": 2,
     "speedOver": 267,
+    "ownSpeed": "at once",
     "carries": false,
     "reach": 100
    }
@@ -2509,6 +2542,7 @@
     "coast": 500,
     "begins": 2,
     "speedOver": 533,
+    "ownSpeed": "at once",
     "carries": false,
     "reach": 100
    }
@@ -2521,6 +2555,7 @@
     "coast": 500,
     "begins": 2,
     "speedOver": 533,
+    "ownSpeed": "at once",
     "carries": false,
     "reach": 100
    }
@@ -2533,6 +2568,7 @@
     "coast": 500,
     "begins": 1,
     "speedOver": 533,
+    "ownSpeed": "at once",
     "carries": false,
     "reach": 100
    }
@@ -2545,6 +2581,7 @@
     "coast": 500,
     "begins": 1,
     "speedOver": 533,
+    "ownSpeed": "at once",
     "carries": false,
     "reach": 100
    }
@@ -2557,6 +2594,7 @@
     "coast": 500,
     "begins": 1,
     "speedOver": 533,
+    "ownSpeed": "at once",
     "carries": false,
     "reach": 100
    }
@@ -2569,6 +2607,7 @@
     "coast": 750,
     "begins": 1,
     "speedOver": 533,
+    "ownSpeed": "at once",
     "carries": false,
     "reach": 100
    }
@@ -2581,6 +2620,7 @@
     "coast": 500,
     "begins": 1,
     "speedOver": 533,
+    "ownSpeed": "at once",
     "carries": false,
     "reach": 100
    }
@@ -2588,19 +2628,19 @@
  ],
  "taken": {
   "form": "always by both",
-  "pairing": "greatest sum",
+  "pairing": "best first",
   "numbers": {
    "least": 0.3,
    "coast": 500,
    "begins": 1,
    "speedOver": 533,
+   "ownSpeed": "after the longest",
    "carries": true,
    "reach": 100
   }
  },
  "otherMiddle": null,
  "underAnySimple": [
-  "shake-severe, 30 a second, bent boxes, cashew: -0.070 under a simple one",
-  "shake-severe, 30 a second, bent boxes, pcb1: -0.100 under a simple one"
+  "shake-severe, 30 a second, bent boxes, pcb1: -0.080 under a simple one"
  ]
 }

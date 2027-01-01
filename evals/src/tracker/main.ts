@@ -26,11 +26,17 @@ import { reportOn, type Report } from "./figures.ts";
 import * as gate from "../quality/frozen.ts";
 import { NOT_MET } from "../quality/gates.ts";
 import type { Open } from "../quality/open.ts";
-import { testBeside } from "./against.ts";
+import { alsoBeside, testBeside } from "./against.ts";
 import { amendmentIn, hashesNow, notThePlans } from "./frozen.ts";
 import { brokenBy } from "./properties.ts";
 import { jobsHere, pictureFrom, shiftsIn, type Shifts } from "./shifts.ts";
-import { CALIBRATION, TEST, tablesOf, written } from "./tables.ts";
+import {
+  CALIBRATION,
+  TEST,
+  reportTables,
+  tablesOf,
+  written,
+} from "./tables.ts";
 import { RATES } from "./worked.ts";
 
 const [command = "", ...rest] = host.argv.slice(2);
@@ -215,7 +221,9 @@ const commands: Readonly<Record<string, () => void | Promise<void>>> = {
   choose,
   report,
   tables: () => {
-    say(tablesOf().map(written).join("\n\n"));
+    const test = option("test", "");
+    const tables = test ? reportTables(readJson<Report>(test)) : tablesOf();
+    say(tables.map(written).join("\n\n"));
   },
   against: () => {
     const [calibration, test] = [CALIBRATION, option("test", TEST)].map(
@@ -223,6 +231,7 @@ const commands: Readonly<Record<string, () => void | Promise<void>>> = {
     );
     if (calibration && test) {
       say(written(testBeside(calibration, test)));
+      say(`\n${written(alsoBeside(calibration, test))}`);
     }
   },
 };

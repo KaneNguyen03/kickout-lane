@@ -26,9 +26,9 @@ const broken: readonly (Bend & {
 })[] = [
   {
     fault: "one box given to two tracks",
-    file: "greatest.ts",
-    from: "      rowAt[boxes.indexOf(box) + 1] === tracks.indexOf(track) + 1,",
-    to: "      box >= 0 && track >= 0,",
+    file: "track.ts",
+    from: "if (tracks.has(track) || boxes.has(box)) {",
+    to: "if (tracks.has(track)) {",
     caughtBy: "a box belongs to one track",
     says: "a box has two tracks",
   },
@@ -147,8 +147,8 @@ const broken: readonly (Bend & {
   {
     fault: "an axis that tells no speed taken for standing still",
     file: "track.ts",
-    from: "return moved === null ? track.speed[axis] : moved / passed;",
-    to: "return moved === null ? (track.speed[axis] ?? 0) : moved / passed;",
+    from: "? ([track.speed[axis], track.readOver[axis]] as const)",
+    to: "? ([track.speed[axis] ?? 0, passed] as const)",
     caughtBy: "on a belt that is shaken anew in every frame",
     says: "shaken: part",
   },
@@ -167,6 +167,14 @@ const broken: readonly (Bend & {
     to: "theirs !== box",
     caughtBy: "a box on nothing inside a part",
     says: "the part has no number",
+  },
+  {
+    fault: "a young track that goes by its own speed",
+    file: "track.ts",
+    from: '"after the longest": longest,',
+    to: '"after the longest": 0,',
+    caughtBy: "at a phone's rates hardly any belt",
+    says: "belts lose a number",
   },
   {
     fault: "a track without a box that costs a point in the election",

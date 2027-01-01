@@ -3,7 +3,6 @@ import { files, sha256 } from "../sequences/system.ts";
 export const FROZEN = [
   "core/src/track.ts",
   "core/src/tracking.ts",
-  "core/src/greatest.ts",
   "core/src/crops.ts",
   "core/src/scene.ts",
   "core/src/sequence.ts",
@@ -25,6 +24,7 @@ export const FROZEN = [
   "evals/src/tracker/shifts.ts",
   "evals/src/tracker/count.ts",
   "evals/src/tracker/candidates.ts",
+  "evals/src/tracker/greatest.ts",
   "evals/src/tracker/choose.ts",
   "evals/src/tracker/drawn.ts",
   "evals/src/tracker/properties.ts",

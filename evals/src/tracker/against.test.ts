@@ -1,13 +1,17 @@
 import { describe, expect, it } from "vitest";
 import { files, readJson } from "../sequences/system.ts";
 import {
+  ALSO_ASKED,
   ASKED,
+  alsoBeside,
+  beyondWhich,
   mostThatCouldBeLost,
   shareWithin,
   testBeside,
 } from "./against.ts";
 import type { Report } from "./figures.ts";
-import { CALIBRATION, TEST } from "./tables.ts";
+import { hashesNow } from "./frozen.ts";
+import { CALIBRATION, TEST, reportTables } from "./tables.ts";
 
 const calibration = readJson<Report>(CALIBRATION);
 
@@ -28,6 +32,12 @@ const lessBy = (report: Report, by: number): Report => {
     looks: report.looks.map((row) => less(row)),
   } as unknown as Report;
 };
+
+const rowsOnPage = (path: string) =>
+  files
+    .readFileSync(path, "utf8")
+    .split("\n")
+    .map((line) => line.replace(/ +/g, " "));
 
 describe("what stands beside each other once test is read", () => {
   it("asks 23 rows, each of which calibration has", () => {
@@ -51,6 +61,51 @@ describe("what stands beside each other once test is read", () => {
     );
   });
 
+  it("calls two rows different beyond three standard errors of the two printed intervals", () => {
+    expect(beyondWhich([0.8, 0.9], [0.7, 0.8])).toBe(0.109);
+    expect(beyondWhich([0.8, 0.84], [0.7, 0.73])).toBe(0.038);
+    expect(3 / (2 * 1.96)).toBeCloseTo(0.77, 2);
+    expect(beyondWhich([0.8, 0.9], [1, 1])).toBeNull();
+    expect(beyondWhich([0.8, 0.9], undefined)).toBeNull();
+    const wordsBy = (by: number) => {
+      const [, ...rows] = testBeside(calibration, lessBy(calibration, by));
+      return rows.map(([, ours, , , , word]) => [
+        ours?.endsWith("(no spread)"),
+        word,
+      ]);
+    };
+    for (const [by, word] of [
+      [0.5, "different"],
+      [-0.5, "different"],
+      [0.001, "agree within their spread"],
+    ] as const) {
+      const words = wordsBy(by);
+      expect(words.filter(([bare]) => bare).length).toBeGreaterThan(4);
+      for (const [bare, said] of words) {
+        expect(said).toBe(bare ? "only reported" : word);
+      }
+    }
+  });
+
+  it("tells every other number of answers 1 to 4, and asks of both sets whom a phone does not inspect", () => {
+    const [, ...rows] = alsoBeside(calibration, calibration);
+    expect(rows).toHaveLength(ALSO_ASKED.length);
+    expect(new Set(rows.map(([says]) => says)).size).toBe(rows.length);
+    for (const [, ours = "–", theirs] of rows) {
+      expect(ours).not.toMatch(/–|NaN|Infinity/);
+      expect(theirs).toBe(ours);
+    }
+    const inspected = (report: Report) =>
+      alsoBeside(calibration, report).find(([says]) =>
+        says?.includes("does not inspect"),
+      );
+    expect(inspected(calibration)?.slice(1)).toEqual(["capsules", "capsules"]);
+    expect(inspected(lessBy(calibration, 0.4))?.slice(1)).toEqual([
+      "capsules",
+      "candle, capsules",
+    ]);
+  });
+
   it("says of a row in which nothing differs that it has no spread", () => {
     const row = {
       where: {},
@@ -68,16 +123,43 @@ describe("what stands beside each other once test is read", () => {
     expect(mostThatCouldBeLost(50)).toBeCloseTo(0.0711, 4);
     expect((1 - mostThatCouldBeLost(50)) ** 50).toBeCloseTo(0.025, 10);
   });
+});
 
-  it.runIf(files.existsSync(TEST))("the page holds the table", () => {
-    const page = files.readFileSync("docs/tracker.md", "utf8");
-    for (const [says, ...cells] of testBeside(
-      calibration,
-      readJson<Report>(TEST),
-    )) {
-      expect(page.replace(/ +/g, " ")).toContain(
-        `| ${[says, ...cells].join(" | ")} |`,
-      );
-    }
+describe.runIf(files.existsSync(TEST))("the report of test", () => {
+  const test = files.existsSync(TEST)
+    ? readJson<
+        Report & {
+          readonly set: string;
+          readonly commit: string;
+          readonly frozen: Readonly<Record<string, string>>;
+        }
+      >(TEST)
+    : null;
+
+  it("is of test, names its commit and was made with the frozen files", () => {
+    expect(test?.set).toBe("test");
+    expect(test?.commit).toMatch(/^[0-9a-f]{40}$/);
+    expect(test?.frozen).toEqual(hashesNow());
+  });
+
+  it("leaves no row empty, and the pages hold them all", () => {
+    const beside = test
+      ? [testBeside(calibration, test), alsoBeside(calibration, test)]
+      : [];
+    const missing = (
+      path: string,
+      tables: readonly (typeof beside)[number][],
+    ) => {
+      const page = rowsOnPage(path);
+      return tables
+        .flat()
+        .map((row) => `| ${row.join(" | ")} |`)
+        .filter((row) => !page.includes(row));
+    };
+    expect(beside.flat(2).filter((cell) => /–|NaN/.test(cell))).toEqual([]);
+    expect(missing("docs/tracker.md", beside)).toEqual([]);
+    expect(
+      missing("docs/tracker-test.md", test ? reportTables(test) : []),
+    ).toEqual([]);
   });
 });

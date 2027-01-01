@@ -369,6 +369,15 @@ const timeTable = ({ runners }: Timed): Table => {
   ];
 };
 
+export const reportTables = (report: Report): readonly Table[] => [
+  numbersTable(report),
+  looksTable(report, "clean", "clean"),
+  looksTable(report, "drops-severe", "severe drops"),
+  readingsTable(report),
+  forecastTable(report, "clean", "clean", CATEGORIES),
+  forecastTable(report, "drops-severe", "severe drops", ["candle", "capsules"]),
+];
+
 export const tablesOf = (
   report = readJson<Report>(CALIBRATION),
   choice = readJson<Choice>(CHOICE),
@@ -376,15 +385,7 @@ export const tablesOf = (
 ): readonly Table[] =>
   [
     costsTable(choice),
-    numbersTable(report),
-    looksTable(report, "clean", "clean"),
-    looksTable(report, "drops-severe", "severe drops"),
-    readingsTable(report),
-    forecastTable(report, "clean", "clean", CATEGORIES),
-    forecastTable(report, "drops-severe", "severe drops", [
-      "candle",
-      "capsules",
-    ]),
+    ...reportTables(report),
     otherMiddleTable(report, choice),
     filmsTable(),
     timeTable(time),

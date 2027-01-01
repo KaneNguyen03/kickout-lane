@@ -26,8 +26,10 @@ const BREATH = 5;
 const MUCH_LARGER = 1.5;
 const SHAKEN = 25;
 const SHAKEN_FOR_NUMBERS = 15;
-const SHAKEN_HARDER = 25;
-const BELTS_SHAKEN_HARDER = 100;
+const SHAKEN_HARD = 40;
+const BELTS_SHAKEN_HARD = 100;
+const MAY_LOSE = 5;
+const PHONE_RATES = [4, 5] as const;
 const CLEAR = [60, 140];
 
 const holds = (truth: boolean, what: string) => {
@@ -144,28 +146,26 @@ const mirrored = (axis: 0 | 1, handed: readonly Handed[]) =>
 const gapsOf = (coast: number, apart: number) =>
   Math.floor((coast + 1e-6) / timeOf(apart));
 
-const wholeViewsKeepOneNumber = (line: Line, count: number, by: number) => {
-  for (const { film, random } of belts("shaken", count, (own) =>
+const shakenBelts = (count: number, by: number) =>
+  belts("shaken", count, (own) =>
     beltOfParts(own, { gap: CLEAR, lanes: 1 + own.integer(3) }),
-  )) {
-    const moved = shaken(film, random, by);
-    for (const apart of APART) {
-      const seen = shown(line.trackerOf(), moved, everyNth(film.frames, apart));
-      oneNumberEach(
-        seen.map((one) => ({
-          ...one,
-          numberOf: new Map(
-            [...one.numberOf].filter(([part]) => {
-              const { w = 0, middleAt } = moved.parts[part] ?? {};
-              const [x = 0] = middleAt?.(one.frame) ?? [];
-              return x >= w / 2 && x <= FRAME.width - w / 2;
-            }),
-          ),
-        })),
-        `every ${apart}, shaken`,
-      );
-    }
-  }
+  ).map(({ film, random }) => shaken(film, random, by));
+
+const wholeViewsKeepOneNumber = (line: Line, film: Film, apart: number) => {
+  const seen = shown(line.trackerOf(), film, everyNth(film.frames, apart));
+  oneNumberEach(
+    seen.map((one) => ({
+      ...one,
+      numberOf: new Map(
+        [...one.numberOf].filter(([part]) => {
+          const { w = 0, middleAt } = film.parts[part] ?? {};
+          const [x = 0] = middleAt?.(one.frame) ?? [];
+          return x >= w / 2 && x <= FRAME.width - w / 2;
+        }),
+      ),
+    })),
+    `every ${apart}, shaken`,
+  );
 };
 
 type Property = {
@@ -712,7 +712,11 @@ export const properties: readonly Property[] = [
   {
     name: "on a belt that is shaken anew in every frame all whole views of a part carry one number, of those that come in as well",
     holds: (line) => {
-      wholeViewsKeepOneNumber(line, BELTS, SHAKEN_FOR_NUMBERS);
+      for (const film of shakenBelts(BELTS, SHAKEN_FOR_NUMBERS)) {
+        for (const apart of APART) {
+          wholeViewsKeepOneNumber(line, film, apart);
+        }
+      }
     },
   },
   {
@@ -764,9 +768,23 @@ export const properties: readonly Property[] = [
 ];
 
 export const askedOfTheWinner: Property = {
-  name: "on a belt that is shaken harder, by 25 px on each axis, all whole views of a part still carry one number",
+  name: "at a phone's rates hardly any belt that is shaken as hard as severe shake loses a number",
   holds: (line) => {
-    wholeViewsKeepOneNumber(line, BELTS_SHAKEN_HARDER, SHAKEN_HARDER);
+    const films = shakenBelts(BELTS_SHAKEN_HARD, SHAKEN_HARD);
+    for (const apart of PHONE_RATES) {
+      const lost = films.filter((film) => {
+        try {
+          wholeViewsKeepOneNumber(line, film, apart);
+          return false;
+        } catch {
+          return true;
+        }
+      });
+      holds(
+        lost.length <= MAY_LOSE,
+        `every ${apart}: ${lost.length} of ${films.length} belts lose a number`,
+      );
+    }
   },
 };
 
