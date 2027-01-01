@@ -1,10 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { files, readJson, sha256 } from "../sequences/system.ts";
 import {
+  LIGHT_AGAIN,
+  QUESTIONS,
+  againTable,
   conditionTable,
   lightTable,
   questionTable,
+  runsTable,
   secondListTable,
+  settledIn,
+  type Questions,
 } from "./answered.ts";
 import { CHOSEN_POINTER, pointerTable } from "./tables.ts";
 import { hitsIn, walkTable } from "./walk.ts";
@@ -47,14 +53,41 @@ describe("what is written of the light pointer", () => {
       questionTable(),
       lightTable(),
       conditionTable(),
+      againTable(),
+      runsTable(),
     ];
-    expect(tables.map((table) => table.length)).toEqual([14, 25, 9, 18]);
+    expect(tables.map((table) => table.length)).toEqual([
+      14, 25, 9, 18, 25, 10,
+    ]);
     expect(
       tables
         .flat()
         .map((row) => row.join("|"))
         .filter((row) => !rows.includes(row)),
     ).toEqual([]);
+  });
+
+  it("the pointer has learned from the frames that the count says", () => {
+    const [deep, light] = [QUESTIONS, LIGHT_AGAIN].map(
+      (path) => readJson<Questions>(path).read,
+    );
+    const pointer =
+      readJson<Record<string, { spoiled: boolean }>>(CHOSEN_POINTER);
+    const settled = Object.keys(pointer).map((category) => {
+      const { spoiled, runs } = settledIn(
+        deep?.[category] ?? {},
+        light?.[category] ?? {},
+        category,
+      );
+      expect(pointer[category]?.spoiled, category).toBe(spoiled.light);
+      return [category, runs];
+    });
+    expect(Object.fromEntries(settled)).toEqual({
+      candle: "light",
+      capsules: "the backbone",
+      cashew: "light",
+      pcb1: "light",
+    });
   });
 
   it("the strongest step on the part's own box was chosen, the first of two as strong", () => {

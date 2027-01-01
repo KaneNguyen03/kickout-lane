@@ -30,8 +30,7 @@ def light_looks(prefixes: list[Path], kept: Kept) -> list[dict[str, Any]]:
             key = (name, category, fold)
             if key not in pointers:
                 pointers[key] = pointer_from(kept, category, spoiled, fold)
-            cell, value = pointers[key].point(crop.pixels)
-            found[name] = [cell, round(value, 4)]
+            found[name] = pointers[key].see(crop).told()
         looks.append(crop.told() | {"found": found})
     return looks
 

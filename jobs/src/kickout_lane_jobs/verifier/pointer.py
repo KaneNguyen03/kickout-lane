@@ -9,7 +9,7 @@ from numpy.typing import NDArray
 
 from kickout_lane_jobs.verifier.crops import Crop, Mask, Pixels
 from kickout_lane_jobs.verifier.light import CELLS, NUMBERS, light_map
-from kickout_lane_jobs.verifier.settings import key_of, together
+from kickout_lane_jobs.verifier.settings import Seen, key_of, outside, together
 from kickout_lane_jobs.verifier.statistics import Good, Sums, highest, smoothed
 from kickout_lane_jobs.verifier.sums import THE_FIT, Kept
 
@@ -42,11 +42,23 @@ class Pointer:
     good: Good
     smooth: bool
 
-    def point(self, cutout: Pixels) -> tuple[int, float]:
+    def heat(self, cutout: Pixels) -> NDArray[np.float32]:
         maps = light_map(cutout).reshape(1, -1, NUMBERS)
-        heat = self.good.unlikeness(maps).reshape(CELLS, CELLS)
-        shown = smoothed(heat, EVERYWHERE) if self.smooth else heat
-        return highest(shown, EVERYWHERE)
+        return self.good.unlikeness(maps).reshape(CELLS, CELLS)
+
+    def top(self, heat: NDArray[np.float32], allowed: Mask) -> tuple[int, float]:
+        return highest(smoothed(heat, allowed) if self.smooth else heat, allowed)
+
+    def point(self, cutout: Pixels) -> tuple[int, float]:
+        return self.top(self.heat(cutout), EVERYWHERE)
+
+    def see(self, crop: Crop) -> Seen:
+        heat = self.heat(crop.pixels)
+        cell, value = self.top(heat, EVERYWHERE)
+        holes = crop.about["holes"]
+        left = outside(holes, crop, CELLS)
+        beside = self.top(heat, left)[1] if holes and left.any() else None
+        return Seen(cell, value, float(np.median(heat)), beside)
 
 
 def light_sums(crops: Iterator[Crop]) -> Kept:

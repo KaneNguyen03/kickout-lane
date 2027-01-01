@@ -270,7 +270,30 @@ def test_light_is_read_by_both_arms_with_its_own_fold_left_out(tmp_path: Path) -
     assert (look["frame"], look["shape"]) == (3, "plain")
     for name, spoiled in (("light n", False), ("light y", True)):
         cell, value = pointer_from(kept, "candle", spoiled, 1).point(drawn[1])
-        assert look["found"][name] == [cell, round(value, 4)]
+        assert look["found"][name][:2] == [cell, round(value, 4)]
+
+
+def test_light_sees_past_the_hole_where_the_defect_was() -> None:
+    random = np.random.default_rng(9)
+    kept = light_kept(random)
+    spot = [56.0, 146.0, 24.0, 24.0]
+    for category in FORMS:
+        pointer = pointer_from(kept, category, False, None)
+        pixels = drawn_part(random, spot=True)
+        whole = pointer.see(Crop(about(shape="plain"), pixels))
+        holed = pointer.see(Crop(about(shape="plain", holes=[spot]), pixels))
+        assert whole.beside is None
+        assert holed.beside is not None
+        assert (holed.cell, holed.value, holed.middle) == (
+            whole.cell,
+            whole.value,
+            whole.middle,
+        )
+        row, column = divmod(whole.cell, CELLS)
+        assert 146 <= (row + 0.5) * 8 < 170
+        assert 56 <= (column + 0.5) * 8 < 80
+        assert holed.beside < whole.value
+        assert whole.middle < whole.value
 
 
 def test_a_pointer_written_out_points_as_it_did(tmp_path: Path) -> None:

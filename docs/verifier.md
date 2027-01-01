@@ -223,7 +223,9 @@ No feature, no score and no peak of the verifier. Of the light pointer the table
 
 ## The light pointer that was chosen
 
-**Chosen anew** on 1 January 2027, 16:20 UTC, with the one change of the rule and before the second list was run: `data/light-pointer.json`, SHA-256 `a26045f8ce0352e9204c42e49cefd664298758ae28cd786a38ce70ad496ff573`. It is the strongest step of the walk on the part's own box, the first of two as strong: for candles each number's own spread, learned from calibration's normal pictures on the belt (39 of 50); for cashews and boards the full covariance, from the same pictures at both sizes (35 and 34); for capsules the full covariance, smoothed, from the fit (4). These hits are counted with the partners of a picture's fold left out. The pointer for test learns from all 50 normal pictures of calibration a category, or from the fit. **No reading of light points at a capsule's defect,** so to beat it there says little.
+**What is read from now on** is `data/light-pointer.json`, SHA-256 `9f3670af7aa9e943d1624ff9ec7711cfff0d94ce569d8f9c115a0ee1ee683ef1`, written on 1 January 2027, 18:24 UTC, before any look at test. For candles, cashews and boards it has learned from clean and spoiled frames, for capsules from clean ones, as "The first question again" below says. Nothing else in it is new.
+
+**Its form was chosen** at 16:20 UTC of the same day, with the one change of the rule and before the second list was run, from clean frames alone: SHA-256 `a26045f8ce0352e9204c42e49cefd664298758ae28cd786a38ce70ad496ff573`. It is the strongest step of the walk on the part's own box, the first of two as strong: for candles each number's own spread, learned from calibration's normal pictures on the belt (39 of 50); for cashews and boards the full covariance, from the same pictures at both sizes (35 and 34); for capsules the full covariance, smoothed, from the fit (4). These hits are counted with the partners of a picture's fold left out. The pointer for test learns from all 50 normal pictures of calibration a category, or from the fit. **No reading of light points at a capsule's defect,** so to beat it there says little.
 
 Before the change it was another: the plainest reading for candles, cashews and boards (35, 34 and 29), SHA-256 `b409695f8b86c9da93d356891253cb2820bae2f403b8df1b2af040dd7c7192de`, chosen from the ten below and made by run 53155867138. Those 35, 34 and 29 were counted on pictures whose normal partners it had learned from. Leaving the partners out costs it nothing for candles and cashews and two boards.
 
@@ -301,7 +303,7 @@ Run 53173963528, `evals/results/verifier/questions.json`, on the same pictures: 
 
 ### Light beside it
 
-**By hits the verifier beats light in no category by more than a standard error.** Within the photograph it does, on clean belts, for candles and for capsules, and for capsules under the 16 conditions too. The light pointer is the one of `data/light-pointer.json`, which learned from the normal partners of these pictures too; with the partners left out it hits 39, 4, 35 and 34 on clean belts.
+**By hits the verifier beats light in no category by more than a standard error.** Within the photograph it does, on clean belts, for candles and for capsules, and for capsules under the 16 conditions too. The light pointer is the one from clean frames, `a26045f8…`, which learned from the normal partners of these pictures too; with the partners left out it hits 39, 4, 35 and 34 on clean belts.
 
 | The setting that was taken, beside the light pointer | Hits of 50 | Light's | Paired difference (standard error) | Within the photograph | Light's | Paired difference (standard error) |
 | ---------------------------------------------------- | ---------- | ------- | ---------------------------------- | --------------------- | ------- | ---------------------------------- |
@@ -335,5 +337,58 @@ Run 53173963528, `evals/results/verifier/questions.json`, on the same pictures: 
 | drops-moderate                                                        | 37 / 35 / 38 | 5 / 5 / 4 | 31 / 28 / 33 | 33 / 31 / 35 |
 | shake-mild                                                            | 37 / 34 / 38 | 6 / 4 / 4 | 30 / 28 / 35 | 34 / 32 / 35 |
 | shake-moderate                                                        | 35 / 35 / 38 | 6 / 5 / 4 | 31 / 27 / 34 | 31 / 29 / 35 |
+
+> These results come from still photographs that this project sets in motion and degrades on purpose. They show how the inspector behaves under that controlled noise, not how robust it is on a real production line or through a real camera.
+
+## The first question again, and what runs
+
+**Light runs for candles, cashews and boards, and the backbone for capsules alone.** By the second change of the rule, from run 53173963528 for the backbone and run 53178842272 for light (`evals/results/verifier/light-again.json`), on the 50 defective pictures of calibration a category, right boxes, every look at 173 ms. The second run first wrote the pointer from clean frames again, and it came out as the committed one, number for number. A count by other code gives the same answers and the same figures.
+
+The gains are of the mean over clean, mild and moderate frames, with their standard errors.
+
+| Fold: its setting               | The backbone with spoiled frames, over three levels | Light with spoiled frames | Its answers                                                           |
+| ------------------------------- | --------------------------------------------------- | ------------------------- | --------------------------------------------------------------------- |
+| candle 1: c14-box               | +0.083 (0.018)                                      | +0.031 (0.018)            | the backbone from clean and spoiled, light from clean and spoiled     |
+| candle 2: c14-box               | +0.086 (0.017)                                      | +0.047 (0.018)            | the backbone from clean and spoiled, light from clean and spoiled     |
+| candle 3: c14-box               | +0.083 (0.018)                                      | +0.027 (0.017)            | the backbone from clean and spoiled, light from clean and spoiled     |
+| candle 4: c14-box               | +0.076 (0.019)                                      | +0.037 (0.022)            | the backbone from clean and spoiled, light from clean and spoiled     |
+| candle 5: c14-box               | +0.075 (0.016)                                      | +0.055 (0.019)            | the backbone from clean and spoiled, light from clean and spoiled     |
+| **candle, taken: c14-box**      |                                                     |                           | **the backbone from clean and spoiled, light from clean and spoiled** |
+| capsules 1: c14-square          | +0.013 (0.010)                                      | -0.002 (0.002)            | the backbone from clean and spoiled, light from clean                 |
+| capsules 2: c14-square          | +0.009 (0.012)                                      | -0.002 (0.003)            | the backbone from clean, light from clean                             |
+| capsules 3: c14-square          | +0.016 (0.008)                                      | -0.004 (0.003)            | the backbone from clean and spoiled, light from clean                 |
+| capsules 4: c14-square          | +0.003 (0.012)                                      | -0.002 (0.002)            | the backbone from clean, light from clean                             |
+| capsules 5: c14-square          | +0.002 (0.011)                                      | -0.003 (0.003)            | the backbone from clean, light from clean                             |
+| **capsules, taken: c14-square** |                                                     |                           | **the backbone from clean, light from clean**                         |
+| cashew 1: p28-box               | +0.042 (0.018)                                      | +0.067 (0.010)            | the backbone from clean and spoiled, light from clean and spoiled     |
+| cashew 2: p28-square            | +0.047 (0.010)                                      | +0.060 (0.011)            | the backbone from clean and spoiled, light from clean and spoiled     |
+| cashew 3: p28-box               | +0.015 (0.023)                                      | +0.060 (0.009)            | the backbone from clean, light from clean and spoiled                 |
+| cashew 4: p28-box               | +0.011 (0.025)                                      | +0.054 (0.009)            | the backbone from clean, light from clean and spoiled                 |
+| cashew 5: p28-square            | +0.045 (0.011)                                      | +0.058 (0.009)            | the backbone from clean and spoiled, light from clean and spoiled     |
+| **cashew, taken: p28-box**      |                                                     |                           | **the backbone from clean, light from clean and spoiled**             |
+| pcb1 1: c14-box                 | +0.140 (0.026)                                      | +0.052 (0.023)            | the backbone from clean and spoiled, light from clean and spoiled     |
+| pcb1 2: c14-box                 | +0.195 (0.022)                                      | +0.064 (0.022)            | the backbone from clean and spoiled, light from clean and spoiled     |
+| pcb1 3: p28-square              | +0.027 (0.029)                                      | +0.087 (0.027)            | the backbone from clean, light from clean and spoiled                 |
+| pcb1 4: p28-square              | +0.026 (0.030)                                      | +0.075 (0.025)            | the backbone from clean, light from clean and spoiled                 |
+| pcb1 5: p28-square              | +0.051 (0.027)                                      | +0.090 (0.022)            | the backbone from clean and spoiled, light from clean and spoiled     |
+| **pcb1, taken: p28-square**     |                                                     |                           | **the backbone from clean, light from clean and spoiled**             |
+
+**Spoiled frames help light in three categories, in every fold.** They help the backbone in every fold for candles alone; elsewhere its folds disagree, and it stays with clean ones.
+
+Then each picture is read with what its fold took from the four others, and the two are set against each other. Hits are means over the conditions of a level. Candles and capsules have 50 and 41 pictures with good parts beside the defective one.
+
+| On the held-out folds: the backbone / light | candle         | capsules         | cashew         | pcb1           |
+| ------------------------------------------- | -------------- | ---------------- | -------------- | -------------- |
+| hits of 50, clean                           | 36.0 / 38.0    | 5.0 / 4.0        | 28.0 / 35.0    | 32.0 / 35.0    |
+| the eight mild conditions                   | 32.6 / 37.0    | 4.0 / 4.3        | 29.0 / 33.9    | 30.3 / 33.1    |
+| the eight moderate ones                     | 30.1 / 34.9    | 3.1 / 3.9        | 28.3 / 33.0    | 25.9 / 29.1    |
+| within the photograph, clean                | 0.947 / 0.908  | 0.714 / 0.574    |                |                |
+| the eight mild conditions                   | 0.914 / 0.884  | 0.692 / 0.587    |                |                |
+| the eight moderate ones                     | 0.881 / 0.867  | 0.663 / 0.594    |                |                |
+| the number over three levels                | 0.786 / 0.810  | 0.385 / 0.333    | 0.568 / 0.679  | 0.588 / 0.648  |
+| the paired difference (standard error)      | -0.023 (0.037) | +0.052 (0.025)   | -0.111 (0.058) | -0.061 (0.078) |
+| **what runs**                               | **light**      | **the backbone** | **light**      | **light**      |
+
+**What this says.** On these photographs a map of 28 × 28 cells with five numbers of light and colour points at the defect of a candle, a cashew and a board at least as well as a small network does, and better in the count of every level. That does not show that the network knows nothing more: the differences of candles and boards are smaller than their standard errors. For capsules the network wins by its ranking within the photograph and not by pointing, where both fail.
 
 > These results come from still photographs that this project sets in motion and degrades on purpose. They show how the inspector behaves under that controlled noise, not how robust it is on a real production line or through a real camera.
