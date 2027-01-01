@@ -43,6 +43,16 @@ const STEPS: readonly (readonly [
   ["alike, smoothed", "and then smoothed", "alike, covariance"],
 ];
 
+export const hitsIn = (
+  step: string,
+  category: string,
+  read = readJson<Walked>(WALK),
+) =>
+  read.pictures.filter(
+    (picture, i) =>
+      picture.startsWith(`${category}/`) && read.every[step]?.hits[i] === "1",
+  ).length;
+
 export const walkTable = (read = readJson<Walked>(WALK)): Table => {
   const hitsOf = (name: string, category: string) =>
     read.pictures.flatMap((picture, i) =>

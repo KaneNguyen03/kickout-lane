@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { files, readJson, sha256 } from "../sequences/system.ts";
 import { CHOSEN_POINTER, pointerTable } from "./tables.ts";
-import { walkTable } from "./walk.ts";
+import { hitsIn, walkTable } from "./walk.ts";
 
 const page = files.readFileSync("docs/verifier.md", "utf8");
 const rowsOf = (text: string) =>
@@ -34,23 +34,21 @@ describe("what is written of the light pointer", () => {
     expect(walk).toHaveLength(22);
   });
 
-  it("the strongest of each category was chosen, the first of two as strong", () => {
+  it("the strongest step on the part's own box was chosen, the first of two as strong", () => {
     const chosen =
       readJson<Record<string, { name: string; hits: Record<string, number> }>>(
         CHOSEN_POINTER,
       );
-    const [, ...rows] = pointerTable();
-    ["candle", "capsules", "cashew", "pcb1"].forEach((category, i) => {
+    for (const category of ["candle", "capsules", "cashew", "pcb1"]) {
       const { name, hits } = chosen[category] ?? { name: "", hits: {} };
-      for (const [other, count] of Object.entries(hits)) {
-        const row = rows.find(([first]) => first === other);
-        expect(row?.[i + 1]?.split(" / ")[0], other).toBe(String(count));
+      for (const [step, count] of Object.entries(hits)) {
+        expect(hitsIn(step, category), step).toBe(count);
       }
       const most = Math.max(...Object.values(hits));
       expect(Object.keys(hits)).toHaveLength(10);
       expect(
         Object.entries(hits).find(([, count]) => count === most)?.[0],
       ).toBe(name);
-    });
+    }
   });
 });

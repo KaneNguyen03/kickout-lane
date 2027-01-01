@@ -1,90 +1,74 @@
 import json
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 import numpy as np
+from numpy.typing import NDArray
 
-from kickout_lane_jobs.verifier.old_form import Plain, learned_plain
-from kickout_lane_jobs.verifier.pointer import OLD_FORMS, SPOTS, named
-from kickout_lane_jobs.verifier.statistics import FORMS, Good, Sums, learned
-from kickout_lane_jobs.verifier.sums import Key
-
-MARGINS = (0.1, 0.2)
-CELLS = 28
-IN_ORDER = (
-    *OLD_FORMS,
-    *(named(("", margin, CELLS), form) for form in FORMS for margin in MARGINS),
-    *SPOTS,
+from kickout_lane_jobs.verifier.statistics import Good, Sums, learned
+from kickout_lane_jobs.verifier.walk import (
+    NO_FOLD,
+    WALK,
+    Key,
+    Step,
+    spread_alone,
+    sums_for,
 )
 
+NUMBERS = 5
+IN_ORDER = tuple(step for step in WALK if step.shape == "box")
 
-def hits_of(pointed: list[dict[str, Any]], category: str) -> dict[str, int]:
+
+def hits_of(walked: dict[str, Any], category: str) -> dict[str, int]:
     return {
-        one["name"]: sum(
-            bool(picture["hit"])
-            for picture in one["pictures"]
-            if picture["category"] == category
+        name: sum(
+            hit == "1"
+            for picture, hit in zip(walked["pictures"], own["hits"], strict=True)
+            if picture.startswith(f"{category}/")
         )
-        for one in pointed
+        for name, own in walked["every"].items()
     }
 
 
-def strongest(hits: dict[str, int]) -> str:
-    return max(IN_ORDER, key=lambda name: (hits[name], -IN_ORDER.index(name)))
+def strongest(hits: dict[str, int]) -> Step:
+    most = max(hits[step.name] for step in IN_ORDER)
+    return next(step for step in IN_ORDER if hits[step.name] == most)
 
 
-def numbers(values: np.ndarray[Any, Any]) -> list[float]:
-    return [float(f"{value:.6g}") for value in np.asarray(values).reshape(-1)]
+def good_of(step: Step, sums: dict[Key, Sums], category: str) -> Good:
+    own = sums_for(step, sums, category, NO_FOLD - 1)
+    return spread_alone(own) if step.covariance == "spread" else learned(own, "c")
 
 
-def kept(
-    name: str, category: str, sums: dict[Key, Sums], folder: Path
-) -> dict[str, Any]:
-    if name in OLD_FORMS:
-        plain = learned_plain(folder, category)
-        return {"mean": numbers(plain.mean), "spread": numbers(plain.spread)}
-    if name in SPOTS:
-        return {}
-    form, margin = name.split("-")[1:]
-    good = learned(sums[category, int(margin) / 10, CELLS], form)
-    return {
-        "form": form,
-        "margin": int(margin) / 10,
-        "mean": numbers(good.mean),
-        "whitening": numbers(good.whitening),
-    }
+def numbers(values: NDArray[np.float64]) -> list[float]:
+    return [float(f"{value:.6g}") for value in values.reshape(-1)]
 
 
-def chosen_pointers(
-    pointed: list[dict[str, Any]], sums: dict[Key, Sums], folder: Path
-) -> dict[str, Any]:
-    categories = sorted({p["category"] for one in pointed for p in one["pictures"]})
+def chosen_pointers(walked: dict[str, Any], sums: dict[Key, Sums]) -> dict[str, Any]:
     told = {}
-    for category in categories:
-        hits = hits_of(pointed, category)
-        name = strongest(hits)
+    for category in sorted({key[0] for key in sums}):
+        hits = hits_of(walked, category)
+        step = strongest(hits)
+        good = good_of(step, sums, category)
         told[category] = {
-            "name": name,
-            "hits": {other: hits[other] for other in IN_ORDER},
-            **kept(name, category, sums, folder),
+            "name": step.name,
+            "smooth": step.smooth,
+            "hits": {other.name: hits[other.name] for other in IN_ORDER},
+            "mean": numbers(good.mean),
+            "whitening": numbers(good.whitening),
         }
     return told
 
 
-def pointer_in(path: Path, category: str) -> Plain | Good | int:
+@dataclass(frozen=True)
+class Pointer:
+    good: Good
+    smooth: bool
+
+
+def pointer_in(path: Path, category: str) -> Pointer:
     own = json.loads(path.read_text(encoding="utf-8"))[category]
-    if own["name"] in SPOTS:
-        return SPOTS[own["name"]]
-    if own["name"] in OLD_FORMS:
-        shape = (CELLS, CELLS, 5)
-        mean, spread = (
-            np.array(own[key], dtype=np.float32).reshape(shape)
-            for key in ("mean", "spread")
-        )
-        return Plain(mean, spread)
-    square = (-1, 5, 5) if own["form"] == "c" else (5, 5)
-    return Good(
-        own["form"],
-        np.array(own["mean"]).reshape(-1, 5),
-        np.array(own["whitening"]).reshape(square),
-    )
+    mean = np.array(own["mean"]).reshape(-1, NUMBERS)
+    whitening = np.array(own["whitening"]).reshape(-1, NUMBERS, NUMBERS)
+    return Pointer(Good("c", mean, whitening), own["smooth"])

@@ -14,6 +14,7 @@ from kickout_lane_jobs.verifier.sums import read_sums, save_sums
 from kickout_lane_jobs.verifier.walk import read_walk, save_walk, walk_looks, walk_sums
 
 CALIBRATION = Path("data/extracted/calibration")
+WALKED = Path("evals/results/verifier/light-walk.json")
 COMMANDS = [
     "light-sums",
     "light-looks",
@@ -50,10 +51,10 @@ def main(arguments: list[str]) -> int:
     elif options.command == "old-looks":
         write_looks(options.out, old_looks(options.given, CALIBRATION))
     else:
-        pointed = json.loads(options.given[0].read_text(encoding="utf-8"))
-        told = chosen_pointers(pointed, read_sums(options.sums), CALIBRATION)
+        walked = json.loads(WALKED.read_text(encoding="utf-8"))
+        told = chosen_pointers(walked, read_walk(options.given))
         rows = ",\n".join(
-            f"{json.dumps(category)}: {json.dumps(own)}"
+            f"{json.dumps(category)}: {json.dumps(own, separators=(',', ':'))}"
             for category, own in told.items()
         )
         options.out.write_text(f"{{\n{rows}\n}}\n", encoding="utf-8")

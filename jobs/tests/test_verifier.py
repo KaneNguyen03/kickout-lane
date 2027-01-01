@@ -29,7 +29,6 @@ from kickout_lane_jobs.verifier.settings import (
 from kickout_lane_jobs.verifier.statistics import (
     FORMS,
     RIDGE,
-    Good,
     Sums,
     highest,
     learned,
@@ -225,36 +224,6 @@ def test_a_spot_is_found_by_its_light_alone() -> None:
     assert value == pytest.approx(-30, abs=1)
 
 
-def test_the_strongest_pointer_is_taken_and_the_first_of_two_as_strong() -> None:
-    assert len(IN_ORDER) == 10
-    hits = dict.fromkeys(IN_ORDER, 3)
-    assert strongest(hits) == "the recipe"
-    assert strongest(hits | {"light-c-2": 4, "the darkest spot": 4}) == "light-c-2"
-
-
-def test_a_chosen_pointer_comes_back_as_it_was_learned(tmp_path: Path) -> None:
-    random = np.random.default_rng(6)
-    crops = [
-        (about(margin=margin), part(random, spot=False))
-        for _ in range(30)
-        for margin in (0.1, 0.2)
-    ]
-    sums = light_sums([write(tmp_path / "fit", crops)])
-    for name in ("light-a-2", "light-c-1"):
-        pointed = [
-            {"name": other, "pictures": [{"category": "drawn", "hit": other == name}]}
-            for other in IN_ORDER
-        ]
-        told = chosen_pointers(pointed, sums, tmp_path)
-        assert told["drawn"]["name"] == name
-        (tmp_path / "pointer.json").write_text(json.dumps(told), encoding="utf-8")
-        again = pointer_in(tmp_path / "pointer.json", "drawn")
-        assert isinstance(again, Good)
-        own = learned(sums["drawn", int(name[-1]) / 10, CELLS], name[6])
-        maps = light_map(part(random, spot=True)).reshape(1, -1, 5)
-        assert np.allclose(again.unlikeness(maps), own.unlikeness(maps), rtol=1e-3)
-
-
 def features(
     random: np.random.Generator, cells: int, spot: int | None
 ) -> NDArray[np.float32]:
@@ -376,3 +345,48 @@ def test_the_walk_leaves_the_fold_of_the_picture_out_and_ends_at_the_spot(
             assert 56 <= start + x * side <= 80, name
             assert 146 <= start + y * side <= 170, name
     assert len(found) == len(WALK) + 2
+
+
+def test_the_strongest_step_is_taken_and_comes_back_as_it_was_learned(
+    tmp_path: Path,
+) -> None:
+    hits = {step.name: 3 for step in WALK}
+    assert strongest(hits).name == IN_ORDER[0].name
+    better = hits | {"normals, covariance": 4, "alike, spread": 4, "8 square crop": 9}
+    assert strongest(better).name == "normals, covariance"
+    random = np.random.default_rng(9)
+    crops = []
+    for fold in (0, 1):
+        for _ in range(20):
+            cutout = np.ascontiguousarray(part(random, spot=False)[20:204, 20:204])
+            told = about(
+                fold=fold,
+                margin=0,
+                box=[0, 0, 184, 184],
+                region=[0, 0, 184, 184],
+                seenAt=184,
+                size=[184, 184],
+            )
+            crops.append((told, cutout))
+    sums = walk_sums([write(tmp_path / "normals", crops)])
+    walked = {
+        "pictures": ["drawn/anomaly/1", "other/anomaly/1"],
+        "every": {
+            step.name: {"hits": "11" if step.name == "normals, covariance" else "01"}
+            for step in WALK
+        },
+    }
+    told = chosen_pointers(walked, sums)
+    assert told["drawn"]["name"] == "normals, covariance"
+    (tmp_path / "pointer.json").write_text(json.dumps(told), encoding="utf-8")
+    again = pointer_in(tmp_path / "pointer.json", "drawn")
+    shown = light_map(part(random, spot=True)[20:204, 20:204]).reshape(1, -1, 5)
+    both_folds = sums_for(
+        next(step for step in WALK if step.name == "normals, covariance"),
+        sums,
+        "drawn",
+        -2,
+    )
+    assert both_folds.count.max() == 40
+    own = learned(both_folds, "c")
+    assert np.allclose(again.good.unlikeness(shown), own.unlikeness(shown), rtol=1e-3)
