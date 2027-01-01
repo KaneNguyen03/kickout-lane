@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { files, readJson, sha256 } from "../sequences/system.ts";
 import { CHOSEN_POINTER, pointerTable } from "./tables.ts";
+import { walkTable } from "./walk.ts";
 
 const page = files.readFileSync("docs/verifier.md", "utf8");
 const rowsOf = (text: string) =>
@@ -24,6 +25,13 @@ describe("what is written of the light pointer", () => {
         .filter((row) => !rows.includes(row)),
     ).toEqual([]);
     expect(page).toContain(sha256(files.readFileSync(CHOSEN_POINTER)));
+  });
+
+  it("the page holds the walk from the strong reading to the weak one", () => {
+    const rows = rowsOf(page);
+    const walk = walkTable().map((row) => row.join("|"));
+    expect(walk.filter((row) => !rows.includes(row))).toEqual([]);
+    expect(walk).toHaveLength(22);
   });
 
   it("the strongest of each category was chosen, the first of two as strong", () => {

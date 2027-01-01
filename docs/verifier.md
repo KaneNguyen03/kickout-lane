@@ -26,6 +26,8 @@ The verifier is statistics of normal parts on the features of a small network th
 
 ### The crop
 
+Changed in part below, in "The one change".
+
 - A **square** round the middle of the part's box. Its side is the longer side of the box and a margin of 0.1 or 0.2 of that on either side. Nothing is stretched. Where it leaves the picture, the picture's edge is repeated.
 - It is brought to 224 × 224 by the core's own `resample`, which weighs an area when it shrinks and two neighbours when it grows. The browser will use this code and not the canvas's scaling (coordinator).
 - Cells whose middle lies inside another tracked part's box, and not inside the part's own, count for nothing.
@@ -33,6 +35,8 @@ The verifier is statistics of normal parts on the features of a small network th
 - **Frames, not stills.** The fit's pictures go over the same belt as calibration's, with paths from the seed `kickout-lane-fit-1`: three frames a picture, in which its parts are whole. Each part is seen at its own size and at a smaller one, drawn between 64 px and its own, and turned as far as the belt turns it, up to 4.5 degrees.
 
 ### The ten settings
+
+The first list. The second is in "The one change" below.
 
 All 88 features of stages 1 to 3 (16, 24 and 48), none drawn by lot.
 
@@ -134,6 +138,64 @@ Nothing else is counted there.
 5. One reading by people who have not seen the design, and one round of mends.
 6. The freeze: the statistics, the ratio, the crop, the settings, the pointer, and all code that reads or counts.
 7. The coordinator's word, and one run on test. After it only words change.
+
+### The one change
+
+1 January 2027, 16:05 UTC, pushed before the code of it and decided by the coordinator. **Calibration had been seen when this was written,** the first list of ten settings with its figures and a walk between two light readings, both below. So the folds no longer guard against everything, and test is the judge. After this nothing in the crop, the map or the statistics moves again, whatever comes out.
+
+**What had been seen.** The first list lost to the light pointer in every category: 33 candles (0.913 within the photograph), 1 capsule, 13 cashews and 12 boards of 50 for its 35, 4, 34 and 29. The one point of a picture lay beyond the frame, where the crop repeats its edge, for 6 candles, 40 capsules, 18 cashews and 25 boards (c14-1), and in belt or cloth for 6, 3, 9 and 8 more. The walk, with the five light numbers alone, says what the rest is:
+
+- **The pictures.** From the fit in place of calibration's normal pictures the boards lose 11 of 50 and the cashews 4, more than a standard error each (3.3 and 2.8). The fit has none of the cashews' rare session and 118 of 904 boards pins down.
+- **The covariance.** In full, and not each number's spread alone, it gives the boards 11 back.
+- **The crop.** The square costs 4 candles, 4 capsules, 3 cashews and 13 boards against the part's own box, each more than a standard error.
+- **Smoothing** costs 6 cashews when the fit teaches, and nothing beyond a standard error when both sources do. **The smaller sizes** and leaving the partners out cost nothing.
+
+The whole walk, on every look at 173 ms at 50 defective pictures a category, right boxes, clean belts, a verdict on every one. Each step is the one before it with one thing changed, unless it says otherwise; "8" is the reading on the verifier's square crop, where the walk ends. `evals/results/verifier/light-walk.json`, run 53162491851.
+
+| Light alone: hits of 50, the change by this step and its standard error | candle       | capsules    | cashew       | pcb1          |
+| ----------------------------------------------------------------------- | ------------ | ----------- | ------------ | ------------- |
+| the plainest reading, as it was chosen                                  | 35           | 2           | 34           | 30            |
+| partners left out                                                       | 35: 0 (0.0)  | 2: 0 (0.0)  | 34: 0 (0.0)  | 28: -2 (2.0)  |
+| frames of the belt for tilted stills                                    | 39: +4 (1.9) | 2: 0 (0.0)  | 32: -2 (1.4) | 28: 0 (3.2)   |
+| the fit for calibration's normals                                       | 38: -1 (1.0) | 2: 0 (0.0)  | 28: -4 (2.8) | 17: -11 (3.3) |
+| smaller sizes too                                                       | 37: -1 (1.0) | 2: 0 (0.0)  | 29: +1 (1.0) | 17: 0 (0.0)   |
+| the full covariance                                                     | 37: 0 (1.4)  | 3: +1 (1.0) | 32: +3 (1.7) | 28: +11 (3.3) |
+| smoothed                                                                | 37: 0 (1.4)  | 4: +1 (1.0) | 26: -6 (2.3) | 26: -2 (2.8)  |
+| the square crop                                                         | 33: -4 (1.9) | 0: -4 (1.9) | 23: -3 (2.2) | 13: -13 (3.7) |
+| both sources, pooled, after 3                                           | 38: -1 (1.0) | 2: 0 (0.0)  | 32: 0 (2.0)  | 17: -11 (3.3) |
+| the square crop, straight after 4                                       | 29: -9 (2.7) | 0: -2 (1.4) | 23: -5 (2.5) | 12: -5 (4.5)  |
+| and then the full covariance                                            | 28: -1 (1.7) | 1: +1 (1.0) | 28: +5 (2.1) | 21: +9 (3.7)  |
+| 8 from calibration's normals                                            | 33: 0 (0.0)  | 0: 0 (0.0)  | 30: +7 (2.5) | 19: +6 (2.7)  |
+| 8 from both, pooled                                                     | 33: 0 (0.0)  | 0: 0 (0.0)  | 23: 0 (0.0)  | 14: +1 (1.0)  |
+| 8 from both, alike                                                      | 33: 0 (0.0)  | 0: 0 (0.0)  | 28: +5 (2.1) | 17: +4 (1.9)  |
+| 8 at the own size alone                                                 | 33: 0 (0.0)  | 0: 0 (0.0)  | 23: 0 (0.0)  | 14: +1 (1.7)  |
+| 8 with each number's spread                                             | 32: -1 (1.0) | 0: 0 (0.0)  | 20: -3 (1.7) | 10: -3 (1.7)  |
+| 8 not smoothed                                                          | 29: -4 (1.9) | 1: +1 (1.0) | 28: +5 (2.1) | 20: +7 (3.2)  |
+| both sources, alike, in place of 4                                      | 38: 0 (0.0)  | 2: 0 (0.0)  | 33: +5 (2.1) | 23: +6 (2.7)  |
+| 6 from calibration's normals                                            | 38: +1 (1.0) | 4: +1 (1.0) | 35: +3 (3.0) | 34: +6 (2.7)  |
+| 6 from both, alike                                                      | 37: 0 (0.0)  | 4: +1 (1.0) | 34: +2 (2.4) | 31: +3 (1.7)  |
+| and then smoothed                                                       | 38: +1 (1.0) | 4: 0 (1.4)  | 33: -1 (1.7) | 32: +1 (3.0)  |
+
+**What changes:**
+
+1. **A cell counts only where there is picture, inside the part's box and one cell of the 14 × 14 map round it.** The margin stays in the crop for what the cells see.
+2. **The fit's frames come from a part's whole way.** Of eight frames spread evenly over the way of the photograph, a part is taken in the first, the middle and the last of those that show it whole.
+3. **The wide margin goes.** In its place stands a second crop: **the part's box** with 0.1 of its width and its height round it, stretched to the square.
+4. **The statistics learn from the fit and from calibration's normal pictures, and the two weigh alike,** in every cell, whatever their numbers. So does the light pointer. In the folds the normal pictures of the fold that is read are left out of the statistics, for both.
+5. **The plain form joins the list,** p: a mean and each number's own spread for each cell, no smoothing.
+6. A covariance gets 0.01 of each number's own variance on its diagonal, and no longer of their mean, so that numbers of any scale can stand in one statistic.
+
+**Twelve settings,** the smallest first, and of two crops the stretched one: a14, a28, b14, b28, p28 and c14, each on the part's box and on the square. Then **three questions** for the setting that was chosen, in this order, each answered by the number that chose, and each changing something only if it wins by more than a standard error. Fifteen settings in all.
+
+1. Statistics from clean frames, or from clean and spoiled ones (as above: a gain over the 16 conditions, no loss on clean belts). Until it wins: clean.
+2. From a part at both sizes, or at its own alone. The number is the mean of the hits at the own size and at a small one: for cashews the 115 px of the phone's sheet, and for the others the same third of their size, 76, 64 and 187 px for candles, capsules and boards. Until it wins: both.
+3. The 88 features alone, or with the five light numbers beside them in the same statistic. Until it wins: alone.
+
+The folds go through all of it, and the page prints what each fold answered. If they disagree on a question, nothing changes there.
+
+**The light pointer is chosen anew,** among its ten and the steps of the walk, with the partners left out of what they learned. Its hash changes, before any look at test.
+
+**What a loss means, written before the run.** If the verifier does not beat the light pointer in a category, the coordinator gets the paired difference, and nothing is mended. What then runs in that category, the backbone or light, is decided before the freeze. The first answer of this page says where a map of light and colour does as well.
 
 ### What had been seen before
 
