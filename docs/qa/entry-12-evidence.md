@@ -27,6 +27,7 @@ Nothing of test was opened for these: the second test makes one pair of calibrat
 | 1 January 2027, 10:41 to 11:10 UTC                               | **Calibration, all 25 conditions,** by a script outside the repository with the changed machine, each change on its own and all of them, the scorer that is always right on right boxes at the three rates.                                                                                                                                                                             | nothing: no condition moves                                                                                                                                                |
 | 1 January 2027, 11:15 to 11:24 UTC, run 53130671478 at `78d92a0` | **Calibration, all 25 conditions, by the changed machine** on a GitHub runner.                                                                                                                                                                                                                                                                                                          | the tables of the page                                                                                                                                                     |
 | 1 January 2027, 11:15 to 12:06 UTC                               | **Calibration, clean,** each change alone with every scorer; how far the gate's reach goes at 173 to 223 ms; the most views a part can have; the switch of entry 16; parts that cannot be decided; an eye that needs the defect in its crop; a box of a least size; words carried to another part. And drawn films, of boxes and pixel by pixel. All by scripts outside the repository. | what the page says to later entries                                                                                                                                        |
+| 1 January 2027, 13:22 to 13:27 UTC                               | **Calibration, clean,** for the points of the independent review: the reach of the gate with its memory, what becomes of the "not sure" at 30 frames a second, a scorer that misses small defects, numbers under a box round two. And drawn films of a cashew at nine speeds. By scripts outside the repository.                                                                        | the sentences of the page and of entries 18 and 25                                                                                                                         |
 
 **Test** has not been looked at for this entry.
 
@@ -138,6 +139,17 @@ Each was put into the code alone, the tests were run with a limit on memory and 
 | a time of the results file                       | 1                  | the page holds every row that the figures give                                                      |
 | the hash of the machine that was timed           | 1                  | the time was taken with the tracker and the machine that are here                                   |
 
+**Four that no test held,** found by the independent review at `de17b20` (note N81). Each has a test now, and each test was seen red once under its fault:
+
+| The fault                                                          | Tests that are red | The first of them                                                                   |
+| ------------------------------------------------------------------ | ------------------ | ----------------------------------------------------------------------------------- |
+| a frame in which the part is under 64 px is none of known movement | 1                  | counts a frame in which the part is under 64 px among those whose movement is known |
+| boxes outside the frame are handed in                              | 1                  | a box that lies outside the frame                                                   |
+| a part without a view has a score of nought                        | 1                  | the score of a part that has no view yet                                            |
+| a true defect's box may be as narrow as 0.01                       | 1                  | the true defect's box has no side under 0.05 of the part's                          |
+
+Two lines of the core change nothing when they go, `Math.min(1, …)` in `mostThatAgree` and the `1` in `viewsNeeded`. They stay, for the core is closed.
+
 ## What was wrong on the way
 
 1. **The plan's second way to a view would have done nothing on clean pictures and everything on noisy ones.** It was counted before the rule was written, on the runners: [evidence.md](../evidence.md), "A look, and when it is a view".
@@ -154,6 +166,10 @@ Each was put into the code alone, the tests were run with a limit on memory and 
 12. **The second crop was blamed for what its time does.** With one crop at the same 223 ms the cashews and boards lose the same.
 13. **Figures that left out the page's own rule.** "At most 0.54 of the boards" counted frames of no known movement, in which nobody gets a crop.
 14. **One example in the coordinator's list is not stopped by the change that names it:** a number with four good looks and three that say "not a known part" still passes. The words were built as they stand, and the page says so.
+15. **The reckoning of the gate's reach left out its memory.** The gate knows a movement for half a second after the last one that it read. Without that, the coverage with two crops seemed to fall from 200 ms on, and the readers, who had it level to 212, were told that they were wrong. With it, it is level to 212 ms and gone at 216, as they had said.
+16. **The advice how to draw a cashew named a least speed and no greatest.** At five widths a second and more whole ones mostly do not pass at 223 ms while broken ones still fail. Found by the independent review, before the clips were filmed.
+17. **"More crops would not mend that" stood beside the figures that say they do.** Most parts that are "not sure" on a phone get a verdict at 30 frames a second.
+18. **A shaking phone was named nowhere beside the word that it brings,** "movement not known".
 
 ## The runs
 

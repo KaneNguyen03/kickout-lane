@@ -1,4 +1,4 @@
-import type { Look } from "@kickout-lane/core";
+import { FRAME, verdictsOf, type Box, type Look } from "@kickout-lane/core";
 import { describe, expect, it } from "vitest";
 import { entriesOf, type Job } from "../harness/choice.ts";
 import { opaqueName, sceneOf } from "../harness/scenes.ts";
@@ -15,6 +15,7 @@ import {
   RIGHT,
   SCORERS,
   SILENT,
+  truthOf,
   type Scorer,
   type Truth,
 } from "./scorers.ts";
@@ -109,6 +110,16 @@ describe("the made scorers", () => {
       expect(of(0)).toBeCloseTo((1 - share) ** 2, 1);
     },
   );
+
+  it("the true defect's box has no side under 0.05 of the part's", () => {
+    const sides = entriesOf("calibration").flatMap((entry) =>
+      truthOf({ entry, condition: { kind: "clean" } }).defectInPart.flatMap(
+        (box) => (box ? [box[2], box[3]] : []),
+      ),
+    );
+    expect(sides).toHaveLength(2 * 206);
+    expect(Math.min(...sides)).toBe(0.05);
+  });
 
   it("one that is right in 0.8 of the looks says log 4, and one errs in the same looks and claims 1.5", () => {
     const honest = looks(named("right in 0.8 of the looks"), 3).flat();
@@ -226,6 +237,105 @@ describe("what the machine hands in", () => {
         }
       }
     }
+  });
+});
+
+describe("what the hand-in leaves out", () => {
+  const first = async () => {
+    const [job] = clean;
+    if (!job) {
+      throw new Error("no capsules");
+    }
+    return beltOf(job, "true");
+  };
+
+  it("a box that lies outside the frame", async () => {
+    const belt = await first();
+    const middle = belt.worked.length >> 1;
+    const gone = belt.tracked[middle]?.tracks[0]?.number;
+    const outside: readonly Box[] = [
+      [-300, 100, 100, 100],
+      [FRAME.width, 100, 100, 100],
+      [100, -300, 100, 100],
+      [100, FRAME.height, 100, 100],
+    ];
+    for (const box of outside) {
+      const { handed } = judged(
+        {
+          ...belt,
+          tracked: belt.tracked.map((one, i) => ({
+            ...one,
+            tracks: one.tracks.map((track) =>
+              i === middle && track.number === gone
+                ? { ...track, box, found: false }
+                : track,
+            ),
+          })),
+        },
+        RIGHT,
+      );
+      const inFrame = (i: number) =>
+        handed.frames[i]?.tracks.map(({ track }) => track);
+      expect(inFrame(middle - 1)).toContain(gone);
+      expect(inFrame(middle)).not.toContain(gone);
+      expect(inFrame(middle)).not.toHaveLength(0);
+    }
+  });
+
+  it("the score of a part that has no view yet", async () => {
+    const belt = await first();
+    const { handed, numbers } = judged(belt, RIGHT);
+    const neverLookedAt = new Set(
+      numbers.flatMap(({ number, lookedAt }) =>
+        lookedAt.length === 0 ? [number] : [],
+      ),
+    );
+    const scores = handed.frames.flatMap(({ tracks }) =>
+      tracks.map(({ track, score }) => ({ track, score })),
+    );
+    const ofThose = scores.filter(({ track }) => neverLookedAt.has(track));
+    expect(ofThose).not.toHaveLength(0);
+    expect(new Set(ofThose.map(({ score }) => score))).toEqual(new Set([null]));
+    expect(
+      new Set(
+        scores.flatMap(({ track, score }) => (score === null ? [] : [track])),
+      ).size,
+    ).toBe(numbers.length - neverLookedAt.size);
+  });
+});
+
+describe("a reason that only the core can show", () => {
+  it("counts a frame in which the part is under 64 px among those whose movement is known", () => {
+    const reasonAfter = (widths: readonly number[]) => {
+      const verdicts = verdictsOf();
+      [...widths, 200].forEach((width, i, all) => {
+        verdicts.choose(
+          {
+            tracks: [
+              {
+                number: 1,
+                began: 0,
+                box: [100, 100, width, 100],
+                found: true,
+                speed: [0, 0],
+                lot: 0,
+              },
+            ],
+            between: 100,
+          },
+          100 * i,
+          { word: null, notKnown: i === all.length - 1 ? ["moving"] : [] },
+          0,
+        );
+      });
+      return verdicts.leave([1])[0]?.said;
+    };
+    expect(reasonAfter([200, 200, 50])).toMatchObject({
+      reason: "movement not known",
+    });
+    expect(reasonAfter([200, 200, 50, 50])).toMatchObject({
+      reason: "not enough looks",
+    });
   });
 });
 
