@@ -1,14 +1,15 @@
-import { cropsFor, liesInside, looksOf, type LeavingWord } from "./crops.ts";
+import { NARROWEST, cropsFor, liesInside, type LeavingWord } from "./crops.ts";
 import {
   NO_EVIDENCE,
+  STRANGE,
   VIEWS_NEEDED,
   verdictFrom,
   viewsNeeded,
-  withView,
+  withLook,
+  type Look,
   type Verdict,
-  type View,
 } from "./evidence.ts";
-import type { Quality } from "./gate.ts";
+import { QUALITY_WORDS, type Quality, type QualityWord } from "./gate.ts";
 import type { Box, Point } from "./scene.ts";
 import { ROUNDING, type Tracked } from "./track.ts";
 
@@ -16,9 +17,7 @@ const QUARTER = 1 / 4;
 const HELD_AFTER = 3000;
 const STOOD_FOR = 1000;
 const STRANGE_LOOKS = 3;
-const STRANGE = "not a known part";
 
-export type Look = View | typeof STRANGE;
 export type HoldReason =
   | Exclude<LeavingWord, "enough looks">
   | typeof STRANGE
@@ -36,66 +35,73 @@ export type Gone = {
 
 const fresh = () => ({
   evidence: NO_EVIDENCE,
-  strange: 0,
-  middle: [0, 0] as Point,
+  viewedAt: [] as readonly Point[],
   lastLook: null as { readonly at: number; readonly middle: Point } | null,
+  middle: [0, 0] as Point,
   open: false,
   wholeSince: null as number | null,
+  whole: 0,
+  narrow: 0,
+  usable: 0,
   couldBeViews: 0,
   notKnown: 0,
+  heldBy: [] as QualityWord[],
   stood: false,
-  said: null as Said | null,
+  isStrange: false,
+  verdict: null as Verdict | null,
+  hold: null as HoldReason | null,
   revised: 0,
 });
 type Watched = ReturnType<typeof fresh>;
 
 const middleOf = ([x, y, w, h]: Box): Point => [x + w / 2, y + h / 2];
 
-const verdictIn = ({ said }: Watched) =>
-  said && said.verdict !== "HOLD" ? said.verdict : null;
+const mostOf = (words: readonly QualityWord[]) => {
+  const count = (word: QualityWord) =>
+    words.filter((other) => other === word).length;
+  return QUALITY_WORDS.reduce<QualityWord>(
+    (most, word) => (count(word) > count(most) ? word : most),
+    QUALITY_WORDS[0],
+  );
+};
 
-const isStrange = ({ strange, evidence }: Watched) =>
-  strange >= STRANGE_LOOKS && strange > evidence.views;
-
-const needsOf = (one: Watched) =>
-  verdictIn(one) || isStrange(one) ? 0 : viewsNeeded(one.evidence);
-
-const reasonFor = (
-  { evidence: { views }, strange, couldBeViews, notKnown, stood }: Watched,
-  word: LeavingWord,
-): HoldReason => {
-  if (word === "partly out of view" || word === "too small") {
-    return word;
+const reasonFor = (one: Watched): HoldReason => {
+  const { views, strange } = one.evidence;
+  if (one.isStrange) {
+    return STRANGE;
+  }
+  if (one.whole === 0) {
+    return "partly out of view";
+  }
+  if (2 * one.narrow > one.whole) {
+    return "too small";
   }
   if (strange > views) {
     return STRANGE;
   }
-  if (word !== "not enough looks" && word !== "enough looks") {
-    return word;
+  if (one.usable < VIEWS_NEEDED.PASS && one.heldBy.length > 0) {
+    return mostOf(one.heldBy);
   }
-  if (couldBeViews < VIEWS_NEEDED.PASS && notKnown > 0) {
+  if (one.couldBeViews < VIEWS_NEEDED.PASS && one.notKnown > 0) {
     return "movement not known";
   }
   if (views >= VIEWS_NEEDED.PASS) {
     return "not sure";
   }
-  return stood ? "did not move" : "not enough looks";
+  return one.stood ? "did not move" : "not enough looks";
 };
+
+const saidOf = ({ verdict, hold }: Watched): Said | null =>
+  verdict ? { verdict } : hold ? { verdict: "HOLD", reason: hold } : null;
 
 export const verdictsOf = () => {
   const watched = new Map<number, Watched>();
-  const looks = looksOf();
   let now = 0;
 
   const of = (number: number) => {
     const one = watched.get(number) ?? fresh();
     watched.set(number, one);
     return one;
-  };
-  const held = (number: number): Said => {
-    const [left] = looks.leave([number]);
-    const word = left?.word ?? "not enough looks";
-    return { verdict: "HOLD", reason: reasonFor(of(number), word) };
   };
 
   return {
@@ -106,35 +112,60 @@ export const verdictsOf = () => {
       crops: number,
     ): readonly number[] => {
       now = at;
-      looks.choose({ tracks, between }, word, 0);
+      for (const one of watched.values()) {
+        one.open = false;
+      }
       const canBeView = !word && !notKnown.includes("moving");
       for (const { number, box, found, began } of tracks) {
         const one = of(number);
-        const whole = found && liesInside(box);
+        const isNarrow = box[2] < NARROWEST;
         one.middle = middleOf(box);
-        const moved =
-          !one.lastLook ||
-          Math.hypot(
-            one.middle[0] - one.lastLook.middle[0],
-            one.middle[1] - one.lastLook.middle[1],
-          ) >=
-            QUARTER * box[2];
-        one.open = whole && moved && canBeView;
-        if (whole) {
+        const [x, y] = one.middle;
+        const isElsewhere = [
+          ...one.viewedAt,
+          ...(one.lastLook ? [one.lastLook.middle] : []),
+        ].every(
+          (before) =>
+            Math.hypot(x - before[0], y - before[1]) >= QUARTER * box[2],
+        );
+        if (found && liesInside(box)) {
+          one.open = !isNarrow && isElsewhere && canBeView;
           one.wholeSince ??= at;
+          one.whole += 1;
+          one.narrow += isNarrow ? 1 : 0;
+          one.usable += isNarrow || word ? 0 : 1;
           one.couldBeViews += canBeView ? 1 : 0;
           one.notKnown += canBeView ? 0 : 1;
+          if (word) {
+            one.heldBy.push(word);
+          }
           one.stood =
-            !moved && at - (one.lastLook?.at ?? at) >= STOOD_FOR - ROUNDING;
+            !isElsewhere &&
+            at - (one.lastLook?.at ?? at) >= STOOD_FOR - ROUNDING;
         }
-        if (at - (one.wholeSince ?? began) >= HELD_AFTER - ROUNDING) {
-          one.said ??= held(number);
+        if (
+          one.hold ||
+          at - (one.wholeSince ?? began) >= HELD_AFTER - ROUNDING
+        ) {
+          one.hold = reasonFor(one);
         }
       }
-      const asking = tracks
-        .filter(({ number }) => of(number).open)
-        .map((track) => ({ ...track, needs: needsOf(of(track.number)) }));
-      return cropsFor(asking, crops, between);
+      const asking = tracks.flatMap((track) => {
+        const { open, verdict, evidence } = of(track.number);
+        return open && !verdict
+          ? [{ ...track, needs: viewsNeeded(evidence) }]
+          : [];
+      });
+      const isLast = ({ number }: { number: number }) => of(number).isStrange;
+      const first = cropsFor(
+        asking.filter((track) => !isLast(track)),
+        crops,
+        between,
+      );
+      return [
+        ...first,
+        ...cropsFor(asking.filter(isLast), crops - first.length, between),
+      ];
     },
 
     looked: (number: number, look: Look) => {
@@ -144,33 +175,35 @@ export const verdictsOf = () => {
       }
       one.open = false;
       one.lastLook = { at: now, middle: one.middle };
+      one.evidence = withLook(one.evidence, look);
+      const { strange, views } = one.evidence;
       if (look === STRANGE) {
-        one.strange += 1;
-        if (isStrange(one)) {
-          one.said ??= { verdict: "HOLD", reason: STRANGE };
+        if (strange >= STRANGE_LOOKS && strange > views) {
+          one.isStrange = true;
+          one.hold = STRANGE;
         }
-      } else {
-        one.evidence = withView(one.evidence, look);
-        const before = verdictIn(one);
-        const verdict = verdictFrom(one.evidence, before);
-        if (verdict && verdict !== before) {
-          one.revised += before ? 1 : 0;
-          one.said = { verdict };
-        }
+        return;
       }
+      one.viewedAt = [...one.viewedAt, one.middle];
+      const verdict = verdictFrom(one.evidence, one.verdict);
+      one.revised += one.verdict && verdict !== one.verdict ? 1 : 0;
+      one.verdict = verdict;
     },
 
     told: (number: number) => {
-      const { said, evidence, revised } = watched.get(number) ?? fresh();
-      return { said, revised, views: evidence.views, sum: evidence.sum };
+      const one = watched.get(number) ?? fresh();
+      const { views, sum } = one.evidence;
+      return { said: saidOf(one), revised: one.revised, views, sum };
     },
 
     leave: (ended: readonly number[]): readonly Gone[] =>
       ended.map((number) => {
-        const atLast = held(number);
-        const { said, revised } = of(number);
+        const one = of(number);
         watched.delete(number);
-        return { number, said: said ?? atLast, revised };
+        const said: Said = one.verdict
+          ? { verdict: one.verdict }
+          : { verdict: "HOLD", reason: reasonFor(one) };
+        return { number, said, revised: one.revised };
       }),
   };
 };

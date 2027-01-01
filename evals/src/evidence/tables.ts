@@ -2,10 +2,18 @@ import { CONDITIONS, conditionName } from "@kickout-lane/core";
 import { CATEGORIES } from "../quality/report.ts";
 import { readJson } from "../sequences/system.ts";
 import type { Table } from "../tracker/against.ts";
-import { verdictsIn, wrongIn, type Between, type Row } from "./count.ts";
+import {
+  badJudged,
+  goodJudged,
+  verdictsIn,
+  type Between,
+  type ByDraw,
+  type Counts,
+  type Row,
+} from "./count.ts";
 import { LINES } from "./judge.ts";
 import { WITH_EVERY_SCORER, type Report, type Where } from "./report.ts";
-import { RIGHT, SCORERS } from "./scorers.ts";
+import { OF_NOTHING, OF_PARTS, RIGHT } from "./scorers.ts";
 
 export const CALIBRATION = "evals/results/evidence/calibration.json";
 
@@ -38,15 +46,21 @@ const finder = ({ rows }: Report) => {
 };
 type Find = ReturnType<typeof finder>;
 
-const wrongTable = (find: Find): Table => [
+const spreadOf = ({ draws }: Row<Where>, byDraw: readonly number[]) =>
+  draws === 1 ? "–" : `${Math.min(...byDraw)} to ${Math.max(...byDraw)}`;
+
+const defectiveTable = (find: Find): Table => [
   [
-    "Wrong of all verdicts on parts, clean",
+    "Defective parts that were passed, of those with a verdict, clean",
     ...CATEGORIES,
     "all",
-    "bad parts passed",
-    "pictures covered",
+    "in one draw",
+    "Defective parts without a verdict",
+    "Good parts that were failed, of those with a verdict",
+    "in one draw",
+    "Pictures covered",
   ],
-  ...SCORERS.filter(({ name }) => name !== "silent").flatMap(({ name }) =>
+  ...OF_PARTS.flatMap(({ name }) =>
     SHOWN.flatMap((line) =>
       BOXES.map(([boxes, called]) => {
         const own = CATEGORIES.map((category) =>
@@ -58,20 +72,45 @@ const wrongTable = (find: Find): Table => [
             scorer: name,
           }),
         );
-        const sum = (of: (row: Row<Where>) => number) =>
-          own.reduce((total, row) => total + of(row), 0);
-        const wrong = sum(({ counts }) => wrongIn(counts));
-        const all = sum(({ counts }) => verdictsIn(counts));
+        const sum = (of: (counts: Counts) => number) =>
+          own.reduce((total, { counts }) => total + of(counts), 0);
+        const [first] = own;
+        const inOneDraw = (of: keyof ByDraw) =>
+          first
+            ? spreadOf(
+                first,
+                first.byDraw[of].map((_, draw) =>
+                  own.reduce(
+                    (total, { byDraw }) => total + (byDraw[of][draw] ?? 0),
+                    0,
+                  ),
+                ),
+              )
+            : "–";
+        const ofThem = (wrong: number, all: number) =>
+          `${wrong} of ${all}: ${all > 0 ? (wrong / all).toFixed(3) : "–"}`;
         return [
           `${name}, ${line.name}, ${called}`,
           ...own.map(
-            ({ counts }) => `${wrongIn(counts)} of ${verdictsIn(counts)}`,
+            ({ counts }) => `${counts.passedThoughBad} of ${badJudged(counts)}`,
           ),
-          `${wrong} of ${all}: ${(wrong / all).toFixed(3)}`,
-          String(sum(({ counts }) => counts.passedThoughBad)),
+          ofThem(
+            sum(({ passedThoughBad }) => passedThoughBad),
+            sum(badJudged),
+          ),
+          inOneDraw("passedThoughBad"),
           share(
-            sum(({ counts }) => counts.covered),
-            sum(({ counts }) => counts.pictures),
+            sum(({ bad }) => bad) - sum(badJudged),
+            sum(({ bad }) => bad),
+          ),
+          ofThem(
+            sum(({ failedThoughGood }) => failedThoughGood),
+            sum(goodJudged),
+          ),
+          inOneDraw("failedThoughGood"),
+          share(
+            sum(({ covered }) => covered),
+            sum(({ pictures }) => pictures),
           ),
         ];
       }),
@@ -83,6 +122,7 @@ const verdictTable = (find: Find): Table => [
   [
     "Who gets a verdict, always right",
     "Parts, right boxes",
+    "Good / defective parts, right boxes",
     "Parts, bent boxes",
     "Pictures, right boxes",
     "Pictures, bent boxes",
@@ -112,6 +152,9 @@ const verdictTable = (find: Find): Table => [
         return [
           `${category}, ${CALLED[condition] ?? condition}, ${line.name}`,
           parts(right),
+          right
+            ? `${share(goodJudged(right.counts), right.counts.parts - right.counts.bad)} / ${share(badJudged(right.counts), right.counts.bad)}`
+            : "–",
           parts(bent),
           pictures(right),
           pictures(bent),
@@ -148,7 +191,7 @@ const wordsTable = (find: Find): Table => [
     BOXES.flatMap(([boxes, called]) =>
       CATEGORIES.flatMap((category) =>
         SHOWN.map((line) => {
-          const { counts, held } = find({
+          const { counts, held, draws } = find({
             condition: "clean",
             category,
             boxes,
@@ -156,7 +199,7 @@ const wordsTable = (find: Find): Table => [
             scorer,
           });
           return [
-            `${category}, clean, ${line.name}, ${called}, ${scorer}`,
+            `${category}, clean, ${line.name}, ${called}, ${scorer}${draws > 1 ? `, ${draws} draws` : ""}`,
             ...[counts.numbers, counts.numbersPassed, counts.numbersFailed].map(
               String,
             ),
@@ -179,8 +222,11 @@ const numbersTable = (find: Find): Table => [
     "Numbers that lie, bent boxes",
     "Numbers with a verdict",
     "Untrue of one of their parts",
-    "FAIL on nothing if the scorer calls nothing bad",
     "Pictures with an early verdict",
+    ...OF_NOTHING.map(
+      ({ name, draws }) =>
+        `${name === "calls nothing good" ? "PASS" : "FAIL"} on nothing: ${name}${draws > 1 ? ", a draw" : ""}`,
+    ),
   ],
   ...WITH_EVERY_SCORER.flatMap((condition) =>
     CATEGORIES.flatMap((category) =>
@@ -196,10 +242,15 @@ const numbersTable = (find: Find): Table => [
           `${category}, ${CALLED[condition] ?? condition}, ${line.name}, bent`,
           String(counts.numbersPassed + counts.numbersFailed),
           String(counts.untrueOfAPart),
-          String(
-            find({ ...at, scorer: "calls nothing bad" }).counts.failedOnNothing,
-          ),
           String(counts.early),
+          ...OF_NOTHING.map(({ name }) => {
+            const row = find({ ...at, scorer: name });
+            const onNothing =
+              row.counts.failedOnNothing + row.counts.passedOnNothing;
+            return row.draws === 1
+              ? String(onNothing)
+              : `${(onNothing / row.draws).toFixed(1)} (${spreadOf(row, row.byDraw.failedOnNothing)})`;
+          }),
         ];
       }),
     ),
@@ -262,7 +313,7 @@ export const tablesOf = (
 ): readonly Table[] => {
   const find = finder(report);
   return [
-    wrongTable(find),
+    defectiveTable(find),
     verdictTable(find),
     wordsTable(find),
     numbersTable(find),

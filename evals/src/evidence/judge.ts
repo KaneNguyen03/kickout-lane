@@ -37,7 +37,8 @@ export const LINES = {
 } satisfies Readonly<Record<string, Line>>;
 
 export type Followed = {
-  readonly job: Job;
+  readonly sequence: string;
+  readonly read: ReturnType<typeof readerOf>;
   readonly line: Line;
   readonly boxes: Kind;
   readonly belt: Belt;
@@ -89,8 +90,10 @@ export const followed = async (
       { dx, dy, sure },
     );
   });
+  const scene = sceneOf(job.entry, job.condition);
   return {
-    job,
+    sequence: scene.sequence,
+    read: readerOf(scene),
     line,
     boxes,
     belt,
@@ -127,11 +130,23 @@ const stoodIn = (frames: readonly HandedFrame[]) => {
 };
 
 export const judged = (
-  { job, line, boxes, belt, truth, seen, worked, tracked, atTheEnd }: Followed,
+  {
+    sequence,
+    read,
+    line,
+    boxes,
+    belt,
+    truth,
+    seen,
+    worked,
+    tracked,
+    atTheEnd,
+  }: Followed,
   scorer: Scorer,
+  draw = 0,
 ): Judged => {
   const verdicts = verdictsOf();
-  const eye = scorer.looking(truth, `${line.name}, ${boxes}`);
+  const eye = scorer.looking(truth, `${line.name}, ${boxes}`, draw);
   const gone = new Map<number, Gone>();
   const lookedAt = new Map<number, (readonly number[])[]>();
   const boxesOf = new Map<number, { on: number; nothing: number }>();
@@ -194,11 +209,10 @@ export const judged = (
         : track,
     ),
   }));
-  const scene = sceneOf(job.entry, job.condition);
-  const handed = { sequence: scene.sequence, stood: stoodIn(frames), frames };
+  const handed = { sequence, stood: stoodIn(frames), frames };
   return {
     handed,
-    reading: readerOf(scene)(handed),
+    reading: read(handed),
     numbers: [...gone.values()].map((one) => {
       const { on, nothing } = boxesOf.get(one.number) ?? { on: 0, nothing: 0 };
       return {

@@ -1,9 +1,11 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import type { View } from "./evidence.ts";
-import type { QualityWord } from "./gate.ts";
+import { looksOf } from "./crops.ts";
+import type { Look, View } from "./evidence.ts";
+import { QUALITY_WORDS, type QualityWord } from "./gate.ts";
+import { streamOf } from "./random.ts";
 import type { Box } from "./scene.ts";
 import type { Track } from "./track.ts";
-import { verdictsOf, type Look } from "./verdict.ts";
+import { verdictsOf } from "./verdict.ts";
 
 const SPOT: Box = [0.4, 0.4, 0.2, 0.2];
 const bad: View = { ratio: 1.5, defectInPart: SPOT };
@@ -108,6 +110,13 @@ describe("what is said of a number", () => {
       expect(frame([track(1, at(70))])).toEqual([1]);
     });
 
+    it("measures it from every view, and not from the last one alone", () => {
+      going([good, good]);
+      expect(frame([track(1, at(12))])).toEqual([]);
+      expect(frame([track(1, at(40))])).toEqual([]);
+      expect(frame([track(1, at(130))])).toEqual([1]);
+    });
+
     it("takes a way down the picture as well", () => {
       going([good]);
       expect(frame([track(1, [10, 250, W, 150])])).toEqual([1]);
@@ -128,6 +137,11 @@ describe("what is said of a number", () => {
       frame([track(1, at(300))], { word: "moving" });
       verdicts.looked(1, bad);
       frame([track(1, at(-5))]);
+      verdicts.looked(1, bad);
+      frame([track(1, at(300, 63))]);
+      verdicts.looked(1, bad);
+      frame([track(1, at(300))]);
+      frame([track(2, at(700))]);
       verdicts.looked(1, bad);
       expect(verdicts.told(1)).toMatchObject({ said: null, views: 2 });
       frame([track(1, at(300))]);
@@ -187,12 +201,53 @@ describe("what is said of a number", () => {
   });
 
   describe("not a known part", () => {
-    it("is said on the third look that says so, and nothing is asked after it", () => {
+    it("is said on the third look that says so, and the number asks on after everybody else", () => {
       going([STRANGE, STRANGE]);
       expect(said()).toBeNull();
       going([STRANGE], { from: 300 });
       expect(said()).toEqual({ verdict: "HOLD", reason: STRANGE });
-      expect(frame([track(1, at(600))])).toEqual([]);
+      const both = [track(1, at(600)), track(2, at(900))];
+      expect(frame(both)).toEqual([2]);
+      expect(frame(both, { crops: 2 })).toEqual([2, 1]);
+      expect(frame([track(1, at(600))])).toEqual([1]);
+    });
+
+    it("stands until there is a verdict, past the clock and past as many views", () => {
+      going([STRANGE, STRANGE, STRANGE, good, good, good]);
+      frame([track(1, at(370))], { after: 3000 });
+      expect(said()).toEqual({ verdict: "HOLD", reason: STRANGE });
+      going([good], { from: 430 });
+      expect(said()).toEqual({ verdict: "PASS" });
+      expect(left()).toEqual({ verdict: "PASS" });
+    });
+
+    it("is said of a number that the clock holds, too", () => {
+      going([unsure, STRANGE, STRANGE]);
+      frame([track(1, at(140))], { after: 3000 });
+      expect(said()).toEqual({ verdict: "HOLD", reason: STRANGE });
+      going([unsure, unsure], { from: 250 });
+      frame([track(1, at(320))]);
+      expect(said()).toEqual({ verdict: "HOLD", reason: "not enough looks" });
+      going([STRANGE, STRANGE], { from: 400 });
+      going([unsure, unsure], { from: 550 });
+      frame([track(1, at(620))]);
+      expect(said()).toEqual({ verdict: "HOLD", reason: STRANGE });
+    });
+
+    it("keeps its place only until the next look", () => {
+      going([STRANGE, good]);
+      expect(frame([track(1, at(10))])).toEqual([1]);
+    });
+
+    it("stops a verdict while it is as frequent as the views", () => {
+      going([STRANGE, STRANGE, STRANGE, STRANGE, good, good, good, good]);
+      expect(verdicts.told(1)).toMatchObject({
+        said: { verdict: "HOLD", reason: STRANGE },
+        views: 4,
+        sum: -6,
+      });
+      going([good], { from: 600 });
+      expect(said()).toEqual({ verdict: "PASS" });
     });
 
     it("adds no evidence and is no view", () => {
@@ -239,12 +294,20 @@ describe("what is said of a number", () => {
       });
     });
 
-    it("keeps the reason it gave until there is a verdict", () => {
+    it("asks the reason again while it holds the number, and once more when it leaves", () => {
+      frame([track(1, at(-50))]);
+      frame([track(1, at(-50))], { after: 3000 });
+      expect(said()).toEqual({ verdict: "HOLD", reason: "partly out of view" });
       frame([track(1, at(10))], { word: "too dark" });
-      frame([track(1, at(10))], { word: "too dark", after: 3000 });
       expect(said()).toEqual({ verdict: "HOLD", reason: "too dark" });
-      going([unsure, unsure, unsure, unsure], { from: 100 });
-      expect(left()).toEqual({ verdict: "HOLD", reason: "too dark" });
+      going([unsure, unsure, unsure], { from: 100 });
+      expect(said()).toEqual({ verdict: "HOLD", reason: "too dark" });
+      frame([track(1, at(225))]);
+      expect(said()).toEqual({ verdict: "HOLD", reason: "not enough looks" });
+      frame([track(1, at(225))], { after: 1000 });
+      expect(said()).toEqual({ verdict: "HOLD", reason: "did not move" });
+      going([unsure], { from: 300 });
+      expect(left()).toEqual({ verdict: "HOLD", reason: "not sure" });
     });
   });
 
@@ -340,6 +403,38 @@ describe("what is said of a number", () => {
       going([good, good, good]);
       expect(reason()).toBe("not enough looks");
     });
+  });
+
+  it("names a cut, a small and a held part as the choice of crops does", () => {
+    const random = streamOf("the words of the choice of crops");
+    const seen = new Set<string>();
+    for (let run = 0; run < 400; run += 1) {
+      verdicts = verdictsOf();
+      const looks = looksOf();
+      const share = random.uniform();
+      for (let i = random.integer(9); i >= 0; i -= 1) {
+        const word =
+          random.uniform() < share
+            ? (QUALITY_WORDS[random.integer(QUALITY_WORDS.length)] ?? null)
+            : null;
+        const box = at(random.integer(4) * 60 - 50, 50 + random.integer(28));
+        const tracks = [track(1, box, { found: random.uniform() < 0.9 })];
+        frame(tracks, { word, crops: 0 });
+        looks.choose({ tracks, between: FRAME }, word, 0);
+      }
+      const word = looks.leave([1])[0]?.word ?? "";
+      const own = left();
+      seen.add(word);
+      expect(own).toEqual({ verdict: "HOLD", reason: word });
+    }
+    expect([...seen].sort()).toEqual(
+      [
+        ...QUALITY_WORDS,
+        "not enough looks",
+        "partly out of view",
+        "too small",
+      ].sort(),
+    );
   });
 
   describe("leaving", () => {

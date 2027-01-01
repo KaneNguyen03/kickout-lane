@@ -70,10 +70,12 @@ export const shareOf = async (
         }
         const belt = await followed(job, boxes, line, sight);
         for (const [scorer, ones] of counted) {
-          const found = judged(belt, scorer);
-          ones.push(countsOf(found, belt.truth, job.entry.pair));
-          if (scorer === RIGHT && boxes === "true" && line === BENCH) {
-            atTheBench.push(found.reading);
+          for (let draw = 0; draw < scorer.draws; draw += 1) {
+            const found = judged(belt, scorer, draw);
+            ones.push(countsOf(found, belt.truth, job.entry.pair, draw));
+            if (scorer === RIGHT && boxes === "true" && line === BENCH) {
+              atTheBench.push(found.reading);
+            }
           }
         }
       }

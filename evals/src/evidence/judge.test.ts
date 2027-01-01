@@ -9,7 +9,15 @@ import type { Shifts } from "../tracker/shifts.ts";
 import { countsOf, rowOf, type One } from "./count.ts";
 import { LINES, followed, judged, type Judged } from "./judge.ts";
 import type { Report } from "./report.ts";
-import { RIGHT, SCORERS, type Scorer, type Truth } from "./scorers.ts";
+import {
+  OF_NOTHING,
+  OF_PARTS,
+  RIGHT,
+  SCORERS,
+  SILENT,
+  type Scorer,
+  type Truth,
+} from "./scorers.ts";
 import type { Seen } from "./seen.ts";
 import { CALIBRATION } from "./tables.ts";
 
@@ -102,15 +110,80 @@ describe("the made scorers", () => {
     },
   );
 
-  it("all but one call a box on nothing no known part, and that one calls it bad", () => {
+  it("one that is right in 0.8 of the looks says log 4, and one errs in the same looks and claims 1.5", () => {
+    const honest = looks(named("right in 0.8 of the looks"), 3).flat();
+    const claims = looks(named("right in 0.8 of the looks, and"), 3).flat();
+    const sizeOf = (look: Look) =>
+      look === "not a known part" ? NaN : look.ratio;
+    expect(new Set(honest.map((look) => Math.abs(sizeOf(look))))).toEqual(
+      new Set([Math.log(0.8 / (1 - 0.8))]),
+    );
+    expect(Math.log(0.8 / (1 - 0.8))).toBeCloseTo(Math.log(4), 12);
+    expect(new Set(claims.map((look) => Math.abs(sizeOf(look))))).toEqual(
+      new Set([1.5]),
+    );
+    expect(claims.map((look) => sizeOf(look) > 0)).toEqual(
+      honest.map((look) => sizeOf(look) > 0),
+    );
+  });
+
+  it("the ones that err by chance are drawn eight times, each time otherwise and each time the same again", () => {
     for (const scorer of SCORERS) {
-      const look = scorer.looking(truth, "here")([]);
-      if (scorer.name === "calls nothing bad") {
-        expect(look).toMatchObject({ ratio: 1.5 });
-      } else {
-        expect(look).toBe("not a known part");
-      }
+      const inDraw = (draw: number) => {
+        const eye = scorer.looking(truth, "here", draw);
+        return JSON.stringify(
+          Array.from({ length: 300 }, (_, i) => [eye([i]), eye([])]),
+        );
+      };
+      const drawn = Array.from({ length: 8 }, (_, draw) => inDraw(draw));
+      expect(new Set(drawn).size, scorer.name).toBe(scorer.draws);
+      expect(inDraw(1)).toBe(drawn[1]);
     }
+  });
+
+  it("one's right box wanders by up to 0.05 of the part's sides and keeps its size", () => {
+    const eye = named("always right, its box").looking(truth, "here");
+    const boxes = Array.from({ length: 400 }, () => {
+      const look = eye([1]);
+      return look === "not a known part" ? null : look.defectInPart;
+    });
+    for (const axis of [0, 1] as const) {
+      const places = boxes.map((box) => box?.[axis] ?? NaN);
+      expect(Math.min(...places)).toBeGreaterThanOrEqual(0.05);
+      expect(Math.min(...places)).toBeLessThan(0.055);
+      expect(Math.max(...places)).toBeLessThanOrEqual(0.15);
+      expect(Math.max(...places)).toBeGreaterThan(0.145);
+    }
+    expect(new Set(boxes.map((box) => `${box?.[2]}, ${box?.[3]}`))).toEqual(
+      new Set(["0.2, 0.2"]),
+    );
+  });
+
+  it("a box on nothing is no known part, but for the four that are made to err there", () => {
+    const ofNothing = (scorer: Scorer) => {
+      const eye = scorer.looking(truth, "here");
+      return Array.from({ length: 400 }, () => eye([]));
+    };
+    for (const scorer of [...OF_PARTS, SILENT]) {
+      expect(new Set(ofNothing(scorer))).toEqual(new Set(["not a known part"]));
+    }
+    const [same = [], anywhere = [], half = [], good = []] =
+      OF_NOTHING.map(ofNothing);
+    const placesIn = (all: readonly Look[]) =>
+      new Set(
+        all.flatMap((look) =>
+          look === "not a known part" ? [] : [JSON.stringify(look)],
+        ),
+      ).size;
+    expect(placesIn(same)).toBe(1);
+    expect(same[0]).toMatchObject({ ratio: 1.5 });
+    expect(placesIn(anywhere)).toBe(400);
+    expect(placesIn(half)).toBe(1);
+    const known = half.filter((look) => look !== "not a known part").length;
+    expect(known / 400).toBeCloseTo(0.5, 1);
+    expect(new Set(good)).toEqual(
+      new Set([{ ratio: -1.5, defectInPart: null }]),
+    );
   });
 
   it("a box round a good and a bad part shows the bad one", () => {
@@ -258,7 +331,16 @@ describe.runIf(files.existsSync(CALIBRATION))("the published counts", () => {
       for (const job of clean) {
         const belt = await beltOf(job, boxes);
         for (const [scorer, own] of ones) {
-          own.push(countsOf(judged(belt, scorer), belt.truth, job.entry.pair));
+          for (let draw = 0; draw < scorer.draws; draw += 1) {
+            own.push(
+              countsOf(
+                judged(belt, scorer, draw),
+                belt.truth,
+                job.entry.pair,
+                draw,
+              ),
+            );
+          }
         }
       }
       const { rows } = readJson<Report>(CALIBRATION);

@@ -11,6 +11,7 @@ const COUNTED = [
   "wrongPictures",
   "early",
   "parts",
+  "bad",
   "passed",
   "failed",
   "passedThoughBad",
@@ -26,14 +27,23 @@ const COUNTED = [
 export type Counts = Readonly<Record<(typeof COUNTED)[number], number>>;
 export type Held = Partial<Record<HoldReason, number>>;
 export type One = {
+  readonly draw: number;
   readonly pair: string;
   readonly counts: Counts;
   readonly held: Held;
   readonly time: number | null;
 };
 export type Between = readonly [low: number, high: number] | null;
+export type ByDraw = Readonly<
+  Record<
+    "passedThoughBad" | "failedThoughGood" | "covered" | "failedOnNothing",
+    readonly number[]
+  >
+>;
 export type Row<Where> = {
   readonly where: Where;
+  readonly draws: number;
+  readonly byDraw: ByDraw;
   readonly counts: Counts;
   readonly held: Held;
   readonly time: {
@@ -41,7 +51,6 @@ export type Row<Where> = {
     readonly p95: number | null;
   };
   readonly between: {
-    readonly wrong: Between;
     readonly withAVerdict: Between;
     readonly covered: Between;
   };
@@ -51,6 +60,7 @@ export const countsOf = (
   { reading, numbers }: Judged,
   { defective }: Truth,
   pair: string,
+  draw = 0,
 ): One => {
   const partsSaid = (word: string, bad?: boolean) =>
     reading.parts.filter(
@@ -79,6 +89,7 @@ export const countsOf = (
     }
   }
   return {
+    draw,
     pair,
     held,
     time: reading.time,
@@ -88,6 +99,7 @@ export const countsOf = (
       wrongPictures: wrong ? 1 : 0,
       early: reading.early > 0 ? 1 : 0,
       parts: reading.parts.length,
+      bad: defective.filter(Boolean).length,
       passed: partsSaid("PASS"),
       failed: partsSaid("FAIL"),
       passedThoughBad: partsSaid("PASS", true),
@@ -111,9 +123,14 @@ const added = (all: readonly Counts[]) =>
     ]),
   ) as Counts;
 
-export const wrongIn = ({ passedThoughBad, failedThoughGood }: Counts) =>
-  passedThoughBad + failedThoughGood;
 export const verdictsIn = ({ passed, failed }: Counts) => passed + failed;
+export const badJudged = ({
+  passedThoughBad,
+  failed,
+  failedThoughGood,
+}: Counts) => passedThoughBad + failed - failedThoughGood;
+export const goodJudged = (counts: Counts) =>
+  verdictsIn(counts) - badJudged(counts);
 
 export const rowOf = <Where>(where: Where, all: readonly One[]): Row<Where> => {
   const pairs = [...grouped(all, ({ pair }) => pair).values()].map((own) =>
@@ -135,13 +152,23 @@ export const rowOf = <Where>(where: Where, all: readonly One[]): Row<Where> => {
       held[reason] = count;
     }
   }
+  const draws = [...grouped(all, ({ draw }) => String(draw)).values()].map(
+    (own) => added(own.map(({ counts }) => counts)),
+  );
+  const byDraw = (name: keyof ByDraw) => draws.map((counts) => counts[name]);
   return {
     where,
+    draws: draws.length,
+    byDraw: {
+      passedThoughBad: byDraw("passedThoughBad"),
+      failedThoughGood: byDraw("failedThoughGood"),
+      covered: byDraw("covered"),
+      failedOnNothing: byDraw("failedOnNothing"),
+    },
     counts: added(pairs),
     held,
     time: { p50: nearestRank(times, 0.5), p95: nearestRank(times, 0.95) },
     between: {
-      wrong: between(wrongIn, verdictsIn),
       withAVerdict: between(verdictsIn, ({ parts }) => parts),
       covered: between(
         ({ covered }) => covered,

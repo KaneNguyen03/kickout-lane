@@ -4,8 +4,9 @@ import {
   THRESHOLD,
   verdictFrom,
   viewsNeeded,
-  withView,
+  withLook,
   type Evidence,
+  type Look,
   type View,
 } from "./evidence.ts";
 import type { Box } from "./scene.ts";
@@ -18,8 +19,9 @@ const bad = (ratio = 1.5, defectInPart: Box | null = SPOT): View => ({
   defectInPart,
 });
 const good = (ratio = -1.5): View => ({ ratio, defectInPart: null });
-const after = (...views: readonly View[]): Evidence =>
-  views.reduce(withView, NO_EVIDENCE);
+const STRANGE = "not a known part";
+const after = (...looks: readonly Look[]): Evidence =>
+  looks.reduce(withLook, NO_EVIDENCE);
 
 describe("the evidence of one number", () => {
   it("adds up ratios clipped to one and a half either way", () => {
@@ -40,7 +42,7 @@ describe("the evidence of one number", () => {
     const apart = after(bad(), bad(), bad(1.5, ELSEWHERE));
     expect(apart.sum).toBe(4.5);
     expect(verdictFrom(apart, null)).toBeNull();
-    expect(verdictFrom(withView(apart, bad()), null)).toBe("FAIL");
+    expect(verdictFrom(withLook(apart, bad()), null)).toBe("FAIL");
   });
 
   it("asks that the three agree by pairs, and not each with one of them", () => {
@@ -75,15 +77,46 @@ describe("the evidence of one number", () => {
     expect(defects).toEqual([SPOT]);
   });
 
-  it("passes a part on four views, and not on three", () => {
-    expect(verdictFrom(after(good(), good(), good()), null)).toBeNull();
-    expect(verdictFrom(after(good(), good(), good(), good()), null)).toBe(
-      "PASS",
-    );
-    expect(verdictFrom(after(good(), good(), good(), bad()), null)).toBe(
-      "PASS",
-    );
-    expect(verdictFrom(after(good(), good(), bad(), bad()), null)).toBeNull();
+  it("passes a part on four views that speak for a good one, and not on three", () => {
+    const three = after(good(), good(), good());
+    expect(verdictFrom(three, null)).toBeNull();
+    expect(verdictFrom(withLook(three, good()), null)).toBe("PASS");
+    expect(verdictFrom(withLook(three, good(-0.1)), null)).toBe("PASS");
+    for (const other of [bad(), good(0), bad(0.1)]) {
+      const four = withLook(three, other);
+      expect(four.views).toBe(4);
+      expect(verdictFrom(four, null)).toBeNull();
+      expect(verdictFrom(withLook(four, good()), null)).toBe("PASS");
+    }
+  });
+
+  it("gives no verdict while as many looks say that it is no known part as there are views", () => {
+    const passes = [good(), good(), good(), good()];
+    const fails = [bad(), bad(), bad()];
+    const strange = (n: number) =>
+      Array.from({ length: n }, (): Look => STRANGE);
+    expect(verdictFrom(after(...strange(3), ...passes), null)).toBe("PASS");
+    expect(verdictFrom(after(...strange(4), ...passes), null)).toBeNull();
+    expect(verdictFrom(after(...strange(2), ...fails), null)).toBe("FAIL");
+    expect(verdictFrom(after(...strange(3), ...fails), null)).toBeNull();
+    expect(verdictFrom(after(...strange(4), ...passes), "FAIL")).toBe("FAIL");
+  });
+
+  it("lets no boxes without an area agree, wherever they lie", () => {
+    for (const [w, h] of [
+      [0, 0],
+      [0, 0.5],
+      [0.5, 0],
+    ] as const) {
+      const boxes: Box[] = [
+        [0.1, 0.1, w, h],
+        [0.5, 0.9, w, h],
+        [0.1, 0.1, w, h],
+      ];
+      expect(
+        verdictFrom(after(...boxes.map((box) => bad(1.5, box))), null),
+      ).toBeNull();
+    }
   });
 
   it("keeps a verdict until the other one's whole condition is met", () => {
@@ -95,17 +128,17 @@ describe("the evidence of one number", () => {
     expect(verdictFrom(passed, null)).toBe("PASS");
     expect(turning.sum).toBe(1.5);
     expect(verdictFrom(turning, "PASS")).toBe("PASS");
-    expect(verdictFrom(withView(turning, bad()), "PASS")).toBe("FAIL");
+    expect(verdictFrom(withLook(turning, bad()), "PASS")).toBe("FAIL");
     const failed = after(bad(), bad(), bad());
     expect(
       verdictFrom(
-        [1, 2, 3, 4].reduce((e) => withView(e, good()), failed),
+        [1, 2, 3, 4].reduce((e) => withLook(e, good()), failed),
         "FAIL",
       ),
     ).toBe("FAIL");
     expect(
       verdictFrom(
-        [1, 2, 3, 4, 5].reduce((e) => withView(e, good()), failed),
+        [1, 2, 3, 4, 5].reduce((e) => withLook(e, good()), failed),
         "FAIL",
       ),
     ).toBe("PASS");
@@ -123,6 +156,16 @@ describe("the evidence of one number", () => {
     expect(viewsNeeded(after(...[1, 2, 3, 4, 5].map(() => good(-0.5))))).toBe(
       1,
     );
+    expect(viewsNeeded(after(good(), good(), good(0)))).toBe(2);
+    expect(viewsNeeded(after(good(), good(), good(), bad(), bad()))).toBe(1);
+  });
+
+  it("needs a view more than the looks that say that it is no known part", () => {
+    expect(viewsNeeded(after(STRANGE, STRANGE, STRANGE))).toBe(4);
+    expect(viewsNeeded(after(STRANGE, STRANGE, STRANGE, STRANGE))).toBe(5);
+    expect(
+      viewsNeeded(after(STRANGE, STRANGE, STRANGE, STRANGE, bad(), bad())),
+    ).toBe(3);
   });
 
   it("gives no verdict on a ratio that is no number", () => {
