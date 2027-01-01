@@ -181,7 +181,7 @@ The whole walk, on every look at 173 ms at 50 defective pictures a category, rig
 1. **A cell counts only where there is picture, inside the part's box and one cell of the 14 × 14 map round it.** The margin stays in the crop for what the cells see.
 2. **The fit's frames come from a part's whole way.** Of eight frames spread evenly over the way of the photograph, a part is taken in the first, the middle and the last of those that show it whole.
 3. **The wide margin goes.** In its place stands a second crop: **the part's box** with 0.1 of its width and its height round it, stretched to the square.
-4. **The statistics learn from the fit and from calibration's normal pictures, and the two weigh alike,** in every cell, whatever their numbers. So does the light pointer. In the folds the normal pictures of the fold that is read are left out of the statistics, for both.
+4. **The statistics learn from the fit and from calibration's normal pictures, and the two weigh alike,** whatever their numbers. So does the light pointer. In the folds the normal pictures of the fold that is read are left out of the statistics, for both.
 5. **The plain form joins the list,** p: a mean and each number's own spread for each cell, no smoothing.
 6. A covariance gets 0.01 of each number's own variance on its diagonal, and no longer of their mean, so that numbers of any scale can stand in one statistic.
 

@@ -14,14 +14,21 @@ import { sceneOf } from "../harness/scenes.ts";
 import { sightOf } from "../harness/sight.ts";
 import { addCrops } from "./crops.ts";
 import { placeOf, pointedBy, type Look } from "./hits.ts";
-import { fitPictures, fitPlan, framesToFit, holesOf } from "./pictures.ts";
-import type { About, sheafAt } from "./sheaf.ts";
+import {
+  fitPictures,
+  fitPlan,
+  framesToFit,
+  holesOf,
+  lookedAtIn,
+  normalPictures,
+} from "./pictures.ts";
+import type { About, Sheaf } from "./sheaf.ts";
 
 const CLEAN = { kind: "clean" } as const;
 
 const kept = () => {
-  const all: { about: Omit<About, "size">; image: Rgb }[] = [];
-  const sheaf: ReturnType<typeof sheafAt> = {
+  const all: { about: Omit<About, "pixels">; image: Rgb }[] = [];
+  const sheaf: Sheaf = {
     add: (about, image) => {
       all.push({ about, image });
     },
@@ -39,78 +46,102 @@ const named = {
   heldOut: false,
   fold: null,
 };
+const BOTH = ["box", "square"] as const;
+const cellOfTheBrightest = ({ data }: Rgb, cells = 28) => {
+  let best = 0;
+  for (let i = 0; i < data.length; i += 3) {
+    best = (data[i] ?? 0) > (data[best] ?? 0) ? i : best;
+  }
+  const size = CROP_SIDE / cells;
+  const pixel = best / 3;
+  return (
+    Math.floor(Math.floor(pixel / CROP_SIDE) / size) * cells +
+    Math.floor((pixel % CROP_SIDE) / size)
+  );
+};
 
 describe("the crops that are written", () => {
   const image = blank(1280, 720);
-  image.data.fill(255, (300 * 1280 + 500) * 3, (300 * 1280 + 504) * 3);
+  for (let row = 298; row < 302; row += 1) {
+    image.data.fill(255, (row * 1280 + 500) * 3, (row * 1280 + 504) * 3);
+  }
   const boxes: readonly Box[] = [
     [480, 250, 100, 60],
-    [570, 250, 100, 60],
+    [575, 250, 100, 60],
     [900, 250, 100, 60],
   ];
 
-  it("name the part's box and its near neighbours in the crop's own pixels", () => {
+  it("name the part's box, the frame and the near neighbours in the crop's own pixels", () => {
     const { all, sheaf } = kept();
-    addCrops(sheaf, image, named, boxes, { pinsUp: false });
-    expect(all.map(({ about }) => about.margin)).toEqual([0.1, 0.2]);
-    const [first] = all;
-    expect(first?.about.region).toEqual([470, 220, 120, 120]);
-    const scale = CROP_SIDE / 120;
-    const [x, y, w, h] = first?.about.box ?? [0, 0, 0, 0];
-    expect(x).toBeCloseTo(10 * scale, 1);
-    expect(y).toBeCloseTo(30 * scale, 1);
-    expect([w, h]).toEqual([
-      expect.closeTo(100 * scale, 1),
-      expect.closeTo(60 * scale, 1),
-    ]);
-    expect(first?.about.others).toHaveLength(1);
-    expect(first?.about.others[0]?.[0]).toBeCloseTo(100 * scale, 1);
-  });
-
-  it("turn box and neighbours with the board, and a place turns back", () => {
-    const { all, sheaf } = kept();
-    addCrops(sheaf, image, named, boxes, { pinsUp: true });
-    const [turned] = all;
-    const { all: straight, sheaf: other } = kept();
-    addCrops(other, image, named, boxes, { pinsUp: false });
-    const brightest = ({ data }: Rgb) => {
-      let best = 0;
-      for (let i = 0; i < data.length; i += 3) {
-        best = (data[i] ?? 0) > (data[best] ?? 0) ? i : best;
-      }
-      const pixel = best / 3;
-      const cells = 28;
-      const size = CROP_SIDE / cells;
-      return (
-        Math.floor(Math.floor(pixel / CROP_SIDE) / size) * cells +
-        Math.floor((pixel % CROP_SIDE) / size)
-      );
-    };
-    for (const one of [turned, straight[0]]) {
-      if (!one) {
-        throw new Error("no crop");
-      }
-      const [x, y] = placeOf(one.about, brightest(one.image), 28);
-      expect(Math.abs(x - 502)).toBeLessThan(5);
-      expect(Math.abs(y - 300)).toBeLessThan(5);
-    }
-    expect(turned?.about.others[0]?.[0]).toBeLessThan(
-      turned?.about.box[0] ?? 0,
-    );
-  });
-
-  it("show a part smaller at the same size of crop, and never larger", () => {
-    const { all, sheaf } = kept();
-    addCrops(sheaf, image, named, boxes, {
-      pinsUp: false,
-      sizes: [null, 50, 5000],
+    addCrops(sheaf, BOTH, image, named, boxes, { pinsUp: false });
+    const [stretched, square] = all.map(({ about }) => about);
+    expect(stretched?.region).toEqual([470, 244, 120, 72]);
+    expect(square?.region).toEqual([470, 220, 120, 120]);
+    const inside = CROP_SIDE / 1.2;
+    [stretched?.box, square?.box].forEach((box) => {
+      expect(box?.[0]).toBeCloseTo(inside / 10, 1);
+      expect(box?.[2]).toBeCloseTo(inside, 1);
     });
-    expect(all.map(({ about }) => about.seenAt)).toEqual([
-      120, 60, 120, 140, 70, 140,
-    ]);
-    expect(new Set(all.map(({ image: { width } }) => width))).toEqual(
-      new Set([CROP_SIDE]),
-    );
+    expect(stretched?.box[3]).toBeCloseTo(inside, 1);
+    expect(square?.box[3]).toBeCloseTo(0.6 * inside, 1);
+    expect(square?.shown[0]).toBeCloseTo((-470 * CROP_SIDE) / 120, 1);
+    for (const one of [stretched, square]) {
+      expect(one?.others).toHaveLength(1);
+      expect(one?.others[0]?.[0]).toBeCloseTo((105 * CROP_SIDE) / 120, 1);
+    }
+  });
+
+  it("say where the frame ends", () => {
+    const { all, sheaf } = kept();
+    addCrops(sheaf, ["box"], image, named, [[2, 2, 100, 100]], {
+      pinsUp: false,
+    });
+    const [left = 0, top = 0] = all[0]?.about.shown ?? [];
+    expect(left).toBeCloseTo((8 * CROP_SIDE) / 120, 1);
+    expect(top).toBeCloseTo((8 * CROP_SIDE) / 120, 1);
+  });
+
+  it("turn everything with the board, and a place turns back", () => {
+    const hole: Box = [500, 298, 4, 4];
+    for (const pinsUp of [false, true]) {
+      const { all, sheaf } = kept();
+      addCrops(sheaf, BOTH, image, named, boxes, { pinsUp, holes: [hole] });
+      for (const { about, image: crop } of all) {
+        const cell = cellOfTheBrightest(crop);
+        const [x, y] = placeOf(about, cell, 28);
+        expect(Math.abs(x - 502)).toBeLessThan(5);
+        expect(Math.abs(y - 300)).toBeLessThan(5);
+        const [u = 0, v = 0, w = 0, h = 0] = about.holes[0] ?? [];
+        const [across, down] = [(cell % 28) * 8 + 4, Math.floor(cell / 28) * 8];
+        expect(Math.abs(u + w / 2 - across)).toBeLessThan(9);
+        expect(Math.abs(v + h / 2 - down)).toBeLessThan(12);
+      }
+    }
+  });
+
+  it("show a part as if it were farther away, at the same size of crop", () => {
+    const { all, sheaf } = kept();
+    addCrops(sheaf, BOTH, image, named, boxes, {
+      pinsUp: false,
+      sizes: [null, 20],
+    });
+    expect(all.map(({ about }) => about.size)).toEqual([null, 20, null, 20]);
+    const brightest = all.map(({ image: { width, data } }) => {
+      expect(width).toBe(CROP_SIDE);
+      return Math.max(...new Set(data));
+    });
+    expect(brightest[0]).toBeGreaterThan(200);
+    expect(brightest[1]).toBeLessThan(160);
+    expect(brightest[3]).toBeLessThan(160);
+  });
+
+  it("can be the plain box, pixel for pixel", () => {
+    const { all, sheaf } = kept();
+    addCrops(sheaf, ["plain"], image, named, boxes, { pinsUp: false });
+    const [only] = all;
+    expect([only?.image.width, only?.image.height]).toEqual([100, 60]);
+    expect(only?.image.data[(50 * 100 + 21) * 3]).toBe(255);
+    expect(only?.about.box).toEqual([0, 0, 100, 60]);
   });
 });
 
@@ -135,19 +166,47 @@ describe("the pictures of the fit", () => {
     expect(pictures.filter(({ pinsUp }) => pinsUp)).toHaveLength(786);
   });
 
-  it("are read in three frames in which as many parts as can be are whole", () => {
+  it("show each part where it comes, in the middle and where it goes, whole each time", () => {
     for (const picture of pictures.filter((_, i) => i % 300 === 0)) {
       const plan = fitPlan(picture, CLEAN);
       const frames = framesToFit(plan, picture.parts);
-      expect(frames).toHaveLength(3);
+      expect(frames).toHaveLength(picture.parts.length);
       const scaled = scaledSize(plan.photo, plan.path);
-      for (const frame of frames) {
-        const whole = picture.parts.filter((box) =>
-          liesInside(place(box, plan.photo, scaled, planPose(plan, frame)).box),
-        );
-        expect(whole.length).toBe(picture.parts.length);
-      }
+      const boxAt = (part: number, frame: number) =>
+        place(
+          picture.parts[part] ?? [0, 0, 0, 0],
+          plan.photo,
+          scaled,
+          planPose(plan, frame),
+        ).box;
+      frames.forEach((own, part) => {
+        expect(own.every((frame) => liesInside(boxAt(part, frame)))).toBe(true);
+        const isEverWhole = Array.from(
+          { length: plan.path.frames },
+          (_, frame) => boxAt(part, frame),
+        ).some((box) => liesInside(box) && box[2] >= 64);
+        expect(own.length > 0, `${picture.id}, ${part}`).toBe(isEverWhole);
+      });
+      const all = lookedAtIn(frames);
+      expect(all.length).toBeLessThanOrEqual(8);
+      expect(all.flatMap(({ parts }) => parts)).toHaveLength(
+        frames.flat().length,
+      );
+      const [first = 0] = frames[0] ?? [];
+      const last = frames[0]?.at(-1) ?? 0;
+      const travelled = Math.abs(
+        (boxAt(0, last)[0] ?? 0) - (boxAt(0, first)[0] ?? 0),
+      );
+      expect(travelled).toBeGreaterThan(300);
     }
+  });
+
+  it("have calibration's normal ones beside them, each in the fold of its pair", () => {
+    const normals = normalPictures();
+    expect(normals).toHaveLength(200);
+    expect(normals.every(({ fold }) => fold !== null)).toBe(true);
+    expect(normals.filter(({ pinsUp }) => pinsUp)).toHaveLength(1);
+    expect(pictures.every(({ fold }) => fold === null)).toBe(true);
   });
 });
 
@@ -219,9 +278,10 @@ describe("where a pointer points", () => {
     frame,
     at: part,
     of: [part],
-    margin: 0,
+    fold: 0,
+    shape: "plain",
     region: at?.parts[part]?.box ?? [0, 0, 0, 0],
-    seenAt: 100,
+    size: null,
     turned: false,
     found: { planted: [cell, value] },
   });

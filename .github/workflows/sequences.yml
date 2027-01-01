@@ -16,10 +16,7 @@ on:
           - time of the tracker
           - what the evidence sees of calibration
           - the evidence on calibration
-          - the light pointer on calibration
-          - which way the boards of the fit lie
-          - the verifier of the fit
-          - the walk between two light pointers
+          - the verifier's list of settings
       shifts:
         description: For the tracker or the evidence, a run whose reading is taken instead of made again
         type: string
@@ -37,7 +34,7 @@ env:
 
 jobs:
   calibration:
-    if: "!startsWith(inputs.make, 'time of') && !contains(inputs.make, 'light pointer') && !contains(inputs.make, 'of the fit') && !contains(inputs.make, 'the walk')"
+    if: "!startsWith(inputs.make, 'time of') && !contains(inputs.make, 'the verifier')"
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     permissions:
@@ -362,34 +359,10 @@ jobs:
       - if: inputs.make == 'time of the tracker'
         run: node site/tracker-time.ts
 
-  light-pointer:
-    if: inputs.make == 'the light pointer on calibration'
+  verifier-list:
+    if: inputs.make == 'the verifier''s list of settings'
     permissions:
       contents: read
     uses: ./.github/workflows/verifier.yml
     with:
-      stage: light pointer
-
-  turn:
-    if: inputs.make == 'which way the boards of the fit lie'
-    permissions:
-      contents: read
-    uses: ./.github/workflows/verifier.yml
-    with:
-      stage: turn
-
-  verifier-fit:
-    if: inputs.make == 'the verifier of the fit'
-    permissions:
-      contents: read
-    uses: ./.github/workflows/verifier.yml
-    with:
-      stage: fit
-
-  light-walk:
-    if: inputs.make == 'the walk between two light pointers'
-    permissions:
-      contents: read
-    uses: ./.github/workflows/verifier.yml
-    with:
-      stage: light walk
+      stage: list

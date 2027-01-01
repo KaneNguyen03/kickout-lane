@@ -5,9 +5,14 @@ import type { Pointed } from "./hits.ts";
 
 export const FOLDS = 5;
 const FOLD_SEED = "kickout-lane-verifier-folds-1";
-export const SMALLEST_FIRST = ["a14", "a28", "b14", "b28", "c14"].flatMap(
-  (form) => [`${form}-1`, `${form}-2`],
-);
+export const SMALLEST_FIRST = [
+  "a14",
+  "a28",
+  "b14",
+  "b28",
+  "p28",
+  "c14",
+].flatMap((form) => [`${form}-box`, `${form}-square`]);
 
 export const foldOf = (pair: string) =>
   parseInt(sha256(`${FOLD_SEED}:${pair}`).slice(0, 8), 16) % FOLDS;

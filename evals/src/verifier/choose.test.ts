@@ -22,9 +22,9 @@ const readWith = (hits: Readonly<Record<string, number>>, rest = 10): Read =>
 const every = () => true;
 
 describe("the choice of a setting", () => {
-  it("has ten, the smallest first", () => {
-    expect(SMALLEST_FIRST).toHaveLength(10);
-    expect(smallestOf(["c14-1", "b14-2", "b28-1"])).toBe("b14-2");
+  it("has twelve, the smallest first", () => {
+    expect(SMALLEST_FIRST).toHaveLength(12);
+    expect(smallestOf(["c14-box", "b14-square", "b28-box"])).toBe("b14-square");
   });
 
   it("looks at hits alone, or at hits and the photograph alike", () => {
@@ -36,9 +36,9 @@ describe("the choice of a setting", () => {
   });
 
   it("takes the best when it is clearly the best", () => {
-    expect(chosenOn(readWith({ "c14-2": 35 }), every)).toEqual({
-      best: "c14-2",
-      taken: "c14-2",
+    expect(chosenOn(readWith({ "c14-square": 35 }), every)).toEqual({
+      best: "c14-square",
+      taken: "c14-square",
     });
   });
 
@@ -49,16 +49,19 @@ describe("the choice of a setting", () => {
     const read: Read = new Map(
       SMALLEST_FIRST.map((name) => [
         name,
-        name === "c14-1"
+        name === "c14-box"
           ? pictures(first(30))
-          : name === "b14-1"
+          : name === "b14-box"
             ? close
             : pictures(first(20)),
       ]),
     );
     const error = errorOfDifference(pictures(first(30)), close);
     expect(error).toBeCloseTo(Math.sqrt(19 / 50 / 50), 2);
-    expect(chosenOn(read, every)).toEqual({ best: "c14-1", taken: "b14-1" });
+    expect(chosenOn(read, every)).toEqual({
+      best: "c14-box",
+      taken: "b14-box",
+    });
   });
 
   it("knows the error of a difference between paired pictures", () => {
@@ -79,18 +82,18 @@ describe("the choice of a setting", () => {
   });
 
   it("takes what all folds chose, and else the smallest of those chosen", () => {
-    const sure = choiceOf(readWith({ "b28-1": 40 }));
-    expect(sure).toMatchObject({ agree: true, taken: "b28-1" });
+    const sure = choiceOf(readWith({ "b28-box": 40 }));
+    expect(sure).toMatchObject({ agree: true, taken: "b28-box" });
     const byFold: Read = new Map(
       SMALLEST_FIRST.map((name) => [
         name,
         Array.from({ length: 200 }, (_, i) => {
           const fold = foldOf(`pair ${i}`);
           const good =
-            name === "c14-1" ? fold === 0 : fold !== 0 && i % 3 === 0;
+            name === "c14-box" ? fold === 0 : fold !== 0 && i % 3 === 0;
           return {
             pair: `pair ${i}`,
-            hit: name === "c14-1" || name === "a28-2" ? good : false,
+            hit: name === "c14-box" || name === "a28-square" ? good : false,
             within: null,
           };
         }),

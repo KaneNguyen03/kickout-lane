@@ -1,6 +1,7 @@
 import type { Box, Rgb } from "@kickout-lane/core";
 import { files } from "../sequences/system.ts";
 
+export type Shape = "box" | "square" | "plain";
 export type About = {
   readonly picture: string;
   readonly category: string;
@@ -8,14 +9,15 @@ export type About = {
   readonly frame: number;
   readonly at: number;
   readonly of: readonly number[];
-  readonly margin: number;
-  readonly region: Box;
-  readonly seenAt: number;
-  readonly turned: boolean;
-  readonly heldOut: boolean;
   readonly fold: number | null;
-  readonly size: readonly [width: number, height: number];
+  readonly heldOut: boolean;
+  readonly shape: Shape;
+  readonly region: Box;
+  readonly size: number | null;
+  readonly turned: boolean;
+  readonly pixels: readonly [width: number, height: number];
   readonly box: Box;
+  readonly shown: Box;
   readonly others: readonly Box[];
   readonly holes: readonly Box[];
 };
@@ -45,9 +47,9 @@ export const sheafAt = (prefix: string) => {
   };
   let count = 0;
   return {
-    add: (about: Omit<About, "size">, image: Rgb) => {
+    add: (about: Omit<About, "pixels">, image: Rgb) => {
       waiting.push({
-        about: { ...about, size: [image.width, image.height] },
+        about: { ...about, pixels: [image.width, image.height] },
         image,
       });
       count += 1;
@@ -61,3 +63,4 @@ export const sheafAt = (prefix: string) => {
     },
   };
 };
+export type Sheaf = ReturnType<typeof sheafAt>;

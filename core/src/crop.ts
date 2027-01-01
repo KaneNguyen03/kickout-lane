@@ -3,20 +3,31 @@ import type { Box } from "./scene.ts";
 
 export const CROP_SIDE = 224;
 
-export type Square = {
+export type Region = {
   readonly left: number;
   readonly top: number;
-  readonly size: number;
+  readonly width: number;
+  readonly height: number;
 };
 
-export const squareOf = ([x, y, w, h]: Box, margin: number): Square => {
-  const size = Math.round(Math.max(w, h) * (1 + 2 * margin));
+const roundThe = ([x, y, w, h]: Box, across: number, down: number) => {
+  const width = Math.round(across);
+  const height = Math.round(down);
   return {
-    left: Math.round(x + w / 2 - size / 2),
-    top: Math.round(y + h / 2 - size / 2),
-    size,
+    left: Math.round(x + w / 2 - width / 2),
+    top: Math.round(y + h / 2 - height / 2),
+    width,
+    height,
   };
 };
+
+export const squareOf = (box: Box, margin: number): Region => {
+  const side = Math.max(box[2], box[3]) * (1 + 2 * margin);
+  return roundThe(box, side, side);
+};
+
+export const stretchedOf = (box: Box, margin: number): Region =>
+  roundThe(box, box[2] * (1 + 2 * margin), box[3] * (1 + 2 * margin));
 
 const tapsOf = (size: number, side: number) => {
   const ratio = size / side;
@@ -51,24 +62,25 @@ const withinThe = (from: number, size: number, end: number) =>
 
 export const cropOf = (
   { data, width, height }: Rgb,
-  { left, top, size }: Square,
+  region: Region,
   side: number = CROP_SIDE,
 ): Rgb => {
-  const { most, starts, counts, weights } = tapsOf(size, side);
-  const columns = withinThe(left, size, width);
-  const rows = withinThe(top, size, height);
-  const middle = new Float32Array(side * size * 3);
+  const across = tapsOf(region.width, side);
+  const down = tapsOf(region.height, side);
+  const columns = withinThe(region.left, region.width, width);
+  const rows = withinThe(region.top, region.height, height);
+  const middle = new Float32Array(side * region.height * 3);
   const out = new Uint8Array(side * side * 3);
-  for (let y = 0; y < size; y += 1) {
+  for (let y = 0; y < region.height; y += 1) {
     const row = (rows[y] ?? 0) * width;
     for (let o = 0; o < side; o += 1) {
-      const first = starts[o] ?? 0;
-      const count = counts[o] ?? 0;
+      const first = across.starts[o] ?? 0;
+      const count = across.counts[o] ?? 0;
       let r = 0;
       let g = 0;
       let b = 0;
       for (let k = 0; k < count; k += 1) {
-        const weight = weights[o * most + k] ?? 0;
+        const weight = across.weights[o * across.most + k] ?? 0;
         const at = (row + (columns[first + k] ?? 0)) * 3;
         r += weight * (data[at] ?? 0);
         g += weight * (data[at + 1] ?? 0);
@@ -83,11 +95,11 @@ export const cropOf = (
   const line = side * 3;
   const sums = new Float64Array(line);
   for (let o = 0; o < side; o += 1) {
-    const first = starts[o] ?? 0;
-    const count = counts[o] ?? 0;
+    const first = down.starts[o] ?? 0;
+    const count = down.counts[o] ?? 0;
     sums.fill(0);
     for (let k = 0; k < count; k += 1) {
-      const weight = weights[o * most + k] ?? 0;
+      const weight = down.weights[o * down.most + k] ?? 0;
       const from = (first + k) * line;
       for (let x = 0; x < line; x += 1) {
         sums[x] = (sums[x] ?? 0) + weight * (middle[from + x] ?? 0);

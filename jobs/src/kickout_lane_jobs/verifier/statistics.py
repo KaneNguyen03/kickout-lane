@@ -7,16 +7,16 @@ from numpy.typing import NDArray
 from kickout_lane_jobs.verifier.crops import Mask
 
 Numbers = NDArray[np.float64]
-RIDGE = 0.01
-FORMS = ("a", "b", "c")
+ADDED = 0.01
+LEAST = 1e-9
 
 
 @dataclass
 class Sums:
     count: Numbers
     first: Numbers
+    squares: Numbers
     second: Numbers
-    each: bool
 
     @classmethod
     def empty(cls, cells: int, features: int, each: bool) -> "Sums":
@@ -24,9 +24,13 @@ class Sums:
         return cls(
             np.zeros(cells),
             np.zeros((cells, features)),
+            np.zeros((cells, features)),
             np.zeros((cells, *square) if each else square),
-            each,
         )
+
+    @property
+    def each(self) -> bool:
+        return self.second.ndim == 3
 
     def add(self, maps: NDArray[np.floating], counted: Mask) -> None:
         crops, cells, features = maps.shape
@@ -34,6 +38,7 @@ class Sums:
         values = maps.astype(np.float64) * weight[..., None]
         self.count += weight.sum(axis=0)
         self.first += values.sum(axis=0)
+        self.squares += (values**2).sum(axis=0)
         if self.each:
             turned = values.transpose(1, 0, 2)
             self.second += turned.transpose(0, 2, 1) @ turned
@@ -41,32 +46,42 @@ class Sums:
             flat = values.reshape(-1, features)
             self.second += flat.T @ flat
 
-    def weighing(self, total: float) -> "Sums":
-        share = total / self.count.max()
-        return Sums(
-            self.count * share, self.first * share, self.second * share, self.each
-        )
-
     def joined(self, other: "Sums") -> "Sums":
-        if self.each != other.each:
-            raise ValueError("sums for each cell and for all do not add up")
         return Sums(
             self.count + other.count,
             self.first + other.first,
+            self.squares + other.squares,
             self.second + other.second,
-            self.each,
+        )
+
+    def weighing(self, total: float) -> "Sums":
+        share = total / self.count.sum()
+        return Sums(
+            self.count * share,
+            self.first * share,
+            self.squares * share,
+            self.second * share,
+        )
+
+    def of(self, features: int) -> "Sums":
+        return Sums(
+            self.count,
+            self.first[:, :features],
+            self.squares[:, :features],
+            self.second[..., :features, :features],
         )
 
 
 @dataclass(frozen=True)
 class Good:
-    form: str
     mean: Numbers
     whitening: Numbers
 
     def unlikeness(self, maps: NDArray[np.floating]) -> NDArray[np.float32]:
         away = maps.astype(np.float64) - self.mean
-        if self.form == "c":
+        if self.whitening.shape == away.shape[1:]:
+            white = away * self.whitening
+        elif self.whitening.ndim == 3:
             white = np.einsum("ncf,cfg->ncg", away, self.whitening)
         else:
             white = away @ self.whitening
@@ -74,29 +89,34 @@ class Good:
 
 
 def whitening_of(covariance: Numbers) -> Numbers:
-    features = covariance.shape[-1]
-    spread = np.trace(covariance, axis1=-2, axis2=-1) / features
-    steady = covariance + RIDGE * spread[..., None, None] * np.eye(features)
+    own = np.maximum(np.diagonal(covariance, axis1=-2, axis2=-1), LEAST)
+    steady = covariance + ADDED * own[..., None] * np.eye(own.shape[-1])
     return np.asarray(np.linalg.cholesky(np.linalg.inv(steady)), dtype=np.float64)
 
 
 def learned(sums: Sums, form: str) -> Good:
     total = sums.count.sum()
     second = sums.second.sum(axis=0) if sums.each else sums.second
-    whole = sums.first.sum(axis=0) / total
     if form == "a":
+        whole = sums.first.sum(axis=0) / total
         covariance = second / total - np.outer(whole, whole)
-        return Good(form, whole[None, :], whitening_of(covariance))
-    if (sums.count < 2).any():
-        raise ValueError("a cell was seen less than twice")
-    mean = sums.first / sums.count[:, None]
+        return Good(whole[None, :], whitening_of(covariance))
+    seen = sums.count > 0
+    count = np.where(seen, sums.count, 1.0)
+    mean = np.where(
+        seen[:, None], sums.first / count[:, None], sums.first.sum(axis=0) / total
+    )
+    if form == "p":
+        spread = sums.squares / count[:, None] - mean**2
+        everywhere = np.maximum((spread * sums.count[:, None]).sum(axis=0), LEAST)
+        steady = np.maximum(spread, 0) + ADDED * everywhere / total
+        return Good(mean, np.asarray(1 / np.sqrt(steady), dtype=np.float64))
+    between = (mean * sums.count[:, None]).T @ mean
+    within = (second - between) / total
     if form == "b":
-        between = (mean * sums.count[:, None]).T @ mean
-        return Good(form, mean, whitening_of((second - between) / total))
-    if not sums.each:
-        raise ValueError("a covariance for each cell needs sums for each cell")
-    own = sums.second / sums.count[:, None, None] - mean[:, :, None] * mean[:, None, :]
-    return Good(form, mean, whitening_of(own))
+        return Good(mean, whitening_of(within))
+    own = sums.second / count[:, None, None] - mean[:, :, None] * mean[:, None, :]
+    return Good(mean, whitening_of(np.where(seen[:, None, None], own, within)))
 
 
 def smoothed(heat: NDArray[np.float32], counted: Mask) -> NDArray[np.float32]:

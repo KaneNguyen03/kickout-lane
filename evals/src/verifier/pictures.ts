@@ -1,4 +1,5 @@
 import {
+  NARROWEST,
   conditionName,
   liesInside,
   planForCondition,
@@ -9,15 +10,14 @@ import {
   type Condition,
   type Plan,
 } from "@kickout-lane/core";
-import { entriesOf, type Job } from "../harness/choice.ts";
+import { entriesOf } from "../harness/choice.ts";
 import { targetSize, scaledBox } from "../sequences/catalogue.ts";
-import { planFor } from "../sequences/make.ts";
 import { readJson, sha256 } from "../sequences/system.ts";
 import { foldOf } from "./choose.ts";
 
 export const FIT_SEED = "kickout-lane-fit-1";
 export const HELD_OUT = 5;
-const LOOKS_A_PICTURE = [1 / 4, 1 / 2, 3 / 4] as const;
+const FRAMES_A_PICTURE = 8;
 
 export type Picture = {
   readonly id: string;
@@ -80,20 +80,33 @@ export const fitPictures = (): readonly Picture[] =>
       };
     });
 
-export const normalPictures = (): readonly Picture[] =>
-  entriesOf("calibration")
+export const normalPictures = (): readonly Picture[] => {
+  const up = new Set(
+    listed().flatMap(({ id, turned }) => (turned ? [id] : [])),
+  );
+  return entriesOf("calibration")
     .filter(({ label }) => label === "normal")
-    .map((entry) => ({
-      id: entry.id,
-      category: entry.category,
-      file: entry.file,
-      width: entry.width,
-      height: entry.height,
-      parts: entry.parts,
-      pinsUp: listed().some(({ id, turned }) => id === entry.id && turned),
+    .map(({ id, category, file, width, height, parts, pair }) => ({
+      id,
+      category,
+      file,
+      width,
+      height,
+      parts,
+      pinsUp: up.has(id),
       heldOut: false,
-      fold: foldOf(entry.pair),
+      fold: foldOf(pair),
     }));
+};
+
+const FAR: Readonly<Record<string, number>> = {
+  candle: 76,
+  capsules: 64,
+  cashew: 115,
+  pcb1: 187,
+};
+
+export const farOf = (category: string) => FAR[category] ?? NARROWEST;
 
 export const fitPlan = (
   picture: Pick<Picture, "id" | "width" | "height">,
@@ -109,30 +122,44 @@ export const fitPlan = (
 export const framesToFit = (
   plan: Plan,
   parts: readonly Box[],
-): readonly number[] => {
+): readonly (readonly number[])[] => {
   const scaled = scaledSize(plan.photo, plan.path);
-  const shown = Array.from({ length: plan.path.frames }, (_, frame) => ({
-    frame,
-    whole: plan.dropped[frame]
-      ? 0
-      : parts.filter((box) =>
-          liesInside(place(box, plan.photo, scaled, planPose(plan, frame)).box),
-        ).length,
-  }));
-  const most = Math.max(...shown.map(({ whole }) => whole));
-  const best = shown.filter(({ whole }) => whole === most);
-  return most === 0
-    ? []
-    : [
-        ...new Set(
-          LOOKS_A_PICTURE.map(
-            (share) => best[Math.floor(share * best.length)]?.frame ?? 0,
-          ),
-        ),
-      ];
+  const wholeIn = parts.map((box) => {
+    const frames: number[] = [];
+    for (let frame = 0; frame < plan.path.frames; frame += 1) {
+      const at = place(box, plan.photo, scaled, planPose(plan, frame)).box;
+      if (!plan.dropped[frame] && liesInside(at) && at[2] >= NARROWEST) {
+        frames.push(frame);
+      }
+    }
+    return frames;
+  });
+  const shown = [...new Set(wholeIn.flat())].sort((a, b) => a - b);
+  const spread = Array.from(
+    { length: FRAMES_A_PICTURE },
+    (_, i) =>
+      shown[Math.round((i * (shown.length - 1)) / (FRAMES_A_PICTURE - 1))] ??
+      -1,
+  );
+  return wholeIn.map((frames) => {
+    const own = [...new Set(spread)].filter((frame) => frames.includes(frame));
+    return [
+      ...new Set([
+        ...own.slice(0, 1),
+        ...own.slice(own.length >> 1, (own.length >> 1) + 1),
+        ...own.slice(-1),
+      ]),
+    ];
+  });
 };
 
-export const jobPlan = ({ entry, condition }: Job) => planFor(entry, condition);
+export const lookedAtIn = (frames: readonly (readonly number[])[]) =>
+  [...new Set(frames.flat())]
+    .sort((a, b) => a - b)
+    .map((frame) => ({
+      frame,
+      parts: frames.flatMap((own, part) => (own.includes(frame) ? [part] : [])),
+    }));
 
 type Holes = ReadonlyMap<number, readonly Box[]>;
 

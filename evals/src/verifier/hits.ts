@@ -7,7 +7,12 @@ import { sightOf } from "../harness/sight.ts";
 import type { Entry } from "../sequences/catalogue.ts";
 import type { About } from "./sheaf.ts";
 
-export type Found = readonly [cell: number, value: number];
+export type Found = readonly [
+  cell: number,
+  value: number,
+  middle?: number,
+  beside?: number | null,
+];
 export type Look = Pick<
   About,
   | "picture"
@@ -16,9 +21,10 @@ export type Look = Pick<
   | "frame"
   | "at"
   | "of"
-  | "margin"
+  | "fold"
+  | "shape"
   | "region"
-  | "seenAt"
+  | "size"
   | "turned"
 > & { readonly found: Readonly<Record<string, Found>> };
 

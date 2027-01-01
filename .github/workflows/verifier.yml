@@ -60,358 +60,8 @@ jobs:
           path: data/extracted/calibration
           key: calibration-${{ hashFiles('data/manifest.json') }}
 
-  light-fit:
-    if: inputs.stage == 'light pointer'
-    needs: pictures
-    runs-on: ubuntu-24.04
-    timeout-minutes: 90
-    permissions:
-      contents: read
-    strategy:
-      matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
-    env:
-      SHARD: ${{ matrix.shard }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
-        with:
-          node-version: 26.13.1
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
-        with:
-          version: "0.13.13"
-          enable-cache: false
-      - run: npm ci
-      - run: uv sync
-      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
-        with:
-          path: data/extracted/fit
-          key: fit-${{ hashFiles('data/manifest.json') }}
-          fail-on-cache-miss: true
-      - name: crops and light sums
-        run: |
-          set -euo pipefail
-          mkdir -p out crops
-          pids=()
-          for part in 0 1 2 3; do
-            (
-              node evals/src/verifier/main.ts fit --shard "$((SHARD * 4 + part))" --of 64 --out "crops/fit-$part"
-              uv run --locked python -m kickout_lane_jobs.verifier light-sums "crops/fit-$part" --out "out/light-$SHARD-$part.npz"
-            ) &
-            pids+=("$!")
-          done
-          for pid in "${pids[@]}"; do
-            wait "$pid"
-          done
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: light-sums-${{ matrix.shard }}
-          path: out/
-
-  light-looks:
-    if: inputs.stage == 'light pointer'
-    needs: light-fit
-    runs-on: ubuntu-24.04
-    timeout-minutes: 90
-    permissions:
-      contents: read
-    strategy:
-      matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7]
-    env:
-      SHARD: ${{ matrix.shard }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
-        with:
-          node-version: 26.13.1
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
-        with:
-          version: "0.13.13"
-          enable-cache: false
-      - run: npm ci
-      - run: uv sync
-      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
-        with:
-          path: data/extracted/calibration
-          key: calibration-${{ hashFiles('data/manifest.json') }}
-          fail-on-cache-miss: true
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
-        with:
-          pattern: light-sums-*
-          path: sums/
-          merge-multiple: true
-      - name: looks
-        run: |
-          set -euo pipefail
-          mkdir -p out crops
-          pids=()
-          for part in 0 1 2 3; do
-            (
-              for frames in every middle; do
-                for as in crops cutouts; do
-                  crops="crops/$frames-$as-$part"
-                  node evals/src/verifier/main.ts looks --frames "$frames" --as "$as" --shard "$((SHARD * 4 + part))" --of 32 --out "$crops"
-                  if [ "$as" = crops ]; then
-                    uv run --locked python -m kickout_lane_jobs.verifier light-looks "$crops" --sums sums/*.npz --out "out/$frames-$as-$SHARD-$part.json"
-                  else
-                    uv run --locked python -m kickout_lane_jobs.verifier old-looks "$crops" --out "out/$frames-$as-$SHARD-$part.json"
-                  fi
-                  rm "$crops.bin"
-                done
-              done
-            ) &
-            pids+=("$!")
-          done
-          for pid in "${pids[@]}"; do
-            wait "$pid"
-          done
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: light-looks-${{ matrix.shard }}
-          path: out/
-
-  light-hits:
-    if: inputs.stage == 'light pointer'
-    needs: light-looks
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
-        with:
-          node-version: 26.13.1
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
-        with:
-          version: "0.13.13"
-          enable-cache: false
-      - run: npm ci
-      - run: uv sync
-      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
-        with:
-          path: data/extracted/calibration
-          key: calibration-${{ hashFiles('data/manifest.json') }}
-          fail-on-cache-miss: true
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
-        with:
-          pattern: light-sums-*
-          path: sums/
-          merge-multiple: true
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
-        with:
-          pattern: light-looks-*
-          path: looks/
-          merge-multiple: true
-      - run: mkdir -p out
-      - name: hits
-        run: |
-          set -euo pipefail
-          for frames in every middle; do
-            echo "$frames frame" | tee -a out/hits.txt
-            node evals/src/verifier/main.ts hits looks/"$frames"-*.json --out "out/pointed-$frames.json" | tee -a out/hits.txt
-          done
-      - run: uv run --locked python -m kickout_lane_jobs.verifier light-pointer out/pointed-every.json --sums sums/*.npz --out out/light-pointer.json
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: light-hits
-          path: out/
-
-  walk-fit:
-    if: inputs.stage == 'light walk'
-    needs: pictures
-    runs-on: ubuntu-24.04
-    timeout-minutes: 90
-    permissions:
-      contents: read
-    strategy:
-      matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
-    env:
-      SHARD: ${{ matrix.shard }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
-        with:
-          node-version: 26.13.1
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
-        with:
-          version: "0.13.13"
-          enable-cache: false
-      - run: npm ci
-      - run: uv sync
-      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
-        with:
-          path: data/extracted/fit
-          key: fit-${{ hashFiles('data/manifest.json') }}
-          fail-on-cache-miss: true
-      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
-        with:
-          path: data/extracted/calibration
-          key: calibration-${{ hashFiles('data/manifest.json') }}
-          fail-on-cache-miss: true
-      - name: crops and light sums
-        run: |
-          set -euo pipefail
-          mkdir -p out crops
-          pids=()
-          for part in 0 1 2 3; do
-            (
-              for of in fit normals; do
-                for as in crops cutouts; do
-                  crops="crops/$of-$as-$part"
-                  node evals/src/verifier/main.ts fit $([ "$of" = normals ] && echo --normals) --as "$as" --shard "$((SHARD * 4 + part))" --of 64 --out "$crops"
-                  uv run --locked python -m kickout_lane_jobs.verifier walk-sums "$crops" --out "out/walk-$of-$as-$SHARD-$part.npz"
-                  rm "$crops.bin"
-                done
-              done
-            ) &
-            pids+=("$!")
-          done
-          for pid in "${pids[@]}"; do
-            wait "$pid"
-          done
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: walk-sums-${{ matrix.shard }}
-          path: out/
-
-  walk-looks:
-    if: inputs.stage == 'light walk'
-    needs: walk-fit
-    runs-on: ubuntu-24.04
-    timeout-minutes: 90
-    permissions:
-      contents: read
-    strategy:
-      matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7]
-    env:
-      SHARD: ${{ matrix.shard }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
-        with:
-          node-version: 26.13.1
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
-        with:
-          version: "0.13.13"
-          enable-cache: false
-      - run: npm ci
-      - run: uv sync
-      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
-        with:
-          path: data/extracted/calibration
-          key: calibration-${{ hashFiles('data/manifest.json') }}
-          fail-on-cache-miss: true
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
-        with:
-          pattern: walk-sums-*
-          path: sums/
-          merge-multiple: true
-      - name: looks
-        run: |
-          set -euo pipefail
-          mkdir -p out crops
-          node evals/src/verifier/main.ts folds --out folds.json
-          pids=()
-          for part in 0 1 2 3; do
-            (
-              for as in crops cutouts; do
-                crops="crops/$as-$part"
-                node evals/src/verifier/main.ts looks --as "$as" --shard "$((SHARD * 4 + part))" --of 32 --out "$crops"
-                uv run --locked python -m kickout_lane_jobs.verifier walk-looks "$crops" --sums sums/*.npz --folds folds.json --out "out/$as-$SHARD-$part.json"
-                rm "$crops.bin"
-              done
-            ) &
-            pids+=("$!")
-          done
-          for pid in "${pids[@]}"; do
-            wait "$pid"
-          done
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: walk-looks-${{ matrix.shard }}
-          path: out/
-
-  walk-hits:
-    if: inputs.stage == 'light walk'
-    needs: walk-looks
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
-        with:
-          node-version: 26.13.1
-      - run: npm ci
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
-        with:
-          pattern: walk-looks-*
-          path: looks/
-          merge-multiple: true
-      - name: hits
-        run: |
-          mkdir -p out
-          node evals/src/verifier/main.ts hits looks/*.json --out out/walk.json | tee out/walk.txt
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: walk-hits
-          path: out/
-
-  turn:
-    if: inputs.stage == 'turn'
-    needs: pictures
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
-        with:
-          node-version: 26.13.1
-      - run: npm ci
-      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
-        with:
-          path: data/extracted/fit
-          key: fit-${{ hashFiles('data/manifest.json') }}
-          fail-on-cache-miss: true
-      - run: |
-          set -euo pipefail
-          mkdir -p out
-          pids=()
-          for part in 0 1 2 3; do
-            node evals/src/verifier/main.ts turn --shard "$part" --of 4 --out "out/turn-$part.json" &
-            pids+=("$!")
-          done
-          for pid in "${pids[@]}"; do
-            wait "$pid"
-          done
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: turn
-          path: out/
-
-  fit-sums:
-    if: inputs.stage == 'fit'
+  sums:
+    if: inputs.stage == 'list'
     needs: pictures
     runs-on: ubuntu-24.04
     timeout-minutes: 120
@@ -420,11 +70,11 @@ jobs:
     strategy:
       matrix:
         category: [candle, capsules, cashew, pcb1]
-        quarter: [0, 1, 2, 3]
+        source: [fit-0, fit-1, fit-2, fit-3, normals]
     env:
       PYTHONPATH: jobs/src:jobs/backbone/src
       CATEGORY: ${{ matrix.category }}
-      QUARTER: ${{ matrix.quarter }}
+      SOURCE: ${{ matrix.source }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -447,106 +97,55 @@ jobs:
         with:
           path: data/extracted/fit
           key: fit-${{ hashFiles('data/manifest.json') }}
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: data/extracted/calibration
+          key: calibration-${{ hashFiles('data/manifest.json') }}
           fail-on-cache-miss: true
       - name: sums
         run: |
           set -euo pipefail
           mkdir -p out crops
-          export OMP_NUM_THREADS=1
           verifier="uv run --locked --project jobs/backbone python -m kickout_lane_backbone.verifier"
           pids=()
           for part in 0 1 2 3; do
             (
-              node evals/src/verifier/main.ts fit --category "$CATEGORY" --shard "$((QUARTER * 4 + part))" --of 16 --out "crops/fit-$part"
-              $verifier sums "crops/fit-$part" --weights "$RUNNER_TEMP/model.safetensors" --out "crops/sums-$part.npz"
+              if [ "$SOURCE" = normals ]; then
+                node evals/src/verifier/main.ts fit --normals --category "$CATEGORY" --shard "$part" --of 4 --out "crops/$part"
+              else
+                node evals/src/verifier/main.ts fit --category "$CATEGORY" --shard "$((${SOURCE#fit-} * 4 + part))" --of 16 --out "crops/$part"
+              fi
+              $verifier sums "crops/$part" --weights "$RUNNER_TEMP/model.safetensors" --out "crops/sums-$part.npz"
+              rm "crops/$part.bin"
             ) &
             pids+=("$!")
           done
           for pid in "${pids[@]}"; do
             wait "$pid"
           done
-          uv run --locked python -m kickout_lane_jobs.verifier join crops/sums-*.npz --out "out/sums-$CATEGORY-$QUARTER.npz"
+          uv run --locked python -m kickout_lane_jobs.verifier join crops/sums-*.npz --out "out/sums-$CATEGORY-$SOURCE.npz"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: sums-${{ matrix.category }}-${{ matrix.quarter }}
+          name: sums-${{ matrix.category }}-${{ matrix.source }}
           path: out/
+          retention-days: 14
 
-  held-out:
-    if: inputs.stage == 'fit'
-    needs: fit-sums
-    runs-on: ubuntu-24.04
-    timeout-minutes: 90
-    permissions:
-      contents: read
-    strategy:
-      matrix:
-        category: [candle, capsules, cashew, pcb1]
-    env:
-      PYTHONPATH: jobs/src:jobs/backbone/src
-      CATEGORY: ${{ matrix.category }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
-        with:
-          node-version: 26.13.1
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
-        with:
-          version: "0.13.13"
-          enable-cache: false
-      - run: npm ci
-      - run: uv sync
-      - run: uv sync --project jobs/backbone
-      - name: weights
-        run: |
-          curl -sSfL -o "$RUNNER_TEMP/model.safetensors" https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k/resolve/76b303ec28c466e9df37f4745dfb7aef20ab87ae/model.safetensors
-          echo "46d2c063b18125884c48937afa4c49e18128869e52e8db96df48bf0a4d7ff697  $RUNNER_TEMP/model.safetensors" | sha256sum -c
-      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
-        with:
-          path: data/extracted/fit
-          key: fit-${{ hashFiles('data/manifest.json') }}
-          fail-on-cache-miss: true
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
-        with:
-          pattern: sums-*
-          path: sums/
-          merge-multiple: true
-      - name: the held-out fifth
-        run: |
-          set -euo pipefail
-          mkdir -p out crops
-          export OMP_NUM_THREADS=1
-          verifier="uv run --locked --project jobs/backbone python -m kickout_lane_backbone.verifier"
-          pids=()
-          for part in 0 1 2 3; do
-            (
-              node evals/src/verifier/main.ts fit --held-out --category "$CATEGORY" --shard "$part" --of 4 --out "crops/held-$part"
-              $verifier looks "crops/held-$part" --weights "$RUNNER_TEMP/model.safetensors" --sums sums/"sums-$CATEGORY"-*.npz --out "out/held-$CATEGORY-$part.json"
-            ) &
-            pids+=("$!")
-          done
-          for pid in "${pids[@]}"; do
-            wait "$pid"
-          done
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: held-out-${{ matrix.category }}
-          path: out/
-
-  clean-looks:
-    if: inputs.stage == 'fit'
-    needs: fit-sums
+  looks:
+    if: inputs.stage == 'list'
+    needs: sums
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     permissions:
       contents: read
     strategy:
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+        category: [candle, capsules, cashew, pcb1]
+        half: [0, 1]
     env:
       PYTHONPATH: jobs/src:jobs/backbone/src
-      SHARD: ${{ matrix.shard }}
+      CATEGORY: ${{ matrix.category }}
+      HALF: ${{ matrix.half }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -572,7 +171,7 @@ jobs:
           fail-on-cache-miss: true
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
-          pattern: sums-*
+          pattern: sums-${{ matrix.category }}-*
           path: sums/
           merge-multiple: true
       - name: looks
@@ -580,13 +179,12 @@ jobs:
           uv run --locked python -m kickout_lane_jobs.verifier join sums/*.npz --out sums.npz
           set -euo pipefail
           mkdir -p out crops
-          export OMP_NUM_THREADS=1
           verifier="uv run --locked --project jobs/backbone python -m kickout_lane_backbone.verifier"
           pids=()
           for part in 0 1 2 3; do
             (
-              node evals/src/verifier/main.ts looks --shard "$((SHARD * 4 + part))" --of 32 --out "crops/looks-$part"
-              $verifier looks "crops/looks-$part" --weights "$RUNNER_TEMP/model.safetensors" --sums sums.npz --out "out/clean-$SHARD-$part.json"
+              node evals/src/verifier/main.ts looks --category "$CATEGORY" --shard "$((HALF * 4 + part))" --of 8 --out "crops/$part"
+              $verifier looks "crops/$part" --weights "$RUNNER_TEMP/model.safetensors" --sums sums.npz --out "out/clean-$CATEGORY-$HALF-$part.json"
             ) &
             pids+=("$!")
           done
@@ -595,5 +193,6 @@ jobs:
           done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: looks-clean-${{ matrix.shard }}
+          name: looks-${{ matrix.category }}-${{ matrix.half }}
           path: out/
+          retention-days: 14

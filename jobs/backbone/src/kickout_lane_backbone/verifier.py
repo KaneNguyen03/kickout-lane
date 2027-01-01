@@ -1,4 +1,5 @@
 import argparse
+import json
 import sys
 from pathlib import Path
 from typing import Any
@@ -8,22 +9,32 @@ import timm
 import torch
 from kickout_lane_backbone.__main__ import MEAN, MODEL, STD
 from kickout_lane_backbone.export import STAGES
-from kickout_lane_jobs.verifier.crops import Crop, cells_of, crops_in
-from kickout_lane_jobs.verifier.pointer import about_crop, batches, write_looks
+from kickout_lane_jobs.verifier.crops import (
+    Crop,
+    batches,
+    cells_of,
+    crops_in,
+    write_looks,
+)
+from kickout_lane_jobs.verifier.light import CELLS, light_map, light_on
 from kickout_lane_jobs.verifier.settings import (
+    AT_FIRST,
+    BY_NAME,
     GRIDS,
-    SETTINGS,
+    Answers,
     empty_sums,
-    learned_settings,
+    good_for,
+    key_of,
     seen_by,
 )
-from kickout_lane_jobs.verifier.statistics import Sums
-from kickout_lane_jobs.verifier.sums import Key, read_sums, save_sums
+from kickout_lane_jobs.verifier.statistics import Good
+from kickout_lane_jobs.verifier.sums import Kept, read_sums, save_sums
 from numpy.typing import NDArray
 from torch.nn.functional import adaptive_avg_pool2d, interpolate
 
 BATCH = 64
 Maps = dict[int, NDArray[np.float32]]
+Asked = dict[str, list[tuple[str, Answers]]]
 
 
 def backbone(weights: Path) -> torch.nn.Module:
@@ -53,56 +64,68 @@ def maps_of(model: torch.nn.Module, crops: list[Crop]) -> Maps:
     ready = ((pixels - MEAN) / STD).transpose(0, 3, 1, 2).astype(np.float32)
     with torch.inference_mode():
         stages = model(torch.from_numpy(ready))
-    return {cells: on_grid(stages, cells) for cells in GRIDS}
+    light = [light_map(crop.pixels, cells_of(crop, CELLS)[0]) for crop in crops]
+    return {
+        cells: np.concatenate(
+            [
+                on_grid(stages, cells),
+                np.stack([light_on(cells, one) for one in light]),
+            ],
+            axis=2,
+        )
+        for cells in GRIDS
+    }
 
 
-def sums_of(model: torch.nn.Module, prefixes: list[Path]) -> dict[Key, Sums]:
-    sums: dict[Key, Sums] = {}
+def sums_of(model: torch.nn.Module, prefixes: list[Path]) -> Kept:
+    sums: Kept = {}
     for prefix in prefixes:
         seen = (crop for crop in crops_in(prefix) if not crop.about["heldOut"])
         for batch in batches(seen, BATCH):
             maps = maps_of(model, batch)
-            kinds = [(c.about["category"], c.about["margin"]) for c in batch]
-            for kind in set(kinds):
-                own = [i for i, other in enumerate(kinds) if other == kind]
-                for cells in GRIDS:
+            for cells in GRIDS:
+                keys = [key_of(crop, cells) for crop in batch]
+                for key in set(keys):
+                    own = [i for i, other in enumerate(keys) if other == key]
                     counted = np.stack([cells_of(batch[i], cells)[1] for i in own])
-                    sums.setdefault((*kind, cells), empty_sums(cells)).add(
+                    sums.setdefault(key, empty_sums(cells)).add(
                         maps[cells][own], counted
                     )
     return sums
 
 
+def asked_in(path: Path | None, categories: set[str]) -> Asked:
+    if path is None:
+        return {name: [(other, AT_FIRST) for other in BY_NAME] for name in categories}
+    told = json.loads(path.read_text(encoding="utf-8"))
+    return {
+        category: [(one["setting"], Answers.named(one["answers"])) for one in every]
+        for category, every in told.items()
+    }
+
+
 def looks_of(
-    model: torch.nn.Module,
-    prefixes: list[Path],
-    sums: dict[Key, Sums],
-    names: list[str],
-    held_out_only: bool,
+    model: torch.nn.Module, prefixes: list[Path], kept: Kept, asked: Asked
 ) -> list[dict[str, Any]]:
-    good = learned_settings(sums)
-    chosen = [setting for setting in SETTINGS if not names or setting.name in names]
+    good: dict[tuple[str, str, Answers, int | None], Good] = {}
     looks = []
     for prefix in prefixes:
-        asked = (
-            crop
-            for crop in crops_in(prefix)
-            if crop.about["heldOut"] or not held_out_only
-        )
-        for batch in batches(asked, BATCH):
+        for batch in batches(crops_in(prefix), BATCH):
             maps = maps_of(model, batch)
             for i, crop in enumerate(batch):
-                found = {
-                    setting.name: seen_by(
-                        good[crop.about["category"], setting.name],
-                        maps[setting.cells][i],
-                        crop,
-                        setting.cells,
-                    ).told()
-                    for setting in chosen
-                    if setting.margin == crop.about["margin"]
-                }
-                looks.append(about_crop(crop) | {"found": found})
+                category, fold = crop.about["category"], crop.about["fold"]
+                found = {}
+                for name, answers in asked[category]:
+                    setting = BY_NAME[name]
+                    if setting.shape != crop.about["shape"]:
+                        continue
+                    key = (category, name, answers, fold)
+                    if key not in good:
+                        good[key] = good_for(kept, category, setting, answers, fold)
+                    seen = seen_by(good[key], maps[setting.cells][i], crop, setting)
+                    found[f"{name} {answers.name}"] = seen.told()
+                if found:
+                    looks.append(crop.told() | {"found": found})
     return looks
 
 
@@ -112,8 +135,7 @@ def main(arguments: list[str]) -> int:
     parser.add_argument("crops", nargs="+", type=Path)
     parser.add_argument("--weights", type=Path, required=True)
     parser.add_argument("--sums", nargs="*", type=Path, default=[])
-    parser.add_argument("--settings", nargs="*", default=[])
-    parser.add_argument("--held-out-only", action="store_true")
+    parser.add_argument("--asked", type=Path)
     parser.add_argument("--out", type=Path, required=True)
     options = parser.parse_args(arguments)
     torch.set_num_threads(1)
@@ -121,14 +143,9 @@ def main(arguments: list[str]) -> int:
     if options.command == "sums":
         save_sums(options.out, sums_of(model, options.crops))
     else:
-        looks = looks_of(
-            model,
-            options.crops,
-            read_sums(options.sums),
-            options.settings,
-            options.held_out_only,
-        )
-        write_looks(options.out, looks)
+        kept = read_sums(options.sums)
+        asked = asked_in(options.asked, {key.category for key in kept})
+        write_looks(options.out, looks_of(model, options.crops, kept, asked))
     print(f"wrote {options.out}")
     return 0
 

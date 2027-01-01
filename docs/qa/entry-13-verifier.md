@@ -39,3 +39,7 @@ Plan entry 13 (`docs/plan.md`, section 7), begun on 1 January 2027 (UTC). PyTorc
 "Outline" in the row above means, for candles and cashews, outside 0.85 of the ellipse in the box, and for capsules and boards the outer 0.15 of the box. A "neighbour" is one that no box named in that frame, mostly one that the frame cut.
 
 **Why five steps more,** written before the run: calibration's normal pictures alone give the boards 11 hits more than the fit, and the two together give none of them back, for there are some twenty of the fit's boards to one of calibration's. So the steps are added in which the two sources weigh alike, and the one with calibration's normal pictures and the full covariance. Light alone again, and nothing else.
+
+**The code of the light readings** is no longer in the tree: the ten first ones stand at `578dd7a`, the walk and the choice at `c6e5d15`, the check of how boards lie at `dd194a9`. Their results are kept, and `data/light-pointer.json` is what is read from now on.
+
+**The second list runs once,** written before it, 16:42 UTC. What it chooses is taken, whatever it is.
