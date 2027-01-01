@@ -40,7 +40,7 @@ type Named = Pick<
   "picture" | "category" | "condition" | "frame" | "at" | "of" | "heldOut"
 >;
 
-const inCrop = (
+export const inCrop = (
   [x, y, w, h]: Box,
   { left, top, size }: Square,
   isTurned: boolean,
