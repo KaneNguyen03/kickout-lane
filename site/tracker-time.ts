@@ -15,7 +15,7 @@ const { readFileSync }: { readFileSync: (path: string) => Uint8Array } =
 const STEPS = 200;
 const PARTS = [1, 4, 18, 40, 80, 160];
 const SHAKEN = [0, 25];
-const FILES = ["track", "tracking", "crops"].map(
+const FILES = ["track", "tracking", "crops", "evidence", "verdict"].map(
   (name) => `core/src/${name}.ts`,
 );
 const { server, address } = await serveChecks();
