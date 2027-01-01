@@ -683,13 +683,25 @@ So the greatest sum leaves the core again. No value broke a property. With the n
 
 **What no property holds now.** Each change was taken out of this tracker, one at a time, and all 17 properties and the test on a harder shake were asked. Going by its own speed at once breaks the new test, and that alone. None breaks without 7, 9, 13 or 15, "better" taken strictly, the second try, the picture's shift or the carried shift, nor with half the window in place of the longest time.
 
+### What is counted besides, after the third reading
+
+1 January 2027, 03:17 UTC. Three readers who had not seen the design read the head `dd4348b`, a fourth tried to refute what they had found, and the coordinator counted all of calibration again and decided what follows. Written anew from these words the step gave the same answer in 985,464 questions on calibration. **The tracker, its numbers, the choice of crops, the candidates, the code that chose, the properties and what was chosen do not change by a byte.** What changes is what the report counts.
+
+**What was missing.** This page says "a phone's rate" and means every fourth or fifth frame of the camera. A phone at its own sum does not play that. At 173 ms a frame the worked frames lie mostly five or six camera frames apart, at 223 ms six or seven, and three of them in a row take longer than the 500 ms of coasting in 0.50 and 0.99 of all cases. Who keeps the number there was told nowhere, and after the look nobody could have told it for test.
+
+**So the numbers are counted at the phone's two sums as well,** 173 and 223 ms, by the schedules that the looks use already, for the tracker and the two simple ones beside it, under the same four conditions and on both kinds of boxes. Every row that the report has now stays as it is, its counts and its intervals. The new rows get a table of their own here, and on the page of test.
+
+**These figures had been seen,** by the readers, by the coordinator and here, before this was written. Kept with bent boxes, at 6 frames a second as published, at 173 ms and at 223 ms: clean capsules 0.894, 0.848 and 0.848; capsules under severe shake 0.795, 0.724 and 0.692; clean candles 0.970, 0.948 and 0.813; candles under severe shake 0.943, 0.892 and 0.775. With right boxes clean belts keep 0.999 to 1.000, and capsules under severe shake 0.964 and 0.941 where it is 0.977 at 6. On clean belts with bent boxes 5 of 400 candles share a number at 173 ms and 63 at 223. Coasting for 750 ms had been counted there too: 0.1066 against 0.1157 at 173 ms, a tie, and 0.1846 against 0.2053 at 223 ms, 0.021 less (0.003 to 0.038). The rule does not ask the coasting time again, and the end was set before these figures were known, so 500 ms stays.
+
 ### How calibration and test are read beside each other
 
 Written before the look, and in the plan's amendment too.
 
 - **A row is called different when test and calibration lie more than three standard errors apart:** 0.77 times the root of the summed squares of the two printed widths. Otherwise the two agree within their spread. A row in which either has no spread is only reported.
 - **What chance does.** Two sets drawn from calibration's own pairs, 3,000 times, each with its own intervals: in 2 of 100 tables at least one of the 23 rows is called different. About 15 rows have a spread, and of these one in six lies outside the other set's own interval; in 89 of 100 tables at least one does. That is no sign.
-- **Answers 1 to 4 stay calibration's, and each number in them gets test's figure beside it,** whether it holds or not. What has no row among the 23 stands in a second table that was fixed with them: the lowest share at each rate, "still" and "centre", the bounds, 125 ms, and the largest gap to the bound.
+- **Answers 1 to 4 stay calibration's, and each number in them gets test's figure beside it,** whether it holds or not. What has no row among the 23 stands in a second table that was fixed with them: the lowest share at each rate, "still" and "centre", the bounds, 125 ms, and the largest gap to the bound. After the third reading it gets more, and the 23 rows and their odds stay as they are: for each of the phone's two sums the share kept of each category on clean belts with bent boxes, kept and shared for the capsules under severe shake on right and on bent boxes, and the candles that share a number on clean belts with bent boxes; the candles' gap under severe drops with the true numbers; and the capsules with enough looks at the phone's sum on bent boxes, with the tracker's numbers and with the true ones.
+- **Two numbers of answer 2 get no figure of test:** the 0.74 and 0.85 of the pictures under severe shake that the quality gate lets through at 7.5 frames a second, for test was not read at that rate.
+- **Eight of the 23 rows can never be called different,** whatever test shows, since calibration has no spread in them: the four of answer 1 with right boxes, where every part keeps its number, cashews and boards at the phone's sum, candles with the second crop, and fair turns. A loss there is told in words, with its count.
 - **"Fewer than half get enough, so a phone does not inspect it"** is asked of both sets. If they disagree, both are told.
 - All other tables of test are published as they come out, on a page of their own.
 
