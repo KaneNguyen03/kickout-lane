@@ -123,7 +123,7 @@ export const verdictsOf = () => {
         if (whole) {
           one.wholeSince ??= at;
           one.couldBeViews += canBeView ? 1 : 0;
-          one.notKnown += canBeView || word ? 0 : 1;
+          one.notKnown += canBeView ? 0 : 1;
           one.stood =
             !moved && at - (one.lastLook?.at ?? at) >= STOOD_FOR - ROUNDING;
         }
@@ -158,8 +158,6 @@ export const verdictsOf = () => {
           one.said = { verdict };
         }
       }
-      const given = one.evidence.views + one.strange;
-      looks.looked(number, given + needsOf(one));
     },
 
     told: (number: number) => {

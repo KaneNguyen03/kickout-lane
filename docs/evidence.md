@@ -138,6 +138,7 @@ On a box on nothing every one of them says "not a known part"; beside that stand
 
 - **Before its first view a part needs four,** as the plan's entry 11 decided, since nobody knows yet whether it is defective. The sentence above says "the fewest further views that can bring either", and that would be three. Every figure that had been seen was counted with four.
 - **A number that the clock holds keeps its reason** until there is a verdict, also if its third look then says "not a known part". After that look it asks for no more crops, as any other.
+- **The gate's word is the reason when fewer than four frames were left,** and not "fewer than it needed". With that, a part whose four views waver was told "blurred" for one held frame, and the reason to mend is the verifier. Found by bending the machine: nothing else had held that part of it.
 - **A look that could not be a view is not taken,** whoever gives it: of a part that has not moved by a quarter of its width, is not whole or was not found, or in a frame that is held or of no known movement. So a caller who wants to look on after a verdict can do so without the machine's help and cannot break the rule.
 - **A ratio that is no number** makes the sum none. There is no verdict after it, no crop is asked for, and the number leaves as HOLD.
 

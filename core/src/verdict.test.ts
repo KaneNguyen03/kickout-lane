@@ -200,6 +200,12 @@ describe("what is said of a number", () => {
       expect(verdicts.told(1)).toMatchObject({ views: 2, sum: 3 });
     });
 
+    it("counts as the place that was looked at last", () => {
+      going([STRANGE]);
+      expect(frame([track(1, at(10 + W / 4 - 1))])).toEqual([]);
+      expect(frame([track(1, at(10 + W / 4))])).toEqual([1]);
+    });
+
     it("is not said while its looks are no more than the views", () => {
       going([unsure, unsure, unsure, STRANGE, STRANGE, STRANGE]);
       expect(said()).toBeNull();
@@ -254,6 +260,7 @@ describe("what is said of a number", () => {
     });
 
     it("too small, before anything that was seen of it", () => {
+      going([STRANGE]);
       for (const x of [10, 100, 200]) {
         frame([track(1, at(x, 50))], { movementKnown: false });
       }
@@ -295,6 +302,18 @@ describe("what is said of a number", () => {
     it("not sure, with four views and no threshold", () => {
       going([unsure, unsure, unsure, unsure]);
       expect(reason()).toBe("not sure");
+    });
+
+    it("not sure, though the gate held a frame besides", () => {
+      frame([track(1, at(10))], { word: "blurred" });
+      going([unsure, unsure, unsure, unsure]);
+      expect(reason()).toBe("not sure");
+    });
+
+    it("the gate's word, when it left fewer than four", () => {
+      frame([track(1, at(10))], { word: "blurred" });
+      going([unsure, unsure, unsure]);
+      expect(reason()).toBe("blurred");
     });
 
     it("did not move, when a second went by since its last view", () => {
