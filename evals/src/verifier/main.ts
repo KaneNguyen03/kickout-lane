@@ -33,6 +33,11 @@ import {
 } from "./pictures.ts";
 import { paintedOver } from "./change.ts";
 import { sheafAt, type Shape, type Sheaf, type Turn } from "./sheaf.ts";
+import type { Seen } from "../evidence/seen.ts";
+import { opaqueName } from "../harness/scenes.ts";
+import { figuresFrom } from "./figures.ts";
+import { framesAskedFor, inspected, type Inspected } from "./inspect.ts";
+import { LEARNED, learnedFrom, type Learned } from "./learned.ts";
 import { RUNS, askedOf, runOf, runsFrom, shapesOf } from "./runs.ts";
 import { tryCrops } from "./trials.ts";
 
@@ -113,6 +118,101 @@ const jobs = (): readonly Job[] => {
   );
 };
 
+const given = () =>
+  rest.filter(
+    (path, i) => path.endsWith(".json") && !rest[i - 1]?.startsWith("--"),
+  );
+const isOfSeen = (path: string) => path.startsWith("seen/");
+const seenSoFar = new Map<string, Seen>();
+const seenFor = ({ entry, condition }: Job) => {
+  if (seenSoFar.size === 0) {
+    for (const one of given()
+      .filter(isOfSeen)
+      .flatMap((path) => readJson<Seen[]>(path))) {
+      seenSoFar.set(one.sequence, one);
+    }
+  }
+  const own = seenSoFar.get(opaqueName(entry, condition));
+  if (!own) {
+    throw new Error(`${entry.id}, ${conditionName(condition)}, was not seen`);
+  }
+  return own;
+};
+
+const inspect = async () => {
+  const byPicture = new Map<string, Look[]>();
+  for (const look of given()
+    .filter((path) => !isOfSeen(path))
+    .flatMap((path) => readJson<Look[]>(path))) {
+    const own = byPicture.get(look.picture) ?? [];
+    byPicture.set(look.picture, own);
+    own.push(look);
+  }
+  const learned = readJson<Record<string, Learned>>(LEARNED);
+  const boxes = option("boxes", "true") === "bent" ? "bent" : "true";
+  const rows: Inspected[] = [];
+  for (const job of jobs()) {
+    const { id, category } = job.entry;
+    const own = learned[category];
+    if (!own) {
+      throw new Error(`nothing was learned for ${category}`);
+    }
+    rows.push(
+      ...(await inspected(
+        job,
+        boxes,
+        seenFor(job),
+        byPicture.get(id) ?? [],
+        runOf(category),
+        own,
+      )),
+    );
+  }
+  files.writeFileSync(
+    option("out", "inspected.json"),
+    `[\n${rows.map((row) => JSON.stringify(row)).join(",\n")}\n]\n`,
+  );
+};
+
+const learn = () => {
+  const category = option("category", "");
+  const { all, folds, what } = runOf(category);
+  const [held, looked] = [true, false].map((isHeld) =>
+    given()
+      .filter(
+        (path) => (path.split("/").pop() ?? "").startsWith("held-") === isHeld,
+      )
+      .flatMap((path) => readJson<Look[]>(path)),
+  );
+  const learned = learnedFrom(category, looked ?? [], held ?? [], {
+    all,
+    folds,
+    what,
+  });
+  say(JSON.stringify(learned));
+  writeJson(option("out", "learned.json"), { [category]: learned });
+};
+
+const figures = () => {
+  const category = option("category", "");
+  const learned = readJson<Record<string, Learned>>(LEARNED)[category];
+  const byKind: Record<string, Look[]> = {};
+  for (const path of given()) {
+    const name = (path.split("/").pop() ?? "").split(`-${category}-`)[0] ?? "";
+    const own = (byKind[name] ??= []);
+    for (const look of readJson<Look[]>(path)) {
+      own.push(look);
+    }
+  }
+  if (!learned) {
+    throw new Error(`nothing was learned for ${category}`);
+  }
+  writeJson(
+    option("out", "figures.json"),
+    figuresFrom(category, byKind, runOf(category), learned),
+  );
+};
+
 const looks = async () => {
   const sheaf = sheafAt(option("out", "crops"));
   const holes = holesOf();
@@ -127,6 +227,9 @@ const looks = async () => {
           ),
       (part) => holes.get(job.entry.id)?.get(part) ?? [],
       cutsInto(sheaf),
+      isAsked("for-the-machine")
+        ? (plan) => framesAskedFor(plan, seenFor(job))
+        : undefined,
     );
   }
   say(`${sheaf.close()} crops of calibration`);
@@ -170,11 +273,6 @@ const choose = () => {
   );
   writeJson(option("out", "choice.json"), { choice: told, pointed });
 };
-
-const given = () =>
-  rest.filter(
-    (path, i) => path.endsWith(".json") && !rest[i - 1]?.startsWith("--"),
-  );
 
 const point = () => {
   const read = given().flatMap((path) => readJson<Look[]>(path));
@@ -267,6 +365,9 @@ const tables = () => {
 const commands: Readonly<Record<string, () => void | Promise<void>>> = {
   fit,
   looks,
+  inspect,
+  learn,
+  figures,
   tries,
   choose,
   point,

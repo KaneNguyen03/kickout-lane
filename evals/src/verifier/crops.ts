@@ -17,6 +17,7 @@ import {
   turned,
   type Box,
   type Condition,
+  type Plan,
   type Region,
   type Rgb,
 } from "@kickout-lane/core";
@@ -252,6 +253,8 @@ export const everyLook = async (
   sizes: readonly (number | null)[],
   holeIn: (part: number) => readonly Box[],
   cuts: Cut,
+  framesOf: (plan: Plan) => Promise<readonly number[]> = (plan) =>
+    LINES.phone.at.worked(plan),
 ) => {
   const { entry, condition } = job;
   const plan = planFor(entry, condition);
@@ -259,7 +262,7 @@ export const everyLook = async (
   const belt = beltOf(job, kind);
   const isLook = ({ box }: { readonly box: Box }) =>
     liesInside(box) && box[2] >= NARROWEST;
-  for (const frame of await LINES.phone.at.worked(plan)) {
+  for (const frame of await framesOf(plan)) {
     const handed = belt.frames.get(frame)?.handed ?? [];
     const shown = handed.some(isLook)
       ? frameAt(plan, scaled, boxesOf(entry), frame)

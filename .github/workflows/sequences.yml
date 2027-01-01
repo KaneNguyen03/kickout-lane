@@ -20,6 +20,7 @@ on:
           - the verifier's three questions
           - light with spoiled frames
           - the verifier's scores
+          - the verifier behind the machine
       shifts:
         description: For the tracker, the evidence or the verifier's questions, a run whose reading is taken instead of made again
         type: string
@@ -398,3 +399,12 @@ jobs:
     uses: ./.github/workflows/verifier.yml
     with:
       stage: scores
+
+  verifier-machine:
+    if: inputs.make == 'the verifier behind the machine'
+    permissions:
+      actions: read
+      contents: read
+    uses: ./.github/workflows/verifier.yml
+    with:
+      stage: machine

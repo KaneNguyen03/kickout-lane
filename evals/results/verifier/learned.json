@@ -1,0 +1,6 @@
+{
+"candle": {"folds":[{"slope":0.179411,"height":-2.31361,"limit":4.8056},{"slope":0.186978,"height":-2.24309,"limit":5.0157},{"slope":0.192178,"height":-2.33031,"limit":4.897},{"slope":0.193428,"height":-2.20016,"limit":4.9396},{"slope":0.192352,"height":-2.30297,"limit":4.9605}],"all":{"slope":0.187838,"height":-2.27113,"limit":4.9096}},
+"capsules": {"folds":[{"slope":0.214543,"height":-2.94335,"limit":14.685},{"slope":0.0613591,"height":-1.07031,"limit":20.5297},{"slope":0.173682,"height":-2.41283,"limit":14.6145},{"slope":0.0479873,"height":-0.851896,"limit":22.2567},{"slope":0.0306501,"height":-0.529845,"limit":22.4369}],"all":{"slope":0.0426413,"height":-0.750684,"limit":22.3449}},
+"cashew": {"folds":[{"slope":0.119543,"height":-1.50192,"limit":3.1926},{"slope":0.130603,"height":-1.44628,"limit":3.09},{"slope":0.141212,"height":-1.64434,"limit":3.1904},{"slope":0.109652,"height":-1.39249,"limit":3.1813},{"slope":0.111607,"height":-1.3519,"limit":3.106}],"all":{"slope":0.120976,"height":-1.45512,"limit":3.1369}},
+"pcb1": {"folds":[{"slope":0.185615,"height":-1.41754,"limit":3.2445},{"slope":0.169805,"height":-1.28271,"limit":3.2735},{"slope":0.327128,"height":-2.18524,"limit":3.3395},{"slope":0.162778,"height":-1.29242,"limit":3.1119},{"slope":0.130294,"height":-1.00516,"limit":3.1404}],"all":{"slope":0.177829,"height":-1.33743,"limit":3.1792}}
+}

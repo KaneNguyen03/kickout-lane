@@ -20,7 +20,7 @@ import type {
 import { qualityFrom } from "../quality/marks.ts";
 import { beltOf, type Belt, type Kind } from "../tracker/boxes.ts";
 import { PLAYED, RATES, type Schedule } from "../tracker/worked.ts";
-import { truthOf, type Scorer, type Truth } from "./scorers.ts";
+import { truthOf, type At, type Scorer, type Truth } from "./scorers.ts";
 import type { Seen, SeenAt } from "./seen.ts";
 
 const [CAMERA = PLAYED.laptop] = RATES;
@@ -50,6 +50,7 @@ export type Followed = {
 };
 export type OfNumber = Gone & {
   readonly lookedAt: readonly (readonly number[])[];
+  readonly looks: readonly At[];
   readonly mostlyOnNothing: boolean;
 };
 export type Judged = {
@@ -142,13 +143,14 @@ export const judged = (
     tracked,
     atTheEnd,
   }: Followed,
-  scorer: Scorer,
+  scorer: Pick<Scorer, "looking">,
   draw = 0,
 ): Judged => {
   const verdicts = verdictsOf();
   const eye = scorer.looking(truth, `${line.name}, ${boxes}`, draw);
   const gone = new Map<number, Gone>();
   const lookedAt = new Map<number, (readonly number[])[]>();
+  const looks = new Map<number, At[]>();
   const boxesOf = new Map<number, { on: number; nothing: number }>();
   const leave = (ended: readonly number[]) => {
     verdicts.leave(ended).forEach((one) => gone.set(one.number, one));
@@ -159,9 +161,8 @@ export const judged = (
       between: null,
       ended: [],
     };
-    const partsIn = new Map(
-      belt.frames.get(frame)?.handed.map(({ box, of }) => [box, of]),
-    );
+    const handedIn = belt.frames.get(frame)?.handed ?? [];
+    const partsIn = new Map(handedIn.map(({ box, of }) => [box, of]));
     const movement = seen.movementKnown[i] === "1" ? [] : ["moving" as const];
     const chosen = verdicts.choose(
       { tracks, between },
@@ -176,7 +177,12 @@ export const judged = (
       own.on += found ? 1 : 0;
       own.nothing += found && parts.length === 0 ? 1 : 0;
       if (chosen.includes(number)) {
-        verdicts.looked(number, eye(parts));
+        const at = {
+          frame,
+          handed: handedIn.findIndex((one) => one.box === box),
+        };
+        verdicts.looked(number, eye(parts, at));
+        looks.set(number, [...(looks.get(number) ?? []), at]);
         lookedAt.set(number, [...(lookedAt.get(number) ?? []), parts]);
       }
     }
@@ -218,6 +224,7 @@ export const judged = (
       return {
         ...one,
         lookedAt: lookedAt.get(one.number) ?? [],
+        looks: looks.get(one.number) ?? [],
         mostlyOnNothing: 2 * nothing > on,
       };
     }),

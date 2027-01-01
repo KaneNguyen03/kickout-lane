@@ -556,3 +556,100 @@ jobs:
           name: scores-${{ matrix.category }}-${{ matrix.quarter }}
           path: out/
           retention-days: 14
+
+  machine:
+    if: inputs.stage == 'machine'
+    needs: pictures
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    permissions:
+      actions: read
+      contents: read
+    strategy:
+      matrix:
+        category: [candle, capsules, cashew, pcb1]
+        quarter: [0, 1, 2, 3]
+    env:
+      PYTHONPATH: jobs/src:jobs/backbone/src
+      CATEGORY: ${{ matrix.category }}
+      QUARTER: ${{ matrix.quarter }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26.13.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.13.13"
+          enable-cache: false
+      - run: npm ci
+      - run: uv sync
+      - run: uv sync --project jobs/backbone
+      - name: weights
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/model.safetensors" https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k/resolve/76b303ec28c466e9df37f4745dfb7aef20ab87ae/model.safetensors
+          echo "46d2c063b18125884c48937afa4c49e18128869e52e8db96df48bf0a4d7ff697  $RUNNER_TEMP/model.safetensors" | sha256sum -c
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: data/extracted/calibration
+          key: calibration-${{ hashFiles('data/manifest.json') }}
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: "*sums-${{ matrix.category }}-*"
+          path: sums/
+          merge-multiple: true
+          run-id: ${{ matrix.category == 'capsules' && '53169369059' || '53178842272' }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: seen-*
+          path: seen/
+          merge-multiple: true
+          run-id: 53105493290
+          github-token: ${{ github.token }}
+      - name: verdicts
+        run: |
+          set -euo pipefail
+          mkdir -p out crops
+          main="node evals/src/verifier/main.ts"
+          what="$($main what-runs --category "$CATEGORY")"
+          shapes="$($main shapes-that-run --category "$CATEGORY")"
+          $main asked-that-run --category "$CATEGORY" --out asked.json
+          uv run --locked python -m kickout_lane_jobs.verifier join sums/*.npz --out sums.npz
+          mapfile -t conditions < <(echo clean; $main conditions)
+          pids=()
+          for part in 0 1 2 3; do
+            (
+              set -e
+              shard=(--category "$CATEGORY" --shard "$((QUARTER * 4 + part))" --of 16)
+              verdicts() {
+                local name="$1" at="crops/$part-$1"
+                shift
+                $main looks "${shard[@]}" --for-the-machine --shapes "$shapes" --out "$at" "$@" seen/*.json
+                if [ "$what" = light ]; then
+                  uv run --locked python -m kickout_lane_jobs.verifier light "$at" --sums sums.npz --out "$at-looks.json"
+                else
+                  uv run --locked --project jobs/backbone python -m kickout_lane_backbone.verifier looks "$at" --weights "$RUNNER_TEMP/model.safetensors" --sums sums.npz --asked asked.json --out "$at-looks.json"
+                fi
+                rm "$at.bin" "$at.jsonl"
+                $main inspect "${shard[@]}" --out "out/$name-$CATEGORY-$QUARTER-$part.json" "$@" "$at-looks.json" seen/*.json
+                rm "$at-looks.json"
+              }
+              for condition in "${conditions[@]}"; do
+                verdicts "$condition" --condition "$condition"
+              done
+              verdicts bent --boxes bent
+            ) &
+            pids+=("$!")
+          done
+          for pid in "${pids[@]}"; do
+            wait "$pid"
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: verdicts-${{ matrix.category }}-${{ matrix.quarter }}
+          path: out/
+          retention-days: 14
