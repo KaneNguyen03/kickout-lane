@@ -41,6 +41,12 @@ class Sums:
             flat = values.reshape(-1, features)
             self.second += flat.T @ flat
 
+    def weighing(self, total: float) -> "Sums":
+        share = total / self.count.max()
+        return Sums(
+            self.count * share, self.first * share, self.second * share, self.each
+        )
+
     def joined(self, other: "Sums") -> "Sums":
         if self.each != other.each:
             raise ValueError("sums for each cell and for all do not add up")

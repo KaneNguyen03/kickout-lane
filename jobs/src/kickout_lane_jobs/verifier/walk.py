@@ -31,12 +31,14 @@ class Step:
     covariance: str
     smooth: bool
     shape: str
+    alike: bool = False
 
 
+BOTH = ("fit", "normals")
 WALK = (
     Step("3 on the belt", ("normals",), "own", "spread", False, "box"),
     Step("4 from the fit", ("fit",), "own", "spread", False, "box"),
-    Step("4b from both", ("fit", "normals"), "own", "spread", False, "box"),
+    Step("4b from both", BOTH, "own", "spread", False, "box"),
     Step("5 and smaller", ("fit",), "both", "spread", False, "box"),
     Step("6 covariance", ("fit",), "both", "full", False, "box"),
     Step("7 smoothed", ("fit",), "both", "full", True, "box"),
@@ -44,10 +46,15 @@ WALK = (
     Step("square first", ("fit",), "own", "spread", False, "square"),
     Step("square, covariance", ("fit",), "own", "full", False, "square"),
     Step("end, from normals", ("normals",), "both", "full", True, "square"),
-    Step("end, from both", ("fit", "normals"), "both", "full", True, "square"),
+    Step("end, from both", BOTH, "both", "full", True, "square"),
     Step("end, own size", ("fit",), "own", "full", True, "square"),
     Step("end, spread alone", ("fit",), "both", "spread", True, "square"),
     Step("end, not smoothed", ("fit",), "both", "full", False, "square"),
+    Step("normals, covariance", ("normals",), "both", "full", False, "box"),
+    Step("alike, spread", BOTH, "own", "spread", False, "box", alike=True),
+    Step("alike, covariance", BOTH, "both", "full", False, "box", alike=True),
+    Step("alike, smoothed", BOTH, "both", "full", True, "box", alike=True),
+    Step("end, alike", BOTH, "both", "full", True, "square", alike=True),
 )
 
 
@@ -112,20 +119,31 @@ def read_walk(paths: list[Path]) -> dict[Key, Sums]:
     return joined
 
 
-def sums_for(step: Step, sums: dict[Key, Sums], category: str, fold: int) -> Sums:
-    asked = [
-        own
-        for (other, its_fold, shape, own_size), own in sums.items()
-        if other == category
-        and shape == step.shape
-        and (own_size or step.sizes == "both")
-        and ("fit" if its_fold == NO_FOLD else "normals") in step.pictures
-        and its_fold != fold
-    ]
-    total = asked[0]
-    for own in asked[1:]:
+def together(every: list[Sums]) -> Sums:
+    total = every[0]
+    for own in every[1:]:
         total = total.joined(own)
     return total
+
+
+def sums_for(step: Step, sums: dict[Key, Sums], category: str, fold: int) -> Sums:
+    by_source = [
+        together(
+            [
+                own
+                for (other, its_fold, shape, own_size), own in sums.items()
+                if other == category
+                and shape == step.shape
+                and (own_size or step.sizes == "both")
+                and (its_fold == NO_FOLD) == (source == "fit")
+                and its_fold != fold
+            ]
+        )
+        for source in step.pictures
+    ]
+    if step.alike:
+        by_source = [own.weighing(1000.0) for own in by_source]
+    return together(by_source)
 
 
 def spread_alone(sums: Sums) -> Good:

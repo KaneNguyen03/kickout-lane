@@ -358,6 +358,14 @@ def test_the_walk_leaves_the_fold_of_the_picture_out_and_ends_at_the_spot(
         for name in ("3 on the belt", "4 from the fit", "4b from both", "5 and smaller")
     }
     assert list(counts.values()) == [24, 12, 36, 24]
+    alike = sums_for(by_name["alike, spread"], sums, "drawn", 1)
+    assert alike.count.max() == pytest.approx(2000)
+    apart = [
+        sums_for(by_name[name], sums, "drawn", 1)
+        for name in ("3 on the belt", "4 from the fit")
+    ]
+    middle = sum(own.first[400] / own.count[400] for own in apart) / 2
+    assert np.allclose(alike.first[400] / alike.count[400], middle)
     shown = write(tmp_path / "looks", both(1, spot=True)[::2])
     found: dict[str, int] = {}
     for look in walk_looks([shown], sums, tmp_path, folds):
