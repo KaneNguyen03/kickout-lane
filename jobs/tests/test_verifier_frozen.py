@@ -1,4 +1,5 @@
 import json
+from itertools import product
 from pathlib import Path
 from typing import Any
 
@@ -49,8 +50,12 @@ def about(**more: object) -> dict[str, Any]:
     } | more
 
 
-@pytest.mark.parametrize("told", ["c14-box ynn", "p28-square nyn"])
-def test_a_network_written_out_sees_as_it_did(tmp_path: Path, told: str) -> None:
+@pytest.mark.parametrize(
+    ("told", "middle"), [("c14-box ynn", 4.0), ("p28-square nyn", 3.5)]
+)
+def test_a_network_written_out_sees_as_it_did(
+    tmp_path: Path, told: str, middle: float
+) -> None:
     random = np.random.default_rng(1)
     setting = BY_NAME[told.split(" ")[0]]
     places = setting.cells**2
@@ -60,17 +65,20 @@ def test_a_network_written_out_sees_as_it_did(tmp_path: Path, told: str) -> None
         return 3 + random.normal(0, 1, (crops, places, FEATURES)) @ mixing
 
     kept: Kept = {}
-    for fold in (THE_FIT, 0):
-        key = Key("drawn", setting.shape, setting.cells, fold, False, False)
+    for fold, (spoiled, small, more) in product(
+        (THE_FIT, 0), ((False, False, 0.0), (True, False, 2.0), (False, True, 1.0))
+    ):
+        key = Key("drawn", setting.shape, setting.cells, fold, spoiled, small)
         kept[key] = empty_sums(setting.cells)
         for _ in range(4):
-            kept[key].add(drawn(60), np.ones((60, places), dtype=np.bool_))
+            kept[key].add(drawn(30) + more, np.ones((30, places), dtype=np.bool_))
     path = tmp_path / "network.json"
     path.write_text(json.dumps(network_told(kept, "drawn", told, 16)), "utf-8")
     stored, exact = network_in(path), network_from(kept, "drawn", told)
     assert (stored.category, stored.told) == ("drawn", told)
     assert stored.name == f"network {setting.name}"
     assert stored.good.mean.shape == (places, DEEP)
+    assert stored.good.mean.mean() == pytest.approx(middle, abs=0.05)
     pixels = np.zeros((SIDE, SIDE, 3), dtype=np.uint8)
     crop = Crop(about(shape=setting.shape), pixels)
     looks: list[dict[str, Any]] = []

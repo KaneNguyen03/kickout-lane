@@ -51,3 +51,42 @@ The look prints both readers in all four categories, so there is a file for each
 **The trial,** written before it, 21:04 UTC. The whole look on calibration, with what would be frozen, to see that it runs through, that its report has the rows and no others, and how long it takes. **Its figures are of no worth and are printed nowhere:** setting, statistics and ratio have seen these pictures. Two of its counts can be held against the page all the same, since neither rests on what was learned: how many parts and looks there are.
 
 That trial, run 53199425912 at `6075b39`, was stopped at 21:37 UTC, before any report: the reading had come back, and the code it ran was about to change. **It is made again** with the code after the third change, run 53203637384 at `4fa88ef`.
+
+## Every gate of the look and of the mends red once
+
+Each fault was planted alone, its tests were run, and the file was put back byte for byte. All 30 turn red, 21:59 UTC.
+
+| Fault                                                 | In                                               | Red in                                                                     |
+| ----------------------------------------------------- | ------------------------------------------------ | -------------------------------------------------------------------------- |
+| A changed file does not close test                    | `evals/src/verifier/look/frozen.ts`              | `evals/src/verifier/look/look.test.ts`                                     |
+| A hash named in another amendment opens test          | `evals/src/verifier/look/frozen.ts`              | `evals/src/verifier/look/look.test.ts`                                     |
+| A missing file does not close test                    | `evals/src/verifier/look/frozen.ts`              | `evals/src/verifier/look/look.test.ts`                                     |
+| A second look is allowed                              | `evals/src/verifier/look/frozen.ts`              | `evals/src/verifier/look/look.test.ts`                                     |
+| An unknown set is read                                | `evals/src/verifier/look/frozen.ts`              | `evals/src/verifier/look/look.test.ts`                                     |
+| Python's imports are not followed                     | `evals/src/verifier/look/frozen.ts`              | `evals/src/verifier/look/look.test.ts`                                     |
+| The core is not followed                              | `evals/src/verifier/look/frozen.ts`              | `evals/src/verifier/look/look.test.ts`                                     |
+| The report has an eleventh row                        | `evals/src/verifier/look/report.ts`              | `evals/src/verifier/look/look.test.ts`                                     |
+| Two rows of the report change places                  | `evals/src/verifier/look/report.ts`              | `evals/src/verifier/look/look.test.ts`                                     |
+| A report is made of half the verdicts                 | `evals/src/verifier/look/report.ts`              | `evals/src/verifier/look/look.test.ts`                                     |
+| A missing reading does not stop the report            | `evals/src/verifier/look/report.ts`              | `evals/src/verifier/look/look.test.ts`                                     |
+| Another network is read                               | `evals/src/verifier/look/readers.ts`             | `evals/src/verifier/look/look.test.ts`                                     |
+| Light is read where the network runs                  | `evals/src/verifier/look/readers.ts`             | `evals/src/verifier/look/look.test.ts`                                     |
+| A picture of test gets a fold of calibration          | `evals/src/verifier/crops.ts`                    | `evals/src/verifier/learned.test.ts`                                       |
+| A picture that nobody knows is passed over            | `evals/src/verifier/learned.ts`                  | `evals/src/verifier/learned.test.ts`, `evals/src/verifier/figures.test.ts` |
+| The nearest part is taken for the defective one       | `evals/src/verifier/figures.ts`                  | `evals/src/verifier/figures.test.ts`                                       |
+| The same behind the machine                           | `evals/src/verifier/inspect.ts`                  | `evals/src/verifier/inspect.test.ts`                                       |
+| The signs are read one look late                      | `evals/src/verifier/figures.ts`                  | `evals/src/verifier/figures.test.ts`                                       |
+| The looks are followed backwards                      | `evals/src/verifier/figures.ts`                  | `evals/src/verifier/figures.test.ts`                                       |
+| Parts with five looks are followed too                | `evals/src/verifier/figures.ts`                  | `evals/src/verifier/figures.test.ts`                                       |
+| A strange look counts for the sum                     | `evals/src/verifier/figures.ts`                  | `evals/src/verifier/figures.test.ts`                                       |
+| Looks that are missing at a size are not missed       | `evals/src/verifier/figures.ts`                  | `evals/src/verifier/figures.test.ts`                                       |
+| Turned looks teach the ratio                          | `evals/src/verifier/learned.ts`                  | `evals/src/verifier/learned.test.ts`                                       |
+| Bent boxes teach the ratio                            | `evals/src/verifier/learned.ts`                  | `evals/src/verifier/learned.test.ts`                                       |
+| An interval on the page is changed by hand            | `docs/verifier.md`                               | `evals/src/verifier/page.test.ts`                                          |
+| A sign in the answer is changed by hand               | `docs/verifier.md`                               | `evals/src/verifier/page.test.ts`                                          |
+| Light keeps a hundredth of each number's own variance | `jobs/src/kickout_lane_jobs/verifier/pointer.py` | `jobs/tests/test_verifier.py`                                              |
+| The whitening is turned over                          | `jobs/src/kickout_lane_jobs/verifier/network.py` | `jobs/tests/test_verifier_frozen.py`                                       |
+| The network learns from spoiled frames unasked        | `jobs/src/kickout_lane_jobs/verifier/network.py` | `jobs/tests/test_verifier_frozen.py`                                       |
+| Light reads every crop                                | `jobs/src/kickout_lane_jobs/verifier/frozen.py`  | `jobs/tests/test_verifier_frozen.py`                                       |
+
+**Two were green at first.** The test behind the machine read a picture whose nearest part is never looked at, and the network's test had no spoiled and no small crops to choose between. Both tests see it now. A third, a reading of clean belts taken as none, was no fault, for the next line stops at the same thing; the one in the table takes its place.

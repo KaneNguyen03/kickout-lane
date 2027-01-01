@@ -135,18 +135,21 @@ describe("the verifier behind the machine", () => {
   });
 
   it("takes the manifest's word on which part is defective, and not the nearest part", async () => {
-    const entry = entriesOf("calibration").find(
-      ({ id }) => id === "capsules/anomaly/063",
+    const unmarked = entriesOf("calibration").filter(
+      ({ category, label, defective }) =>
+        category === "capsules" &&
+        label === "anomaly" &&
+        !defective.some(Boolean),
     );
-    if (!entry) {
-      throw new Error("no such picture");
+    expect(unmarked).toHaveLength(4);
+    for (const entry of unmarked) {
+      const job: Job = { entry, condition: { kind: "clean" } };
+      expect(truthOf(job).defective.some(Boolean)).toBe(true);
+      const [row] = await looksAt(job, (_, cell) => [cell, 12, 1]);
+      expect(row?.parts.length).toBeGreaterThan(0);
+      expect(row?.parts.some(({ bad }) => bad)).toBe(false);
+      expect(row?.parts.every(({ least }) => least === null)).toBe(true);
     }
-    const job: Job = { entry, condition: { kind: "clean" } };
-    expect(truthOf(job).defective.some(Boolean)).toBe(true);
-    const [row] = await looksAt(job, (_, cell) => [cell, 12, 1]);
-    expect(row?.parts.length).toBeGreaterThan(0);
-    expect(row?.parts.some(({ bad }) => bad)).toBe(false);
-    expect(row?.parts.every(({ least }) => least === null)).toBe(true);
   });
 
   it("refuses a look that was never made", async () => {
