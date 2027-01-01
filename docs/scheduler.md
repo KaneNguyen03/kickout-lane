@@ -227,6 +227,7 @@ Call `framesOfVideo` or `framesOfCamera` anew for each source, and what it retur
   - "Can still reach one" needs a forecast of how long a part stays whole, in frames that will be worked and not in the camera's (N56 of the closing review).
   - The harness refuses a HOLD whose reason it does not know: "not enough looks" needs its line in `HOLD_REASONS` (`evals/src/harness/types.ts`) first, and the plan's section 2 names the reasons.
   - The gates are read at no cost, so print the coverage at the phone's cost beside them.
+  - Built as [tracker.md](tracker.md) says. `takeTurns` stays as the fair turns that stand beside it there.
 - **Entries 12 and 13.** A verdict needs three or four looks, so who gets the crops decides who can get a verdict at all.
 - **Entry 14, the verifier's export.** A frame asks for `rung.crops` crops, one or two, and that can change between two frames. Its head is timed inside the verifier's stage.
 - **Entry 15, the locator.** `rung.width` is 416, 320 or 256 px and can change between two frames. Reading the cloth is part of its stage. The step to 256 px is the last one before the line stops.

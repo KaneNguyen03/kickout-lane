@@ -4,6 +4,7 @@ type FileSystem = {
   writeFileSync: (path: string | number, data: string | Uint8Array) => void;
   mkdirSync: (path: string, options: { recursive: boolean }) => void;
   existsSync: (path: string) => boolean;
+  statSync: (path: string) => { readonly mtime: Date };
 };
 
 type Digest = {

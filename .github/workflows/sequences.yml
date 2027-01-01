@@ -11,6 +11,13 @@ on:
           - hashes
           - quality of calibration
           - time of the quality gate
+          - the tracker on calibration
+          - the tracker on test
+          - time of the tracker
+      shifts:
+        description: For the tracker, a run whose shifts are taken instead of read again
+        type: string
+        default: ""
 
 permissions: {}
 
@@ -24,7 +31,7 @@ env:
 
 jobs:
   calibration:
-    if: inputs.make != 'time of the quality gate'
+    if: "!startsWith(inputs.make, 'time of')"
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     permissions:
@@ -143,8 +150,117 @@ jobs:
           name: quality-${{ matrix.shard }}
           path: out/
 
+  shifts:
+    if: startsWith(inputs.make, 'the tracker on') && inputs.shifts == ''
+    needs: calibration
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    env:
+      SHARD: ${{ matrix.shard }}
+      SET: ${{ inputs.make == 'the tracker on test' && 'test' || 'calibration' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26.13.1
+      - run: npm ci
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: data/extracted/calibration
+          key: calibration-${{ hashFiles('data/manifest.json') }}
+          fail-on-cache-miss: true
+      - name: read the picture's shift between the worked frames
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          pids=()
+          for part in 0 1 2 3; do
+            node evals/src/tracker/main.ts shifts --set "$SET" --shard "$((SHARD * 4 + part))" --of 32 --out "out/shifts-$SHARD-$part.json" &
+            pids+=("$!")
+          done
+          for pid in "${pids[@]}"; do
+            wait "$pid"
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: shifts-${{ matrix.shard }}
+          path: out/
+
+  choice:
+    if: always() && inputs.make == 'the tracker on calibration' && (inputs.shifts != '' || needs.shifts.result == 'success')
+    needs: shifts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26.13.1
+      - run: npm ci
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: shifts-*
+          path: shifts/
+          merge-multiple: true
+          run-id: ${{ inputs.shifts || github.run_id }}
+          github-token: ${{ github.token }}
+      - run: mkdir -p out
+      - name: choose the tracker by the rule
+        run: |
+          set -euo pipefail
+          node evals/src/tracker/main.ts choose --workers 4 --out out/choice.json shifts/*.json | tee out/choice.txt
+      - run: node evals/src/tracker/main.ts report --choice out/choice.json --commit "$GITHUB_SHA" --out out/calibration.json shifts/*.json
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: choice
+          path: out/
+
+  tracker-on-test:
+    if: always() && inputs.make == 'the tracker on test' && (inputs.shifts != '' || needs.shifts.result == 'success')
+    needs: shifts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26.13.1
+      - run: npm ci
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: shifts-*
+          path: shifts/
+          merge-multiple: true
+          run-id: ${{ inputs.shifts || github.run_id }}
+          github-token: ${{ github.token }}
+      - run: mkdir -p out
+      - run: node evals/src/tracker/main.ts report --set test --commit "$GITHUB_SHA" --out out/test.json shifts/*.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: tracker-on-test
+          path: out/
+
   time:
-    if: inputs.make == 'time of the quality gate'
+    if: startsWith(inputs.make, 'time of')
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -162,4 +278,7 @@ jobs:
           node-version: 26.13.1
       - run: npm ci
       - run: lscpu | grep "Model name"
-      - run: node site/gate-time.ts
+      - if: inputs.make == 'time of the quality gate'
+        run: node site/gate-time.ts
+      - if: inputs.make == 'time of the tracker'
+        run: node site/tracker-time.ts
