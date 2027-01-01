@@ -105,3 +105,34 @@ describe("the choice of a setting", () => {
     expect(split).toMatchObject({ agree: false, taken: smallestOf(chosen) });
   });
 });
+
+describe("a fold", () => {
+  it("chooses without its own pictures", () => {
+    const own = (fold: number) => (pair: string) => foldOf(pair) === fold;
+    const pairs = Array.from({ length: 60 }, (_, i) => `pair ${i}`);
+    const read: Read = new Map(
+      SMALLEST_FIRST.map((name) => [
+        name,
+        pairs.map((pair) => ({
+          pair,
+          hit: name === (own(2)(pair) ? "c14-square" : "p28-box"),
+          within: null,
+        })),
+      ]),
+    );
+    const { folds } = choiceOf(read);
+    expect(folds[2]?.taken).toBe("p28-box");
+    const without = choiceOf(
+      new Map(
+        [...read].map(([name, pictures]) => [
+          name,
+          pictures.map((one) =>
+            own(2)(one.pair) ? { ...one, hit: !one.hit } : one,
+          ),
+        ]),
+      ),
+    );
+    expect(without.folds[2]).toEqual(folds[2]);
+    expect(chosenOn(read, own(2)).taken).toBe("c14-square");
+  });
+});

@@ -13,6 +13,7 @@ import {
   type Questions,
 } from "./answered.ts";
 import { CHOSEN_POINTER, pointerTable } from "./tables.ts";
+import { everyTable, readReport } from "./report.ts";
 import { RUNS, runsFrom } from "./runs.ts";
 import { hitsIn, walkTable } from "./walk.ts";
 
@@ -66,6 +67,90 @@ describe("what is written of the light pointer", () => {
         .map((row) => row.join("|"))
         .filter((row) => !rows.includes(row)),
     ).toEqual([]);
+  });
+
+  it("the page holds every table of the answer", () => {
+    const rows = rowsOf(page);
+    const tables = everyTable();
+    expect(tables).toHaveLength(17);
+    expect(
+      tables
+        .flat()
+        .map((row) => row.join("|"))
+        .filter((row) => !rows.includes(row)),
+    ).toEqual([]);
+  });
+
+  it("the answer's own words hold the numbers that were counted", () => {
+    const { figures, verdicts, checks } = readReport();
+    const at = (category: string, line: string, level = "clean") => {
+      const found = verdicts[category]?.parts[line]?.[level];
+      if (!found) {
+        throw new Error(`${category} was not counted`);
+      }
+      return found;
+    };
+    const words = (category: string, line: string, condition = "clean") => {
+      const found = verdicts[category]?.words.find(
+        (one) => one.line === line && one.condition === condition,
+      );
+      if (!found) {
+        throw new Error(`${category} was not counted`);
+      }
+      return found;
+    };
+    const [phone, camera] = ["173 ms, one crop", "30 a second, two crops"];
+    const added = (shares: readonly (readonly [number, number])[]) =>
+      shares.reduce(([a, b], [c, d]) => [a + c, b + d], [0, 0]).join(" of ");
+    const looks = (category: string) => {
+      const { byLooks } = at(category, phone);
+      return [added(byLooks.slice(0, 3)), added(byLooks.slice(3))];
+    };
+    const said = ({ passed, failed }: { passed: number; failed: number }) =>
+      passed + failed;
+    const candle = words("candle", phone);
+    const small = at("candle", phone).byLeast.slice(0, 2);
+    const strange = (category: string) =>
+      figures[category]?.strange.of as Readonly<
+        Record<string, readonly [number, number]>
+      >;
+    const [belt = [0, 0], cloth = [0, 0]] = [
+      strange("capsules")["belt alone"],
+      strange("capsules")["cloth alone"],
+    ];
+    const [jpeg, noise, dim, darker] = [
+      words("candle", camera, "jpeg-moderate").good,
+      words("capsules", camera, "noise-moderate").good,
+      words("candle", camera, "dim-mild").bad,
+      words("pcb1", camera, "dim-moderate").bad,
+    ];
+    const board = words("pcb1", phone);
+    const phrases = [
+      `at 173 ms, ${looks("candle")[0]} were what it said; after five or more ${looks("candle")[1]}`,
+      `Cashews: ${looks("cashew")[0]}, then ${looks("cashew")[1]}`,
+      `${looks("capsules")[0]} and then ${looks("capsules")[1]}`,
+      `of ${said(candle.bad)} defective candles that got a verdict at 173 ms, ${candle.bad.passed} were passed`,
+      `of ${small.reduce((sum, [, of]) => sum + of, 0)} with a defect of at most a tenth of the part whose sum reached a side, ${small.reduce((sum, [right, of]) => sum + of - right, 0)} were called good`,
+      `Of ${said(words("cashew", phone).bad)} defective cashews with a verdict ${words("cashew", phone).bad.passed} were passed`,
+      `fails only ${words("pcb1", camera).bad.failed} of 49 defective boards at 30 frames a second`,
+      `At 173 ms ${said(board.bad) + said(board.good)} of 100 boards get a verdict at all`,
+      `right in ${figures["pcb1"]?.sure["clean"]?.share?.toFixed(2)}, where 0.82 was asked for`,
+      `it fails ${words("capsules", phone).good.failed} good capsules and no defective one`,
+      `of its ${figures["capsules"]?.sure["clean"]?.sure} looks that claim 1.5 on clean belts none is right`,
+      `${dim.passed} of ${said(dim)} candles with a verdict under mild and all ${said(darker)} boards`,
+      `${jpeg.failed} of ${said(jpeg)} good candles with a verdict are failed`,
+      `${noise.failed} of ${said(noise)} good capsules`,
+      `in ${(belt[1] + cloth[1] - belt[0] - cloth[0]).toLocaleString("en")} of ${(belt[1] + cloth[1]).toLocaleString("en")} tries`,
+      `over the bar of 0.10 in ${verdicts["candle"]?.bar.over} of them`,
+      `${["candle", "capsules", "cashew"].map((category) => checks.masks[category]?.mask).join(", ")} and ${checks.masks["pcb1"]?.mask} of 50`,
+    ];
+    expect(phrases.filter((phrase) => !page.includes(phrase))).toEqual([]);
+    expect(words("capsules", phone).bad.failed).toBe(0);
+    expect(figures["capsules"]?.sure["clean"]?.right).toBe(0);
+    expect(darker.failed).toBe(0);
+    const worst = Object.values(verdicts).map(({ bar }) => bar.worst?.share);
+    expect(Math.min(...worst.map((share) => share ?? 0))).toBeGreaterThan(0.61);
+    expect(Object.values(verdicts).some(({ bar }) => bar.says)).toBe(false);
   });
 
   it("the pointer has learned from the frames that the count says", () => {

@@ -22,6 +22,8 @@ Plan entry 13 (`docs/plan.md`, section 7), begun on 1 January 2027 (UTC). PyTorc
 | 1 January 2027, 17:59 UTC                                        | **The quality gate's marks of calibration,** from the reading made for entry 12 (run 53105493290): of the frames worked at 173 ms under mild and moderate dim light, mild glare and mild noise it holds back 1 of 37,328.                                                                                                                                                                                                                                                                                                                                             | the same question                                                                                               |
 | 1 January 2027, 18:14 to 18:24 UTC, run 53178842272 at `fd4ac07` | **Calibration, light with and without spoiled frames,** the 50 defective pictures a category, clean and under the 16 conditions. The pointer from clean frames comes out as the committed one, all 94,080 numbers, and hits the same pictures as in the walk. Spoiled frames win for candles, cashews and boards in every fold. Over the three levels the backbone is above light by more than a standard error for capsules alone. A recount by other code agrees in every fold's answer and to the third decimal.                                                   | light runs for candles, cashews and boards, the backbone for capsules; `data/light-pointer.json` has a new hash |
 | 1 January 2027, 18:33 to 19:07 UTC, run 53181310766 at `cb9dae6` | **Calibration, every score at 173 ms by what runs,** with the held-out fifth of the fit and the trials. The ratios and the limits of "not a known part" come from it (`evals/results/verifier/learned.json`). Where a look claims 1.5 on clean belts it is right in 0.97 for candles, 0.90 for cashews, 0.64 for boards, and for capsules in none of 159. Nearly all of the ratio's spread lies between parts and not between looks at one part. Turned by 90 or 180 degrees candles fall from 38 to 29 hits of 50, cashews from 35 to 3, capsules from 5 to 3 and 1. | nothing: the ratio and the limits are taken as they come                                                        |
+| 1 January 2027, 19:10 to 20:13 UTC, run 53185802345 at `f3be3a1` | **Calibration, the verifier behind the machine:** all 400 pictures, clean and under the 16 conditions with right boxes, clean with bent ones, at the three sums. Candles meet both gates of entry 7, cashews the gate of the peak; boards miss it (0.24) and capsules miss both. No category is under the bar for PASS.                                                                                                                                                                                                                                               | the answer of [verifier.md](../verifier.md), and no number in it                                                |
+| 1 January 2027, 19:40 to 19:46 UTC, run 53189366552 at `6f3b0e9` | **The last checks:** points against VisA's masks (28, 4, 23 and 24 of 50 on the mask itself), capsules on bare ground (no hit, and 861 of 862 good parts called bad), and the time of a crop.                                                                                                                                                                                                                                                                                                                                                                         | the same page                                                                                                   |
 
 **Test** has not been looked at for this entry.
 
@@ -87,3 +89,47 @@ Plan entry 13 (`docs/plan.md`, section 7), begun on 1 January 2027 (UTC). PyTorc
 ## The last checks on calibration
 
 **What the run reads,** written before it, 19:39 UTC. The one point of each of the 50 defective pictures a category, from the clean looks of run 53181310766, held to VisA's own mask: on a pixel of it, and within the margin that entry 7 gives its box. The defective capsules again with all that lies outside the part's box painted in the middle colour of what lies near, for the capsules' crop alone shows ground outside the box; light sees the box and nothing else. And the time of one 224 × 224 crop by the core's code in Node on a runner. The peaks dealt out need no run: each picture's point, by its place in its part's box, is laid on every part of every other picture of the category.
+
+## Every new gate red once
+
+Each fault was planted alone in the code or the results, its tests were run, and the file was put back byte for byte. All 33 turn red, 20:33 UTC.
+
+| Fault                                                      | In                                               | Red in                                 |
+| ---------------------------------------------------------- | ------------------------------------------------ | -------------------------------------- |
+| A fold chooses on its own pictures                         | `evals/src/verifier/choose.ts`                   | `evals/src/verifier/choose.test.ts`    |
+| Any gain wins a question                                   | `evals/src/verifier/questions.ts`                | `evals/src/verifier/questions.test.ts` |
+| Moderate frames are left out of the three levels           | `evals/src/verifier/questions.ts`                | `evals/src/verifier/questions.test.ts` |
+| One fold is enough to agree                                | `evals/src/verifier/questions.ts`                | `evals/src/verifier/questions.test.ts` |
+| The backbone runs when it only draws level                 | `evals/src/verifier/questions.ts`                | `evals/src/verifier/questions.test.ts` |
+| Every picture is read with the first fold's answers        | `evals/src/verifier/answered.ts`                 | `evals/src/verifier/page.test.ts`      |
+| Light is said to run for capsules                          | `evals/results/verifier/runs.json`               | `evals/src/verifier/page.test.ts`      |
+| A number of the light pointer changes                      | `data/light-pointer.json`                        | `evals/src/verifier/page.test.ts`      |
+| Good parts of other photographs teach the ratio            | `evals/src/verifier/learned.ts`                  | `evals/src/verifier/learned.test.ts`   |
+| The defect's own cells stand for the good side             | `evals/src/verifier/learned.ts`                  | `evals/src/verifier/learned.test.ts`   |
+| A fold's limit has seen the fold                           | `evals/src/verifier/learned.ts`                  | `evals/src/verifier/learned.test.ts`   |
+| A fold's ratio has seen the fold                           | `evals/src/verifier/learned.ts`                  | `evals/src/verifier/learned.test.ts`   |
+| Conditions do not weigh alike                              | `evals/src/verifier/ratio.ts`                    | `evals/src/verifier/ratio.test.ts`     |
+| A part's score is the sum of its looks                     | `evals/src/verifier/inspect.ts`                  | `evals/src/verifier/inspect.test.ts`   |
+| Strange looks count for the score                          | `evals/src/verifier/inspect.ts`                  | `evals/src/verifier/inspect.test.ts`   |
+| Every look is told by the first box                        | `evals/src/evidence/judge.ts`                    | `evals/src/verifier/inspect.test.ts`   |
+| A part turned by a quarter is pointed at as if it were not | `evals/src/verifier/hits.ts`                     | `evals/src/verifier/change.test.ts`    |
+| Paint leaves the defect where it is                        | `evals/src/verifier/change.ts`                   | `evals/src/verifier/change.test.ts`    |
+| The bar is read over all defective parts                   | `evals/src/verifier/verdicts.ts`                 | `evals/src/verifier/figures.test.ts`   |
+| The bar takes the best count                               | `evals/src/verifier/verdicts.ts`                 | `evals/src/verifier/figures.test.ts`   |
+| A defect as large as its part is in no group               | `evals/src/verifier/figures.ts`                  | `evals/src/verifier/figures.test.ts`   |
+| The rare session begins elsewhere                          | `evals/src/verifier/figures.ts`                  | `evals/src/verifier/figures.test.ts`   |
+| A point is carried back without the belt's turn            | `evals/src/verifier/points.ts`                   | `evals/src/verifier/points.test.ts`    |
+| A count on the page is changed by hand                     | `docs/verifier.md`                               | `evals/src/verifier/page.test.ts`      |
+| A number in the answer's own words is changed by hand      | `docs/verifier.md`                               | `evals/src/verifier/page.test.ts`      |
+| A verdict's count is changed in the results                | `evals/results/verifier/verdicts.json`           | `evals/src/verifier/page.test.ts`      |
+| Held-out parts teach light                                 | `jobs/src/kickout_lane_jobs/verifier/pointer.py` | `jobs/tests/test_verifier.py`          |
+| Light is read with the fold it learned from                | `jobs/src/kickout_lane_jobs/verifier/pointer.py` | `jobs/tests/test_verifier.py`          |
+| Light learns from spoiled frames unasked                   | `jobs/src/kickout_lane_jobs/verifier/pointer.py` | `jobs/tests/test_verifier.py`          |
+| Light's candles learn from smaller parts too               | `jobs/src/kickout_lane_jobs/verifier/pointer.py` | `jobs/tests/test_verifier.py`          |
+| The hole is not left out                                   | `jobs/src/kickout_lane_jobs/verifier/pointer.py` | `jobs/tests/test_verifier.py`          |
+| The sums lose their last digits                            | `jobs/src/kickout_lane_jobs/verifier/sums.py`    | `jobs/tests/test_verifier.py`          |
+| A point is held to the mask with its sides changed         | `jobs/src/kickout_lane_jobs/verifier/masks.py`   | `jobs/tests/test_verifier.py`          |
+
+**Two of them were green at first.** Nothing tested that a fold chooses its setting without its own pictures, and the test that light is read without its fold compared the code with itself. Both have a test of their own now, and both turn red. A third, paint that takes nothing from two sides, was no fault on plain ground and was replaced by one that leaves the defect where it is.
+
+**The count by other code.** What runs in each category was counted a second time in Python from the raw readings, with its own folds, its own weights and its own draws: the same answers in every fold, and differences of -0.023, +0.052, -0.111 and -0.061 as on the page.

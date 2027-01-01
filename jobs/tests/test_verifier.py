@@ -258,6 +258,19 @@ def test_light_learns_from_plain_crops_of_its_own_source_and_no_held_out() -> No
         assert abs(noisy - clean).max() > 1
 
 
+def test_light_learns_nothing_from_the_fold_that_is_left_out() -> None:
+    kept = light_kept(np.random.default_rng(11))
+    for category in ("candle", "cashew", "pcb1"):
+        without = {key: own for key, own in kept.items() if key.fold != 1}
+        for spoiled in (False, True):
+            left_out = pointer_from(kept, category, spoiled, 1).good
+            never_had = pointer_from(without, category, spoiled, None).good
+            everything = pointer_from(kept, category, spoiled, None).good
+            assert np.array_equal(left_out.mean, never_had.mean)
+            assert np.array_equal(left_out.whitening, never_had.whitening)
+            assert not np.array_equal(left_out.mean, everything.mean)
+
+
 def test_light_is_read_by_both_arms_with_its_own_fold_left_out(tmp_path: Path) -> None:
     random = np.random.default_rng(7)
     kept = light_kept(random)

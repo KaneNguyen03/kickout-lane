@@ -47,6 +47,7 @@ import { figuresFrom } from "./figures.ts";
 import { framesAskedFor, inspected, type Inspected } from "./inspect.ts";
 import { LEARNED, learnedFrom, type Learned } from "./learned.ts";
 import { dealtOut, pointingsFrom } from "./points.ts";
+import { everyTable } from "./report.ts";
 import { RUNS, askedOf, runOf, runsFrom, shapesOf } from "./runs.ts";
 import { tryCrops } from "./trials.ts";
 import { verdictsFrom } from "./verdicts.ts";
@@ -411,6 +412,7 @@ const tables = () => {
     conditionTable(),
     againTable(),
     runsTable(),
+    ...everyTable(),
   ]) {
     say(
       table

@@ -158,7 +158,7 @@ export const answeredIn = (rows: Rows, category: string) => {
 
 const ARMS = { clean: "light n", spoiled: "light y" } as const;
 
-export const settledIn = (rows: Rows, lightRows: Rows, category: string) => {
+const settle = (rows: Rows, lightRows: Rows, category: string) => {
   const { answers } = answeredIn(rows, category);
   const [read, readLight] = [
     readerOf(rows, category),
@@ -220,6 +220,18 @@ export const settledIn = (rows: Rows, lightRows: Rows, category: string) => {
     used,
     ...runsWhere(overLevels(backbone), overLevels(light)),
   };
+};
+
+const settled = new Map<string, ReturnType<typeof settle>>();
+export const settledIn = (
+  rows: Rows,
+  lightRows: Rows,
+  category: string,
+): ReturnType<typeof settle> => {
+  const key = JSON.stringify([category, rows, lightRows]);
+  const known = settled.get(key) ?? settle(rows, lightRows, category);
+  settled.set(key, known);
+  return known;
 };
 
 const shown = ({ gain, error }: Difference) =>
