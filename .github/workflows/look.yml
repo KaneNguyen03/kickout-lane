@@ -73,7 +73,7 @@ jobs:
           set -euo pipefail
           mkdir -p out crops
           uv run --locked python -m kickout_lane_jobs.verifier join sums/*.npz --out sums.npz
-          uv run --locked python -m kickout_lane_jobs.verifier.frozen network sums.npz --category "$CATEGORY" --name "$NETWORK" --out "out/network-$CATEGORY.json"
+          uv run --locked python -m kickout_lane_jobs.verifier.frozen network sums.npz --category "$CATEGORY" --name "$NETWORK" --bits 32 --out "out/network-$CATEGORY.json"
           pids=()
           for part in 0 1 2 3; do
             (

@@ -29,11 +29,12 @@ There is no state with a part of the figures out.
 
 ## The network's statistics as files
 
-The look prints both readers in all four categories, so there is a file for each: `data/network-candle.json`, `-capsules`, `-cashew` and `-pcb1`, learned from all of calibration's normal pictures and the fit, as the three questions left it. The means are kept in 32 bits and the whitening in 16.
+The look prints both readers in all four categories, so there is a file for each: `data/network-candle.json`, `-capsules`, `-cashew` and `-pcb1`, learned from all of calibration's normal pictures and the fit, as the three questions left it. The means are kept in 32 bits, and so is the whitening, after 16 had been tried.
 
 **Whether 16 bits are enough is decided by a limit that was set before the run:** on looks at the held-out fifth of the fit no score may differ from the exact one by more than 0.005 of itself, and the highest cell may move in at most 0.001 of the looks. Otherwise 32 bits are taken.
 
 ## The runs
 
-| When | What | What came of it |
-| ---- | ---- | --------------- |
+| When                                                             | What                                                                                                 | What came of it                                                                                                                                                                                                                                                                                         |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1 January 2027, 20:57 to 21:05 UTC, run 53198627803 at `4236375` | the statistics with the whitening in 16 bits, against the exact ones on looks at held-out good parts | **16 bits are not enough.** With a covariance for each cell some numbers are too large for them: candles lose the highest cell in 2,254 of 2,304 looks and capsules in 5,632 of 5,932. Cashews pass (none of 276 moved, 0.0002 apart), boards do not (1 of 624 moved). All four are written in 32 bits. |
