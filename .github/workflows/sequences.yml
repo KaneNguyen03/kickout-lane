@@ -16,6 +16,7 @@ on:
           - time of the tracker
           - what the evidence sees of calibration
           - the evidence on calibration
+          - the light pointer on calibration
       shifts:
         description: For the tracker or the evidence, a run whose reading is taken instead of made again
         type: string
@@ -33,7 +34,7 @@ env:
 
 jobs:
   calibration:
-    if: "!startsWith(inputs.make, 'time of')"
+    if: "!startsWith(inputs.make, 'time of') && !contains(inputs.make, 'light pointer')"
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     permissions:
@@ -357,3 +358,11 @@ jobs:
         run: node site/gate-time.ts
       - if: inputs.make == 'time of the tracker'
         run: node site/tracker-time.ts
+
+  light-pointer:
+    if: inputs.make == 'the light pointer on calibration'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/verifier.yml
+    with:
+      stage: light pointer

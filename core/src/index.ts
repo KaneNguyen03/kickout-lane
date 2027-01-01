@@ -1,6 +1,7 @@
 export const status = "not built yet";
 
 export * from "./clock.ts";
+export * from "./crop.ts";
 export * from "./crops.ts";
 export * from "./degrade.ts";
 export * from "./evidence.ts";

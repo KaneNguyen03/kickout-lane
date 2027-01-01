@@ -1,0 +1,189 @@
+import json
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import pytest
+from kickout_lane_jobs.verifier.crops import Crop, cells_of, crops_in, inside
+from kickout_lane_jobs.verifier.light import CELLS, light_map
+from kickout_lane_jobs.verifier.old_form import Plain, by_the_recipe, plainest
+from kickout_lane_jobs.verifier.pointer import (
+    light_looks,
+    light_sums,
+    read_sums,
+    save_sums,
+)
+from kickout_lane_jobs.verifier.statistics import (
+    FORMS,
+    RIDGE,
+    Sums,
+    highest,
+    learned,
+    smoothed,
+)
+from numpy.typing import NDArray
+
+SIDE = 224
+
+
+def about(**more: object) -> dict[str, Any]:
+    return {
+        "picture": "drawn",
+        "category": "drawn",
+        "condition": "clean",
+        "frame": 0,
+        "at": 0,
+        "of": [0],
+        "margin": 0.1,
+        "region": [0, 0, SIDE, SIDE],
+        "seenAt": SIDE,
+        "turned": False,
+        "heldOut": False,
+        "size": [SIDE, SIDE],
+        "box": [20.0, 20.0, 184.0, 184.0],
+        "others": [],
+    } | more
+
+
+def part(random: np.random.Generator, spot: bool) -> NDArray[np.uint8]:
+    picture = np.full((SIDE, SIDE, 3), 60, dtype=np.float64)
+    picture[20:204, 20:204] = [180, 150, 90]
+    picture[:, 100:124] += 30
+    if spot:
+        picture[150:166, 60:76] = [60, 40, 40]
+    picture += random.normal(0, 4, picture.shape)
+    return np.clip(picture, 0, 255).astype(np.uint8)
+
+
+def write(prefix: Path, crops: list[tuple[dict[str, Any], NDArray[np.uint8]]]) -> Path:
+    prefix.with_suffix(".jsonl").write_text(
+        "".join(json.dumps(told) + "\n" for told, _ in crops), encoding="utf-8"
+    )
+    prefix.with_suffix(".bin").write_bytes(b"".join(p.tobytes() for _, p in crops))
+    return prefix
+
+
+def test_crops_come_back_as_they_were_written(tmp_path: Path) -> None:
+    random = np.random.default_rng(1)
+    first = random.integers(0, 256, (3, 5, 3), dtype=np.uint8)
+    second = random.integers(0, 256, (4, 2, 3), dtype=np.uint8)
+    prefix = write(
+        tmp_path / "crops",
+        [(about(size=[5, 3]), first), (about(size=[2, 4], frame=7), second)],
+    )
+    one, two = list(crops_in(prefix))
+    assert np.array_equal(one.pixels, first)
+    assert np.array_equal(two.pixels, second)
+    assert two.about["frame"] == 7
+    with prefix.with_suffix(".bin").open("ab") as sheaf:
+        sheaf.write(b"x")
+    with pytest.raises(ValueError, match="names"):
+        list(crops_in(prefix))
+
+
+def test_cells_of_a_neighbour_do_not_count_unless_they_are_the_parts_own() -> None:
+    told = about(box=[0, 0, 120, 224], others=[[100, 0, 124, 224]])
+    own, counted = cells_of(Crop(told, np.zeros((SIDE, SIDE, 3), np.uint8)), 28)
+    assert own[0].sum() == 15
+    assert counted[0].sum() == 15
+    assert counted[:, 14].all()
+    assert not counted[:, 15].any()
+    assert inside([0, 0, 4.1, 4.1], (SIDE, SIDE), 28).sum() == 1
+
+
+@pytest.mark.parametrize("form", FORMS)
+def test_unlikeness_is_the_distance_from_the_mean_by_the_covariance(form: str) -> None:
+    random = np.random.default_rng(2)
+    shape = random.normal(size=(3, 3))
+    maps = random.normal(size=(400, 2, 3)) @ shape + [[0, 0, 0], [5, 1, -2]]
+    sums = Sums.empty(2, 3, each=True)
+    sums.add(maps[:150], np.ones((150, 2), dtype=np.bool_))
+    other = Sums.empty(2, 3, each=True)
+    other.add(maps[150:], np.ones((250, 2), dtype=np.bool_))
+    good = learned(sums.joined(other), form)
+    flat = maps.reshape(-1, 3)
+    inner = (maps - maps.mean(axis=0)).reshape(-1, 3)
+    for cell in range(2):
+        mean = flat.mean(axis=0) if form == "a" else maps[:, cell].mean(axis=0)
+        covariance = {
+            "a": np.cov(flat.T, bias=True),
+            "b": inner.T @ inner / len(inner),
+            "c": np.cov(maps[:, cell].T, bias=True),
+        }[form]
+        covariance = covariance + RIDGE * np.trace(covariance) / 3 * np.eye(3)
+        away = maps[:5, cell] - mean
+        asked = np.sqrt(np.einsum("nf,fg,ng->n", away, np.linalg.inv(covariance), away))
+        assert np.allclose(good.unlikeness(maps[:5])[:, cell], asked, rtol=1e-4)
+
+
+def test_what_does_not_count_is_not_learned() -> None:
+    maps = np.ones((10, 2, 1))
+    maps[:, 1] = 99
+    counted = np.ones((10, 2), dtype=np.bool_)
+    counted[:, 1] = False
+    sums = Sums.empty(2, 1, each=False)
+    sums.add(maps, counted)
+    assert sums.first[1, 0] == 0
+    assert sums.second[0, 0] == 10
+    with pytest.raises(ValueError, match="less than twice"):
+        learned(sums, "b")
+
+
+def test_the_highest_cell_is_looked_for_among_those_that_count() -> None:
+    heat = np.zeros((28, 28), dtype=np.float32)
+    heat[3, 4] = 9
+    heat[20, 21] = 5
+    counted = np.ones((28, 28), dtype=np.bool_)
+    assert highest(smoothed(heat, counted), counted)[0] == 3 * 28 + 4
+    counted[:10] = False
+    assert highest(smoothed(heat, counted), counted)[0] == 20 * 28 + 21
+    assert highest(heat, np.zeros((28, 28), dtype=np.bool_))[0] == -1
+
+
+def test_light_is_read_against_the_part_and_not_the_lamp() -> None:
+    random = np.random.default_rng(3)
+    picture = part(random, spot=False)
+    own = inside([20, 20, 184, 184], (SIDE, SIDE), CELLS)
+    brighter = np.clip(picture.astype(np.int16) + 20, 0, 255).astype(np.uint8)
+    lit = light_map(picture, own)
+    assert lit.shape == (CELLS, CELLS, 5)
+    assert np.abs(np.median(lit[own], axis=0)[:3]).max() == 0
+    assert np.abs(light_map(brighter, own) - lit)[own][:, 0].mean() < 1.5
+
+
+def test_every_light_pointer_points_at_a_planted_spot(tmp_path: Path) -> None:
+    random = np.random.default_rng(4)
+    good = [
+        (about(margin=margin, heldOut=i >= 40), part(random, spot=i >= 40))
+        for i in range(44)
+        for margin in (0.1, 0.2)
+    ]
+    learned_from = write(tmp_path / "fit", good)
+    sums = light_sums([learned_from])
+    assert {own.count.max() for own in sums.values()} == {40}
+    save_sums(tmp_path / "half.npz", sums)
+    joined = read_sums([tmp_path / "half.npz", tmp_path / "half.npz"])
+    assert joined["drawn", 0.1].count.max() == 80
+    shown = write(
+        tmp_path / "looks",
+        [(about(margin=margin), part(random, spot=True)) for margin in (0.1, 0.2)],
+    )
+    looks = light_looks([shown], joined)
+    found = {name: cell for look in looks for name, (cell, _) in look["found"].items()}
+    assert sorted(found) == [
+        f"light-{form}-{margin}" for form in FORMS for margin in (1, 2)
+    ]
+    for cell in found.values():
+        assert 18 <= cell // CELLS <= 21
+        assert 7 <= cell % CELLS <= 10
+
+
+def test_the_old_forms_point_at_a_planted_spot_too() -> None:
+    random = np.random.default_rng(5)
+    maps = np.stack([light_map(part(random, spot=False)) for _ in range(20)])
+    plain = Plain(maps.mean(axis=0), maps.std(axis=0))
+    shown = part(random, spot=True)
+    for reading in (by_the_recipe, plainest):
+        cell = int(reading(plain, shown).argmax())
+        assert 18 <= cell // CELLS <= 21
+        assert 7 <= cell % CELLS <= 10

@@ -59,6 +59,7 @@ BACKGROUND = Path("data/background.json")
 ALL12 = Path("data/background-all12.json")
 REVIEW = Path("data/extracted/review")
 CALIBRATION = Path("data/extracted/calibration")
+FIT = Path("data/extracted/fit")
 PACK = Path("data/pack")
 ALLOWED = Path("tools/allowed_media.json")
 
@@ -441,12 +442,12 @@ def pack() -> int:
     return 0
 
 
-def calibration() -> int:
-    images = [image for image in manifest_images() if image["split"] == "calibration"]
-    items = [pack_image(EXTRACTED, image, CALIBRATION) for image in images]
+def pictures_of(split: str, folder: Path) -> int:
+    images = [image for image in manifest_images() if image["split"] == split]
+    items = [pack_image(EXTRACTED, image, folder) for image in images]
     lines = ",\n".join(json.dumps(item, sort_keys=True) for item in items)
-    (CALIBRATION / "calibration.json").write_text(f"[\n{lines}\n]\n", encoding="utf-8")
-    print(f"{len(items)} calibration pictures in {CALIBRATION}")
+    (folder / f"{split}.json").write_text(f"[\n{lines}\n]\n", encoding="utf-8")
+    print(f"{len(items)} {split} pictures in {folder}")
     return 0
 
 
@@ -465,6 +466,7 @@ def main(arguments: list[str]) -> int:
             "background",
             "background-all",
             "calibration",
+            "fit",
         ],
     )
     parser.add_argument("--record-pin", action="store_true")
@@ -483,7 +485,9 @@ def main(arguments: list[str]) -> int:
         if options.command == "background-all":
             return background_all()
         if options.command == "calibration":
-            return calibration()
+            return pictures_of("calibration", CALIBRATION)
+        if options.command == "fit":
+            return pictures_of("fit", FIT)
         pin = load_pin(SOURCES)
         fetched = fetch(pin, EXTRACTED, record=options.record_pin)
     except RefusedError as error:
