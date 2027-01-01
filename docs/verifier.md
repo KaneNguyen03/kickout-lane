@@ -145,3 +145,24 @@ No feature, no score and no peak of the verifier. Of the light pointer the table
 - None of the fit's 400 cashews is from the rare session, and 19 of calibration's 50 normal ones are. 118 of the fit's 904 boards lie pins down, and 49 of calibration's 50 normal ones.
 
 **What is expected,** so that it can be held against the outcome: capsules miss 0.85 within the photograph; cashews and boards miss the bar for PASS; a wins for capsules, which lie at every angle; the limit of "not a known part" throws out more of calibration's cashews than of the fit's.
+
+## The light pointer that was chosen
+
+`data/light-pointer.json`, SHA-256 `b409695f8b86c9da93d356891253cb2820bae2f403b8df1b2af040dd7c7192de`, made by run 53155867138 from calibration and the fit, and pushed before the verifier was fitted. For candles, cashews and boards it is the plainest reading of the review's recipe, which learned from calibration's 50 normal pictures. For capsules it is one mean and one covariance of the five numbers with the wide margin, and it finds 4 of 50: **no reading of light points at a capsule's defect,** so to beat it there says little.
+
+| Hits of 50 on calibration, clean: on every look at 173 ms / on one middle frame | candle  | capsules | cashew  | pcb1    | Within the photograph, candle / capsules |
+| ------------------------------------------------------------------------------- | ------- | -------- | ------- | ------- | ---------------------------------------- |
+| light-a-1                                                                       | 2 / 1   | 0 / 1    | 8 / 9   | 8 / 8   | 0.558 / 0.407                            |
+| light-a-2                                                                       | 0 / 1   | 4 / 4    | 7 / 7   | 7 / 7   | 0.447 / 0.426                            |
+| light-b-1                                                                       | 7 / 10  | 1 / 4    | 10 / 10 | 8 / 8   | 0.642 / 0.457                            |
+| light-b-2                                                                       | 3 / 3   | 2 / 5    | 9 / 9   | 8 / 8   | 0.648 / 0.449                            |
+| light-c-1                                                                       | 33 / 32 | 0 / 1    | 23 / 24 | 13 / 19 | 0.900 / 0.510                            |
+| light-c-2                                                                       | 30 / 30 | 0 / 1    | 18 / 22 | 5 / 13  | 0.878 / 0.467                            |
+| the brightest spot                                                              | 4 / 5   | 4 / 4    | 9 / 9   | 5 / 4   | 0.502 / 0.606                            |
+| the darkest spot                                                                | 2 / 3   | 3 / 3    | 2 / 2   | 9 / 11  | 0.515 / 0.459                            |
+| the plainest                                                                    | 35 / 36 | 2 / 2    | 34 / 34 | 29 / 30 | 0.893 / 0.538                            |
+| the recipe                                                                      | 28 / 28 | 3 / 3    | 22 / 23 | 17 / 19 | 0.810 / 0.608                            |
+
+The ten were read on 50 defective pictures a category, right boxes, clean belts, a verdict on every one. The review's recipe comes out at 28, 23 and 19 on one middle frame, where the review has 29, 22 and 20, and its plainest reading at 36, 34 and 30 for 39, 35 and 31. The best of ten flatters itself on calibration, which makes it the harder rival there; on test it has no such help.
+
+> These results come from still photographs that this project sets in motion and degrades on purpose. They show how the inspector behaves under that controlled noise, not how robust it is on a real production line or through a real camera.
