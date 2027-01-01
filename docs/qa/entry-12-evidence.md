@@ -34,79 +34,109 @@ Nothing of test was opened for these: the second test makes one pair of calibrat
 
 Each was put into the code alone, the tests were run with a limit on memory and time, and the file was put back. All are red in a test that is named here; without them every test is green.
 
-**The machine** (`core/src/evidence.ts`, `core/src/verdict.ts`), 46 faults at the code of `9ab16fe`. At `e1a1c6f` four of the 44 tried then were seen by no test. One got a test: a look that says "not a known part" counts as the place looked at last. For the other three the lines were taken out: one made no difference, and two gave a reason that was worse. One more, tried after that, got a test too: the first two reasons come before "not a known part".
+**The machine** (`core/src/evidence.ts`, `core/src/verdict.ts`), 64 faults at the code of `78d92a0`, after the round of mends. The number in front names the change of the rule that the fault undoes, whole or in part. No fault was missed. Before that round 46 had been planted: four of the first 44 were seen by no test. One got a test, for the other three the lines were taken out.
 
-| The fault                                | Tests that are red | The first of them                                                                    |
-| ---------------------------------------- | ------------------ | ------------------------------------------------------------------------------------ |
-| the ratio is not clipped                 | 1                  | adds up ratios clipped to one and a half either way                                  |
-| clipped at 2                             | 1                  | adds up ratios clipped to one and a half either way                                  |
-| log 9 in place of log 19                 | 2                  | adds up ratios clipped to one and a half either way                                  |
-| two agreeing boxes are enough            | 10                 | fails a part on three views whose boxes agree, and not on two                        |
-| three views are enough for a PASS        | 9                  | passes a part on four views, and not on three                                        |
-| any overlap is an agreement              | 1                  | takes an agreement of 0.3 and not one under it                                       |
-| an agreement asks for 0.5                | 2                  | asks that the three agree by pairs, and not each with one of them                    |
-| three that agree with one, not by pairs  | 1                  | asks that the three agree by pairs, and not each with one of them                    |
-| boxes of views for a good part count     | 1                  | keeps no box of a view that speaks for a good part, nor of one that says nothing     |
-| a verdict is not sticky                  | 1                  | keeps a verdict until the other one's whole condition is met                         |
-| the edge of the threshold, exclusive     | 3                  | fails a part on three views whose boxes agree, and not on two                        |
-| before its first view it needs three     | 1                  | needs four views before the first, and then the fewest that can bring either verdict |
-| needs forget the boxes                   | 1                  | needs four views before the first, and then the fewest that can bring either verdict |
-| needs forget the views                   | 1                  | needs four views before the first, and then the fewest that can bring either verdict |
-| a view after a tenth of the width        | 3                  | asks for no crop until the part has moved by a quarter of its width                  |
-| the way across only                      | 1                  | takes a way down the picture as well                                                 |
-| the way from the last frame              | 3                  | asks for no crop until the part has moved by a quarter of its width                  |
-| unknown movement is a view               | 3                  | gives nobody a crop in a frame that is held, or of no known movement                 |
-| a held frame is a view                   | 2                  | gives nobody a crop in a frame that is held, or of no known movement                 |
-| a part that is cut is a view             | 1                  | takes no look that could not be a view, whoever gives it                             |
-| a look twice in a frame                  | 1                  | takes no look that could not be a view, whoever gives it                             |
-| any look is taken                        | 1                  | takes no look that could not be a view, whoever gives it                             |
-| the clock from the first sight           | 1                  | holds a part three seconds after its first whole frame, and lets it go on            |
-| no clock for a part never whole          | 1                  | holds a part that was never whole three seconds after it was first seen              |
-| held after 2 s                           | 2                  | holds a part three seconds after its first whole frame, and lets it go on            |
-| the clock turns a verdict                | 2                  | is kept through anything but the other one's whole condition                         |
-| two strange looks                        | 1                  | is said on the third look that says so, and nothing is asked after it                |
-| strange though it has more views         | 1                  | is not said while its looks are no more than the views                               |
-| a strange part asks on                   | 1                  | is said on the third look that says so, and nothing is asked after it                |
-| a part with a verdict asks on            | 2                  | says FAIL on the third view that agrees, and then asks for nothing                   |
-| a strange look does not count as a place | 1                  | counts as the place that was looked at last                                          |
-| revised is never counted                 | 1                  | is revised when the other one's condition is met, by looks that the caller gives of  |
-| revised counts a first verdict           | 2                  | is revised when the other one's condition is met, by looks that the caller gives of  |
-| reasons: strange after the gate          | 1                  | not a known part, before the gate's word                                             |
-| reasons: movement not known never said   | 1                  | movement not known, when fewer than four frames could be views                       |
-| reasons: movement before four views      | 2                  | but not when four could                                                              |
-| reasons: not sure never said             | 2                  | not sure, with four views and no threshold                                           |
-| reasons: stood after half a second       | 1                  | and not when it moved on after all, or stood for less                                |
-| reasons: stood is never undone           | 1                  | and not when it moved on after all, or stood for less                                |
-| reasons: the gate's word never said      | 3                  | keeps the reason it gave until there is a verdict                                    |
-| reasons: did not move never said         | 1                  | did not move, when a second went by since its last view                              |
-| reasons: small and cut asked last        | 1                  | too small, before anything that was seen of it                                       |
-| the crops are not told who is whole      | 12                 | keeps the reason it gave until there is a verdict                                    |
-| nobody is left out of the draw           | 4                  | asks for no crop until the part has moved by a quarter of its width                  |
-| a number is not forgotten                | 2                  | and not when it moved on after all, or stood for less                                |
-| leaving drops the verdict                | 3                  | is kept through anything but the other one's whole condition                         |
+| The fault                                                | Tests that are red | The first of them                                                                          |
+| -------------------------------------------------------- | ------------------ | ------------------------------------------------------------------------------------------ |
+| 1. any four views are enough for a PASS                  | 1                  | passes a part on four views that speak for a good one, and not on three                    |
+| 1. a part is thought to need any four views              | 1                  | needs four views before the first, and then the fewest that can bring either verdict       |
+| 1. a ratio of nought speaks for a good part              | 2                  | passes a part on four views that speak for a good one, and not on three                    |
+| 2. a quarter of the width from the last look alone       | 1                  | measures it from every view, and not from the last one alone                               |
+| 2. a strange look keeps its place for good               | 1                  | keeps its place only until the next look                                                   |
+| 3. a strange number asks no more                         | 4                  | is said on the third look that says so, and the number asks on after everybody else        |
+| 3. a strange number asks like any other                  | 1                  | is said on the third look that says so, and the number asks on after everybody else        |
+| 3. the crops of the strange ones are not counted off     | 1                  | is said on the third look that says so, and the number asks on after everybody else        |
+| 3. a verdict with as many strange looks as views         | 2                  | gives no verdict while as many looks say that it is no known part as there are views       |
+| 3. a verdict whatever the strange looks say              | 2                  | gives no verdict while as many looks say that it is no known part as there are views       |
+| 3. the strange looks are not in what it needs            | 1                  | needs a view more than the looks that say that it is no known part                         |
+| 3. the word of a strange number goes with its third view | 2                  | stands until there is a verdict, past the clock and past as many views                     |
+| 3. the third strange look of a held number is not heard  | 1                  | is said of a number that the clock holds, too                                              |
+| 4. the clock's reason is kept                            | 2                  | is said of a number that the clock holds, too                                              |
+| 4. a hold ends with the first whole frame                | 1                  | asks the reason again while it holds the number, and once more when it leaves              |
+| 4. it leaves with the reason it had                      | 1                  | asks the reason again while it holds the number, and once more when it leaves              |
+| 5. boxes without an area agree                           | 1                  | lets no boxes without an area agree, wherever they lie                                     |
+| 5. a part under 64 px is open                            | 1                  | takes no look that could not be a view, whoever gives it                                   |
+| 5. a number that was not handed in stays open            | 1                  | takes no look that could not be a view, whoever gives it                                   |
+| the ratio is not clipped                                 | 1                  | adds up ratios clipped to one and a half either way                                        |
+| clipped at 2                                             | 1                  | adds up ratios clipped to one and a half either way                                        |
+| log 9 in place of log 19                                 | 2                  | adds up ratios clipped to one and a half either way                                        |
+| two agreeing boxes are enough                            | 10                 | fails a part on three views whose boxes agree, and not on two                              |
+| three views are enough for a PASS                        | 13                 | passes a part on four views that speak for a good one, and not on three                    |
+| any overlap is an agreement                              | 1                  | takes an agreement of 0.3 and not one under it                                             |
+| an agreement asks for 0.5                                | 2                  | asks that the three agree by pairs, and not each with one of them                          |
+| three that agree with one, not by pairs                  | 1                  | asks that the three agree by pairs, and not each with one of them                          |
+| boxes of views for a good part count                     | 1                  | keeps no box of a view that speaks for a good part, nor of one that says nothing           |
+| a verdict is not sticky                                  | 2                  | keeps a verdict until the other one's whole condition is met                               |
+| the edge of the threshold, exclusive                     | 3                  | fails a part on three views whose boxes agree, and not on two                              |
+| before its first view it needs three                     | 1                  | needs four views before the first, and then the fewest that can bring either verdict       |
+| needs forget the boxes                                   | 1                  | needs four views before the first, and then the fewest that can bring either verdict       |
+| a view after a tenth of the width                        | 4                  | asks for no crop until the part has moved by a quarter of its width                        |
+| the way across only                                      | 1                  | takes a way down the picture as well                                                       |
+| unknown movement is a view                               | 3                  | gives nobody a crop in a frame that is held, or of no known movement                       |
+| a held frame is a view                                   | 2                  | gives nobody a crop in a frame that is held, or of no known movement                       |
+| a part that is cut counts as whole                       | 5                  | holds a part three seconds after its first whole frame, and lets it go on                  |
+| a part that is not found counts as whole                 | 1                  | names a cut, a small and a held part as the choice of crops does                           |
+| a look twice in a frame                                  | 1                  | takes no look that could not be a view, whoever gives it                                   |
+| any look is taken                                        | 1                  | takes no look that could not be a view, whoever gives it                                   |
+| the clock from the first sight                           | 1                  | holds a part three seconds after its first whole frame, and lets it go on                  |
+| no clock for a part never whole                          | 2                  | holds a part that was never whole three seconds after it was first seen                    |
+| held after 2 s                                           | 2                  | holds a part three seconds after its first whole frame, and lets it go on                  |
+| two strange looks                                        | 2                  | is said on the third look that says so, and the number asks on after everybody else        |
+| strange though it has more views                         | 1                  | is not said while its looks are no more than the views                                     |
+| a part with a verdict asks on                            | 2                  | says FAIL on the third view that agrees, and then asks for nothing                         |
+| revised is never counted                                 | 1                  | is revised when the other one's condition is met, by looks that the caller gives of itself |
+| revised counts a first verdict                           | 2                  | is revised when the other one's condition is met, by looks that the caller gives of itself |
+| reasons: never whole is not told                         | 4                  | holds a part that was never whole three seconds after it was first seen                    |
+| reasons: too small is not told                           | 2                  | too small, before anything that was seen of it                                             |
+| reasons: too small in half of its frames                 | 1                  | names a cut, a small and a held part as the choice of crops does                           |
+| reasons: small frames are usable                         | 1                  | names a cut, a small and a held part as the choice of crops does                           |
+| reasons: strange after the gate                          | 2                  | is said of a number that the clock holds, too                                              |
+| reasons: the gate's word never said                      | 4                  | asks the reason again while it holds the number, and once more when it leaves              |
+| reasons: the gate's first word, not its most frequent    | 1                  | names a cut, a small and a held part as the choice of crops does                           |
+| reasons: of two as frequent the later in order           | 1                  | names a cut, a small and a held part as the choice of crops does                           |
+| reasons: movement not known never said                   | 1                  | movement not known, when fewer than four frames could be views                             |
+| reasons: movement before four views                      | 3                  | asks the reason again while it holds the number, and once more when it leaves              |
+| reasons: not sure never said                             | 3                  | asks the reason again while it holds the number, and once more when it leaves              |
+| reasons: did not move never said                         | 2                  | asks the reason again while it holds the number, and once more when it leaves              |
+| reasons: stood after half a second                       | 1                  | and not when it moved on after all, or stood for less                                      |
+| reasons: stood is never undone                           | 2                  | is said of a number that the clock holds, too                                              |
+| a number is not forgotten                                | 2                  | and not when it moved on after all, or stood for less                                      |
+| leaving drops the verdict                                | 3                  | is kept through anything but the other one's whole condition                               |
 
-**The counting** (`evals/src/evidence/`), 18 faults. Three were seen by no test at first and have one now: the gate's word that is not heard, a picture that is covered by a FAIL on nothing, and the share of its boxes from which a number counts as one on nothing.
+**The counting** (`evals/src/evidence/`), 30 faults at `a02d61f`, none missed. Before the round of mends three of 18 were seen by no test at first and got one: the gate's word that is not heard, a picture that is covered by a FAIL on nothing, and the share of its boxes from which a number counts as one on nothing.
 
-| The fault                               | Tests that are red | The first of them                                                          |
-| --------------------------------------- | ------------------ | -------------------------------------------------------------------------- |
-| the gate's word is not heard            | 1                  | is heard: a film that is too dark throughout gives no look and no verdict  |
-| unknown movement is told as known       | 2                  | come out again for the capsules at the phone's sum, on true boxes          |
-| one crop more                           | 2                  | come out again for the capsules at the phone's sum, on true boxes          |
-| the end of the run is not told          | 2                  | is refused by nobody, and every number leaves with one word                |
-| a track's last frame keeps its old word | 1                  | is refused by nobody, and every number leaves with one word                |
-| stood is never said                     | 1                  | is refused by nobody, and every number leaves with one word                |
-| a look at every track                   | 3                  | is heard: a film that is too dark throughout gives no look and no verdict  |
-| only PASS on a bad part counts as wrong | 3                  | the page holds every row that the figures give                             |
-| untrue only of a PASS                   | 2                  | come out again for the capsules at the phone's sum, on true boxes          |
-| the reasons are not counted             | 2                  | come out again for the capsules at the phone's sum, on true boxes          |
-| intervals by photographs, not pairs     | 2                  | come out again for the capsules at the phone's sum, on true boxes          |
-| wrong by the look, not by the part      | 2                  | come out again for the capsules at the phone's sum, on true boxes          |
-| a box on nothing is a good part         | 2                  | all but one call a box on nothing no known part, and that one calls it bad |
-| right less often than said              | 2                  | one is right in 0.9 of the looks, each by itself                           |
-| a cell of the page                      | 1                  | the page holds every row that the figures give                             |
-| a count of the report                   | 3                  | the page holds every row that the figures give                             |
-| covered by a FAIL on nothing            | 1                  | a FAIL that lies on no part covers nothing and is wrong                    |
-| on nothing if a tenth is                | 1                  | a number is on nothing when more than half of its boxes are                |
+| The fault                                        | Tests that are red | The first of them                                                                                   |
+| ------------------------------------------------ | ------------------ | --------------------------------------------------------------------------------------------------- |
+| the gate's word is not heard                     | 1                  | is heard: a film that is too dark throughout gives no look and no verdict                           |
+| unknown movement is told as known                | 2                  | come out again for the capsules at the phone's sum, on true boxes                                   |
+| one crop more                                    | 2                  | come out again for the capsules at the phone's sum, on true boxes                                   |
+| the end of the run is not told                   | 2                  | is refused by nobody, and every number leaves with one word                                         |
+| a track's last frame keeps its old word          | 1                  | is refused by nobody, and every number leaves with one word                                         |
+| stood is never said                              | 1                  | is refused by nobody, and every number leaves with one word                                         |
+| a look at every track                            | 3                  | is heard: a film that is too dark throughout gives no look and no verdict                           |
+| every draw is the first                          | 2                  | come out again for the capsules at the phone's sum, on true boxes                                   |
+| on nothing if a tenth is                         | 1                  | a number is on nothing when more than half of its boxes are                                         |
+| covered by a FAIL on nothing                     | 2                  | a FAIL that lies on no part covers nothing and is wrong                                             |
+| untrue only of a PASS                            | 2                  | come out again for the capsules at the phone's sum, on true boxes                                   |
+| the reasons are not counted                      | 2                  | come out again for the capsules at the phone's sum, on true boxes                                   |
+| intervals by photographs, not pairs              | 2                  | come out again for the capsules at the phone's sum, on true boxes                                   |
+| the good parts are taken for the defective ones  | 2                  | come out again for the capsules at the phone's sum, on true boxes                                   |
+| failed good parts count as judged defective ones | 1                  | the page holds every row that the figures give                                                      |
+| the draws are not kept apart                     | 2                  | come out again for the capsules at the phone's sum, on true boxes                                   |
+| wrong by the look, not by the part               | 3                  | the ones that err by chance are drawn eight times, each time otherwise and each time the same again |
+| a box on nothing is a good part                  | 3                  | the ones that err by chance are drawn eight times, each time otherwise and each time the same again |
+| right less often than said                       | 2                  | one is right in 0.9 of the looks, each by itself                                                    |
+| the one that is right in 0.8 claims 1.5          | 1                  | one that is right in 0.8 of the looks says log 4, and one errs in the same looks and claims 1.5     |
+| the draws are all alike                          | 3                  | the ones that err by chance are drawn eight times, each time otherwise and each time the same again |
+| the box wanders twice as far                     | 2                  | the page holds every row that the figures give                                                      |
+| the box does not wander                          | 2                  | the ones that err by chance are drawn eight times, each time otherwise and each time the same again |
+| a box on nothing at the same place each time     | 2                  | the ones that err by chance are drawn eight times, each time otherwise and each time the same again |
+| nothing is known in nine tenths of the looks     | 1                  | a box on nothing is no known part, but for the four that are made to err there                      |
+| the fastest runner in place of the slowest       | 1                  | the page holds every row that the figures give                                                      |
+| a cell of the page                               | 1                  | the page holds every row that the figures give                                                      |
+| a count of the report                            | 3                  | the page holds every row that the figures give                                                      |
+| a time of the results file                       | 1                  | the page holds every row that the figures give                                                      |
+| the hash of the machine that was timed           | 1                  | the time was taken with the tracker and the machine that are here                                   |
 
 ## What was wrong on the way
 
