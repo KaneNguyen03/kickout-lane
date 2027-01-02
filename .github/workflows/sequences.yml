@@ -19,6 +19,7 @@ on:
           - the verifier's list of settings
           - the verifier's three questions
           - light with spoiled frames
+          - light on several processors
           - the verifier's scores
           - the verifier behind the machine
           - the verifier's last checks
@@ -474,3 +475,9 @@ jobs:
       stage: count
       scores: ${{ inputs.shifts }}
       planted: ${{ contains(inputs.make, 'planted') && 'hits by size' || '' }}
+
+  processors:
+    if: inputs.make == 'light on several processors'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/export.yml
