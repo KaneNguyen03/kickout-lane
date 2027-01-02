@@ -165,3 +165,35 @@ Eleven of the cases, with all three such capsules, are kept in `jobs/tests/secon
 | A gate is told by what differs in it                     | `jobs/src/kickout_lane_jobs/verifier/second.py` | `jobs/tests/test_verifier_second.py`     |
 | The message of an error is printed                       | `jobs/src/kickout_lane_jobs/verifier/second.py` | `jobs/tests/test_verifier_second.py`     |
 | The made-up looks are not entry 7's any more             | `evals/src/verifier/look/madeup.ts`             | `evals/src/verifier/look/madeup.test.ts` |
+
+## The look
+
+**Run 53240257768, from `2d95719`, the head of the freeze,** 2 January 2027, 03:10 to 04:37 UTC, at the first attempt. Before it CI was green on that head (run 53239211233), and the command had said that test may be looked at. The 16 readings took 25 to 85 minutes each. The two counts agree in all ten rows of all four categories. The report was committed as the run made it, before any sentence about it (`74752de`), and the coordinator held it against the run's artefact and applied the rule to it with a script of their own.
+
+**What was written after it.** `came.ts` puts the report into the form of calibration's, so both go through the same table functions of `report.ts`, and lays the two into each other. The frozen files were not touched. `came.test.ts` holds to the report:
+
+- every row of [verifier-test.md](../verifier-test.md) and the two tables of the answer in [verifier.md](../verifier.md);
+- the figures in the sentences about test in the answer, in the plan's amendment "what test took away" and in the README;
+- what those sentences say of several categories at once, category by category.
+
+**Faults planted in it,** each alone, all 15 red in `evals/src/verifier/came.test.ts`, 2 January 2027, 04:59 to 05:05 UTC; without a fault the same run is green.
+
+| Fault                                                | In                                 |
+| ---------------------------------------------------- | ---------------------------------- |
+| A cell of test's page is changed by hand             | `docs/verifier-test.md`            |
+| A cell of the answer's table is changed by hand      | `docs/verifier.md`                 |
+| A number of the report is changed by hand            | `evals/results/verifier/test.json` |
+| A row that calibration lacks is passed over          | `evals/src/verifier/came.ts`       |
+| The cashews' gate has one picture more               | `docs/verifier.md`                 |
+| Its low end is another in the plan                   | `docs/plan.md`                     |
+| A count in the cashews' paragraph is another         | `docs/verifier.md`                 |
+| The boards have calibration's hits                   | `docs/verifier.md`                 |
+| The run has another number                           | `docs/verifier.md`                 |
+| A sign after six looks is another                    | `docs/verifier.md`                 |
+| Calibration's count beside test's is another         | `docs/verifier.md`                 |
+| The candles' gate has one picture more in the README | `README.md`                        |
+| The README says "at least as well"                   | `README.md`                        |
+| Good and defective parts change places               | `evals/src/verifier/came.ts`       |
+| Test stands beside calibration's background          | `evals/src/verifier/report.ts`     |
+
+> These results come from still photographs that this project sets in motion and degrades on purpose. They show how the inspector behaves under that controlled noise, not how robust it is on a real production line or through a real camera.

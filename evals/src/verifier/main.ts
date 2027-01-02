@@ -1,3 +1,4 @@
+import type { Table } from "../tracker/against.ts";
 import {
   CROP_SIDE,
   FRAME,
@@ -54,6 +55,7 @@ import {
   type Learned,
 } from "./learned.ts";
 import { dealtOut, pointingsFrom } from "./points.ts";
+import { everyTableBeside } from "./came.ts";
 import { everyTable } from "./report.ts";
 import { RUNS, askedOf, runOf, runsFrom, shapesOf } from "./runs.ts";
 import { tryCrops } from "./trials.ts";
@@ -449,16 +451,8 @@ const questions = () => {
   keep(option("out", QUESTIONS), read);
 };
 
-const tables = () => {
-  for (const table of [
-    secondListTable(),
-    questionTable(),
-    lightTable(),
-    conditionTable(),
-    againTable(),
-    runsTable(),
-    ...everyTable(),
-  ]) {
+const print = (every: readonly Table[]) => {
+  for (const table of every) {
     say(
       table
         .flatMap((row, i) => [
@@ -469,6 +463,21 @@ const tables = () => {
     );
     say("");
   }
+};
+
+const tables = () => {
+  print([
+    secondListTable(),
+    questionTable(),
+    lightTable(),
+    conditionTable(),
+    againTable(),
+    runsTable(),
+    ...everyTable(),
+  ]);
+};
+const beside = () => {
+  print(everyTableBeside());
 };
 
 const commands: Readonly<Record<string, () => void | Promise<void>>> = {
@@ -487,6 +496,7 @@ const commands: Readonly<Record<string, () => void | Promise<void>>> = {
   questions,
   "light-again": lightAgain,
   tables,
+  beside,
   runs: () => {
     const runs = Object.entries(runsFrom()).map(
       ([category, run]) => `"${category}": ${JSON.stringify(run)}`,

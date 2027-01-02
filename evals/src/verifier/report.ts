@@ -42,6 +42,31 @@ export const readReport = () => ({
   learned: readJson<Of<Learned>>(LEARNED),
 });
 type Report = ReturnType<typeof readReport>;
+type Words = Pick<Verdicts["words"][number], "good" | "bad" | "line">;
+type Sides = Pick<
+  Verdicts["parts"][string][string],
+  "parts" | "reached" | "calledBad" | "calledGood" | "byLeast"
+>;
+/** What both sets have: calibration's report holds more, the look at test printed this. */
+export type Told = {
+  readonly figures: Of<
+    Pick<
+      Figures,
+      "sure" | "signs" | "withoutADefect" | "theHole" | "painted"
+    > & {
+      readonly strange: Pick<Figures["strange"], "good" | "bad"> & {
+        readonly of: Of<readonly [number, number]>;
+      };
+    }
+  >;
+  readonly verdicts: Of<
+    Pick<Verdicts, "gates" | "bar" | "wholePictures"> & {
+      readonly parts: Of<Of<Sides>>;
+      readonly words: readonly (Words & { readonly condition: string })[];
+      readonly bent: readonly Words[];
+    }
+  >;
+};
 
 const NONE = "–";
 const two = (value: number | null | undefined) =>
@@ -113,10 +138,10 @@ export const answerTable = ({ figures, verdicts }: Report): Table => {
   ];
 };
 
-const levels = (
-  { verdicts }: Report,
+const levels = <T>(
+  verdicts: Of<{ readonly parts: Of<Of<T>> }>,
   line: string,
-  cells: (counted: Verdicts["parts"][string][string]) => readonly string[],
+  cells: (counted: T) => readonly string[],
 ) =>
   CATEGORIES.flatMap((category) =>
     LEVELS.map((level) => {
@@ -129,7 +154,7 @@ const levels = (
   );
 const PHONE = SUMS[0]?.name ?? "";
 
-export const partTable = (report: Report): Table => [
+export const partTable = (report: Told): Table => [
   [
     "Parts at 173 ms",
     "Looked at, each at one part",
@@ -138,16 +163,20 @@ export const partTable = (report: Report): Table => [
     "Of those called bad",
     "Of those called good",
   ],
-  ...levels(report, PHONE, ({ parts, reached, calledBad, calledGood }) => [
-    String(parts),
-    String(reached[1]),
-    share(reached),
-    share(calledBad),
-    share(calledGood),
-  ]),
+  ...levels(
+    report.verdicts,
+    PHONE,
+    ({ parts, reached, calledBad, calledGood }) => [
+      String(parts),
+      String(reached[1]),
+      share(reached),
+      share(calledBad),
+      share(calledGood),
+    ],
+  ),
 ];
 
-export const sumTable = (report: Report): Table => [
+export const sumTable = (report: Told): Table => [
   [
     "Was what its sum said, of the parts that reached a side",
     ...SUMS.map(({ name }) => name),
@@ -163,7 +192,7 @@ export const sumTable = (report: Report): Table => [
   ),
 ];
 
-export const leastTable = (report: Report): Table => [
+export const leastTable = (report: Told): Table => [
   [
     "Defective parts whose sum reached a side, right, by the defect's least side as a share of the part's",
     "to 0.05",
@@ -171,7 +200,7 @@ export const leastTable = (report: Report): Table => [
     "to 0.2",
     "more",
   ],
-  ...levels(report, PHONE, ({ byLeast }) => byLeast.map(share)),
+  ...levels(report.verdicts, PHONE, ({ byLeast }) => byLeast.map(share)),
 ];
 
 export const looksTable = (report: Report): Table => [
@@ -181,10 +210,10 @@ export const looksTable = (report: Report): Table => [
       i + 2 === MOST_LOOKS ? `${MOST_LOOKS} or more` : String(i + 2),
     ),
   ],
-  ...levels(report, PHONE, ({ byLooks }) => byLooks.map(share)),
+  ...levels(report.verdicts, PHONE, ({ byLooks }) => byLooks.map(share)),
 ];
 
-export const signsTable = ({ figures }: Report): Table => [
+export const signsTable = ({ figures }: Pick<Told, "figures">): Table => [
   [
     "Sums with the right sign when nothing stops, of the same parts",
     "Parts",
@@ -205,7 +234,10 @@ export const signsTable = ({ figures }: Report): Table => [
   ),
 ];
 
-export const wholeTable = ({ verdicts }: Report): Table => {
+export const wholeTable = (
+  { verdicts }: Told,
+  set: "calibration" | "test" = "calibration",
+): Table => {
   const { rows } = readJson<{
     rows: { set: string; category: string; subset: string; auroc: number }[];
   }>("data/background.json");
@@ -230,7 +262,7 @@ export const wholeTable = ({ verdicts }: Report): Table => {
           rows.find(
             (row) =>
               row.category === category &&
-              row.subset === "the turns, calibration" &&
+              row.subset === `the turns, ${set}` &&
               row.set === "cloth not matched on, and the part's own colour",
           )?.auroc,
         ),
@@ -239,7 +271,7 @@ export const wholeTable = ({ verdicts }: Report): Table => {
   ];
 };
 
-export const wordTable = ({ verdicts }: Report, line: string): Table => {
+export const wordTable = ({ verdicts }: Told, line: string): Table => {
   const conditions = own(verdicts, CATEGORIES[0]).words.filter(
     (one) => one.line === line,
   );
@@ -265,7 +297,7 @@ export const wordTable = ({ verdicts }: Report, line: string): Table => {
   ];
 };
 
-export const bentTable = ({ verdicts }: Report): Table => [
+export const bentTable = ({ verdicts }: Told): Table => [
   [
     "Bent boxes, clean: good parts failed / with a verdict / all; defective parts passed / with a verdict / all",
     ...CATEGORIES,
@@ -286,7 +318,7 @@ export const bentTable = ({ verdicts }: Report): Table => [
   ]),
 ];
 
-export const barTable = ({ verdicts }: Report): Table => [
+export const barTable = ({ verdicts }: Told): Table => [
   ["The bar for PASS: at most 0.10 of 51 counts", ...CATEGORIES],
   [
     "worst count: defective parts passed, of those with a verdict",
@@ -321,7 +353,7 @@ export const barTable = ({ verdicts }: Report): Table => [
   ],
 ];
 
-export const sureTable = ({ figures }: Report): Table => [
+export const sureTable = ({ figures }: Pick<Told, "figures">): Table => [
   [
     "Looks that claim 1.5: right, both sides weighed alike (looks that claim it)",
     ...CATEGORIES,
@@ -352,7 +384,7 @@ export const ratioTable = ({ learned }: Report): Table => [
   ],
 ];
 
-export const nothingTable = ({ figures }: Report): Table => {
+export const nothingTable = ({ figures }: Pick<Told, "figures">): Table => {
   const ranked = (
     found:
       | {
@@ -482,7 +514,7 @@ export const worthTable = ({ figures, checks }: Report): Table => [
   ],
 ];
 
-export const strangeTable = ({ figures }: Report): Table => {
+export const strangeTable = ({ figures }: Pick<Told, "figures">): Table => {
   const level = (counts: Of<readonly [number, number]>, name: string) =>
     Object.entries(counts)
       .filter(([condition]) => condition.endsWith(name))

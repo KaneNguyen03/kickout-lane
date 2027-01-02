@@ -135,7 +135,7 @@ On VisA no figure of the whole picture can show that a defect was found, because
 
 The recipe is written again rightly when it hits the first two rows. It is not the strongest: most tilted readings beat it on calibration. How strong they are on test is not known; nobody has looked.
 
-- **For cashews the peak is the only one of the two gates there is.** So there a reader of light and colour alone meets all that is asked about the defect.
+- **For cashews the peak is the only one of the two gates there is.** So there a reader of light and colour alone meets all that is asked about the defect. That is the review's pointer, which fails every part. Entry 13's verifier runs light for cashews too, with the machine's word, and misses this gate on test ([verifier.md](../verifier.md)).
 - **Within the photograph** the review's strongest reader of light, colour, size and place, a kernel machine, reached 0.873 on capsules (from 0.814, 44 pictures) and 0.795 on candles (from 0.722, 50). It met that gate nowhere.
 
 **Why the floors were not raised.** The pointer is no cheat. It never saw a defect and does point at one in about half the pictures, which makes it the simplest honest inspector there is. At a floor of 0.55 an inspector would need 35 hits of 50, and the gate would still not say what it took. So the sentence "sees more than light and colour" never rests on a gate. It rests on a **comparison with this pointer on the same pictures**, which entry 13 brings in.

@@ -2,7 +2,7 @@
 
 Plan entry 12. The question: **when do several looks at a part carry a word about it, and does every part leave with one?** Two mistakes matter: a verdict that the evidence does not carry, and a part that leaves without a word.
 
-No locator and no verifier exist yet. The boxes come from the truth, as they are and bent on purpose as in [tracker.md](tracker.md), and the scores are made ones. Nothing is fitted in this entry, nothing is chosen on calibration, and **test has not been looked at:** it waits for entry 16.
+No locator exists yet, and no verifier did when this was written. The boxes come from the truth, as they are and bent on purpose as in [tracker.md](tracker.md), and the scores are made ones. Nothing is fitted in this entry, nothing is chosen on calibration, and **test has not been looked at** with these scorers: it waits for entry 16. Behind entry 13's verifier the same machine was read on test once ([verifier.md](verifier.md)).
 
 > These results come from still photographs that this project sets in motion and degrades on purpose. They show how the inspector behaves under that controlled noise, not how robust it is on a real production line or through a real camera.
 
