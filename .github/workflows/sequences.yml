@@ -21,6 +21,7 @@ on:
           - light with spoiled frames
           - light on several processors
           - light in TypeScript against Python
+          - light in TypeScript with a fault planted
           - the verifier's scores
           - the verifier behind the machine
           - the verifier's last checks
@@ -492,3 +493,12 @@ jobs:
       actions: read
       contents: read
     uses: ./.github/workflows/export.yml
+
+  light-with-a-fault:
+    if: inputs.make == 'light in TypeScript with a fault planted'
+    permissions:
+      actions: read
+      contents: read
+    uses: ./.github/workflows/export.yml
+    with:
+      stage: faults

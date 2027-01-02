@@ -8,7 +8,15 @@ on:
         type: string
   pull_request:
     paths:
-      - "core/src/**"
+      - "core/src/crop.ts"
+      - "core/src/evidence.ts"
+      - "core/src/heat.ts"
+      - "core/src/image.ts"
+      - "core/src/lab.ts"
+      - "core/src/light.ts"
+      - "core/src/shrink.ts"
+      - "core/src/turn.ts"
+      - "core/src/verifier.ts"
       - "data/browser/**"
       - "evals/src/export/**"
       - "jobs/src/kickout_lane_jobs/export/**"
@@ -108,11 +116,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           EVENT: ${{ github.event_name }}
+          BRANCH: ${{ github.head_ref || github.ref_name }}
         run: |
           set -euo pipefail
           since=yes
-          if [ "$EVENT" = schedule ]; then
-            last="$(gh run list -R "$GITHUB_REPOSITORY" --workflow export.yml --branch main --status success --limit 1 --json headSha --jq '.[0].headSha // ""')"
+          if [ "$EVENT" != workflow_dispatch ]; then
+            last="$(gh run list -R "$GITHUB_REPOSITORY" --workflow export.yml --branch "$BRANCH" --status success --limit 1 --json headSha --jq '.[0].headSha // ""')"
             if [ -n "$last" ] && git diff --quiet "$last" HEAD -- core/src data/browser evals/src/export jobs/src/kickout_lane_jobs/export .github/workflows/export.yml uv.lock; then
               since=no
             fi
@@ -153,6 +162,7 @@ jobs:
           key: calibration-${{ hashFiles('data/manifest.json') }}
 
   compare:
+    if: inputs.stage != 'faults'
     needs: pictures
     runs-on: ubuntu-24.04
     timeout-minutes: 120
@@ -226,7 +236,97 @@ jobs:
           path: out/
           retention-days: 14
 
+  planted:
+    if: inputs.stage == 'faults'
+    needs: pictures
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        fault:
+          - light takes red for blue
+          - the middle cell is the mean
+          - the crop is not asked which way a board lies
+          - rows and columns change places
+          - the shrinking loses half a pixel
+          - the drawing out loses half a pixel
+          - the clip comes before the mean
+          - the square of 0.3 lies elsewhere
+          - the crop is not cut at the picture's edge
+          - a part smaller than the map goes the other way
+          - two entries of the colours are not OpenCV's
+          - another limit for what is not a known part
+          - an exact half is rounded up
+    env:
+      FAULT: ${{ matrix.fault }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26.13.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.13.13"
+          enable-cache: false
+      - run: npm ci
+      - run: uv sync
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: data/extracted/calibration
+          key: calibration-${{ hashFiles('data/manifest.json') }}
+          fail-on-cache-miss: true
+      - name: each row with the fault planted in a copy
+        run: |
+          set -euo pipefail
+          mkdir ../copy
+          git archive HEAD | tar -x -C ../copy
+          mv node_modules .venv ../copy/
+          mkdir -p ../copy/data/extracted
+          mv data/extracted/calibration ../copy/data/extracted/
+          cd ../copy
+          export="node evals/src/export/main.ts"
+          $export plant --in . --fault "$FAULT"
+          mkdir -p out crops
+          mapfile -t conditions < <($export conditions)
+          for category in candle cashew pcb1; do
+            (
+              set +e
+              shard=(--category "$category" --shard 0 --of 16)
+              at="crops/$category"
+              both() {
+                local name="$1"
+                shift
+                {
+                  $export crops "${shard[@]}" --at "$at" --seen "$at-seen.json" "$@" &&
+                    uv run --locked python -m kickout_lane_jobs.export.reference crops "$at" &&
+                    $export beside "${shard[@]}" --at "$at" --seen "$at-seen.json" --out "out/part-$category-$name.json" "$@"
+                } || echo "$name, $category: stopped"
+              }
+              for condition in "${conditions[@]}"; do
+                node evals/src/verifier/look/main.ts see --set calibration "${shard[@]}" --condition "$condition" --out "$at-seen.json"
+                both "$condition" --condition "$condition"
+                if [ "$condition" = clean ]; then
+                  both bent --boxes bent
+                  both small --row small
+                  both edge --row edge
+                fi
+              done
+            ) &
+          done
+          wait
+          if $export report --few --out report.json out/part-*.json > told.txt 2>&1; then
+            echo "GREEN with the fault: $FAULT"
+          fi
+          echo "FAULT $FAULT"
+          node -e 'for (const one of JSON.parse(require("node:fs").readFileSync("report.json", "utf8")).red) console.log("RED", one)'
+
   few:
+    if: inputs.stage != 'faults'
     needs: pictures
     runs-on: ubuntu-24.04
     timeout-minutes: 30

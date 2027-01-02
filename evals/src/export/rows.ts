@@ -1,6 +1,5 @@
 import {
   FRAME,
-  liesPinsUpIn,
   lookByLight,
   plainCrop,
   plainRegion,
@@ -110,7 +109,8 @@ export const cropsInto = async (
     if (!box) {
       throw new Error(`${named.picture} has no box ${named.at}`);
     }
-    const isTurned = verifier.category === "pcb1" && liesPinsUpIn(image, box);
+    const answer = lookByLight(image, box, verifier);
+    const isTurned = answer?.turned ?? false;
     const region = plainRegion(image, box);
     const plain = region && plainCrop(image, region);
     const mine = plain && isTurned ? turned(plain) : plain;
@@ -123,7 +123,7 @@ export const cropsInto = async (
           box,
           sameCrop: mine !== null && sameBytes(mine, crop),
           sameTurn: about.turned === isTurned,
-          answer: lookByLight(image, box, verifier),
+          answer,
         });
         sheaf.add(about, crop);
       },

@@ -28,6 +28,7 @@ import {
   writeFiles,
   type Category,
 } from "./files.ts";
+import { FAULTS, bent } from "./faults.ts";
 import { reportFrom, type Part } from "./report.ts";
 import { ROWS, cropsInto, type Own, type Row } from "./rows.ts";
 import { wordsBeside, type Both } from "./words.ts";
@@ -184,7 +185,12 @@ const report = () => {
   const parts = rest
     .filter((path) => /\/part-.*\.json$/.test(path))
     .map((path) => readJson<Part>(path));
-  const told = reportFrom(parts, option("commit", ""), option("run", ""));
+  const told = reportFrom(
+    parts,
+    option("commit", ""),
+    option("run", ""),
+    ...(rest.includes("--few") ? [0] : []),
+  );
   files.writeFileSync(
     option("out", "report.json"),
     `${JSON.stringify(told, null, 1)}\n`,
@@ -232,7 +238,25 @@ const time = async () => {
   );
 };
 
+const plant = () => {
+  const folder = option("in", "");
+  if (folder === "" || files.existsSync(`${folder}/.git`)) {
+    throw new Error("a fault is planted in a copy without .git, never here");
+  }
+  const name = oneOf("fault", Object.keys(FAULTS) as (keyof typeof FAULTS)[]);
+  const path = `${folder}/${FAULTS[name].file}`;
+  files.writeFileSync(
+    path,
+    bent(files.readFileSync(path, "utf8"), FAULTS[name]),
+  );
+  say(`planted: ${name}`);
+};
+
 const commands: Readonly<Record<string, () => void | Promise<void>>> = {
+  faults: () => {
+    say(Object.keys(FAULTS).join("\n"));
+  },
+  plant,
   files: writeFiles,
   conditions: () => {
     say(EVERY.map(conditionName).join("\n"));

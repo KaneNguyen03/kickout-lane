@@ -429,6 +429,8 @@ The pull-request subset applies the rows that stay gated (coverage, committed sh
 
 > These results come from still photographs that this project sets in motion and degrades on purpose. They show how the inspector behaves under that controlled noise, not how robust it is on a real production line or through a real camera.
 
+**Amendment of 2 January 2027, 10:40 UTC: the core's index has five lines more** (entry 14, agreed with the coordinator). `core/src/index.ts` is one of the 110 files of the freeze further up and is now `1eafbf608b5b8276c1d2ef65e97f8e2922c77ed3f32102c58a43e5171eb43c7c`. It exports `heat.ts`, `lab.ts`, `light.ts`, `shrink.ts` and `verifier.ts`, in which light is read in TypeScript as the frozen Python reads it ([verifier-typescript.md](verifier-typescript.md)). No line that stood there changed, and nothing that was measured goes through the new ones. The freeze says that the index does not stay held after the look.
+
 **Amendment of 31 December 2026: the quality gate is frozen** (entry 10; the words, the second round and the mend decided by the coordinator). The measures, the order of the words, the limits, the list of gates that are not met, and the code that reads test and counts it are these files. A test is red when one of them changes and this amendment does not name its new hash, and the reading of test refuses to start.
 - `core/src/quality.ts` `54accd0a7902253a239c6da330ca3ecaf48f51e80364d0fbcc5e5196cd1b0b70`
 - `core/src/gate.ts` `faf3b021089c05ac058e4a80f41f64bea0d783439302eab889795c5bad1e8c1d`

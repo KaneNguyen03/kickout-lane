@@ -43,6 +43,7 @@ export const reportFrom = (
   parts: readonly Part[],
   commit: string,
   run: string,
+  fewest = FEWEST,
 ) => {
   const rows = NAMES.flatMap((name) =>
     LIGHT.flatMap((category) => {
@@ -69,7 +70,7 @@ export const reportFrom = (
     ...(row.changed.length === 0
       ? []
       : [`${row.name}, ${row.category}: ${row.changed.length} words`]),
-    ...(row.crops >= FEWEST
+    ...(row.crops >= fewest
       ? []
       : [`${row.name}, ${row.category}: only ${row.crops} crops`]),
   ]);

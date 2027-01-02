@@ -14,7 +14,7 @@ import { liesPinsUp } from "./turn.ts";
 
 const MARGIN = 0.1;
 const SIDE = 0.3;
-const DECIMALS = 4;
+const KEPT = 1e4;
 const TURNED_BY_ITS_PINS = "pcb1";
 
 export type Learned = {
@@ -70,7 +70,13 @@ export const lightVerifier = (
   };
 };
 
-const asPythonKeepsIt = (value: number) => Number(value.toFixed(DECIMALS));
+export const asPythonKeepsIt = (value: number) => {
+  const scaled = value * KEPT;
+  const below = Math.floor(scaled);
+  const rest = scaled - below;
+  const isUp = rest > 0.5 || (rest === 0.5 && below % 2 === 1);
+  return (isUp ? below + 1 : below) / KEPT;
+};
 
 export const readingFrom = (heat: Float32Array): Reading => {
   const { cell, value } = highestIn(heat);
