@@ -276,6 +276,123 @@ The pull-request subset applies the rows that stay gated (coverage, committed sh
 - **The last step counts twice,** by two codes of one author, and prints no figure while they differ.
 - **Only code that counts from the stored scores may be mended,** and only where it does not do what the rule says. Somebody who has seen no figure of test says whether it is so, both figures are published, and an amendment names the new hash. A fault before the scores is not mended: the figures go. To read test again is Kane's alone to allow.
 
+**Amendment of 2 January 2027, 02:59 UTC: the verifier is frozen** (entry 13; the rule in [verifier.md](verifier.md), its three changes and this freeze decided by the coordinator). The crop, the statistics, the ratio and its limits, what runs in each category, the machine and the scorer behind it, and all code that reads test and counts it are these 110 files. The reading of test refuses to start while one of them is not as it is named here. After the look entry 13's own files among them stay held, and a test is red when one changes; the core's index, the other entries' files and the locks do not.
+- **What test decides** is written in the third change of the rule: each gate its own claim, and one that calibration missed is missed for good (the peak for boards, both for capsules); for capsules by the intervals over the three levels whether the network ranks higher and points at more than light; for candles, cashews and boards by the same interval whether light points at more. What runs stays. No category has the word PASS.
+- **Test is looked at once,** by "the one look at test" in `.github/workflows/sequences.yml`. No figure and no score leaves before all scores of all four categories are there. The last step counts twice and prints nothing but names while the two counts differ.
+- **If it breaks off,** "Re-run failed jobs" of the same run is used, and a new run only if the cache of a job is gone. The log of looks (`docs/qa/entry-13-look.md`) says which it was.
+- **If code has to be changed,** points 12 and 13 of the third change say what may be changed and who decides. An amendment of its own, "the scores of the look are counted again", then names every changed file of the code that counts with its new hash. If the code that reads cannot come to its end, this amendment names its new hash instead, since the commands that read heed no other. What had been seen of test by then is told beside the result. To read test again is Kane's alone to allow.
+- **Nothing else moves:** no setting, no statistic, no ratio, no limit, no gate and no bar. Nobody runs test again to see whether it comes out better.
+- `.github/workflows/look.yml` `4eb400aa3f7e8ee8e363450ccd78104db38f2013e4b5c07310c479a309fcd044`
+- `.python-version` `a05e0074505ce29f25abf3aebe4f7218d28e98411822f199e3272740be4e363c`
+- `core/package.json` `cc32f1c8b5d687b8194db4c98ce7b095cbfa1cb5b429103ff997fad4a29e5ac8`
+- `core/src/clock.ts` `1efb6937ac259c90ebeba33aac8f9327b4896e7b1d816d5e73a1d1f3fbfdecd0`
+- `core/src/crop.ts` `549924c9997a6d9c157d2d1903b459b713323f269bcc9b642b5394fcd84b557c`
+- `core/src/crops.ts` `9a05db57318ade3dd00a64f7f437b1c6e1c827c723039c74bae69a84f7702065`
+- `core/src/degrade.ts` `2feeb5e3b37977aebb78a8b493eb67aa9bacdc9242cc877bd7f4e8d4f4c763b6`
+- `core/src/evidence.ts` `e2ac06a3a0e40d8630e0539ecd8a662c6c52354fdf3b33c623b05620a4e82844`
+- `core/src/gate.ts` `faf3b021089c05ac058e4a80f41f64bea0d783439302eab889795c5bad1e8c1d`
+- `core/src/image.ts` `772eff3d3f5e96fddce06825ba9a3a636df04827d0ae8f0d62e3176aad24a475`
+- `core/src/index.ts` `00f7c162b48c6b396c4d47cbe623f97357054fc4dfe2762b5a4c2b404580b4ce`
+- `core/src/jpeg.ts` `c593c7916c9f376a20dd39707d5c02b22aa9453b946ac471a9ae25955ec44379`
+- `core/src/limits.ts` `fdc8933216de475c1a51aed229aaec15af5530b3a747a32041f55f8c38a5cc70`
+- `core/src/line.ts` `26e82c664f65fb741f25f0d5ca78afe87d059a7688b5e2591915c6bdd4ba296d`
+- `core/src/pace.ts` `5926a1bf5e4f01766a936076264c3f762aabba922cb4b938fbc8eddb39d71c9c`
+- `core/src/quality.ts` `54accd0a7902253a239c6da330ca3ecaf48f51e80364d0fbcc5e5196cd1b0b70`
+- `core/src/random.ts` `8f1b6d849a49b3e847634e58b2e3eeeccffee8bd1a847736a40425c9e9e7c717`
+- `core/src/scene.ts` `90518f78acc047353b9033fbc0fed26ab942d86e4fb2c27a54908d272811977a`
+- `core/src/schedule.ts` `d733143b5659a19c229a2b396f72b379c14cb9ed9ede90402046116eeba22b28`
+- `core/src/sequence.ts` `c663c4bd047fbe10461968af27e97b95a3a27fe239fb7e1400da3c7d9b649844`
+- `core/src/track.ts` `95c23a811211368eab923ae9815a5fcd7466333ef0d9081d5013147a6d92b042`
+- `core/src/tracking.ts` `8adaa9284df2cd4b7c4fec38af2c7b53e3b987305a0ace9ee04776682379dac0`
+- `core/src/turn.ts` `8921a7ca0cfeb7d66d537a0c0e5f47c632a97b33f824f2b663aef499fa8a8408`
+- `core/src/verdict.ts` `66994c5c8f3b718e3dbe8594e809f4d6837d219cb548d4a8a7d30ace773b58e8`
+- `core/src/virtual.ts` `0a4c711ef96c2e652384341925a0c8045378cee90518755681ac7afac28f0d25`
+- `data/background.json` `ea0927511d13bb30603bd686216a26ed9301d13dede55cfb45bf7ecea7ed838e`
+- `data/light-pointer.json` `9f3670af7aa9e943d1624ff9ec7711cfff0d94ce569d8f9c115a0ee1ee683ef1`
+- `data/manifest.json` `652798f4874de825cd5d075f23c6767dfcf14b7195f865e9b8a1b17e424226bc`
+- `data/network-candle.json` `8d34db9cfea2c80d8f2f5d8282a3bc0663924a860917b4f0980e5f6910b779ea`
+- `data/network-capsules.json` `4874bf764d45cc7790a0227795878306706518fec3d64657619e9a9ef5c31ab8`
+- `data/network-cashew.json` `143c3c99ad28dae49180536d7fa53522b7c35d1e009e6fb37f7ae24849a5ef81`
+- `data/network-pcb1.json` `0f75bb2efea5904b78c5d6f9158cf9d0780fb3faccc8217744179bb04e5cd46e`
+- `data/pack/pack.json` `087fa0c3f8e9513f62f279a43bf95b9b1cc842b55c7987353841e44f524540b3`
+- `data/sequences.json` `c7b750fc5d8b8dc081bc32505f1186514b760af011b9537bea85d171a461a8f0`
+- `evals/results/verifier/learned.json` `ba7d36fd2df7ca1ed64d0bf77a5a77c62e65f850d453fe52b8f46a1c3d171320`
+- `evals/results/verifier/runs.json` `f1da9b369ec7a93894ee1af8f5f61a99c6b45168b22d34d8cd881f8065c13561`
+- `evals/src/evidence/alike.ts` `75978c02fbc0d5687c4cdcd299b6b4d1fb198184ec50b2d889595e2618589791`
+- `evals/src/evidence/count.ts` `d81ef315d2dd134d4c60833677c9c0fb61239d1ec5c38b372d06ddf65ddc28f5`
+- `evals/src/evidence/judge.ts` `63824898c781a7078a7ed6eff2b8be931aa36cba7d2d57de3651120a364d1481`
+- `evals/src/evidence/scorers.ts` `95e7e912b6bc249fbd28782352c4605a18377824e83541f7d7c61e177ddbaffe`
+- `evals/src/evidence/seen.ts` `8d59c46f2c1b6d62b23f557c32cf1af7e962badbca7e342e1574bd919a73688a`
+- `evals/src/harness/choice.ts` `80c79e90739dc6971c3e26a4a31343be223114c1c880aced8b0e8fe2a5b65167`
+- `evals/src/harness/gates.ts` `c8b04dbfb5627285a44faddd13e80162103f538a2def22c3aa6ad1b2d4d0aaa5`
+- `evals/src/harness/learn.ts` `de4baf58c546e5d02ede4efcdbb6b511f0bc06610ee8125bab44f148dbae9423`
+- `evals/src/harness/light.ts` `28a59e8dcb18a7339a6739394c0459c24f1c3d9b2048bde752b8c4956a102ab0`
+- `evals/src/harness/looks.ts` `18e17ef40cd6f81d62f5bfe53f4b6739a90b3e3d05f143f22a965b1470afc135`
+- `evals/src/harness/made.ts` `045f75d44ef4cff12efb09a1ba8d698f54b517bf4631d71801947b1c8bb8800b`
+- `evals/src/harness/scenes.ts` `4270e51b5e159444055ab9bc4feea3ad548a6627b4303f4ec09137fcbc948592`
+- `evals/src/harness/score.ts` `6675859df876b6678caf7d25492c01e6c338c5e74ef820329f37e62e5ea24116`
+- `evals/src/harness/sight.ts` `aa97bda58c10e640b00add9858bc41ea1a433412255b50444520417f2542c199`
+- `evals/src/harness/statistics.ts` `af3381a93a0c0ce9bea1b0ed3612c5d60a3e92cd7f3ea8883bd8f0efa759c2f9`
+- `evals/src/harness/thresholds.json` `08fc2b724274896c8cd533a1d6a4d9bf10d7f05652b126757517df87f4d932a8`
+- `evals/src/harness/types.ts` `1c0f953f535ada963f33dfd463ea7b5d99b292c165d8c628c467c43e2e29d140`
+- `evals/src/quality/marks.ts` `7a77eddd66989e7085963c7607c81e5aad4999fd908bd53761275224e645a992`
+- `evals/src/quality/otherwise.ts` `2e6115ebea96197a02162a4d79e6e9e36044c774dbfb92218ea9b7f8cb19a593`
+- `evals/src/quality/readings.ts` `05a8146286d622e5c545b4fb8a1c3e6c010968724cf7beae3bd9fc41dbe71a87`
+- `evals/src/quality/report.ts` `ad0592baa623c258ad3ebf1a36d1e469939a691a98c2272fd10ad675101ebcd8`
+- `evals/src/quality/rule.ts` `7634c5e5cf8c61330b493b42d95b26ccd9fd320238eabe2bdd12fa3b06be270e`
+- `evals/src/sequences/catalogue.ts` `8db72f8d2d1d240af514024e9289ec44893229161dda47afe9776e7f14890dc5`
+- `evals/src/sequences/make.ts` `f61c412227499819a62063214f0e864b5d8fc2678993742e3f81b8685fb7bc80`
+- `evals/src/sequences/system.ts` `08b5b17e4fba967b883403bd2915893133294dec3752aaf0ed657ed8adc1ab8c`
+- `evals/src/tracker/against.ts` `e00d669a10f1e59fe3ba8f012eddce8d559f6a113affbfc159d6fb313e102f3b`
+- `evals/src/tracker/boxes.ts` `126a838474a062291742a6cf6db4ba28b85adac1906ae07de471807e75ab6e3d`
+- `evals/src/tracker/candidates.ts` `b4dc0e8395bd82a0010c1f47e373b52b12833e08e1a65eb28a9ed2f0774aadbd`
+- `evals/src/tracker/count.ts` `5e13ee92de3192f7df4d492fcecec3d8847c3cd2ec58e9ac8addec5f761e0707`
+- `evals/src/tracker/figures.ts` `a8dc61a5afabcfa62891afbdb3373710d51c41fa31ca8bfd3bc7348e71666ebd`
+- `evals/src/tracker/greatest.ts` `69e25821abb9da393c3cf502f9c0b238ff337ee91ba1a8623e127d5b7e8d6868`
+- `evals/src/tracker/looks.ts` `793364ea526427cea3d914677c328dc7745e9f03bc4856930add9a0b5f5b569f`
+- `evals/src/tracker/shifts.ts` `ff51b60347f3b60d72718595981f2798712b79ddbc9da7d6b814fa69fda1c18e`
+- `evals/src/tracker/worked.ts` `c285e91960386ebfd2e6ad9211e58f8fbc9c932cc9687d2daa837682e2f99824`
+- `evals/src/verifier/answered.ts` `15310703bf6ac122ce7f31279dd6500af0037f2ee2fb92708495976e827e2b24`
+- `evals/src/verifier/change.ts` `7561abdafa6cc1dc6cb34e1a3b5b7e9e9d974eb23708a06f692c13d574521880`
+- `evals/src/verifier/choose.ts` `35143fe4a3953f4481d4bad6f88f7257ca27328d76befc8986260b39742a859c`
+- `evals/src/verifier/crops.ts` `7aa861e38bdb11b6515994798c7dcd865b592befb1a619ee823056b92d45c1bd`
+- `evals/src/verifier/figures.ts` `d1d24e7d8d67c718e5b4cb501952460f03de09fa9421e748e7aa11b9115fbfda`
+- `evals/src/verifier/hits.ts` `d3b8bee754f88b99875d9dc734f02a1c316e5fe45f8d0d67218db4941fb41309`
+- `evals/src/verifier/inspect.ts` `96bc4d1b1f76dbb286a443018071d7ab5502a6514643d81ceca9787e85262681`
+- `evals/src/verifier/learned.ts` `d9a14601bd91272e772d2653e5805bce9983d0ed7cd3d3588f7b2af909f46dcd`
+- `evals/src/verifier/look/frozen.ts` `5b75ff46006b7518e9eb122f68cf10ef949dd51ec06a2e835de8be86583042be`
+- `evals/src/verifier/look/main.ts` `ba8acda71a2d52ee75b56e480747709d0e46768991d2ca5f1f07f0902173149f`
+- `evals/src/verifier/look/readers.ts` `29f11e8fd031d9a33adf8e1a9492d73e498797d664f8c1cf12dd9ec389ccdaa1`
+- `evals/src/verifier/look/report.ts` `507b18c05e12348474222a0e45c3b6d9b97b6255e9e6a2b369c1c11960bf7d9c`
+- `evals/src/verifier/pictures.ts` `be9534982c1ed845d9b650cedd19e37418bbbcd1e762813de10eafe3bd88ff2d`
+- `evals/src/verifier/questions.ts` `938d12b16f6e1cc547884aab2389303d3cb9a5a06145b3c57aa7f764a3ba019e`
+- `evals/src/verifier/ratio.ts` `61da5b7567e90b1f2ae05a5c50bc7b56c7289f93916d939ca3f1b2df7246773a`
+- `evals/src/verifier/runs.ts` `ee9a8bb7d341c26e5cb18c3376e16ac9faa13d781fb96fbc50112666150b6a83`
+- `evals/src/verifier/sheaf.ts` `bbf136c37619444875107694c30f55421c462852466793800c26deba2700ce03`
+- `evals/src/verifier/verdicts.ts` `6317dcce2623021dbcfd511b6d1714471f60580f71c60e2af6e373e2762c0128`
+- `jobs/backbone/src/kickout_lane_backbone/__main__.py` `96f7561fcac95c4cab76f1278e78310c2b9bc651902495c89d92811307a5e694`
+- `jobs/backbone/src/kickout_lane_backbone/export.py` `734c0b5f2efd1e9bd683a0b0e7a07b91650226367ad452e7b2d4c3e4405e8269`
+- `jobs/backbone/src/kickout_lane_backbone/network.py` `25592d8525072c89d6aa29e0399fb3c5772e5d5300594c7c6623ee8db79b0a2d`
+- `jobs/backbone/src/kickout_lane_backbone/verifier.py` `67688a5c2fa3ac340063fc3fcd8d90e710fbe00252362a42ea02d611f01a02b1`
+- `jobs/backbone/uv.lock` `dabbfc5cea79870505c3afe6af68b253fd9d811507484594b07316c2c2dfee2d`
+- `jobs/src/kickout_lane_jobs/__init__.py` `471b913eff49a4e956ece4b01ae07171297541aab7bbacb4e77ba3bb44890971`
+- `jobs/src/kickout_lane_jobs/dataset/__init__.py` `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`
+- `jobs/src/kickout_lane_jobs/dataset/duplicates.py` `c5dd854f6c7fd96d29ccf20f351a053ee2ad05d9b9054bb5fad5f4f3f7841250`
+- `jobs/src/kickout_lane_jobs/dataset/images.py` `4aa3abab6b71f4b24913e0eccaabafba2300e8496d52437c29b3e42c65783b0a`
+- `jobs/src/kickout_lane_jobs/dataset/inventory.py` `552d7d86dd7eb3b322f9f1c1797920649d1a3c5d8f92ee80a231ae6cb3a6449a`
+- `jobs/src/kickout_lane_jobs/verifier/__init__.py` `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`
+- `jobs/src/kickout_lane_jobs/verifier/crops.py` `857a7c11f7904a3a4b8110f910ae3960baf57e2984c69f5f63df997d12d33afe`
+- `jobs/src/kickout_lane_jobs/verifier/frozen.py` `7f8fbf6d28f4d5f544a183fae25576b99162c556a6fbcffdfc00def58a743822`
+- `jobs/src/kickout_lane_jobs/verifier/light.py` `d928f9ec5cfd4f6a8840104a1ad17327c7017548600bbf04ae3d3789ccf4e988`
+- `jobs/src/kickout_lane_jobs/verifier/network.py` `2f20ded09c5057f587486b05c4d0a2cc54387bf71b351e93e038a39a2e06724d`
+- `jobs/src/kickout_lane_jobs/verifier/pointer.py` `f70d3426ec10985f5a73c6c4e33a31cd75b956d49d7fc8d72929792b190b6122`
+- `jobs/src/kickout_lane_jobs/verifier/second.py` `9a6b0eb53b2a06c70966de99d2bbb19d5d00de77b1b4aa6b3073d72618758923`
+- `jobs/src/kickout_lane_jobs/verifier/settings.py` `1789b964a8006937643535c63bfa1b922ef9848304c4cda8f152cb507a91f62a`
+- `jobs/src/kickout_lane_jobs/verifier/statistics.py` `93e01d39e059b0309e2c3ae88023ceaa21d70927ef5a7f41e13c64817bc7abee`
+- `jobs/src/kickout_lane_jobs/verifier/sums.py` `175c38aff43a27fb1bb6ce3975089a7e1ca29209c273b8cf46bf7dbfba1ec8d3`
+- `package-lock.json` `2c7cc0bbc00d4048899883d91521a3d379ba05cffe1d73017cfa421f192649a4`
+- `uv.lock` `a7fcbbd4d1c68bc2ddf094286d46556d16ad2783b5ebb159b2209a6c1a15f2cb`
+
 **Amendment of 31 December 2026: the quality gate is frozen** (entry 10; the words, the second round and the mend decided by the coordinator). The measures, the order of the words, the limits, the list of gates that are not met, and the code that reads test and counts it are these files. A test is red when one of them changes and this amendment does not name its new hash, and the reading of test refuses to start.
 - `core/src/quality.ts` `54accd0a7902253a239c6da330ca3ecaf48f51e80364d0fbcc5e5196cd1b0b70`
 - `core/src/gate.ts` `faf3b021089c05ac058e4a80f41f64bea0d783439302eab889795c5bad1e8c1d`
