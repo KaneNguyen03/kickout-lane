@@ -70,6 +70,8 @@ Why so strict a yes: a missed cashew is not a matter of luck here. On a steady p
 
 No model exists yet, so nothing here can say whether a verdict will be right. What can be said is whether the subject is found, is large enough, and shows its defect to an eye through a phone. If a reader cannot see it in the crop, no verifier will.
 
+(Note of 2 January 2027, which changes nothing in the rule: a verifier exists now, entry 13's. Test left it no claim that it points at the defect of a cashew ([verifier.md](../verifier.md)). So "cashews" here still means that the subject is found, large enough and shows its defects to an eye, and not that a verdict on it will be right.)
+
 - **The defects show:** at least five of six crops named rightly (all three on the paper). A guesser gets that far in 7 of 64 tries, two guessers in about 1 of 80.
 - **They do not:** half or fewer.
 - **A subject is usable** when it is found (decision 1's yes) and its defects show. It is not when either says no. Anything else is not shown.

@@ -89,7 +89,7 @@ export const resultsPage = (
     "",
     `> ${SENTENCE}`,
     "",
-    `**No inspector exists yet, so no score of one is here.** What follows are inspectors made to fail, and one that knows the truth, on ${sequences.test.toLocaleString("en-US")} sequences of the 400 test pictures (${run}) and the ${sequences.calibration} clean sequences of calibration. Thresholds: \`evals/src/harness/thresholds.json\`, SHA-256 \`${thresholds}\`.`,
+    `**No whole inspector exists yet, so no score of one is here.** Entry 13's verifier was read on test behind boxes from the truth, and its figures stand in [verifier.md](../verifier.md). What follows are inspectors made to fail, and one that knows the truth, on ${sequences.test.toLocaleString("en-US")} sequences of the 400 test pictures (${run}) and the ${sequences.calibration} clean sequences of calibration. Thresholds: \`evals/src/harness/thresholds.json\`, SHA-256 \`${thresholds}\`.`,
     "",
     "## The two gates that look at the defect",
     "",
@@ -258,14 +258,14 @@ export const readmeWith = (readme: string, results: Results) => {
   const block = [
     START,
     "",
-    "**No inspector is scored yet.** The bar it will have to clear was set before one existed, from what simple readers of light, size and place had got until then: at most 0.849 within a photograph (44 capsule pictures) and 0.30 at the defect (50 pictures), on still photographs and with no picture held back. The table has the readers that this repository keeps, on the moving ones.",
+    "**No whole inspector is scored yet.** What the verifier by itself reached behind boxes from the truth stands above and not in this table. The bar an inspector will have to clear was set before one existed, from what simple readers of light, size and place had got until then: at most 0.849 within a photograph (44 capsule pictures) and 0.30 at the defect (50 pictures), on still photographs and with no picture held back. The table has the best of the simple readers that this repository keeps and that were made to fail, on the moving ones.",
     "",
     WHAT_IT_SHOWS,
     "",
     ...table(
       [
         "On clean test sequences",
-        "Best reader kept here",
+        "Best of the readers made to fail",
         "Lower end of its interval",
         "That end must lie above",
         "Pictures",

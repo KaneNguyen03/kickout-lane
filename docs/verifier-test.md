@@ -322,7 +322,7 @@ The same parts each time, all with at least six looks at 173 ms, and how many of
 
 ## The bar for the word PASS
 
-Sums and quotients of the three tables of words above. Of equal counts the first stands here. Calibration decides the word; test could only have taken it away.
+Sums and quotients of the three tables of words above. Of equal counts the first stands here: 6 of 6 boards, though at 30 frames a second 33 of 33 are passed in the same light. Calibration decides the word; test could only have taken it away.
 
 | The bar for PASS: at most 0.10 of 51 counts                  | set         | candle                               | capsules                             | cashew                          | pcb1                           |
 | ------------------------------------------------------------ | ----------- | ------------------------------------ | ------------------------------------ | ------------------------------- | ------------------------------ |
@@ -410,11 +410,11 @@ Looks in the 50 defective pictures alone, at 173 ms. For cashews and boards each
 
 A figure of whole pictures does not show that a defect was found, since the photographs of the two labels differ apart from it ([data.md](data.md), "The background").
 
-| AUROC of whole pictures, clean, 30 a second, 100 pictures | set         | candle            | capsules          | cashew            | pcb1              |
-| --------------------------------------------------------- | ----------- | ----------------- | ----------------- | ----------------- | ----------------- |
-| each by its highest part [95%]                            | test        | 0.77 [0.68, 0.86] | 0.62 [0.50, 0.73] | 0.70 [0.58, 0.80] | 0.74 [0.63, 0.83] |
-| each by its highest part [95%]                            | calibration | 0.85 [0.77, 0.92] | 0.53 [0.42, 0.65] | 0.78 [0.67, 0.87] | 0.76 [0.67, 0.85] |
-| the background alone, without the part                    | test        | 0.86              | 0.79              | 0.83              | 0.72              |
-| the background alone, without the part                    | calibration | 0.71              | 0.83              | 0.85              | 0.86              |
+| AUROC of whole pictures, clean, 30 a second, 100 pictures                              | set         | candle            | capsules          | cashew            | pcb1              |
+| -------------------------------------------------------------------------------------- | ----------- | ----------------- | ----------------- | ----------------- | ----------------- |
+| each by its highest part [95%]                                                         | test        | 0.77 [0.68, 0.86] | 0.62 [0.50, 0.73] | 0.70 [0.58, 0.80] | 0.74 [0.63, 0.83] |
+| each by its highest part [95%]                                                         | calibration | 0.85 [0.77, 0.92] | 0.53 [0.42, 0.65] | 0.78 [0.67, 0.87] | 0.76 [0.67, 0.85] |
+| the background's figure: the cloth and the part's own colour, outside the defect's box | test        | 0.86              | 0.79              | 0.83              | 0.72              |
+| the background's figure: the cloth and the part's own colour, outside the defect's box | calibration | 0.71              | 0.83              | 0.85              | 0.86              |
 
 > These results come from still photographs that this project sets in motion and degrades on purpose. They show how the inspector behaves under that controlled noise, not how robust it is on a real production line or through a real camera.

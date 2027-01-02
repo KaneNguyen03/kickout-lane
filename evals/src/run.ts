@@ -228,7 +228,7 @@ const pullRequest = async () => {
     throw new Error(surprises.join("\n"));
   }
   say(
-    "No inspector exists yet: every line above is of one made to fail, and what follows is of an oracle.",
+    "No whole inspector exists yet: every line above is of one made to fail, and what follows is of an oracle.",
   );
   say(`done in ${minutes(start)} minutes`);
 };

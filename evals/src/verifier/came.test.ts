@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { files, sha256 } from "../sequences/system.ts";
+import { files, readJson, sha256 } from "../sequences/system.ts";
 import type { Table } from "../tracker/against.ts";
 import { runsTable } from "./answered.ts";
 import { beside, everyTableBeside, readCame, toldOfTest } from "./came.ts";
 import { SUMS } from "./inspect.ts";
 import { RESULT } from "./look/frozen.ts";
-import { readReport, type Told } from "./report.ts";
+import { readReport, wholeTable, type Told } from "./report.ts";
 import { CATEGORIES } from "./runs.ts";
 
 const answer = files.readFileSync("docs/verifier.md", "utf8");
@@ -34,6 +34,20 @@ const missing = (page: string, tables: readonly Table[]) => {
 const notSaid = (page: string, phrases: readonly string[]) =>
   phrases.filter((phrase) => !page.includes(phrase));
 
+const chances = (n: number, share: number) =>
+  Array.from({ length: n }).reduce<readonly number[]>(
+    (so) =>
+      [...so, 0].map((one, k) => one * (1 - share) + (so[k - 1] ?? 0) * share),
+    [1],
+  );
+const wrongOfTen = (passed: number, failed: number) => {
+  const [broken, whole] = [chances(10, passed), chances(10, failed)];
+  const atMostTwo = broken
+    .slice(0, 3)
+    .flatMap((one, i) => whole.slice(0, 3 - i).map((other) => one * other))
+    .reduce((sum, one) => sum + one, 0);
+  return { mean: 10 * (passed + failed), overTwo: 1 - atMostTwo };
+};
 const PHONE = SUMS[0]?.name ?? "";
 const CAMERA = SUMS[2]?.name ?? "";
 const [test, calibration, { categories }] = [
@@ -155,7 +169,7 @@ describe("what is written of the one look at test", () => {
     const peak = (category: Category) => hitsAtGate(test, category);
     expect(
       notSaid(answer, [
-        `missed with ${peak("cashew")} of 50 pictures, ${gate("cashew", PEAK, " with a ")}`,
+        `missed with ${peak("cashew")} of 50 pictures, ${gate("cashew", PEAK, " with a ")}, and ${hitsAtGate(calibration, "cashew")} of 50 would have met it`,
         `missed with ${peak("pcb1")} of 50 (${gate("pcb1", PEAK, ", ")}`.replace(
           "low end of",
           "low end",
@@ -201,10 +215,10 @@ describe("what is written of the one look at test", () => {
         `all ${noise.failed} good ones with a verdict are failed`,
         `${passedOf(dim("candle"), " of the ")} defective candles that got a verdict were passed`,
         `it was ${passedOf(bad("candle", CAMERA))}, and ${passedOf(bad("candle", PHONE))} at 173 ms`,
-        `less light's is ${shown(pointing("cashew", LEVELS).hits)}`,
-        `no difference was shown: ${shown(pointing("pcb1", LEVELS).hits)}`,
-        `no difference was shown (${shown(pointing("candle", LEVELS).hits)})`,
-        `${must(within.backbone).toFixed(3)} against ${must(within.light).toFixed(3)} over the three kinds of belt, ${shown(within)}`,
+        `Over clean, mild and moderate belts together no difference to the network was shown: the network's share of hits less light's is ${shown(pointing("cashew", LEVELS).hits)}`,
+        `Over clean, mild and moderate belts together no difference to the network was shown: ${shown(pointing("pcb1", LEVELS).hits)}`,
+        `decides over clean, mild and moderate belts together, and there no difference was shown (${shown(pointing("candle", LEVELS).hits)})`,
+        `${must(within.backbone).toFixed(3)} against ${must(within.light).toFixed(3)}, ${shown(within)}`,
         `points at more defects than light (${shown(pointing("capsules", LEVELS).hits)})`,
         `in ${ownHits("capsules")} of 50 pictures, whatever the word, and light's in ${pointing("capsules", "clean").hits.light}`,
         `On clean belts the network's does in ${clean.backbone}, and the interval of that difference lies above nought (${shown(clean)}`,
@@ -259,9 +273,8 @@ describe("what is written of the one look at test", () => {
     expect(
       notSaid(answer, [
         `by run ${scores.run} at \`${commit.slice(0, 7)}\``,
-        `a low end above ${two(before.lowEndAbove)}, which ${hitsAtGate(calibration, "cashew")} of 50 would have met`,
-        `fails that part as well; the low end has to lie above ${two(before.lowEndAbove)}`,
-        `is ranked above; the low end has to lie above ${two(gateOf(test, "candle", WITHIN).lowEndAbove)}`,
+        `fails that part as well; its bar is ${two(before.lowEndAbove)}`,
+        `is ranked above; its bar is ${two(gateOf(test, "candle", WITHIN).lowEndAbove)}`,
       ]),
     ).toEqual([]);
     expect(
@@ -281,8 +294,22 @@ describe("what is written of the one look at test", () => {
     }
     const bar = (report: Told, category: Category) =>
       must(report.verdicts[category]?.bar);
+    const counts = (report: Told, category: Category) =>
+      must(report.verdicts[category])
+        .words.map(({ bad: { passed, failed } }) => ({
+          passed,
+          said: passed + failed,
+        }))
+        .filter(({ said }) => said > 0);
     const worst = (report: Told, category: Category) => {
-      const { passed, said } = must(bar(report, category).worst);
+      const [first] = counts(report, category).sort(
+        (a, b) => b.passed / b.said - a.passed / a.said || b.said - a.said,
+      );
+      const { passed, said } = must(first);
+      expect(passed / said).toBeCloseTo(
+        must(bar(report, category).worst?.share),
+        5,
+      );
       return `${passed} of ${said}`;
     };
     const words = (report: Told) => ({
@@ -295,10 +322,25 @@ describe("what is written of the one look at test", () => {
       fail: wordsOf(report, "capsules", PHONE),
     });
     const [now, before] = [words(test), words(calibration)];
-    const under = (category: Category) =>
-      Object.entries(must(test.figures[category]).sure)
+    const under = (report: Told, category: Category) =>
+      Object.entries(must(report.figures[category]).sure)
         .filter(([, { share }]) => share !== null && share < 0.82)
         .map(([condition]) => condition);
+    const claimed = (report: Told, category: Category) =>
+      Object.entries(must(report.figures[category]).sure).filter(
+        ([condition, found]) => condition !== "clean" && found.sure > 0,
+      ).length;
+    const right = (report: Told, category: Category, condition?: string) => {
+      const found = sure(report, category, condition);
+      return `${found.right} of ${found.sure}`;
+    };
+    const silent = (category: Category) =>
+      inTurn(
+        ["clean", "dim-mild", "dim-moderate"].map((condition) => {
+          const { good, bad } = wordsOf(test, category, CAMERA, condition);
+          return (good.held + bad.held).toLocaleString("en");
+        }),
+      );
     const nothing = (category: Category) =>
       Object.values(
         came(category)["the three comparisons without a defect"],
@@ -315,7 +357,12 @@ describe("what is written of the one look at test", () => {
         .flatMap(nothing)
         .every(({ auroc }) => auroc <= 0.6),
     ).toBe(true);
-    expect([under("candle"), under("cashew"), under("pcb1")]).toEqual([
+    expect(under(calibration, "cashew")).toEqual([]);
+    expect(under(calibration, "capsules")).toHaveLength(17);
+    expect(under(test, "capsules")).toContain("clean");
+    expect(
+      (["candle", "cashew", "pcb1"] as const).map((one) => under(test, one)),
+    ).toEqual([
       ["jpeg-moderate"],
       ["dim-mild", "motion-moderate", "defocus-moderate", "glare-moderate"],
       ["glare-mild"],
@@ -332,16 +379,19 @@ describe("what is written of the one look at test", () => {
         `${pair("candle", "candles")}; ${pair("cashew", "cashews")}; ${pair("pcb1", "boards")}`,
         `${told(signs("capsules", "clean", "good"))} good ones and ${told(signs("capsules", "clean", "defective"))} defective ones`,
         `it is ${told(signs("cashew", "moderate", "good"))} good cashews`,
-        `${worst(test, "candle")} candles, ${worst(test, "capsules")} capsule, ${worst(test, "cashew")} cashews and ${worst(test, "pcb1")} boards [${inEach((one) => worst(calibration, one))}]`,
-        `${bar(test, "candle").over} counts for candles, ${bar(test, "capsules").over} for capsules, ${bar(test, "cashew").over} for cashews and ${bar(test, "pcb1").over} for boards [${inEach((one) => bar(calibration, one).over)}]`,
+        `The worst share is ${worst(test, "candle")} candles, ${worst(test, "capsules")} capsules, ${worst(test, "cashew")} cashews and ${worst(test, "pcb1")} boards [${inEach((one) => worst(calibration, one))}]`,
+        `That leaves ${counts(test, "candle").length} for candles, ${counts(test, "capsules").length} for capsules, ${counts(test, "cashew").length} for cashews and ${counts(test, "pcb1").length} for boards [${inEach((one) => counts(calibration, one).length)}]`,
+        `over the bar are ${inEach((one) => bar(test, one).over)} of them [${inEach((one) => bar(calibration, one).over)}]`,
         `on ${now.fail.good.failed} good ones and no defective one [${before.fail.good.failed} and none]`,
         `${now.mild} defective candles with a verdict are passed in mildly dim light [${before.mild}], and all ${now.boards} boards in moderately dim light [${before.boards}]`,
         `${now.jpeg} good candles with a verdict are failed [${before.jpeg}], and under moderate noise ${now.noise} good capsules [${before.noise}]`,
-        `${share("candle")} for candles [${two(sure(calibration, "candle").share)}], ${share("cashew")} for cashews [${two(sure(calibration, "cashew").share)}] and ${share("capsules")} for capsules, where ${sure(test, "capsules").sure} looks claim it [${two(sure(calibration, "capsules").share)} of ${sure(calibration, "capsules").sure}]`,
-        `For boards it is ${share("pcb1")}, where ${sure(test, "pcb1").sure} looks claim it [${two(sure(calibration, "pcb1").share)} of ${sure(calibration, "pcb1").sure}]`,
-        `moderate compression (${share("candle", "jpeg-moderate")})`,
+        `${share("candle")} for candles, where ${right(test, "candle")} looks are right [${two(sure(calibration, "candle").share)}], ${share("cashew")} for cashews, ${right(test, "cashew")} [${two(sure(calibration, "cashew").share)}], and ${share("capsules")} for capsules, ${right(test, "capsules")} [${two(sure(calibration, "capsules").share)}, ${right(calibration, "capsules")}]`,
+        `For boards it is ${share("pcb1")}, ${right(test, "pcb1")} [${two(sure(calibration, "pcb1").share)}, ${right(calibration, "pcb1")}]`,
+        `candles under moderate compression, ${share("candle", "jpeg-moderate")}, ${right(test, "candle", "jpeg-moderate")} [${two(sure(calibration, "candle", "jpeg-moderate").share)}, ${right(calibration, "candle", "jpeg-moderate")}]`,
         `moderate glare (${share("cashew", "dim-mild")}, ${share("cashew", "motion-moderate")}, ${share("cashew", "defocus-moderate")} and ${must(sure(test, "cashew", "glare-moderate").share).toFixed(3)})`,
-        `mild glare (${share("pcb1", "glare-mild")})`,
+        `boards in mild glare, ${share("pcb1", "glare-mild")}, ${right(test, "pcb1", "glare-mild")}`,
+        `capsules in ${under(test, "capsules").length - 1} of the ${claimed(test, "capsules")} conditions in which any look claims 1.5 [in all ${claimed(calibration, "capsules")}]`,
+        `${silent("candle")} of 400 candles, ${silent("capsules")} of 1,855 capsules, ${silent("cashew")} of 100 cashews, and ${silent("pcb1")} of 100 boards`,
         `${strange(test, "cashew", "bad")} looks at defective ones are thrown out [${strange(calibration, "cashew", "bad")}], and ${strange(test, "cashew", "good")} at good ones [${strange(calibration, "cashew", "good")}]`,
         `${strange(test, "pcb1", "bad")} looks at defective ones [${strange(calibration, "pcb1", "bad")}], and ${strange(test, "pcb1", "good")} at good ones`,
         `${two(nothing("candle")[0]?.auroc)} for candles and ${two(ofCapsules.auroc)} for capsules, ${nothing(
@@ -356,6 +406,138 @@ describe("what is written of the one look at test", () => {
       ]),
     ).toEqual([]);
     expect(Math.min(...ofCapsules.between)).toBeGreaterThan(0.5);
+  });
+
+  it("the answer says why no category may say PASS, and what stands beside each figure", () => {
+    const bad = (category: Category, condition = "clean") =>
+      passedOf(wordsOf(test, category, CAMERA, condition).bad);
+    const whole = (report: Told, category: Category) =>
+      two(report.verdicts[category]?.wholePictures[0]?.value);
+    const background = (category: Category) =>
+      two(
+        came(category)[
+          "the AUROC of whole pictures beside the background's figure"
+        ].background,
+      );
+    const before = must(
+      wholeTable(calibration).find(([name]) => name?.startsWith("the backgr")),
+    );
+    const pair = (category: Category) =>
+      `${whole(calibration, category)} and ${before[1 + CATEGORIES.indexOf(category)]}`;
+    const chance = (category: Category) => {
+      const { hits } = pointing(category, "clean") as unknown as {
+        readonly hits: Readonly<Record<string, number>>;
+      };
+      return must(
+        hits[
+          category === "capsules"
+            ? "by chance, the backbone"
+            : "by chance, light"
+        ],
+      ).toFixed(1);
+    };
+    expect(
+      notSaid(answer, [
+        `On clean belts at 30 frames a second ${bad("candle")} candles, ${bad("cashew")} cashews, ${bad("capsules")} capsules and ${bad("pcb1")} boards were`,
+        `On test the AUROC is ${whole(test, "candle")} for candles, ${whole(test, "capsules")} for capsules and ${whole(test, "cashew")} for cashews, under the background's own ${background("candle")}, ${background("capsules")} and ${background("cashew")}, and for boards ${whole(test, "pcb1")}, above the background's ${background("pcb1")}`,
+        `candles stood above it, ${pair("candle")}, and the three others under it, ${pair("capsules")}, ${pair("cashew")}, ${pair("pcb1")}`,
+        `would hit ${chance("candle")} candles, ${chance("capsules")} capsules, ${chance("cashew")} cashews and ${chance("pcb1")} boards of 50`,
+      ]),
+    ).toEqual([]);
+    expect(
+      (CATEGORIES as readonly Category[]).map(
+        (one) => whole(test, one) > background(one),
+      ),
+    ).toEqual([false, false, false, true]);
+  });
+
+  it("the plan has the counts that its decisions and its notes rest on", () => {
+    const withWord = (
+      category: Category,
+      line: string,
+      condition = "clean",
+    ) => {
+      const { good, bad } = wordsOf(test, category, line, condition);
+      return good.passed + good.failed + bad.passed + bad.failed;
+    };
+    const atMost = (report: Told, condition: string) =>
+      (CATEGORIES as readonly Category[])
+        .map((one) => {
+          const { good, bad } = wordsOf(report, one, CAMERA, condition);
+          return Math.min(
+            100,
+            good.passed + good.failed + bad.passed + bad.failed,
+          );
+        })
+        .reduce((sum, one) => sum + one, 0);
+    const asks = (gate: string, condition: string) =>
+      readJson<{
+        readonly gates: readonly {
+          readonly gate: string;
+          readonly condition: string;
+          readonly over: number;
+          readonly atLeast?: number;
+        }[];
+      }>("evals/src/harness/thresholds.json").gates.find(
+        (one) => one.gate === gate && one.condition === condition,
+      );
+    expect(atMost(test, "clean") / 400).toBeLessThan(
+      must(asks("coverage, clean", "clean")?.atLeast),
+    );
+    expect(atMost(test, "motion-moderate") / 400).toBeLessThan(
+      must(asks("coverage, moderate", "motion-moderate")?.atLeast),
+    );
+    for (const report of [test, calibration]) {
+      expect(atMost(report, "clean")).toBeLessThan(
+        must(asks("time to verdict", "clean")?.over),
+      );
+    }
+    const missed = Object.values(test.verdicts)
+      .flatMap(({ words }) => words)
+      .filter(({ line }) => line === CAMERA)
+      .map(({ condition }) => condition)
+      .filter(
+        (condition) =>
+          /-(mild|moderate)$/.test(condition) &&
+          atMost(test, condition) < (condition.endsWith("mild") ? 300 : 200),
+      );
+    expect([...new Set(missed)]).toEqual(["motion-moderate"]);
+    const wrong = SUMS.map(({ name }) => {
+      const { good, bad } = wordsOf(test, "cashew", name);
+      return wrongOfTen(bad.passed / 50, good.failed / 50);
+    });
+    const dim = (category: Category) =>
+      ["clean", "dim-mild", "dim-moderate"].map((condition) =>
+        passedOf(wordsOf(test, category, CAMERA, condition).bad),
+      );
+    const bent = must(
+      test.verdicts["candle"]?.bent.find(({ line }) => line === CAMERA),
+    );
+    const within = must(pointing("capsules", LEVELS).within);
+    const { hits } = pointing("candle", "clean");
+    const [first = "", second = ""] = SUMS.map(({ name }) =>
+      (1855 - withWord("capsules", name)).toLocaleString("en"),
+    );
+    const [clean, mild, moderate] = dim("candle");
+    expect(
+      notSaid(plan, [
+        `${withWord("cashew", CAMERA)} of 100 cashews and ${withWord("pcb1", CAMERA)} of 100 boards have one, so at most ${atMost(test, "clean")} of 400 pictures are covered [${atMost(calibration, "clean")} on calibration]`,
+        `Under moderate motion it is at most ${atMost(test, "motion-moderate")} of 400 [${atMost(calibration, "motion-moderate")}]`,
+        `on test it was ${failedOf(bent.good)} with a verdict`,
+        `${first} and ${second} of 1,855 capsules get no verdict on clean belts`,
+        `would give ${inTurn(wrong.map(({ mean }) => mean.toFixed(1)))} wrong verdicts on average`,
+        `with a chance of ${inTurn(wrong.map(({ overTwo }) => overTwo.toFixed(2)))}`,
+        `${must(within.backbone).toFixed(3)} against ${must(within.light).toFixed(3)}, ${shown(within)}`,
+        `${hits.backbone} hits of 50 against ${hits.light}, ${shown(hits)}`,
+        `${wordsOf(test, "capsules", CAMERA).bad.failed} of 51 are failed at 30 frames a second`,
+        `${clean} defective candles with a verdict are passed on clean belts, ${mild} in mildly and ${moderate} in moderately dim light, cashews ${inTurn(dim("cashew"))}, boards ${inTurn(dim("pcb1"))}`,
+        `of 100 boards ${inTurn(["clean", "dim-mild", "dim-moderate"].map((condition) => withWord("pcb1", CAMERA, condition)))} get a verdict`,
+      ]),
+    ).toEqual([]);
+    for (const { name } of SUMS.slice(0, 2)) {
+      const { passed, failed } = wordsOf(test, "capsules", name).bad;
+      expect(passed + failed, name).toBe(0);
+    }
   });
 
   it("what was expected stands beside what came", () => {
@@ -386,17 +568,23 @@ describe("what is written of the one look at test", () => {
     const { value, low } = gateOf(test, "candle", PEAK);
     const dim = (category: Category) =>
       wordsOf(test, category, CAMERA, "dim-moderate").bad;
+    const clean = (category: Category) => wordsOf(test, category, CAMERA).bad;
+    const { hits } = pointing("candle", "clean");
     expect(
       notSaid(readme, [
         `in ${hitsAtGate(test, "candle")} of 50 pictures of test (${two(value)}, 95% interval from ${two(low)}; the bar is 0.30)`,
         `cashews missed that gate with ${hitsAtGate(test, "cashew")} of 50, boards with ${hitsAtGate(test, "pcb1")} and capsules with ${hitsAtGate(test, "capsules")}`,
-        `all ${dim("pcb1").passed} defective boards that got a verdict were passed, ${passedOf(dim("cashew"))} cashews and ${passedOf(dim("candle"))} candles`,
+        `${passedOf(clean("candle"), " of the ")} defective candles that got a verdict, ${passedOf(clean("cashew"))} cashews, ${passedOf(clean("capsules"))} capsules and ${passedOf(clean("pcb1"))} boards, and in moderately dim light ${passedOf(dim("candle"))} candles, ${passedOf(dim("cashew"))} cashews and all ${dim("pcb1").passed} boards`,
+        `Over clean, mild and moderate belts together no difference was shown`,
+        `the network points at more candles, ${hits.backbone} against ${hits.light} (+${two(hits.difference)} [+${must(hits.between).map(two).join(", +")}])`,
         `its point lies on the defect in ${ownHits("capsules")} of 50`,
       ]),
     ).toEqual([]);
     const [head = ""] = answer.split("## On calibration");
     for (const page of [readme, head, every]) {
-      expect(page).not.toMatch(/at least as well|as good as|reliabl/);
+      expect(page).not.toMatch(
+        /at least as well|as good as|reliabl|without the part/,
+      );
     }
   });
 });

@@ -256,7 +256,7 @@ export const wholeTable = (
       }),
     ],
     [
-      "the background alone, without the part",
+      "the background's figure: the cloth and the part's own colour, outside the defect's box",
       ...inAll((category) =>
         two(
           rows.find(

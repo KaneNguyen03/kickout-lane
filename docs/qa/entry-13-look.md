@@ -196,4 +196,27 @@ Eleven of the cases, with all three such capsules, are kept in `jobs/tests/secon
 | Good and defective parts change places               | `evals/src/verifier/came.ts`       |
 | Test stands beside calibration's background          | `evals/src/verifier/report.ts`     |
 
+## The sentences, read again
+
+2 January 2027. Three readers and one who tried to refute them read the sentences at `e506372`, and one of them counted 239 figures of test and 46 of calibration again: all agree. What changed after it are words, and places in the plan, the design and older pages that the result had overtaken. **One name was wrong since before the look:** the background's figure beside the AUROC of whole pictures stood as "the background alone, without the part". It reads the cloth and the part's own colour, outside the defect's box ([data.md](../data.md)). The figures are the same.
+
+**Faults planted in what changed,** each alone, all 14 red, 05:45 to 06:02 UTC: the last in `evals/src/verifier/page.test.ts`, the README's block in `evals/src/harness/published.test.ts`, the others in `evals/src/verifier/came.test.ts`.
+
+| Fault                                                 | In                 |
+| ----------------------------------------------------- | ------------------ |
+| One more of the capsules' sure looks is right         | `docs/verifier.md` |
+| One more count has a verdict                          | `docs/verifier.md` |
+| One passed candle less stands behind the word PASS    | `docs/verifier.md` |
+| The background's figure of candles is another         | `docs/verifier.md` |
+| A random point hits one candle more                   | `docs/verifier.md` |
+| Capsules without a verdict in dim light are more      | `docs/verifier.md` |
+| The README says "no difference" without its belts     | `README.md`        |
+| The network hits one candle less in the README        | `README.md`        |
+| Ten pictures more can be covered                      | `docs/plan.md`     |
+| The chance that the clips miss their bar is another   | `docs/plan.md`     |
+| One passed candle less in the note at the demo script | `docs/plan.md`     |
+| One more good candle is failed on bent boxes          | `docs/plan.md`     |
+| The README's made block is changed by hand            | `README.md`        |
+| The background's figure has its old, wrong name       | `docs/verifier.md` |
+
 > These results come from still photographs that this project sets in motion and degrades on purpose. They show how the inspector behaves under that controlled noise, not how robust it is on a real production line or through a real camera.
