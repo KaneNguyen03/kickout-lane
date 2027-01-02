@@ -31,6 +31,7 @@ import {
 import { FAULTS, bent } from "./faults.ts";
 import { reportFrom, type Part } from "./report.ts";
 import { ROWS, cropsInto, type Own, type Row } from "./rows.ts";
+import { everyTable } from "./tables.ts";
 import { wordsBeside, type Both } from "./words.ts";
 
 const [command = "", ...rest] = host.argv.slice(2);
@@ -252,7 +253,20 @@ const plant = () => {
   say(`planted: ${name}`);
 };
 
+const tables = () => {
+  say(
+    everyTable()
+      .map((table) =>
+        [table[0] ?? [], (table[0] ?? []).map(() => "---"), ...table.slice(1)]
+          .map((cells) => `| ${cells.join(" | ")} |`)
+          .join("\n"),
+      )
+      .join("\n\n"),
+  );
+};
+
 const commands: Readonly<Record<string, () => void | Promise<void>>> = {
+  tables,
   faults: () => {
     say(Object.keys(FAULTS).join("\n"));
   },

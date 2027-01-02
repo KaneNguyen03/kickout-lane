@@ -19,6 +19,7 @@ on:
       - "core/src/verifier.ts"
       - "data/browser/**"
       - "evals/src/export/**"
+      - "!evals/src/export/*.test.ts"
       - "jobs/src/kickout_lane_jobs/export/**"
       - ".github/workflows/export.yml"
       - "uv.lock"
@@ -122,7 +123,7 @@ jobs:
           since=yes
           if [ "$EVENT" != workflow_dispatch ]; then
             last="$(gh run list -R "$GITHUB_REPOSITORY" --workflow export.yml --branch "$BRANCH" --status success --limit 1 --json headSha --jq '.[0].headSha // ""')"
-            if [ -n "$last" ] && git diff --quiet "$last" HEAD -- core/src data/browser evals/src/export jobs/src/kickout_lane_jobs/export .github/workflows/export.yml uv.lock; then
+            if [ -n "$last" ] && git diff --quiet "$last" HEAD -- core/src data/browser evals/src/export jobs/src/kickout_lane_jobs/export .github/workflows/export.yml uv.lock ':!*.test.ts'; then
               since=no
             fi
           fi
@@ -359,11 +360,12 @@ jobs:
           processor="$($python processor)"
           $python drawn --out out/drawn.json
           for category in candle cashew pcb1; do
-            $export time --category "$category" --processor "$processor" | tee -a out/time.jsonl
+            $export time --category "$category" --processor "$processor" | tee -a time.jsonl
             node evals/src/verifier/look/main.ts see --set calibration --category "$category" --shard 0 --of 16 --out crops/seen.json
             $export crops --category "$category" --shard 0 --of 16 --seen crops/seen.json --at crops/few
             $python few crops/few --few 4 --out "out/few-$category.json"
           done
+          jq -s . time.jsonl > out/time.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: kept

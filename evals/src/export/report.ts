@@ -1,10 +1,28 @@
+import { files, sha256 } from "../sequences/system.ts";
 import type { Kind } from "../tracker/boxes.ts";
 import { isGreen, together, type Tally } from "./compare.ts";
-import { LIGHT } from "./files.ts";
+import { LIGHT, pathOf } from "./files.ts";
 import type { Row } from "./rows.ts";
 import type { Words } from "./words.ts";
 
 const FEWEST = 3000;
+const READ_BY = [
+  "core/src/crop.ts",
+  "core/src/evidence.ts",
+  "core/src/heat.ts",
+  "core/src/image.ts",
+  "core/src/lab.ts",
+  "core/src/light.ts",
+  "core/src/shrink.ts",
+  "core/src/turn.ts",
+  "core/src/verifier.ts",
+  ...LIGHT.map(pathOf),
+];
+
+export const readBy = () =>
+  Object.fromEntries(
+    READ_BY.map((path) => [path, sha256(files.readFileSync(path))]),
+  );
 
 export type Part = {
   readonly row: Row;
@@ -83,6 +101,7 @@ export const reportFrom = (
   return {
     run,
     commit,
+    readBy: readBy(),
     processors: [...new Set(parts.map(({ processor }) => processor))].sort(),
     red: [...red, ...missing],
     rows,
