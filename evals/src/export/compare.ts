@@ -5,6 +5,7 @@ import {
   lightOf,
   readingFrom,
   type LightVerifier,
+  type Look as Said,
   type Rgb,
 } from "@kickout-lane/core";
 import type { Look } from "../verifier/hits.ts";
@@ -30,7 +31,7 @@ export type Tally = {
   readonly otherCrop: number;
   readonly otherTurn: number;
   readonly otherPoint: number;
-  readonly otherStrange: number;
+  readonly otherLook: number;
   readonly strange: number;
   readonly turned: number;
   readonly noLook: number;
@@ -49,7 +50,7 @@ export const NOTHING: Tally = {
   otherCrop: 0,
   otherTurn: 0,
   otherPoint: 0,
-  otherStrange: 0,
+  otherLook: 0,
   strange: 0,
   turned: 0,
   noLook: 0,
@@ -65,7 +66,7 @@ export const together = (tallies: readonly Tally[]): Tally =>
       otherCrop: all.otherCrop + one.otherCrop,
       otherTurn: all.otherTurn + one.otherTurn,
       otherPoint: all.otherPoint + one.otherPoint,
-      otherStrange: all.otherStrange + one.otherStrange,
+      otherLook: all.otherLook + one.otherLook,
       strange: all.strange + one.strange,
       turned: all.turned + one.turned,
       noLook: all.noLook + one.noLook,
@@ -78,7 +79,7 @@ export const isGreen = ({
   otherCrop,
   otherTurn,
   otherPoint,
-  otherStrange,
+  otherLook,
   noLook,
 }: Tally) =>
   [
@@ -86,7 +87,7 @@ export const isGreen = ({
     otherCrop,
     otherTurn,
     otherPoint,
-    otherStrange,
+    otherLook,
     noLook,
   ].every((count) => count === 0);
 
@@ -105,6 +106,17 @@ export type Reference = {
 };
 
 const LIGHT = { what: "light", folds: [], all: "light" };
+
+const isSame = (a: number, b: number | undefined) =>
+  Math.abs(a - (b ?? NaN)) <= 1e-9 * Math.max(1, Math.abs(a));
+const isSameLook = (python: Said, typescript: Said) =>
+  python === STRANGE || typescript === STRANGE
+    ? python === typescript
+    : Math.abs(python.ratio - typescript.ratio) <= BOUNDS.ratio &&
+      python.defectInPart !== null &&
+      python.defectInPart.every((side, k) =>
+        isSame(side, typescript.defectInPart?.[k]),
+      );
 
 export const pythonsAnswer = (look: Look, own: Own, learned: Learned): Told =>
   toldOf(look, own.box, LIGHT, learned);
@@ -130,8 +142,6 @@ export const besideOne = (
     ratio: Math.abs(told.ratio - (answer?.ratio ?? NaN)),
   };
   const isStrange = told.said === STRANGE;
-  const isSame = (a: number, b: number | undefined) =>
-    Math.abs(a - (b ?? NaN)) <= 1e-9 * Math.max(1, Math.abs(a));
   return {
     crops: 1,
     otherBits: otherBits(cells, mine) + otherBits(heat, mineHeat),
@@ -147,7 +157,7 @@ export const besideOne = (
       isSame(told.point[1], answer.point[1])
         ? 0
         : 1,
-    otherStrange: (answer?.look === STRANGE) === isStrange ? 0 : 1,
+    otherLook: answer && isSameLook(told.said, answer.look) ? 0 : 1,
     strange: isStrange ? 1 : 0,
     turned: look.turned ? 1 : 0,
     noLook: answer ? 0 : 1,

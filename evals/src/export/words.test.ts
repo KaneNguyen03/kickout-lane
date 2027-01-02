@@ -98,11 +98,7 @@ const partsWith = (bend: (part: Part) => Part): readonly Part[] =>
   NAMES.flatMap((name) =>
     LIGHT.map((category) =>
       bend({
-        row: name.startsWith("small")
-          ? "small"
-          : name.startsWith("at the edge")
-            ? "edge"
-            : "looks",
+        row: name.startsWith("at the edge") ? "edge" : "looks",
         category,
         condition: name.endsWith("conditions") ? "dim-mild" : "clean",
         boxes: name.startsWith("bent") ? "bent" : "true",
@@ -167,7 +163,7 @@ describe("the report", () => {
       "otherCrop",
       "otherTurn",
       "otherPoint",
-      "otherStrange",
+      "otherLook",
       "noLook",
     ] as const) {
       expect(isGreen({ ...whole, [name]: 1 }), name).toBe(false);

@@ -32,7 +32,7 @@ on:
           - the one look at test
           - the look at test, counted again
       shifts:
-        description: For the tracker, the evidence, the verifier's questions or the look counted again, a run whose reading is taken instead of made again
+        description: For the tracker, the evidence, the verifier's questions or the look counted again, a run whose reading is taken instead of made again; for light with a fault planted, the one fault
         type: string
         default: ""
 
@@ -502,3 +502,4 @@ jobs:
     uses: ./.github/workflows/export.yml
     with:
       stage: faults
+      only: ${{ inputs.shifts }}

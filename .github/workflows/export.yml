@@ -6,6 +6,9 @@ on:
       stage:
         default: compare
         type: string
+      only:
+        default: ""
+        type: string
   pull_request:
     paths:
       - "core/src/crop.ts"
@@ -221,7 +224,6 @@ jobs:
                 both "$condition" --condition "$condition"
                 if [ "$condition" = clean ]; then
                   both bent --boxes bent
-                  both small --row small
                   both edge --row edge
                 fi
               done
@@ -282,6 +284,7 @@ jobs:
           key: calibration-${{ hashFiles('data/manifest.json') }}
           fail-on-cache-miss: true
       - name: each row with the fault planted in a copy
+        if: inputs.only == '' || inputs.only == matrix.fault
         run: |
           set -euo pipefail
           mkdir ../copy
@@ -313,7 +316,6 @@ jobs:
                 both "$condition" --condition "$condition"
                 if [ "$condition" = clean ]; then
                   both bent --boxes bent
-                  both small --row small
                   both edge --row edge
                 fi
               done

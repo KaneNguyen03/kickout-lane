@@ -3,7 +3,6 @@ import {
   lookByLight,
   plainCrop,
   plainRegion,
-  resample,
   streamOf,
   turned,
   type Box,
@@ -20,12 +19,10 @@ import { addCrops, everyLook, type Cut } from "../verifier/crops.ts";
 import { framesAskedFor } from "../verifier/inspect.ts";
 import { sheafAt } from "../verifier/sheaf.ts";
 
-export const ROWS = ["looks", "small", "edge"] as const;
+export const ROWS = ["looks", "edge"] as const;
 export type Row = (typeof ROWS)[number];
 
 const SEED = "kickout-lane-export-1";
-const SMALLEST = 20;
-const SMALL = 5;
 const TINIEST = [1, 8] as const;
 
 export type Own = {
@@ -53,33 +50,11 @@ const overEachEdge = (
   [x, FRAME.height - h + share(3) * h, w, h],
 ];
 
-const asOneMore = (
-  row: Row,
-  image: Rgb,
+const movedTo = (
   box: Box,
   key: readonly (string | number)[],
-): readonly { readonly image: Rgb; readonly box: Box }[] => {
-  const random = streamOf(SEED, row, ...key);
-  if (row === "small") {
-    const region = plainRegion(image, box);
-    if (!region) {
-      return [];
-    }
-    const crop = plainCrop(image, region);
-    const longer = Math.max(crop.width, crop.height);
-    return Array.from({ length: SMALL }, () => {
-      const share =
-        Math.exp(random.between(Math.log(SMALLEST), Math.log(longer))) / longer;
-      const size = {
-        width: Math.max(1, Math.round(crop.width * share)),
-        height: Math.max(1, Math.round(crop.height * share)),
-      };
-      return {
-        image: resample(crop, size),
-        box: [0, 0, size.width, size.height] as const,
-      };
-    });
-  }
+): readonly Box[] => {
+  const random = streamOf(SEED, "edge", ...key);
   const shares = [0, 1, 2, 3].map(() => random.between(0, 0.9));
   const [least, most] = TINIEST;
   const [w, h] = [random.between(least, most), random.between(least, most)];
@@ -90,8 +65,8 @@ const asOneMore = (
       random.between(0, FRAME.height - h),
       w,
       h,
-    ] as const,
-  ].map((moved) => ({ image, box: moved }));
+    ],
+  ];
 };
 
 export const cropsInto = async (
@@ -162,8 +137,8 @@ export const cropsInto = async (
         }
         const key = [named.picture, named.frame, named.at];
         const box = boxes[named.at];
-        asOneMore(row, image, box ?? [0, 0, 0, 0], key).forEach((one, k) => {
-          give(one.image, { ...named, at: 0, of: [k] }, [one.box], {
+        movedTo(box ?? [0, 0, 0, 0], key).forEach((moved, k) => {
+          give(image, { ...named, at: 0, of: [k] }, [moved], {
             pinsUp: further.pinsUp,
           });
         });

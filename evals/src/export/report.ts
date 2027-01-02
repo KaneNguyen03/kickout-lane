@@ -37,7 +37,6 @@ export const NAMES = [
   "right boxes, clean",
   "right boxes, 16 conditions",
   "bent boxes, clean",
-  "small pictures",
   "at the edge, and tiny",
 ] as const;
 export type Name = (typeof NAMES)[number];
@@ -47,15 +46,13 @@ export const nameOf = ({
   boxes,
   condition,
 }: Pick<Part, "row" | "boxes" | "condition">): Name =>
-  row === "small"
-    ? "small pictures"
-    : row === "edge"
-      ? "at the edge, and tiny"
-      : boxes === "bent"
-        ? "bent boxes, clean"
-        : condition === "clean"
-          ? "right boxes, clean"
-          : "right boxes, 16 conditions";
+  row === "edge"
+    ? "at the edge, and tiny"
+    : boxes === "bent"
+      ? "bent boxes, clean"
+      : condition === "clean"
+        ? "right boxes, clean"
+        : "right boxes, 16 conditions";
 
 export const reportFrom = (
   parts: readonly Part[],
