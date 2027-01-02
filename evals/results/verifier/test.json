@@ -1,0 +1,6714 @@
+{
+ "set": "test",
+ "commit": "2d9571951758d5e6d9a0c15c23d90a091165b774",
+ "scores": {
+  "run": "53240257768",
+  "files": 3392,
+  "sha256": "88ba928a9e475f536fdca8e4f678c39228e4fd81be392060220e443d48240fa7"
+ },
+ "frozen": {
+  ".github/workflows/look.yml": "4eb400aa3f7e8ee8e363450ccd78104db38f2013e4b5c07310c479a309fcd044",
+  ".python-version": "a05e0074505ce29f25abf3aebe4f7218d28e98411822f199e3272740be4e363c",
+  "core/package.json": "cc32f1c8b5d687b8194db4c98ce7b095cbfa1cb5b429103ff997fad4a29e5ac8",
+  "core/src/clock.ts": "1efb6937ac259c90ebeba33aac8f9327b4896e7b1d816d5e73a1d1f3fbfdecd0",
+  "core/src/crop.ts": "549924c9997a6d9c157d2d1903b459b713323f269bcc9b642b5394fcd84b557c",
+  "core/src/crops.ts": "9a05db57318ade3dd00a64f7f437b1c6e1c827c723039c74bae69a84f7702065",
+  "core/src/degrade.ts": "2feeb5e3b37977aebb78a8b493eb67aa9bacdc9242cc877bd7f4e8d4f4c763b6",
+  "core/src/evidence.ts": "e2ac06a3a0e40d8630e0539ecd8a662c6c52354fdf3b33c623b05620a4e82844",
+  "core/src/gate.ts": "faf3b021089c05ac058e4a80f41f64bea0d783439302eab889795c5bad1e8c1d",
+  "core/src/image.ts": "772eff3d3f5e96fddce06825ba9a3a636df04827d0ae8f0d62e3176aad24a475",
+  "core/src/index.ts": "00f7c162b48c6b396c4d47cbe623f97357054fc4dfe2762b5a4c2b404580b4ce",
+  "core/src/jpeg.ts": "c593c7916c9f376a20dd39707d5c02b22aa9453b946ac471a9ae25955ec44379",
+  "core/src/limits.ts": "fdc8933216de475c1a51aed229aaec15af5530b3a747a32041f55f8c38a5cc70",
+  "core/src/line.ts": "26e82c664f65fb741f25f0d5ca78afe87d059a7688b5e2591915c6bdd4ba296d",
+  "core/src/pace.ts": "5926a1bf5e4f01766a936076264c3f762aabba922cb4b938fbc8eddb39d71c9c",
+  "core/src/quality.ts": "54accd0a7902253a239c6da330ca3ecaf48f51e80364d0fbcc5e5196cd1b0b70",
+  "core/src/random.ts": "8f1b6d849a49b3e847634e58b2e3eeeccffee8bd1a847736a40425c9e9e7c717",
+  "core/src/scene.ts": "90518f78acc047353b9033fbc0fed26ab942d86e4fb2c27a54908d272811977a",
+  "core/src/schedule.ts": "d733143b5659a19c229a2b396f72b379c14cb9ed9ede90402046116eeba22b28",
+  "core/src/sequence.ts": "c663c4bd047fbe10461968af27e97b95a3a27fe239fb7e1400da3c7d9b649844",
+  "core/src/track.ts": "95c23a811211368eab923ae9815a5fcd7466333ef0d9081d5013147a6d92b042",
+  "core/src/tracking.ts": "8adaa9284df2cd4b7c4fec38af2c7b53e3b987305a0ace9ee04776682379dac0",
+  "core/src/turn.ts": "8921a7ca0cfeb7d66d537a0c0e5f47c632a97b33f824f2b663aef499fa8a8408",
+  "core/src/verdict.ts": "66994c5c8f3b718e3dbe8594e809f4d6837d219cb548d4a8a7d30ace773b58e8",
+  "core/src/virtual.ts": "0a4c711ef96c2e652384341925a0c8045378cee90518755681ac7afac28f0d25",
+  "data/background.json": "ea0927511d13bb30603bd686216a26ed9301d13dede55cfb45bf7ecea7ed838e",
+  "data/light-pointer.json": "9f3670af7aa9e943d1624ff9ec7711cfff0d94ce569d8f9c115a0ee1ee683ef1",
+  "data/manifest.json": "652798f4874de825cd5d075f23c6767dfcf14b7195f865e9b8a1b17e424226bc",
+  "data/network-candle.json": "8d34db9cfea2c80d8f2f5d8282a3bc0663924a860917b4f0980e5f6910b779ea",
+  "data/network-capsules.json": "4874bf764d45cc7790a0227795878306706518fec3d64657619e9a9ef5c31ab8",
+  "data/network-cashew.json": "143c3c99ad28dae49180536d7fa53522b7c35d1e009e6fb37f7ae24849a5ef81",
+  "data/network-pcb1.json": "0f75bb2efea5904b78c5d6f9158cf9d0780fb3faccc8217744179bb04e5cd46e",
+  "data/pack/pack.json": "087fa0c3f8e9513f62f279a43bf95b9b1cc842b55c7987353841e44f524540b3",
+  "data/sequences.json": "c7b750fc5d8b8dc081bc32505f1186514b760af011b9537bea85d171a461a8f0",
+  "evals/results/verifier/learned.json": "ba7d36fd2df7ca1ed64d0bf77a5a77c62e65f850d453fe52b8f46a1c3d171320",
+  "evals/results/verifier/runs.json": "f1da9b369ec7a93894ee1af8f5f61a99c6b45168b22d34d8cd881f8065c13561",
+  "evals/src/evidence/alike.ts": "75978c02fbc0d5687c4cdcd299b6b4d1fb198184ec50b2d889595e2618589791",
+  "evals/src/evidence/count.ts": "d81ef315d2dd134d4c60833677c9c0fb61239d1ec5c38b372d06ddf65ddc28f5",
+  "evals/src/evidence/judge.ts": "63824898c781a7078a7ed6eff2b8be931aa36cba7d2d57de3651120a364d1481",
+  "evals/src/evidence/scorers.ts": "95e7e912b6bc249fbd28782352c4605a18377824e83541f7d7c61e177ddbaffe",
+  "evals/src/evidence/seen.ts": "8d59c46f2c1b6d62b23f557c32cf1af7e962badbca7e342e1574bd919a73688a",
+  "evals/src/harness/choice.ts": "80c79e90739dc6971c3e26a4a31343be223114c1c880aced8b0e8fe2a5b65167",
+  "evals/src/harness/gates.ts": "c8b04dbfb5627285a44faddd13e80162103f538a2def22c3aa6ad1b2d4d0aaa5",
+  "evals/src/harness/learn.ts": "de4baf58c546e5d02ede4efcdbb6b511f0bc06610ee8125bab44f148dbae9423",
+  "evals/src/harness/light.ts": "28a59e8dcb18a7339a6739394c0459c24f1c3d9b2048bde752b8c4956a102ab0",
+  "evals/src/harness/looks.ts": "18e17ef40cd6f81d62f5bfe53f4b6739a90b3e3d05f143f22a965b1470afc135",
+  "evals/src/harness/made.ts": "045f75d44ef4cff12efb09a1ba8d698f54b517bf4631d71801947b1c8bb8800b",
+  "evals/src/harness/scenes.ts": "4270e51b5e159444055ab9bc4feea3ad548a6627b4303f4ec09137fcbc948592",
+  "evals/src/harness/score.ts": "6675859df876b6678caf7d25492c01e6c338c5e74ef820329f37e62e5ea24116",
+  "evals/src/harness/sight.ts": "aa97bda58c10e640b00add9858bc41ea1a433412255b50444520417f2542c199",
+  "evals/src/harness/statistics.ts": "af3381a93a0c0ce9bea1b0ed3612c5d60a3e92cd7f3ea8883bd8f0efa759c2f9",
+  "evals/src/harness/thresholds.json": "08fc2b724274896c8cd533a1d6a4d9bf10d7f05652b126757517df87f4d932a8",
+  "evals/src/harness/types.ts": "1c0f953f535ada963f33dfd463ea7b5d99b292c165d8c628c467c43e2e29d140",
+  "evals/src/quality/marks.ts": "7a77eddd66989e7085963c7607c81e5aad4999fd908bd53761275224e645a992",
+  "evals/src/quality/otherwise.ts": "2e6115ebea96197a02162a4d79e6e9e36044c774dbfb92218ea9b7f8cb19a593",
+  "evals/src/quality/readings.ts": "05a8146286d622e5c545b4fb8a1c3e6c010968724cf7beae3bd9fc41dbe71a87",
+  "evals/src/quality/report.ts": "ad0592baa623c258ad3ebf1a36d1e469939a691a98c2272fd10ad675101ebcd8",
+  "evals/src/quality/rule.ts": "7634c5e5cf8c61330b493b42d95b26ccd9fd320238eabe2bdd12fa3b06be270e",
+  "evals/src/sequences/catalogue.ts": "8db72f8d2d1d240af514024e9289ec44893229161dda47afe9776e7f14890dc5",
+  "evals/src/sequences/make.ts": "f61c412227499819a62063214f0e864b5d8fc2678993742e3f81b8685fb7bc80",
+  "evals/src/sequences/system.ts": "08b5b17e4fba967b883403bd2915893133294dec3752aaf0ed657ed8adc1ab8c",
+  "evals/src/tracker/against.ts": "e00d669a10f1e59fe3ba8f012eddce8d559f6a113affbfc159d6fb313e102f3b",
+  "evals/src/tracker/boxes.ts": "126a838474a062291742a6cf6db4ba28b85adac1906ae07de471807e75ab6e3d",
+  "evals/src/tracker/candidates.ts": "b4dc0e8395bd82a0010c1f47e373b52b12833e08e1a65eb28a9ed2f0774aadbd",
+  "evals/src/tracker/count.ts": "5e13ee92de3192f7df4d492fcecec3d8847c3cd2ec58e9ac8addec5f761e0707",
+  "evals/src/tracker/figures.ts": "a8dc61a5afabcfa62891afbdb3373710d51c41fa31ca8bfd3bc7348e71666ebd",
+  "evals/src/tracker/greatest.ts": "69e25821abb9da393c3cf502f9c0b238ff337ee91ba1a8623e127d5b7e8d6868",
+  "evals/src/tracker/looks.ts": "793364ea526427cea3d914677c328dc7745e9f03bc4856930add9a0b5f5b569f",
+  "evals/src/tracker/shifts.ts": "ff51b60347f3b60d72718595981f2798712b79ddbc9da7d6b814fa69fda1c18e",
+  "evals/src/tracker/worked.ts": "c285e91960386ebfd2e6ad9211e58f8fbc9c932cc9687d2daa837682e2f99824",
+  "evals/src/verifier/answered.ts": "15310703bf6ac122ce7f31279dd6500af0037f2ee2fb92708495976e827e2b24",
+  "evals/src/verifier/change.ts": "7561abdafa6cc1dc6cb34e1a3b5b7e9e9d974eb23708a06f692c13d574521880",
+  "evals/src/verifier/choose.ts": "35143fe4a3953f4481d4bad6f88f7257ca27328d76befc8986260b39742a859c",
+  "evals/src/verifier/crops.ts": "7aa861e38bdb11b6515994798c7dcd865b592befb1a619ee823056b92d45c1bd",
+  "evals/src/verifier/figures.ts": "d1d24e7d8d67c718e5b4cb501952460f03de09fa9421e748e7aa11b9115fbfda",
+  "evals/src/verifier/hits.ts": "d3b8bee754f88b99875d9dc734f02a1c316e5fe45f8d0d67218db4941fb41309",
+  "evals/src/verifier/inspect.ts": "96bc4d1b1f76dbb286a443018071d7ab5502a6514643d81ceca9787e85262681",
+  "evals/src/verifier/learned.ts": "d9a14601bd91272e772d2653e5805bce9983d0ed7cd3d3588f7b2af909f46dcd",
+  "evals/src/verifier/look/frozen.ts": "5b75ff46006b7518e9eb122f68cf10ef949dd51ec06a2e835de8be86583042be",
+  "evals/src/verifier/look/main.ts": "ba8acda71a2d52ee75b56e480747709d0e46768991d2ca5f1f07f0902173149f",
+  "evals/src/verifier/look/readers.ts": "29f11e8fd031d9a33adf8e1a9492d73e498797d664f8c1cf12dd9ec389ccdaa1",
+  "evals/src/verifier/look/report.ts": "507b18c05e12348474222a0e45c3b6d9b97b6255e9e6a2b369c1c11960bf7d9c",
+  "evals/src/verifier/pictures.ts": "be9534982c1ed845d9b650cedd19e37418bbbcd1e762813de10eafe3bd88ff2d",
+  "evals/src/verifier/questions.ts": "938d12b16f6e1cc547884aab2389303d3cb9a5a06145b3c57aa7f764a3ba019e",
+  "evals/src/verifier/ratio.ts": "61da5b7567e90b1f2ae05a5c50bc7b56c7289f93916d939ca3f1b2df7246773a",
+  "evals/src/verifier/runs.ts": "ee9a8bb7d341c26e5cb18c3376e16ac9faa13d781fb96fbc50112666150b6a83",
+  "evals/src/verifier/sheaf.ts": "bbf136c37619444875107694c30f55421c462852466793800c26deba2700ce03",
+  "evals/src/verifier/verdicts.ts": "6317dcce2623021dbcfd511b6d1714471f60580f71c60e2af6e373e2762c0128",
+  "jobs/backbone/src/kickout_lane_backbone/__main__.py": "96f7561fcac95c4cab76f1278e78310c2b9bc651902495c89d92811307a5e694",
+  "jobs/backbone/src/kickout_lane_backbone/export.py": "734c0b5f2efd1e9bd683a0b0e7a07b91650226367ad452e7b2d4c3e4405e8269",
+  "jobs/backbone/src/kickout_lane_backbone/network.py": "25592d8525072c89d6aa29e0399fb3c5772e5d5300594c7c6623ee8db79b0a2d",
+  "jobs/backbone/src/kickout_lane_backbone/verifier.py": "67688a5c2fa3ac340063fc3fcd8d90e710fbe00252362a42ea02d611f01a02b1",
+  "jobs/backbone/uv.lock": "dabbfc5cea79870505c3afe6af68b253fd9d811507484594b07316c2c2dfee2d",
+  "jobs/src/kickout_lane_jobs/__init__.py": "471b913eff49a4e956ece4b01ae07171297541aab7bbacb4e77ba3bb44890971",
+  "jobs/src/kickout_lane_jobs/dataset/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "jobs/src/kickout_lane_jobs/dataset/duplicates.py": "c5dd854f6c7fd96d29ccf20f351a053ee2ad05d9b9054bb5fad5f4f3f7841250",
+  "jobs/src/kickout_lane_jobs/dataset/images.py": "4aa3abab6b71f4b24913e0eccaabafba2300e8496d52437c29b3e42c65783b0a",
+  "jobs/src/kickout_lane_jobs/dataset/inventory.py": "552d7d86dd7eb3b322f9f1c1797920649d1a3c5d8f92ee80a231ae6cb3a6449a",
+  "jobs/src/kickout_lane_jobs/verifier/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "jobs/src/kickout_lane_jobs/verifier/crops.py": "857a7c11f7904a3a4b8110f910ae3960baf57e2984c69f5f63df997d12d33afe",
+  "jobs/src/kickout_lane_jobs/verifier/frozen.py": "7f8fbf6d28f4d5f544a183fae25576b99162c556a6fbcffdfc00def58a743822",
+  "jobs/src/kickout_lane_jobs/verifier/light.py": "d928f9ec5cfd4f6a8840104a1ad17327c7017548600bbf04ae3d3789ccf4e988",
+  "jobs/src/kickout_lane_jobs/verifier/network.py": "2f20ded09c5057f587486b05c4d0a2cc54387bf71b351e93e038a39a2e06724d",
+  "jobs/src/kickout_lane_jobs/verifier/pointer.py": "f70d3426ec10985f5a73c6c4e33a31cd75b956d49d7fc8d72929792b190b6122",
+  "jobs/src/kickout_lane_jobs/verifier/second.py": "9a6b0eb53b2a06c70966de99d2bbb19d5d00de77b1b4aa6b3073d72618758923",
+  "jobs/src/kickout_lane_jobs/verifier/settings.py": "1789b964a8006937643535c63bfa1b922ef9848304c4cda8f152cb507a91f62a",
+  "jobs/src/kickout_lane_jobs/verifier/statistics.py": "93e01d39e059b0309e2c3ae88023ceaa21d70927ef5a7f41e13c64817bc7abee",
+  "jobs/src/kickout_lane_jobs/verifier/sums.py": "175c38aff43a27fb1bb6ce3975089a7e1ca29209c273b8cf46bf7dbfba1ec8d3",
+  "package-lock.json": "2c7cc0bbc00d4048899883d91521a3d379ba05cffe1d73017cfa421f192649a4",
+  "uv.lock": "a7fcbbd4d1c68bc2ddf094286d46556d16ad2783b5ebb159b2209a6c1a15f2cb"
+ },
+ "read": [
+  "the answer of a category",
+  "pointing alone by the backbone and by light",
+  "defective parts passed and good parts failed",
+  "right about a part",
+  "the sign of a part's sum after 2, 3, 4, 5 and 6 looks when nothing stops",
+  "right about a look that claims 1.5",
+  "hits by size",
+  "the three comparisons without a defect",
+  "looks called \"not a known part\"",
+  "the AUROC of whole pictures beside the background's figure"
+ ],
+ "categories": {
+  "candle": {
+   "the answer of a category": {
+    "runs": "light",
+    "gates": [
+     {
+      "gate": "same photograph",
+      "figure": "same photograph",
+      "condition": "clean",
+      "category": "candle",
+      "over": 50,
+      "lowEndAbove": 0.85,
+      "value": 0.9216666666666665,
+      "low": 0.8616666666666666,
+      "of": 50,
+      "met": true
+     },
+     {
+      "gate": "peak on the defect",
+      "figure": "peak on the defect",
+      "condition": "clean",
+      "category": "candle",
+      "over": 50,
+      "lowEndAbove": 0.3,
+      "value": 0.52,
+      "low": 0.38511744790185476,
+      "of": 50,
+      "met": true
+     }
+    ]
+   },
+   "pointing alone by the backbone and by light": {
+    "clean": {
+     "hits": {
+      "backbone": 38,
+      "light": 31,
+      "by chance, the backbone": 1.3597907008578285,
+      "by chance, light": 1.4150110480421545,
+      "difference": 0.14,
+      "between": [
+       0.02,
+       0.28
+      ],
+      "pictures": 50
+     },
+     "within": {
+      "backbone": 0.9599999999999999,
+      "light": 0.9083333333333334,
+      "difference": 0.051666666666666666,
+      "between": [
+       -0.0016666666666666653,
+       0.11666666666666668
+      ],
+      "pictures": 50
+     }
+    },
+    "over the three levels": {
+     "hits": {
+      "backbone": 34.25,
+      "light": 29.875,
+      "by chance, the backbone": 1.313244568344346,
+      "by chance, light": 1.3607253804298864,
+      "difference": 0.0875,
+      "between": [
+       -0.013333333333333329,
+       0.19749999999999995
+      ],
+      "pictures": 50
+     },
+     "within": {
+      "backbone": 0.9151388888888887,
+      "light": 0.8798611111111111,
+      "difference": 0.03527777777777778,
+      "between": [
+       -0.009722222222222236,
+       0.08722222222222226
+      ],
+      "pictures": 50
+     }
+    }
+   },
+   "defective parts passed and good parts failed": {
+    "right boxes": [
+     {
+      "condition": "clean",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 9,
+       "failed": 24,
+       "held": 19
+      },
+      "good": {
+       "passed": 215,
+       "failed": 18,
+       "held": 115
+      }
+     },
+     {
+      "condition": "defocus-mild",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 2,
+       "failed": 16,
+       "held": 34
+      },
+      "good": {
+       "passed": 84,
+       "failed": 3,
+       "held": 261
+      }
+     },
+     {
+      "condition": "defocus-moderate",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 0,
+       "failed": 0,
+       "held": 52
+      },
+      "good": {
+       "passed": 0,
+       "failed": 0,
+       "held": 348
+      }
+     },
+     {
+      "condition": "dim-mild",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 14,
+       "failed": 12,
+       "held": 26
+      },
+      "good": {
+       "passed": 191,
+       "failed": 4,
+       "held": 153
+      }
+     },
+     {
+      "condition": "dim-moderate",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 3,
+       "failed": 1,
+       "held": 48
+      },
+      "good": {
+       "passed": 46,
+       "failed": 0,
+       "held": 302
+      }
+     },
+     {
+      "condition": "drops-mild",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 9,
+       "failed": 24,
+       "held": 19
+      },
+      "good": {
+       "passed": 212,
+       "failed": 19,
+       "held": 117
+      }
+     },
+     {
+      "condition": "drops-moderate",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 8,
+       "failed": 23,
+       "held": 21
+      },
+      "good": {
+       "passed": 204,
+       "failed": 15,
+       "held": 129
+      }
+     },
+     {
+      "condition": "glare-mild",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 12,
+       "failed": 19,
+       "held": 21
+      },
+      "good": {
+       "passed": 222,
+       "failed": 9,
+       "held": 117
+      }
+     },
+     {
+      "condition": "glare-moderate",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 17,
+       "failed": 15,
+       "held": 20
+      },
+      "good": {
+       "passed": 228,
+       "failed": 9,
+       "held": 111
+      }
+     },
+     {
+      "condition": "jpeg-mild",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 5,
+       "failed": 20,
+       "held": 27
+      },
+      "good": {
+       "passed": 106,
+       "failed": 13,
+       "held": 229
+      }
+     },
+     {
+      "condition": "jpeg-moderate",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 0,
+       "failed": 24,
+       "held": 28
+      },
+      "good": {
+       "passed": 8,
+       "failed": 65,
+       "held": 275
+      }
+     },
+     {
+      "condition": "motion-mild",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 3,
+       "failed": 8,
+       "held": 41
+      },
+      "good": {
+       "passed": 36,
+       "failed": 2,
+       "held": 310
+      }
+     },
+     {
+      "condition": "motion-moderate",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 0,
+       "failed": 0,
+       "held": 52
+      },
+      "good": {
+       "passed": 1,
+       "failed": 0,
+       "held": 347
+      }
+     },
+     {
+      "condition": "noise-mild",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 7,
+       "failed": 24,
+       "held": 21
+      },
+      "good": {
+       "passed": 177,
+       "failed": 12,
+       "held": 159
+      }
+     },
+     {
+      "condition": "noise-moderate",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 0,
+       "failed": 13,
+       "held": 39
+      },
+      "good": {
+       "passed": 4,
+       "failed": 5,
+       "held": 339
+      }
+     },
+     {
+      "condition": "shake-mild",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 9,
+       "failed": 25,
+       "held": 18
+      },
+      "good": {
+       "passed": 206,
+       "failed": 14,
+       "held": 128
+      }
+     },
+     {
+      "condition": "shake-moderate",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 9,
+       "failed": 16,
+       "held": 27
+      },
+      "good": {
+       "passed": 137,
+       "failed": 5,
+       "held": 206
+      }
+     },
+     {
+      "condition": "clean",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 14,
+       "failed": 30,
+       "held": 8
+      },
+      "good": {
+       "passed": 255,
+       "failed": 18,
+       "held": 75
+      }
+     },
+     {
+      "condition": "defocus-mild",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 4,
+       "failed": 14,
+       "held": 34
+      },
+      "good": {
+       "passed": 99,
+       "failed": 7,
+       "held": 242
+      }
+     },
+     {
+      "condition": "defocus-moderate",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 0,
+       "failed": 0,
+       "held": 52
+      },
+      "good": {
+       "passed": 0,
+       "failed": 0,
+       "held": 348
+      }
+     },
+     {
+      "condition": "dim-mild",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 17,
+       "failed": 11,
+       "held": 24
+      },
+      "good": {
+       "passed": 216,
+       "failed": 5,
+       "held": 127
+      }
+     },
+     {
+      "condition": "dim-moderate",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 5,
+       "failed": 1,
+       "held": 46
+      },
+      "good": {
+       "passed": 46,
+       "failed": 0,
+       "held": 302
+      }
+     },
+     {
+      "condition": "drops-mild",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 12,
+       "failed": 30,
+       "held": 10
+      },
+      "good": {
+       "passed": 250,
+       "failed": 18,
+       "held": 80
+      }
+     },
+     {
+      "condition": "drops-moderate",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 11,
+       "failed": 29,
+       "held": 12
+      },
+      "good": {
+       "passed": 243,
+       "failed": 18,
+       "held": 87
+      }
+     },
+     {
+      "condition": "glare-mild",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 15,
+       "failed": 22,
+       "held": 15
+      },
+      "good": {
+       "passed": 263,
+       "failed": 11,
+       "held": 74
+      }
+     },
+     {
+      "condition": "glare-moderate",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 19,
+       "failed": 14,
+       "held": 19
+      },
+      "good": {
+       "passed": 258,
+       "failed": 8,
+       "held": 82
+      }
+     },
+     {
+      "condition": "jpeg-mild",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 5,
+       "failed": 25,
+       "held": 22
+      },
+      "good": {
+       "passed": 140,
+       "failed": 18,
+       "held": 190
+      }
+     },
+     {
+      "condition": "jpeg-moderate",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 0,
+       "failed": 26,
+       "held": 26
+      },
+      "good": {
+       "passed": 6,
+       "failed": 75,
+       "held": 267
+      }
+     },
+     {
+      "condition": "motion-mild",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 5,
+       "failed": 6,
+       "held": 41
+      },
+      "good": {
+       "passed": 53,
+       "failed": 5,
+       "held": 290
+      }
+     },
+     {
+      "condition": "motion-moderate",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 0,
+       "failed": 0,
+       "held": 52
+      },
+      "good": {
+       "passed": 0,
+       "failed": 0,
+       "held": 348
+      }
+     },
+     {
+      "condition": "noise-mild",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 9,
+       "failed": 24,
+       "held": 19
+      },
+      "good": {
+       "passed": 191,
+       "failed": 17,
+       "held": 140
+      }
+     },
+     {
+      "condition": "noise-moderate",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 0,
+       "failed": 15,
+       "held": 37
+      },
+      "good": {
+       "passed": 3,
+       "failed": 13,
+       "held": 332
+      }
+     },
+     {
+      "condition": "shake-mild",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 11,
+       "failed": 26,
+       "held": 15
+      },
+      "good": {
+       "passed": 262,
+       "failed": 16,
+       "held": 70
+      }
+     },
+     {
+      "condition": "shake-moderate",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 9,
+       "failed": 23,
+       "held": 20
+      },
+      "good": {
+       "passed": 210,
+       "failed": 13,
+       "held": 125
+      }
+     },
+     {
+      "condition": "clean",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 16,
+       "failed": 35,
+       "held": 1
+      },
+      "good": {
+       "passed": 317,
+       "failed": 26,
+       "held": 5
+      }
+     },
+     {
+      "condition": "defocus-mild",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 18,
+       "failed": 31,
+       "held": 3
+      },
+      "good": {
+       "passed": 318,
+       "failed": 19,
+       "held": 11
+      }
+     },
+     {
+      "condition": "defocus-moderate",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 2,
+       "failed": 5,
+       "held": 45
+      },
+      "good": {
+       "passed": 56,
+       "failed": 5,
+       "held": 287
+      }
+     },
+     {
+      "condition": "dim-mild",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 28,
+       "failed": 20,
+       "held": 4
+      },
+      "good": {
+       "passed": 340,
+       "failed": 7,
+       "held": 1
+      }
+     },
+     {
+      "condition": "dim-moderate",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 21,
+       "failed": 3,
+       "held": 28
+      },
+      "good": {
+       "passed": 178,
+       "failed": 0,
+       "held": 170
+      }
+     },
+     {
+      "condition": "drops-mild",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 16,
+       "failed": 35,
+       "held": 1
+      },
+      "good": {
+       "passed": 317,
+       "failed": 26,
+       "held": 5
+      }
+     },
+     {
+      "condition": "drops-moderate",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 16,
+       "failed": 35,
+       "held": 1
+      },
+      "good": {
+       "passed": 317,
+       "failed": 28,
+       "held": 3
+      }
+     },
+     {
+      "condition": "glare-mild",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 18,
+       "failed": 28,
+       "held": 6
+      },
+      "good": {
+       "passed": 327,
+       "failed": 16,
+       "held": 5
+      }
+     },
+     {
+      "condition": "glare-moderate",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 28,
+       "failed": 22,
+       "held": 2
+      },
+      "good": {
+       "passed": 335,
+       "failed": 11,
+       "held": 2
+      }
+     },
+     {
+      "condition": "jpeg-mild",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 14,
+       "failed": 35,
+       "held": 3
+      },
+      "good": {
+       "passed": 298,
+       "failed": 28,
+       "held": 22
+      }
+     },
+     {
+      "condition": "jpeg-moderate",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 1,
+       "failed": 47,
+       "held": 4
+      },
+      "good": {
+       "passed": 42,
+       "failed": 253,
+       "held": 53
+      }
+     },
+     {
+      "condition": "motion-mild",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 15,
+       "failed": 26,
+       "held": 11
+      },
+      "good": {
+       "passed": 264,
+       "failed": 16,
+       "held": 68
+      }
+     },
+     {
+      "condition": "motion-moderate",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 2,
+       "failed": 5,
+       "held": 45
+      },
+      "good": {
+       "passed": 27,
+       "failed": 5,
+       "held": 316
+      }
+     },
+     {
+      "condition": "noise-mild",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 15,
+       "failed": 35,
+       "held": 2
+      },
+      "good": {
+       "passed": 316,
+       "failed": 26,
+       "held": 6
+      }
+     },
+     {
+      "condition": "noise-moderate",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 3,
+       "failed": 32,
+       "held": 17
+      },
+      "good": {
+       "passed": 61,
+       "failed": 32,
+       "held": 255
+      }
+     },
+     {
+      "condition": "shake-mild",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 16,
+       "failed": 35,
+       "held": 1
+      },
+      "good": {
+       "passed": 321,
+       "failed": 26,
+       "held": 1
+      }
+     },
+     {
+      "condition": "shake-moderate",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 13,
+       "failed": 20,
+       "held": 19
+      },
+      "good": {
+       "passed": 207,
+       "failed": 11,
+       "held": 130
+      }
+     }
+    ],
+    "bent boxes, clean": [
+     {
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 1,
+       "failed": 21,
+       "held": 30
+      },
+      "good": {
+       "passed": 33,
+       "failed": 38,
+       "held": 277
+      }
+     },
+     {
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 0,
+       "failed": 25,
+       "held": 27
+      },
+      "good": {
+       "passed": 50,
+       "failed": 28,
+       "held": 270
+      }
+     },
+     {
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 5,
+       "failed": 44,
+       "held": 3
+      },
+      "good": {
+       "passed": 142,
+       "failed": 154,
+       "held": 52
+      }
+     }
+    ]
+   },
+   "right about a part": {
+    "right boxes": {
+     "173 ms, one crop": {
+      "clean": {
+       "parts": 348,
+       "reached": [
+        263,
+        290
+       ],
+       "calledBad": [
+        26,
+        44
+       ],
+       "calledGood": [
+        237,
+        246
+       ],
+       "byLeastSide": [
+        [
+         8,
+         9
+        ],
+        [
+         3,
+         6
+        ],
+        [
+         1,
+         5
+        ],
+        [
+         14,
+         15
+        ]
+       ]
+      },
+      "mild": {
+       "parts": 2359,
+       "reached": [
+        1534,
+        1676
+       ],
+       "calledBad": [
+        158,
+        237
+       ],
+       "calledGood": [
+        1376,
+        1439
+       ],
+       "byLeastSide": [
+        [
+         49,
+         57
+        ],
+        [
+         18,
+         42
+        ],
+        [
+         7,
+         31
+        ],
+        [
+         84,
+         91
+        ]
+       ]
+      },
+      "moderate": {
+       "parts": 1625,
+       "reached": [
+        814,
+        1002
+       ],
+       "calledBad": [
+        103,
+        249
+       ],
+       "calledGood": [
+        711,
+        753
+       ],
+       "byLeastSide": [
+        [
+         30,
+         35
+        ],
+        [
+         11,
+         25
+        ],
+        [
+         9,
+         26
+        ],
+        [
+         53,
+         59
+        ]
+       ]
+      }
+     },
+     "223 ms, two crops": {
+      "clean": {
+       "parts": 376,
+       "reached": [
+        301,
+        333
+       ],
+       "calledBad": [
+        30,
+        48
+       ],
+       "calledGood": [
+        271,
+        285
+       ],
+       "byLeastSide": [
+        [
+         10,
+         11
+        ],
+        [
+         2,
+         6
+        ],
+        [
+         3,
+         11
+        ],
+        [
+         15,
+         16
+        ]
+       ]
+      },
+      "mild": {
+       "parts": 2769,
+       "reached": [
+        1835,
+        2014
+       ],
+       "calledBad": [
+        176,
+        275
+       ],
+       "calledGood": [
+        1659,
+        1739
+       ],
+       "byLeastSide": [
+        [
+         56,
+         65
+        ],
+        [
+         15,
+         43
+        ],
+        [
+         17,
+         53
+        ],
+        [
+         88,
+         95
+        ]
+       ]
+      },
+      "moderate": {
+       "parts": 1985,
+       "reached": [
+        975,
+        1232
+       ],
+       "calledBad": [
+        122,
+        334
+       ],
+       "calledGood": [
+        853,
+        898
+       ],
+       "byLeastSide": [
+        [
+         42,
+         49
+        ],
+        [
+         10,
+         22
+        ],
+        [
+         16,
+         34
+        ],
+        [
+         54,
+         62
+        ]
+       ]
+      }
+     },
+     "30 a second, two crops": {
+      "clean": {
+       "parts": 400,
+       "reached": [
+        352,
+        394
+       ],
+       "calledBad": [
+        35,
+        61
+       ],
+       "calledGood": [
+        317,
+        333
+       ],
+       "byLeastSide": [
+        [
+         13,
+         14
+        ],
+        [
+         4,
+         8
+        ],
+        [
+         3,
+         13
+        ],
+        [
+         15,
+         16
+        ]
+       ]
+      },
+      "mild": {
+       "parts": 3193,
+       "reached": [
+        2773,
+        3077
+       ],
+       "calledBad": [
+        246,
+        410
+       ],
+       "calledGood": [
+        2527,
+        2667
+       ],
+       "byLeastSide": [
+        [
+         90,
+         106
+        ],
+        [
+         23,
+         59
+        ],
+        [
+         24,
+         99
+        ],
+        [
+         109,
+         122
+        ]
+       ]
+      },
+      "moderate": {
+       "parts": 2521,
+       "reached": [
+        1468,
+        1926
+       ],
+       "calledBad": [
+        177,
+        546
+       ],
+       "calledGood": [
+        1291,
+        1380
+       ],
+       "byLeastSide": [
+        [
+         62,
+         80
+        ],
+        [
+         22,
+         43
+        ],
+        [
+         26,
+         62
+        ],
+        [
+         67,
+         81
+        ]
+       ]
+      }
+     }
+    },
+    "bent boxes": {
+     "173 ms, one crop": {
+      "clean": {
+       "parts": 307,
+       "reached": [
+        62,
+        132
+       ],
+       "calledBad": [
+        26,
+        95
+       ],
+       "calledGood": [
+        36,
+        37
+       ],
+       "byLeastSide": [
+        [
+         6,
+         6
+        ],
+        [
+         3,
+         4
+        ],
+        [
+         6,
+         6
+        ],
+        [
+         11,
+         11
+        ]
+       ]
+      }
+     },
+     "223 ms, two crops": {
+      "clean": {
+       "parts": 389,
+       "reached": [
+        88,
+        162
+       ],
+       "calledBad": [
+        34,
+        108
+       ],
+       "calledGood": [
+        54,
+        54
+       ],
+       "byLeastSide": [
+        [
+         9,
+         9
+        ],
+        [
+         4,
+         4
+        ],
+        [
+         7,
+         7
+        ],
+        [
+         14,
+         14
+        ]
+       ]
+      }
+     },
+     "30 a second, two crops": {
+      "clean": {
+       "parts": 400,
+       "reached": [
+        188,
+        357
+       ],
+       "calledBad": [
+        44,
+        208
+       ],
+       "calledGood": [
+        144,
+        149
+       ],
+       "byLeastSide": [
+        [
+         13,
+         14
+        ],
+        [
+         6,
+         8
+        ],
+        [
+         9,
+         11
+        ],
+        [
+         16,
+         16
+        ]
+       ]
+      }
+     }
+    }
+   },
+   "the sign of a part's sum after 2, 3, 4, 5 and 6 looks when nothing stops": {
+    "clean": {
+     "good": {
+      "parts": 348,
+      "right": [
+       322,
+       322,
+       321,
+       321,
+       321
+      ]
+     },
+     "defective": {
+      "parts": 52,
+      "right": [
+       36,
+       36,
+       36,
+       36,
+       36
+      ]
+     }
+    },
+    "mild": {
+     "good": {
+      "parts": 2784,
+      "right": [
+       2582,
+       2583,
+       2587,
+       2589,
+       2590
+      ]
+     },
+     "defective": {
+      "parts": 416,
+      "right": [
+       269,
+       265,
+       265,
+       264,
+       264
+      ]
+     }
+    },
+    "moderate": {
+     "good": {
+      "parts": 2784,
+      "right": [
+       2222,
+       2224,
+       2205,
+       2200,
+       2201
+      ]
+     },
+     "defective": {
+      "parts": 416,
+      "right": [
+       255,
+       257,
+       261,
+       262,
+       261
+      ]
+     }
+    }
+   },
+   "right about a look that claims 1.5": {
+    "clean": {
+     "looks": 2108,
+     "sure": 551,
+     "right": 516,
+     "share": 0.9663558726368187,
+     "said": 0.3239733047002303
+    },
+    "dim-mild": {
+     "looks": 2108,
+     "sure": 139,
+     "right": 118,
+     "share": 0.9453823237338629,
+     "said": 0.11988095238095252
+    },
+    "dim-moderate": {
+     "looks": 2108,
+     "sure": 27,
+     "right": 27,
+     "share": 1,
+     "said": 0.02535353535353535
+    },
+    "motion-mild": {
+     "looks": 2108,
+     "sure": 659,
+     "right": 621,
+     "share": 0.9563802532882941,
+     "said": 0.3508509438437956
+    },
+    "motion-moderate": {
+     "looks": 2108,
+     "sure": 579,
+     "right": 522,
+     "share": 0.9269140983196803,
+     "said": 0.31983208542186653
+    },
+    "defocus-mild": {
+     "looks": 2108,
+     "sure": 673,
+     "right": 631,
+     "share": 0.9465005161151313,
+     "said": 0.35706071751407864
+    },
+    "defocus-moderate": {
+     "looks": 2108,
+     "sure": 674,
+     "right": 619,
+     "share": 0.9367752783707489,
+     "said": 0.34904402106535115
+    },
+    "noise-mild": {
+     "looks": 2108,
+     "sure": 268,
+     "right": 238,
+     "share": 0.9617527566287889,
+     "said": 0.2419085108439948
+    },
+    "noise-moderate": {
+     "looks": 2108,
+     "sure": 280,
+     "right": 245,
+     "share": 0.956319862853027,
+     "said": 0.24802185717508313
+    },
+    "jpeg-mild": {
+     "looks": 2108,
+     "sure": 278,
+     "right": 239,
+     "share": 0.950705302024922,
+     "said": 0.24332362440426974
+    },
+    "jpeg-moderate": {
+     "looks": 2108,
+     "sure": 602,
+     "right": 295,
+     "share": 0.7399459228790652,
+     "said": 0.3715979644060263
+    },
+    "glare-mild": {
+     "looks": 2108,
+     "sure": 590,
+     "right": 560,
+     "share": 0.956599285237691,
+     "said": 0.30555156704087477
+    },
+    "glare-moderate": {
+     "looks": 2108,
+     "sure": 339,
+     "right": 317,
+     "share": 0.9561061565288707,
+     "said": 0.19433054513726492
+    },
+    "drops-mild": {
+     "looks": 2105,
+     "sure": 548,
+     "right": 513,
+     "share": 0.9662864150667961,
+     "said": 0.32369819645269415
+    },
+    "drops-moderate": {
+     "looks": 2108,
+     "sure": 555,
+     "right": 519,
+     "share": 0.965044016003294,
+     "said": 0.32619435428638716
+    },
+    "shake-mild": {
+     "looks": 2111,
+     "sure": 546,
+     "right": 514,
+     "share": 0.968042862034465,
+     "said": 0.32106656968655345
+    },
+    "shake-moderate": {
+     "looks": 2121,
+     "sure": 549,
+     "right": 514,
+     "share": 0.9629759485513962,
+     "said": 0.3249955119516839
+    }
+   },
+   "hits by size": {
+    "the own size": [
+     31,
+     50
+    ],
+    "160 px": [
+     31,
+     50
+    ],
+    "115 px": [
+     32,
+     50
+    ],
+    "80 px": [
+     29,
+     50
+    ]
+   },
+   "the three comparisons without a defect": {
+    "good parts of defective pictures against those of normal ones": {
+     "auroc": 0.4827364864864865,
+     "between": [
+      0.40969634230503793,
+      0.5556236383442266
+     ],
+     "of": [
+      148,
+      200
+     ]
+    }
+   },
+   "looks called \"not a known part\"": {
+    "clean": {
+     "good": [
+      0,
+      3648
+     ],
+     "bad": [
+      0,
+      552
+     ]
+    },
+    "dim-mild": {
+     "good": [
+      0,
+      3648
+     ],
+     "bad": [
+      0,
+      552
+     ]
+    },
+    "dim-moderate": {
+     "good": [
+      0,
+      3648
+     ],
+     "bad": [
+      0,
+      552
+     ]
+    },
+    "motion-mild": {
+     "good": [
+      0,
+      3648
+     ],
+     "bad": [
+      0,
+      552
+     ]
+    },
+    "motion-moderate": {
+     "good": [
+      0,
+      3648
+     ],
+     "bad": [
+      0,
+      552
+     ]
+    },
+    "defocus-mild": {
+     "good": [
+      0,
+      3648
+     ],
+     "bad": [
+      0,
+      552
+     ]
+    },
+    "defocus-moderate": {
+     "good": [
+      0,
+      3648
+     ],
+     "bad": [
+      0,
+      552
+     ]
+    },
+    "noise-mild": {
+     "good": [
+      0,
+      3648
+     ],
+     "bad": [
+      0,
+      552
+     ]
+    },
+    "noise-moderate": {
+     "good": [
+      529,
+      3648
+     ],
+     "bad": [
+      134,
+      552
+     ]
+    },
+    "jpeg-mild": {
+     "good": [
+      8,
+      3648
+     ],
+     "bad": [
+      1,
+      552
+     ]
+    },
+    "jpeg-moderate": {
+     "good": [
+      213,
+      3648
+     ],
+     "bad": [
+      60,
+      552
+     ]
+    },
+    "glare-mild": {
+     "good": [
+      0,
+      3648
+     ],
+     "bad": [
+      0,
+      552
+     ]
+    },
+    "glare-moderate": {
+     "good": [
+      0,
+      3648
+     ],
+     "bad": [
+      0,
+      552
+     ]
+    },
+    "drops-mild": {
+     "good": [
+      0,
+      3642
+     ],
+     "bad": [
+      0,
+      552
+     ]
+    },
+    "drops-moderate": {
+     "good": [
+      0,
+      3640
+     ],
+     "bad": [
+      0,
+      552
+     ]
+    },
+    "shake-mild": {
+     "good": [
+      0,
+      3650
+     ],
+     "bad": [
+      0,
+      552
+     ]
+    },
+    "shake-moderate": {
+     "good": [
+      0,
+      3662
+     ],
+     "bad": [
+      0,
+      556
+     ]
+    }
+   },
+   "the AUROC of whole pictures beside the background's figure": {
+    "pictures": [
+     {
+      "value": 0.7712,
+      "low": 0.6834935897435898,
+      "high": 0.8600571195430436,
+      "of": 100
+     }
+    ],
+    "background": 0.86
+   }
+  },
+  "capsules": {
+   "the answer of a category": {
+    "runs": "the backbone",
+    "gates": [
+     {
+      "gate": "same photograph",
+      "figure": "same photograph",
+      "condition": "clean",
+      "category": "capsules",
+      "over": 44,
+      "lowEndAbove": 0.85,
+      "value": 0.715670867210939,
+      "low": 0.626595685661088,
+      "of": 44,
+      "met": false
+     },
+     {
+      "gate": "peak on the defect",
+      "figure": "peak on the defect",
+      "condition": "clean",
+      "category": "capsules",
+      "over": 50,
+      "lowEndAbove": 0.3,
+      "value": 0.06,
+      "low": 0.020614970188436152,
+      "of": 50,
+      "met": false
+     }
+    ]
+   },
+   "pointing alone by the backbone and by light": {
+    "clean": {
+     "hits": {
+      "backbone": 4,
+      "light": 6,
+      "by chance, the backbone": 1.485601988743184,
+      "by chance, light": 1.172819987102509,
+      "difference": -0.04,
+      "between": [
+       -0.14,
+       0.06
+      ],
+      "pictures": 50
+     },
+     "within": {
+      "backbone": 0.7021035408480878,
+      "light": 0.5797393008491025,
+      "difference": 0.12236423999898528,
+      "between": [
+       0.04829662589654145,
+       0.20003923069378324
+      ],
+      "pictures": 44
+     }
+    },
+    "over the three levels": {
+     "hits": {
+      "backbone": 3.958333333333333,
+      "light": 6.583333333333334,
+      "by chance, the backbone": 1.3842456732503872,
+      "by chance, light": 1.2648071369075005,
+      "difference": -0.05250000000000001,
+      "between": [
+       -0.1408333333333333,
+       0.0225
+      ],
+      "pictures": 50
+     },
+     "within": {
+      "backbone": 0.662695157524351,
+      "light": 0.5813782338140056,
+      "difference": 0.08131692371034567,
+      "between": [
+       0.015298331521087848,
+       0.14833112457226322
+      ],
+      "pictures": 44
+     }
+    }
+   },
+   "defective parts passed and good parts failed": {
+    "right boxes": [
+     {
+      "condition": "clean",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 0,
+       "failed": 0,
+       "held": 51
+      },
+      "good": {
+       "passed": 33,
+       "failed": 5,
+       "held": 1766
+      }
+     },
+     {
+      "condition": "defocus-mild",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 0,
+       "failed": 0,
+       "held": 51
+      },
+      "good": {
+       "passed": 41,
+       "failed": 0,
+       "held": 1763
+      }
+     },
+     {
+      "condition": "defocus-moderate",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 0,
+       "failed": 0,
+       "held": 51
+      },
+      "good": {
+       "passed": 0,
+       "failed": 0,
+       "held": 1804
+      }
+     },
+     {
+      "condition": "dim-mild",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 0,
+       "failed": 0,
+       "held": 51
+      },
+      "good": {
+       "passed": 0,
+       "failed": 0,
+       "held": 1804
+      }
+     },
+     {
+      "condition": "dim-moderate",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 0,
+       "failed": 0,
+       "held": 51
+      },
+      "good": {
+       "passed": 0,
+       "failed": 0,
+       "held": 1804
+      }
+     },
+     {
+      "condition": "drops-mild",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 0,
+       "failed": 0,
+       "held": 51
+      },
+      "good": {
+       "passed": 31,
+       "failed": 6,
+       "held": 1767
+      }
+     },
+     {
+      "condition": "drops-moderate",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 1,
+       "failed": 0,
+       "held": 50
+      },
+      "good": {
+       "passed": 31,
+       "failed": 4,
+       "held": 1769
+      }
+     },
+     {
+      "condition": "glare-mild",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 0,
+       "failed": 0,
+       "held": 51
+      },
+      "good": {
+       "passed": 33,
+       "failed": 2,
+       "held": 1769
+      }
+     },
+     {
+      "condition": "glare-moderate",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 0,
+       "failed": 0,
+       "held": 51
+      },
+      "good": {
+       "passed": 6,
+       "failed": 1,
+       "held": 1797
+      }
+     },
+     {
+      "condition": "jpeg-mild",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 0,
+       "failed": 0,
+       "held": 51
+      },
+      "good": {
+       "passed": 2,
+       "failed": 4,
+       "held": 1798
+      }
+     },
+     {
+      "condition": "jpeg-moderate",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 0,
+       "failed": 0,
+       "held": 51
+      },
+      "good": {
+       "passed": 0,
+       "failed": 8,
+       "held": 1796
+      }
+     },
+     {
+      "condition": "motion-mild",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 0,
+       "failed": 0,
+       "held": 51
+      },
+      "good": {
+       "passed": 31,
+       "failed": 2,
+       "held": 1771
+      }
+     },
+     {
+      "condition": "motion-moderate",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 0,
+       "failed": 0,
+       "held": 51
+      },
+      "good": {
+       "passed": 0,
+       "failed": 0,
+       "held": 1804
+      }
+     },
+     {
+      "condition": "noise-mild",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 0,
+       "failed": 1,
+       "held": 50
+      },
+      "good": {
+       "passed": 0,
+       "failed": 11,
+       "held": 1793
+      }
+     },
+     {
+      "condition": "noise-moderate",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 0,
+       "failed": 0,
+       "held": 51
+      },
+      "good": {
+       "passed": 0,
+       "failed": 42,
+       "held": 1762
+      }
+     },
+     {
+      "condition": "shake-mild",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 0,
+       "failed": 0,
+       "held": 51
+      },
+      "good": {
+       "passed": 36,
+       "failed": 6,
+       "held": 1762
+      }
+     },
+     {
+      "condition": "shake-moderate",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 0,
+       "failed": 0,
+       "held": 51
+      },
+      "good": {
+       "passed": 11,
+       "failed": 1,
+       "held": 1792
+      }
+     },
+     {
+      "condition": "clean",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 0,
+       "failed": 0,
+       "held": 51
+      },
+      "good": {
+       "passed": 19,
+       "failed": 6,
+       "held": 1779
+      }
+     },
+     {
+      "condition": "defocus-mild",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 1,
+       "failed": 0,
+       "held": 50
+      },
+      "good": {
+       "passed": 25,
+       "failed": 2,
+       "held": 1777
+      }
+     },
+     {
+      "condition": "defocus-moderate",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 0,
+       "failed": 0,
+       "held": 51
+      },
+      "good": {
+       "passed": 0,
+       "failed": 0,
+       "held": 1804
+      }
+     },
+     {
+      "condition": "dim-mild",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 0,
+       "failed": 0,
+       "held": 51
+      },
+      "good": {
+       "passed": 0,
+       "failed": 0,
+       "held": 1804
+      }
+     },
+     {
+      "condition": "dim-moderate",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 0,
+       "failed": 0,
+       "held": 51
+      },
+      "good": {
+       "passed": 0,
+       "failed": 0,
+       "held": 1804
+      }
+     },
+     {
+      "condition": "drops-mild",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 0,
+       "failed": 0,
+       "held": 51
+      },
+      "good": {
+       "passed": 20,
+       "failed": 5,
+       "held": 1779
+      }
+     },
+     {
+      "condition": "drops-moderate",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 0,
+       "failed": 0,
+       "held": 51
+      },
+      "good": {
+       "passed": 20,
+       "failed": 4,
+       "held": 1780
+      }
+     },
+     {
+      "condition": "glare-mild",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 0,
+       "failed": 0,
+       "held": 51
+      },
+      "good": {
+       "passed": 18,
+       "failed": 3,
+       "held": 1783
+      }
+     },
+     {
+      "condition": "glare-moderate",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 0,
+       "failed": 0,
+       "held": 51
+      },
+      "good": {
+       "passed": 3,
+       "failed": 1,
+       "held": 1800
+      }
+     },
+     {
+      "condition": "jpeg-mild",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 0,
+       "failed": 0,
+       "held": 51
+      },
+      "good": {
+       "passed": 0,
+       "failed": 5,
+       "held": 1799
+      }
+     },
+     {
+      "condition": "jpeg-moderate",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 0,
+       "failed": 0,
+       "held": 51
+      },
+      "good": {
+       "passed": 0,
+       "failed": 6,
+       "held": 1798
+      }
+     },
+     {
+      "condition": "motion-mild",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 1,
+       "failed": 0,
+       "held": 50
+      },
+      "good": {
+       "passed": 23,
+       "failed": 2,
+       "held": 1779
+      }
+     },
+     {
+      "condition": "motion-moderate",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 0,
+       "failed": 0,
+       "held": 51
+      },
+      "good": {
+       "passed": 0,
+       "failed": 0,
+       "held": 1804
+      }
+     },
+     {
+      "condition": "noise-mild",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 0,
+       "failed": 0,
+       "held": 51
+      },
+      "good": {
+       "passed": 0,
+       "failed": 10,
+       "held": 1794
+      }
+     },
+     {
+      "condition": "noise-moderate",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 0,
+       "failed": 0,
+       "held": 51
+      },
+      "good": {
+       "passed": 0,
+       "failed": 42,
+       "held": 1762
+      }
+     },
+     {
+      "condition": "shake-mild",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 0,
+       "failed": 0,
+       "held": 51
+      },
+      "good": {
+       "passed": 14,
+       "failed": 2,
+       "held": 1788
+      }
+     },
+     {
+      "condition": "shake-moderate",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 0,
+       "failed": 0,
+       "held": 51
+      },
+      "good": {
+       "passed": 8,
+       "failed": 1,
+       "held": 1795
+      }
+     },
+     {
+      "condition": "clean",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 16,
+       "failed": 7,
+       "held": 28
+      },
+      "good": {
+       "passed": 844,
+       "failed": 38,
+       "held": 922
+      }
+     },
+     {
+      "condition": "defocus-mild",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 21,
+       "failed": 4,
+       "held": 26
+      },
+      "good": {
+       "passed": 953,
+       "failed": 10,
+       "held": 841
+      }
+     },
+     {
+      "condition": "defocus-moderate",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 2,
+       "failed": 0,
+       "held": 49
+      },
+      "good": {
+       "passed": 160,
+       "failed": 0,
+       "held": 1644
+      }
+     },
+     {
+      "condition": "dim-mild",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 1,
+       "failed": 0,
+       "held": 50
+      },
+      "good": {
+       "passed": 58,
+       "failed": 18,
+       "held": 1728
+      }
+     },
+     {
+      "condition": "dim-moderate",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 0,
+       "failed": 2,
+       "held": 49
+      },
+      "good": {
+       "passed": 0,
+       "failed": 65,
+       "held": 1739
+      }
+     },
+     {
+      "condition": "drops-mild",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 12,
+       "failed": 6,
+       "held": 33
+      },
+      "good": {
+       "passed": 783,
+       "failed": 36,
+       "held": 985
+      }
+     },
+     {
+      "condition": "drops-moderate",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 11,
+       "failed": 5,
+       "held": 35
+      },
+      "good": {
+       "passed": 686,
+       "failed": 34,
+       "held": 1084
+      }
+     },
+     {
+      "condition": "glare-mild",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 15,
+       "failed": 3,
+       "held": 33
+      },
+      "good": {
+       "passed": 873,
+       "failed": 18,
+       "held": 913
+      }
+     },
+     {
+      "condition": "glare-moderate",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 4,
+       "failed": 3,
+       "held": 44
+      },
+      "good": {
+       "passed": 532,
+       "failed": 11,
+       "held": 1261
+      }
+     },
+     {
+      "condition": "jpeg-mild",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 7,
+       "failed": 5,
+       "held": 39
+      },
+      "good": {
+       "passed": 368,
+       "failed": 36,
+       "held": 1400
+      }
+     },
+     {
+      "condition": "jpeg-moderate",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 0,
+       "failed": 6,
+       "held": 45
+      },
+      "good": {
+       "passed": 46,
+       "failed": 67,
+       "held": 1691
+      }
+     },
+     {
+      "condition": "motion-mild",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 13,
+       "failed": 2,
+       "held": 36
+      },
+      "good": {
+       "passed": 737,
+       "failed": 14,
+       "held": 1053
+      }
+     },
+     {
+      "condition": "motion-moderate",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 0,
+       "failed": 0,
+       "held": 51
+      },
+      "good": {
+       "passed": 28,
+       "failed": 3,
+       "held": 1773
+      }
+     },
+     {
+      "condition": "noise-mild",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 0,
+       "failed": 9,
+       "held": 42
+      },
+      "good": {
+       "passed": 3,
+       "failed": 207,
+       "held": 1594
+      }
+     },
+     {
+      "condition": "noise-moderate",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 0,
+       "failed": 16,
+       "held": 35
+      },
+      "good": {
+       "passed": 0,
+       "failed": 958,
+       "held": 846
+      }
+     },
+     {
+      "condition": "shake-mild",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 17,
+       "failed": 7,
+       "held": 27
+      },
+      "good": {
+       "passed": 853,
+       "failed": 35,
+       "held": 916
+      }
+     },
+     {
+      "condition": "shake-moderate",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 9,
+       "failed": 4,
+       "held": 38
+      },
+      "good": {
+       "passed": 394,
+       "failed": 26,
+       "held": 1384
+      }
+     }
+    ],
+    "bent boxes, clean": [
+     {
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 0,
+       "failed": 0,
+       "held": 51
+      },
+      "good": {
+       "passed": 15,
+       "failed": 3,
+       "held": 1786
+      }
+     },
+     {
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 0,
+       "failed": 0,
+       "held": 51
+      },
+      "good": {
+       "passed": 8,
+       "failed": 3,
+       "held": 1793
+      }
+     },
+     {
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 7,
+       "failed": 7,
+       "held": 37
+      },
+      "good": {
+       "passed": 564,
+       "failed": 66,
+       "held": 1174
+      }
+     }
+    ]
+   },
+   "right about a part": {
+    "right boxes": {
+     "173 ms, one crop": {
+      "clean": {
+       "parts": 395,
+       "reached": [
+        33,
+        38
+       ],
+       "calledBad": [
+        0,
+        5
+       ],
+       "calledGood": [
+        33,
+        33
+       ],
+       "byLeastSide": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      },
+      "mild": {
+       "parts": 3090,
+       "reached": [
+        175,
+        206
+       ],
+       "calledBad": [
+        1,
+        32
+       ],
+       "calledGood": [
+        174,
+        174
+       ],
+       "byLeastSide": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         1
+        ]
+       ]
+      },
+      "moderate": {
+       "parts": 2531,
+       "reached": [
+        49,
+        125
+       ],
+       "calledBad": [
+        1,
+        76
+       ],
+       "calledGood": [
+        48,
+        49
+       ],
+       "byLeastSide": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      }
+     },
+     "223 ms, two crops": {
+      "clean": {
+       "parts": 575,
+       "reached": [
+        19,
+        25
+       ],
+       "calledBad": [
+        0,
+        6
+       ],
+       "calledGood": [
+        19,
+        19
+       ],
+       "byLeastSide": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      },
+      "mild": {
+       "parts": 4538,
+       "reached": [
+        100,
+        131
+       ],
+       "calledBad": [
+        0,
+        29
+       ],
+       "calledGood": [
+        100,
+        102
+       ],
+       "byLeastSide": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      },
+      "moderate": {
+       "parts": 3682,
+       "reached": [
+        32,
+        112
+       ],
+       "calledBad": [
+        1,
+        81
+       ],
+       "calledGood": [
+        31,
+        31
+       ],
+       "byLeastSide": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         1
+        ]
+       ]
+      }
+     },
+     "30 a second, two crops": {
+      "clean": {
+       "parts": 1767,
+       "reached": [
+        851,
+        905
+       ],
+       "calledBad": [
+        7,
+        45
+       ],
+       "calledGood": [
+        844,
+        860
+       ],
+       "byLeastSide": [
+        [
+         0,
+         1
+        ],
+        [
+         3,
+         5
+        ],
+        [
+         1,
+         4
+        ],
+        [
+         3,
+         13
+        ]
+       ]
+      },
+      "mild": {
+       "parts": 14039,
+       "reached": [
+        4664,
+        5124
+       ],
+       "calledBad": [
+        36,
+        410
+       ],
+       "calledGood": [
+        4628,
+        4714
+       ],
+       "byLeastSide": [
+        [
+         0,
+         4
+        ],
+        [
+         8,
+         18
+        ],
+        [
+         8,
+         25
+        ],
+        [
+         20,
+         75
+        ]
+       ]
+      },
+      "moderate": {
+       "parts": 11395,
+       "reached": [
+        1885,
+        3155
+       ],
+       "calledBad": [
+        39,
+        1283
+       ],
+       "calledGood": [
+        1846,
+        1872
+       ],
+       "byLeastSide": [
+        [
+         1,
+         3
+        ],
+        [
+         6,
+         11
+        ],
+        [
+         8,
+         16
+        ],
+        [
+         24,
+         35
+        ]
+       ]
+      }
+     }
+    },
+    "bent boxes": {
+     "173 ms, one crop": {
+      "clean": {
+       "parts": 470,
+       "reached": [
+        15,
+        18
+       ],
+       "calledBad": [
+        0,
+        3
+       ],
+       "calledGood": [
+        15,
+        15
+       ],
+       "byLeastSide": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      }
+     },
+     "223 ms, two crops": {
+      "clean": {
+       "parts": 632,
+       "reached": [
+        6,
+        8
+       ],
+       "calledBad": [
+        0,
+        2
+       ],
+       "calledGood": [
+        6,
+        6
+       ],
+       "byLeastSide": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      }
+     },
+     "30 a second, two crops": {
+      "clean": {
+       "parts": 1717,
+       "reached": [
+        568,
+        633
+       ],
+       "calledBad": [
+        7,
+        65
+       ],
+       "calledGood": [
+        561,
+        568
+       ],
+       "byLeastSide": [
+        [
+         0,
+         0
+        ],
+        [
+         3,
+         4
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         3,
+         8
+        ]
+       ]
+      }
+     }
+    }
+   },
+   "the sign of a part's sum after 2, 3, 4, 5 and 6 looks when nothing stops": {
+    "clean": {
+     "good": {
+      "parts": 1719,
+      "right": [
+       1521,
+       1532,
+       1537,
+       1541,
+       1543
+      ]
+     },
+     "defective": {
+      "parts": 50,
+      "right": [
+       20,
+       20,
+       19,
+       19,
+       19
+      ]
+     }
+    },
+    "mild": {
+     "good": {
+      "parts": 13751,
+      "right": [
+       11117,
+       11182,
+       11220,
+       11228,
+       11232
+      ]
+     },
+     "defective": {
+      "parts": 400,
+      "right": [
+       179,
+       176,
+       173,
+       172,
+       170
+      ]
+     }
+    },
+    "moderate": {
+     "good": {
+      "parts": 13753,
+      "right": [
+       8790,
+       8840,
+       8845,
+       8847,
+       8852
+      ]
+     },
+     "defective": {
+      "parts": 400,
+      "right": [
+       189,
+       192,
+       191,
+       192,
+       197
+      ]
+     }
+    }
+   },
+   "right about a look that claims 1.5": {
+    "clean": {
+     "looks": 10626,
+     "sure": 13,
+     "right": 1,
+     "share": 0.4768392370572207,
+     "said": 0.0009102182539682539
+    },
+    "dim-mild": {
+     "looks": 10626,
+     "sure": 0,
+     "right": 0,
+     "share": null,
+     "said": 0
+    },
+    "dim-moderate": {
+     "looks": 10626,
+     "sure": 0,
+     "right": 0,
+     "share": null,
+     "said": 0
+    },
+    "motion-mild": {
+     "looks": 10626,
+     "sure": 3,
+     "right": 0,
+     "share": 0,
+     "said": 0.00011904761904761905
+    },
+    "motion-moderate": {
+     "looks": 10626,
+     "sure": 3,
+     "right": 0,
+     "share": 0,
+     "said": 0.00011904761904761905
+    },
+    "defocus-mild": {
+     "looks": 10626,
+     "sure": 0,
+     "right": 0,
+     "share": null,
+     "said": 0
+    },
+    "defocus-moderate": {
+     "looks": 10626,
+     "sure": 0,
+     "right": 0,
+     "share": null,
+     "said": 0
+    },
+    "noise-mild": {
+     "looks": 10626,
+     "sure": 25,
+     "right": 1,
+     "share": 0.3064352610173147,
+     "said": 0.001416376745733754
+    },
+    "noise-moderate": {
+     "looks": 10626,
+     "sure": 516,
+     "right": 22,
+     "share": 0.4001446775892223,
+     "said": 0.038149643964021436
+    },
+    "jpeg-mild": {
+     "looks": 10626,
+     "sure": 10,
+     "right": 1,
+     "share": 0.54858934169279,
+     "said": 0.0007911706349206348
+    },
+    "jpeg-moderate": {
+     "looks": 10626,
+     "sure": 6,
+     "right": 0,
+     "share": 0,
+     "said": 0.0002380952380952381
+    },
+    "glare-mild": {
+     "looks": 10626,
+     "sure": 6,
+     "right": 0,
+     "share": 0,
+     "said": 0.0002380952380952381
+    },
+    "glare-moderate": {
+     "looks": 10626,
+     "sure": 5,
+     "right": 0,
+     "share": 0,
+     "said": 0.0001984126984126984
+    },
+    "drops-mild": {
+     "looks": 10637,
+     "sure": 12,
+     "right": 0,
+     "share": 0,
+     "said": 0.000474308300395257
+    },
+    "drops-moderate": {
+     "looks": 10624,
+     "sure": 14,
+     "right": 0,
+     "share": 0,
+     "said": 0.0005511811023622046
+    },
+    "shake-mild": {
+     "looks": 10630,
+     "sure": 5,
+     "right": 1,
+     "share": 0.733764733071412,
+     "said": 0.0005915080927384077
+    },
+    "shake-moderate": {
+     "looks": 10624,
+     "sure": 3,
+     "right": 1,
+     "share": 0.8454106280193237,
+     "said": 0.0005133928571428571
+    }
+   },
+   "hits by size": {
+    "the own size": [
+     4,
+     50
+    ],
+    "160 px": [
+     5,
+     50
+    ],
+    "115 px": [
+     7,
+     50
+    ],
+    "80 px": [
+     6,
+     50
+    ]
+   },
+   "the three comparisons without a defect": {
+    "good parts of defective pictures against those of normal ones": {
+     "auroc": 0.5661566543189993,
+     "between": [
+      0.5120859203478242,
+      0.6163452960955191
+     ],
+     "of": [
+      840,
+      887
+     ]
+    }
+   },
+   "looks called \"not a known part\"": {
+    "clean": {
+     "good": [
+      7,
+      20581
+     ],
+     "bad": [
+      0,
+      596
+     ]
+    },
+    "dim-mild": {
+     "good": [
+      15,
+      20581
+     ],
+     "bad": [
+      0,
+      596
+     ]
+    },
+    "dim-moderate": {
+     "good": [
+      9,
+      20581
+     ],
+     "bad": [
+      0,
+      596
+     ]
+    },
+    "motion-mild": {
+     "good": [
+      0,
+      20581
+     ],
+     "bad": [
+      0,
+      596
+     ]
+    },
+    "motion-moderate": {
+     "good": [
+      0,
+      20581
+     ],
+     "bad": [
+      0,
+      596
+     ]
+    },
+    "defocus-mild": {
+     "good": [
+      0,
+      20581
+     ],
+     "bad": [
+      0,
+      596
+     ]
+    },
+    "defocus-moderate": {
+     "good": [
+      0,
+      20581
+     ],
+     "bad": [
+      0,
+      596
+     ]
+    },
+    "noise-mild": {
+     "good": [
+      30,
+      20581
+     ],
+     "bad": [
+      0,
+      596
+     ]
+    },
+    "noise-moderate": {
+     "good": [
+      9940,
+      20581
+     ],
+     "bad": [
+      397,
+      596
+     ]
+    },
+    "jpeg-mild": {
+     "good": [
+      7,
+      20581
+     ],
+     "bad": [
+      0,
+      596
+     ]
+    },
+    "jpeg-moderate": {
+     "good": [
+      7,
+      20581
+     ],
+     "bad": [
+      0,
+      596
+     ]
+    },
+    "glare-mild": {
+     "good": [
+      3,
+      20581
+     ],
+     "bad": [
+      0,
+      596
+     ]
+    },
+    "glare-moderate": {
+     "good": [
+      1,
+      20581
+     ],
+     "bad": [
+      0,
+      596
+     ]
+    },
+    "drops-mild": {
+     "good": [
+      7,
+      20592
+     ],
+     "bad": [
+      0,
+      599
+     ]
+    },
+    "drops-moderate": {
+     "good": [
+      8,
+      20572
+     ],
+     "bad": [
+      0,
+      596
+     ]
+    },
+    "shake-mild": {
+     "good": [
+      7,
+      20573
+     ],
+     "bad": [
+      0,
+      597
+     ]
+    },
+    "shake-moderate": {
+     "good": [
+      8,
+      20546
+     ],
+     "bad": [
+      0,
+      593
+     ]
+    }
+   },
+   "the AUROC of whole pictures beside the background's figure": {
+    "pictures": [
+     {
+      "value": 0.6176,
+      "low": 0.5044070512820513,
+      "high": 0.7279867713931376,
+      "of": 100
+     }
+    ],
+    "background": 0.79
+   }
+  },
+  "cashew": {
+   "the answer of a category": {
+    "runs": "light",
+    "gates": [
+     {
+      "gate": "peak on the defect",
+      "figure": "peak on the defect",
+      "condition": "clean",
+      "category": "cashew",
+      "over": 50,
+      "lowEndAbove": 0.3,
+      "value": 0.42,
+      "low": 0.2937500326623289,
+      "of": 50,
+      "met": false
+     }
+    ]
+   },
+   "pointing alone by the backbone and by light": {
+    "clean": {
+     "hits": {
+      "backbone": 32,
+      "light": 31,
+      "by chance, the backbone": 5.818174179152474,
+      "by chance, light": 5.818174179152474,
+      "difference": 0.02,
+      "between": [
+       -0.08,
+       0.12
+      ],
+      "pictures": 50
+     },
+     "within": null
+    },
+    "over the three levels": {
+     "hits": {
+      "backbone": 29.375000000000004,
+      "light": 31.624999999999996,
+      "by chance, the backbone": 5.818174179152475,
+      "by chance, light": 5.818174179152475,
+      "difference": -0.04500000000000002,
+      "between": [
+       -0.13333333333333333,
+       0.04666666666666666
+      ],
+      "pictures": 50
+     },
+     "within": null
+    }
+   },
+   "defective parts passed and good parts failed": {
+    "right boxes": [
+     {
+      "condition": "clean",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 15,
+       "failed": 24,
+       "held": 11
+      },
+      "good": {
+       "passed": 40,
+       "failed": 5,
+       "held": 5
+      }
+     },
+     {
+      "condition": "defocus-mild",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 17,
+       "failed": 20,
+       "held": 13
+      },
+      "good": {
+       "passed": 40,
+       "failed": 5,
+       "held": 5
+      }
+     },
+     {
+      "condition": "defocus-moderate",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 18,
+       "failed": 16,
+       "held": 16
+      },
+      "good": {
+       "passed": 39,
+       "failed": 3,
+       "held": 8
+      }
+     },
+     {
+      "condition": "dim-mild",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 23,
+       "failed": 15,
+       "held": 12
+      },
+      "good": {
+       "passed": 44,
+       "failed": 2,
+       "held": 4
+      }
+     },
+     {
+      "condition": "dim-moderate",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 11,
+       "failed": 1,
+       "held": 38
+      },
+      "good": {
+       "passed": 16,
+       "failed": 0,
+       "held": 34
+      }
+     },
+     {
+      "condition": "drops-mild",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 15,
+       "failed": 24,
+       "held": 11
+      },
+      "good": {
+       "passed": 39,
+       "failed": 5,
+       "held": 6
+      }
+     },
+     {
+      "condition": "drops-moderate",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 15,
+       "failed": 24,
+       "held": 11
+      },
+      "good": {
+       "passed": 39,
+       "failed": 5,
+       "held": 6
+      }
+     },
+     {
+      "condition": "glare-mild",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 20,
+       "failed": 18,
+       "held": 12
+      },
+      "good": {
+       "passed": 41,
+       "failed": 2,
+       "held": 7
+      }
+     },
+     {
+      "condition": "glare-moderate",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 20,
+       "failed": 13,
+       "held": 17
+      },
+      "good": {
+       "passed": 39,
+       "failed": 2,
+       "held": 9
+      }
+     },
+     {
+      "condition": "jpeg-mild",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 16,
+       "failed": 24,
+       "held": 10
+      },
+      "good": {
+       "passed": 38,
+       "failed": 5,
+       "held": 7
+      }
+     },
+     {
+      "condition": "jpeg-moderate",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 1,
+       "failed": 17,
+       "held": 32
+      },
+      "good": {
+       "passed": 3,
+       "failed": 3,
+       "held": 44
+      }
+     },
+     {
+      "condition": "motion-mild",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 17,
+       "failed": 20,
+       "held": 13
+      },
+      "good": {
+       "passed": 42,
+       "failed": 5,
+       "held": 3
+      }
+     },
+     {
+      "condition": "motion-moderate",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 16,
+       "failed": 13,
+       "held": 21
+      },
+      "good": {
+       "passed": 31,
+       "failed": 1,
+       "held": 18
+      }
+     },
+     {
+      "condition": "noise-mild",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 15,
+       "failed": 24,
+       "held": 11
+      },
+      "good": {
+       "passed": 40,
+       "failed": 5,
+       "held": 5
+      }
+     },
+     {
+      "condition": "noise-moderate",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 9,
+       "failed": 21,
+       "held": 20
+      },
+      "good": {
+       "passed": 24,
+       "failed": 4,
+       "held": 22
+      }
+     },
+     {
+      "condition": "shake-mild",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 15,
+       "failed": 24,
+       "held": 11
+      },
+      "good": {
+       "passed": 40,
+       "failed": 5,
+       "held": 5
+      }
+     },
+     {
+      "condition": "shake-moderate",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 7,
+       "failed": 18,
+       "held": 25
+      },
+      "good": {
+       "passed": 17,
+       "failed": 2,
+       "held": 31
+      }
+     },
+     {
+      "condition": "clean",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 10,
+       "failed": 20,
+       "held": 20
+      },
+      "good": {
+       "passed": 29,
+       "failed": 4,
+       "held": 17
+      }
+     },
+     {
+      "condition": "defocus-mild",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 13,
+       "failed": 16,
+       "held": 21
+      },
+      "good": {
+       "passed": 30,
+       "failed": 4,
+       "held": 16
+      }
+     },
+     {
+      "condition": "defocus-moderate",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 15,
+       "failed": 12,
+       "held": 23
+      },
+      "good": {
+       "passed": 33,
+       "failed": 2,
+       "held": 15
+      }
+     },
+     {
+      "condition": "dim-mild",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 16,
+       "failed": 11,
+       "held": 23
+      },
+      "good": {
+       "passed": 34,
+       "failed": 2,
+       "held": 14
+      }
+     },
+     {
+      "condition": "dim-moderate",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 6,
+       "failed": 1,
+       "held": 43
+      },
+      "good": {
+       "passed": 14,
+       "failed": 0,
+       "held": 36
+      }
+     },
+     {
+      "condition": "drops-mild",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 10,
+       "failed": 20,
+       "held": 20
+      },
+      "good": {
+       "passed": 29,
+       "failed": 4,
+       "held": 17
+      }
+     },
+     {
+      "condition": "drops-moderate",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 10,
+       "failed": 18,
+       "held": 22
+      },
+      "good": {
+       "passed": 29,
+       "failed": 3,
+       "held": 18
+      }
+     },
+     {
+      "condition": "glare-mild",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 12,
+       "failed": 14,
+       "held": 24
+      },
+      "good": {
+       "passed": 31,
+       "failed": 1,
+       "held": 18
+      }
+     },
+     {
+      "condition": "glare-moderate",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 13,
+       "failed": 10,
+       "held": 27
+      },
+      "good": {
+       "passed": 30,
+       "failed": 1,
+       "held": 19
+      }
+     },
+     {
+      "condition": "jpeg-mild",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 10,
+       "failed": 19,
+       "held": 21
+      },
+      "good": {
+       "passed": 27,
+       "failed": 4,
+       "held": 19
+      }
+     },
+     {
+      "condition": "jpeg-moderate",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 1,
+       "failed": 15,
+       "held": 34
+      },
+      "good": {
+       "passed": 3,
+       "failed": 1,
+       "held": 46
+      }
+     },
+     {
+      "condition": "motion-mild",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 14,
+       "failed": 17,
+       "held": 19
+      },
+      "good": {
+       "passed": 33,
+       "failed": 4,
+       "held": 13
+      }
+     },
+     {
+      "condition": "motion-moderate",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 11,
+       "failed": 14,
+       "held": 25
+      },
+      "good": {
+       "passed": 23,
+       "failed": 3,
+       "held": 24
+      }
+     },
+     {
+      "condition": "noise-mild",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 10,
+       "failed": 20,
+       "held": 20
+      },
+      "good": {
+       "passed": 26,
+       "failed": 4,
+       "held": 20
+      }
+     },
+     {
+      "condition": "noise-moderate",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 5,
+       "failed": 18,
+       "held": 27
+      },
+      "good": {
+       "passed": 17,
+       "failed": 2,
+       "held": 31
+      }
+     },
+     {
+      "condition": "shake-mild",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 11,
+       "failed": 20,
+       "held": 19
+      },
+      "good": {
+       "passed": 29,
+       "failed": 4,
+       "held": 17
+      }
+     },
+     {
+      "condition": "shake-moderate",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 2,
+       "failed": 12,
+       "held": 36
+      },
+      "good": {
+       "passed": 6,
+       "failed": 1,
+       "held": 43
+      }
+     },
+     {
+      "condition": "clean",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 17,
+       "failed": 24,
+       "held": 9
+      },
+      "good": {
+       "passed": 40,
+       "failed": 6,
+       "held": 4
+      }
+     },
+     {
+      "condition": "defocus-mild",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 19,
+       "failed": 21,
+       "held": 10
+      },
+      "good": {
+       "passed": 41,
+       "failed": 5,
+       "held": 4
+      }
+     },
+     {
+      "condition": "defocus-moderate",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 20,
+       "failed": 18,
+       "held": 12
+      },
+      "good": {
+       "passed": 42,
+       "failed": 4,
+       "held": 4
+      }
+     },
+     {
+      "condition": "dim-mild",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 24,
+       "failed": 17,
+       "held": 9
+      },
+      "good": {
+       "passed": 47,
+       "failed": 2,
+       "held": 1
+      }
+     },
+     {
+      "condition": "dim-moderate",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 20,
+       "failed": 2,
+       "held": 28
+      },
+      "good": {
+       "passed": 31,
+       "failed": 0,
+       "held": 19
+      }
+     },
+     {
+      "condition": "drops-mild",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 17,
+       "failed": 24,
+       "held": 9
+      },
+      "good": {
+       "passed": 40,
+       "failed": 6,
+       "held": 4
+      }
+     },
+     {
+      "condition": "drops-moderate",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 17,
+       "failed": 24,
+       "held": 9
+      },
+      "good": {
+       "passed": 40,
+       "failed": 6,
+       "held": 4
+      }
+     },
+     {
+      "condition": "glare-mild",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 20,
+       "failed": 19,
+       "held": 11
+      },
+      "good": {
+       "passed": 41,
+       "failed": 2,
+       "held": 7
+      }
+     },
+     {
+      "condition": "glare-moderate",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 22,
+       "failed": 13,
+       "held": 15
+      },
+      "good": {
+       "passed": 43,
+       "failed": 2,
+       "held": 5
+      }
+     },
+     {
+      "condition": "jpeg-mild",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 17,
+       "failed": 24,
+       "held": 9
+      },
+      "good": {
+       "passed": 38,
+       "failed": 6,
+       "held": 6
+      }
+     },
+     {
+      "condition": "jpeg-moderate",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 6,
+       "failed": 21,
+       "held": 23
+      },
+      "good": {
+       "passed": 11,
+       "failed": 2,
+       "held": 37
+      }
+     },
+     {
+      "condition": "motion-mild",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 19,
+       "failed": 23,
+       "held": 8
+      },
+      "good": {
+       "passed": 42,
+       "failed": 5,
+       "held": 3
+      }
+     },
+     {
+      "condition": "motion-moderate",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 20,
+       "failed": 16,
+       "held": 14
+      },
+      "good": {
+       "passed": 41,
+       "failed": 4,
+       "held": 5
+      }
+     },
+     {
+      "condition": "noise-mild",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 17,
+       "failed": 24,
+       "held": 9
+      },
+      "good": {
+       "passed": 40,
+       "failed": 6,
+       "held": 4
+      }
+     },
+     {
+      "condition": "noise-moderate",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 17,
+       "failed": 24,
+       "held": 9
+      },
+      "good": {
+       "passed": 40,
+       "failed": 5,
+       "held": 5
+      }
+     },
+     {
+      "condition": "shake-mild",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 17,
+       "failed": 24,
+       "held": 9
+      },
+      "good": {
+       "passed": 40,
+       "failed": 5,
+       "held": 5
+      }
+     },
+     {
+      "condition": "shake-moderate",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 11,
+       "failed": 12,
+       "held": 27
+      },
+      "good": {
+       "passed": 23,
+       "failed": 3,
+       "held": 24
+      }
+     }
+    ],
+    "bent boxes, clean": [
+     {
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 11,
+       "failed": 23,
+       "held": 16
+      },
+      "good": {
+       "passed": 36,
+       "failed": 5,
+       "held": 9
+      }
+     },
+     {
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 7,
+       "failed": 18,
+       "held": 25
+      },
+      "good": {
+       "passed": 21,
+       "failed": 3,
+       "held": 26
+      }
+     },
+     {
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 16,
+       "failed": 25,
+       "held": 9
+      },
+      "good": {
+       "passed": 39,
+       "failed": 5,
+       "held": 6
+      }
+     }
+    ]
+   },
+   "right about a part": {
+    "right boxes": {
+     "173 ms, one crop": {
+      "clean": {
+       "parts": 100,
+       "reached": [
+        64,
+        84
+       ],
+       "calledBad": [
+        24,
+        29
+       ],
+       "calledGood": [
+        40,
+        55
+       ],
+       "byLeastSide": [
+        [
+         8,
+         9
+        ],
+        [
+         5,
+         14
+        ],
+        [
+         7,
+         10
+        ],
+        [
+         4,
+         6
+        ]
+       ]
+      },
+      "mild": {
+       "parts": 800,
+       "reached": [
+        493,
+        665
+       ],
+       "calledBad": [
+        169,
+        203
+       ],
+       "calledGood": [
+        324,
+        462
+       ],
+       "byLeastSide": [
+        [
+         60,
+         69
+        ],
+        [
+         36,
+         114
+        ],
+        [
+         42,
+         77
+        ],
+        [
+         31,
+         47
+        ]
+       ]
+      },
+      "moderate": {
+       "parts": 767,
+       "reached": [
+        340,
+        459
+       ],
+       "calledBad": [
+        131,
+        152
+       ],
+       "calledGood": [
+        209,
+        307
+       ],
+       "byLeastSide": [
+        [
+         44,
+         51
+        ],
+        [
+         30,
+         81
+        ],
+        [
+         32,
+         61
+        ],
+        [
+         25,
+         36
+        ]
+       ]
+      }
+     },
+     "223 ms, two crops": {
+      "clean": {
+       "parts": 76,
+       "reached": [
+        49,
+        63
+       ],
+       "calledBad": [
+        20,
+        24
+       ],
+       "calledGood": [
+        29,
+        39
+       ],
+       "byLeastSide": [
+        [
+         6,
+         7
+        ],
+        [
+         5,
+         10
+        ],
+        [
+         5,
+         9
+        ],
+        [
+         4,
+         4
+        ]
+       ]
+      },
+      "mild": {
+       "parts": 636,
+       "reached": [
+        380,
+        503
+       ],
+       "calledBad": [
+        141,
+        168
+       ],
+       "calledGood": [
+        239,
+        335
+       ],
+       "byLeastSide": [
+        [
+         44,
+         53
+        ],
+        [
+         37,
+         89
+        ],
+        [
+         29,
+         64
+        ],
+        [
+         31,
+         31
+        ]
+       ]
+      },
+      "moderate": {
+       "parts": 605,
+       "reached": [
+        263,
+        341
+       ],
+       "calledBad": [
+        106,
+        121
+       ],
+       "calledGood": [
+        157,
+        220
+       ],
+       "byLeastSide": [
+        [
+         29,
+         36
+        ],
+        [
+         31,
+         63
+        ],
+        [
+         22,
+         46
+        ],
+        [
+         24,
+         24
+        ]
+       ]
+      }
+     },
+     "30 a second, two crops": {
+      "clean": {
+       "parts": 100,
+       "reached": [
+        64,
+        87
+       ],
+       "calledBad": [
+        24,
+        30
+       ],
+       "calledGood": [
+        40,
+        57
+       ],
+       "byLeastSide": [
+        [
+         8,
+         9
+        ],
+        [
+         5,
+         14
+        ],
+        [
+         7,
+         12
+        ],
+        [
+         4,
+         6
+        ]
+       ]
+      },
+      "mild": {
+       "parts": 800,
+       "reached": [
+        505,
+        692
+       ],
+       "calledBad": [
+        176,
+        213
+       ],
+       "calledGood": [
+        329,
+        479
+       ],
+       "byLeastSide": [
+        [
+         60,
+         69
+        ],
+        [
+         38,
+         121
+        ],
+        [
+         44,
+         86
+        ],
+        [
+         34,
+         50
+        ]
+       ]
+      },
+      "moderate": {
+       "parts": 762,
+       "reached": [
+        406,
+        566
+       ],
+       "calledBad": [
+        132,
+        158
+       ],
+       "calledGood": [
+        274,
+        408
+       ],
+       "byLeastSide": [
+        [
+         42,
+         49
+        ],
+        [
+         32,
+         104
+        ],
+        [
+         36,
+         78
+        ],
+        [
+         22,
+         35
+        ]
+       ]
+      }
+     }
+    },
+    "bent boxes": {
+     "173 ms, one crop": {
+      "clean": {
+       "parts": 101,
+       "reached": [
+        58,
+        73
+       ],
+       "calledBad": [
+        23,
+        28
+       ],
+       "calledGood": [
+        35,
+        45
+       ],
+       "byLeastSide": [
+        [
+         8,
+         9
+        ],
+        [
+         4,
+         9
+        ],
+        [
+         7,
+         9
+        ],
+        [
+         4,
+         6
+        ]
+       ]
+      }
+     },
+     "223 ms, two crops": {
+      "clean": {
+       "parts": 78,
+       "reached": [
+        39,
+        49
+       ],
+       "calledBad": [
+        18,
+        21
+       ],
+       "calledGood": [
+        21,
+        28
+       ],
+       "byLeastSide": [
+        [
+         5,
+         5
+        ],
+        [
+         4,
+         8
+        ],
+        [
+         5,
+         8
+        ],
+        [
+         4,
+         4
+        ]
+       ]
+      }
+     },
+     "30 a second, two crops": {
+      "clean": {
+       "parts": 101,
+       "reached": [
+        64,
+        85
+       ],
+       "calledBad": [
+        25,
+        30
+       ],
+       "calledGood": [
+        39,
+        55
+       ],
+       "byLeastSide": [
+        [
+         8,
+         9
+        ],
+        [
+         6,
+         15
+        ],
+        [
+         7,
+         11
+        ],
+        [
+         4,
+         6
+        ]
+       ]
+      }
+     }
+    }
+   },
+   "the sign of a part's sum after 2, 3, 4, 5 and 6 looks when nothing stops": {
+    "clean": {
+     "good": {
+      "parts": 50,
+      "right": [
+       42,
+       42,
+       42,
+       42,
+       42
+      ]
+     },
+     "defective": {
+      "parts": 49,
+      "right": [
+       25,
+       25,
+       25,
+       25,
+       25
+      ]
+     }
+    },
+    "mild": {
+     "good": {
+      "parts": 400,
+      "right": [
+       347,
+       347,
+       347,
+       346,
+       346
+      ]
+     },
+     "defective": {
+      "parts": 392,
+      "right": [
+       191,
+       192,
+       191,
+       191,
+       190
+      ]
+     }
+    },
+    "moderate": {
+     "good": {
+      "parts": 400,
+      "right": [
+       326,
+       329,
+       332,
+       337,
+       338
+      ]
+     },
+     "defective": {
+      "parts": 392,
+      "right": [
+       162,
+       163,
+       163,
+       164,
+       164
+      ]
+     }
+    }
+   },
+   "right about a look that claims 1.5": {
+    "clean": {
+     "looks": 860,
+     "sure": 182,
+     "right": 160,
+     "share": 0.8499999999999999,
+     "said": 0.21739130434782641
+    },
+    "dim-mild": {
+     "looks": 860,
+     "sure": 93,
+     "right": 78,
+     "share": 0.7954545454545444,
+     "said": 0.10628019323671506
+    },
+    "dim-moderate": {
+     "looks": 860,
+     "sure": 0,
+     "right": 0,
+     "share": null,
+     "said": 0
+    },
+    "motion-mild": {
+     "looks": 860,
+     "sure": 158,
+     "right": 136,
+     "share": 0.8285714285714284,
+     "said": 0.1902173913043482
+    },
+    "motion-moderate": {
+     "looks": 860,
+     "sure": 144,
+     "right": 122,
+     "share": 0.8095238095238094,
+     "said": 0.1711956521739134
+    },
+    "defocus-mild": {
+     "looks": 860,
+     "sure": 159,
+     "right": 137,
+     "share": 0.8305084745762711,
+     "said": 0.19239130434782648
+    },
+    "defocus-moderate": {
+     "looks": 860,
+     "sure": 137,
+     "right": 115,
+     "share": 0.8020989505247373,
+     "said": 0.16477272727272763
+    },
+    "noise-mild": {
+     "looks": 860,
+     "sure": 179,
+     "right": 157,
+     "share": 0.8474576271186439,
+     "said": 0.2137681159420293
+    },
+    "noise-moderate": {
+     "looks": 860,
+     "sure": 173,
+     "right": 151,
+     "share": 0.8423817863397546,
+     "said": 0.2068840579710148
+    },
+    "jpeg-mild": {
+     "looks": 860,
+     "sure": 178,
+     "right": 156,
+     "share": 0.8467650397275821,
+     "said": 0.2128019323671501
+    },
+    "jpeg-moderate": {
+     "looks": 860,
+     "sure": 176,
+     "right": 154,
+     "share": 0.844916714531878,
+     "said": 0.21026570048309212
+    },
+    "glare-mild": {
+     "looks": 860,
+     "sure": 139,
+     "right": 119,
+     "share": 0.8218623481781371,
+     "said": 0.16561970638057624
+    },
+    "glare-moderate": {
+     "looks": 860,
+     "sure": 88,
+     "right": 75,
+     "share": 0.815186252652618,
+     "said": 0.1039740754414668
+    },
+    "drops-mild": {
+     "looks": 860,
+     "sure": 183,
+     "right": 160,
+     "share": 0.8499999999999999,
+     "said": 0.21739130434782641
+    },
+    "drops-moderate": {
+     "looks": 858,
+     "sure": 183,
+     "right": 160,
+     "share": 0.8499999999999998,
+     "said": 0.2173913043478264
+    },
+    "shake-mild": {
+     "looks": 854,
+     "sure": 180,
+     "right": 158,
+     "share": 0.8491620111731841,
+     "said": 0.21618357487922735
+    },
+    "shake-moderate": {
+     "looks": 858,
+     "sure": 179,
+     "right": 157,
+     "share": 0.8476141611082605,
+     "said": 0.2139877031181382
+    }
+   },
+   "hits by size": {
+    "the own size": [
+     31,
+     50
+    ],
+    "160 px": [
+     33,
+     50
+    ],
+    "115 px": [
+     35,
+     50
+    ],
+    "80 px": [
+     33,
+     50
+    ]
+   },
+   "the three comparisons without a defect": {
+    "defective pictures without their defect against normal ones": {
+     "auroc": 0.5236294896030246,
+     "between": [
+      0.39646102343376377,
+      0.6448863636363636
+     ],
+     "of": [
+      46,
+      46
+     ]
+    },
+    "normal ones of the rare session against the others": {
+     "auroc": 0.4375,
+     "between": [
+      0.2757352941176471,
+      0.5990338164251208
+     ],
+     "of": [
+      18,
+      32
+     ]
+    }
+   },
+   "looks called \"not a known part\"": {
+    "clean": {
+     "good": [
+      8,
+      471
+     ],
+     "bad": [
+      42,
+      465
+     ]
+    },
+    "dim-mild": {
+     "good": [
+      0,
+      471
+     ],
+     "bad": [
+      18,
+      465
+     ]
+    },
+    "dim-moderate": {
+     "good": [
+      110,
+      471
+     ],
+     "bad": [
+      120,
+      465
+     ]
+    },
+    "motion-mild": {
+     "good": [
+      8,
+      471
+     ],
+     "bad": [
+      42,
+      465
+     ]
+    },
+    "motion-moderate": {
+     "good": [
+      8,
+      471
+     ],
+     "bad": [
+      45,
+      465
+     ]
+    },
+    "defocus-mild": {
+     "good": [
+      8,
+      471
+     ],
+     "bad": [
+      42,
+      465
+     ]
+    },
+    "defocus-moderate": {
+     "good": [
+      8,
+      471
+     ],
+     "bad": [
+      42,
+      465
+     ]
+    },
+    "noise-mild": {
+     "good": [
+      8,
+      471
+     ],
+     "bad": [
+      42,
+      465
+     ]
+    },
+    "noise-moderate": {
+     "good": [
+      11,
+      471
+     ],
+     "bad": [
+      53,
+      465
+     ]
+    },
+    "jpeg-mild": {
+     "good": [
+      16,
+      471
+     ],
+     "bad": [
+      44,
+      465
+     ]
+    },
+    "jpeg-moderate": {
+     "good": [
+      75,
+      471
+     ],
+     "bad": [
+      130,
+      465
+     ]
+    },
+    "glare-mild": {
+     "good": [
+      7,
+      471
+     ],
+     "bad": [
+      36,
+      465
+     ]
+    },
+    "glare-moderate": {
+     "good": [
+      60,
+      471
+     ],
+     "bad": [
+      98,
+      465
+     ]
+    },
+    "drops-mild": {
+     "good": [
+      8,
+      468
+     ],
+     "bad": [
+      41,
+      464
+     ]
+    },
+    "drops-moderate": {
+     "good": [
+      8,
+      467
+     ],
+     "bad": [
+      43,
+      465
+     ]
+    },
+    "shake-mild": {
+     "good": [
+      8,
+      470
+     ],
+     "bad": [
+      42,
+      462
+     ]
+    },
+    "shake-moderate": {
+     "good": [
+      8,
+      468
+     ],
+     "bad": [
+      43,
+      464
+     ]
+    }
+   },
+   "the AUROC of whole pictures beside the background's figure": {
+    "pictures": [
+     {
+      "value": 0.6956,
+      "low": 0.5800492610837439,
+      "high": 0.7992788461538461,
+      "of": 100
+     }
+    ],
+    "background": 0.83
+   }
+  },
+  "pcb1": {
+   "the answer of a category": {
+    "runs": "light",
+    "gates": [
+     {
+      "gate": "peak on the defect",
+      "figure": "peak on the defect",
+      "condition": "clean",
+      "category": "pcb1",
+      "over": 50,
+      "lowEndAbove": 0.3,
+      "value": 0.22,
+      "low": 0.1275391591451957,
+      "of": 50,
+      "met": false
+     }
+    ]
+   },
+   "pointing alone by the backbone and by light": {
+    "clean": {
+     "hits": {
+      "backbone": 34,
+      "light": 31,
+      "by chance, the backbone": 3.0293428655426893,
+      "by chance, light": 3.0293428655426893,
+      "difference": 0.06,
+      "between": [
+       -0.08,
+       0.22
+      ],
+      "pictures": 50
+     },
+     "within": null
+    },
+    "over the three levels": {
+     "hits": {
+      "backbone": 28.166666666666657,
+      "light": 29.583333333333336,
+      "by chance, the backbone": 3.02934286554269,
+      "by chance, light": 3.02934286554269,
+      "difference": -0.02833333333333332,
+      "between": [
+       -0.1541666666666667,
+       0.10333333333333332
+      ],
+      "pictures": 50
+     },
+     "within": null
+    }
+   },
+   "defective parts passed and good parts failed": {
+    "right boxes": [
+     {
+      "condition": "clean",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 1,
+       "failed": 11,
+       "held": 36
+      },
+      "good": {
+       "passed": 1,
+       "failed": 3,
+       "held": 48
+      }
+     },
+     {
+      "condition": "defocus-mild",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 1,
+       "failed": 10,
+       "held": 37
+      },
+      "good": {
+       "passed": 6,
+       "failed": 3,
+       "held": 43
+      }
+     },
+     {
+      "condition": "defocus-moderate",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 0,
+       "failed": 6,
+       "held": 42
+      },
+      "good": {
+       "passed": 4,
+       "failed": 0,
+       "held": 48
+      }
+     },
+     {
+      "condition": "dim-mild",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 7,
+       "failed": 1,
+       "held": 40
+      },
+      "good": {
+       "passed": 25,
+       "failed": 0,
+       "held": 27
+      }
+     },
+     {
+      "condition": "dim-moderate",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 6,
+       "failed": 0,
+       "held": 42
+      },
+      "good": {
+       "passed": 9,
+       "failed": 0,
+       "held": 43
+      }
+     },
+     {
+      "condition": "drops-mild",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 1,
+       "failed": 11,
+       "held": 36
+      },
+      "good": {
+       "passed": 2,
+       "failed": 3,
+       "held": 47
+      }
+     },
+     {
+      "condition": "drops-moderate",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 1,
+       "failed": 10,
+       "held": 37
+      },
+      "good": {
+       "passed": 1,
+       "failed": 3,
+       "held": 48
+      }
+     },
+     {
+      "condition": "glare-mild",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 1,
+       "failed": 3,
+       "held": 44
+      },
+      "good": {
+       "passed": 4,
+       "failed": 0,
+       "held": 48
+      }
+     },
+     {
+      "condition": "glare-moderate",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 0,
+       "failed": 2,
+       "held": 46
+      },
+      "good": {
+       "passed": 0,
+       "failed": 0,
+       "held": 52
+      }
+     },
+     {
+      "condition": "jpeg-mild",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 0,
+       "failed": 11,
+       "held": 37
+      },
+      "good": {
+       "passed": 0,
+       "failed": 3,
+       "held": 49
+      }
+     },
+     {
+      "condition": "jpeg-moderate",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 0,
+       "failed": 12,
+       "held": 36
+      },
+      "good": {
+       "passed": 0,
+       "failed": 5,
+       "held": 47
+      }
+     },
+     {
+      "condition": "motion-mild",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 1,
+       "failed": 10,
+       "held": 37
+      },
+      "good": {
+       "passed": 4,
+       "failed": 3,
+       "held": 45
+      }
+     },
+     {
+      "condition": "motion-moderate",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 0,
+       "failed": 2,
+       "held": 46
+      },
+      "good": {
+       "passed": 1,
+       "failed": 0,
+       "held": 51
+      }
+     },
+     {
+      "condition": "noise-mild",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 1,
+       "failed": 10,
+       "held": 37
+      },
+      "good": {
+       "passed": 2,
+       "failed": 3,
+       "held": 47
+      }
+     },
+     {
+      "condition": "noise-moderate",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 0,
+       "failed": 8,
+       "held": 40
+      },
+      "good": {
+       "passed": 1,
+       "failed": 3,
+       "held": 48
+      }
+     },
+     {
+      "condition": "shake-mild",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 1,
+       "failed": 11,
+       "held": 36
+      },
+      "good": {
+       "passed": 2,
+       "failed": 3,
+       "held": 47
+      }
+     },
+     {
+      "condition": "shake-moderate",
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 0,
+       "failed": 7,
+       "held": 41
+      },
+      "good": {
+       "passed": 0,
+       "failed": 3,
+       "held": 49
+      }
+     },
+     {
+      "condition": "clean",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 2,
+       "failed": 6,
+       "held": 40
+      },
+      "good": {
+       "passed": 1,
+       "failed": 3,
+       "held": 48
+      }
+     },
+     {
+      "condition": "defocus-mild",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 2,
+       "failed": 7,
+       "held": 39
+      },
+      "good": {
+       "passed": 2,
+       "failed": 2,
+       "held": 48
+      }
+     },
+     {
+      "condition": "defocus-moderate",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 1,
+       "failed": 3,
+       "held": 44
+      },
+      "good": {
+       "passed": 1,
+       "failed": 0,
+       "held": 51
+      }
+     },
+     {
+      "condition": "dim-mild",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 4,
+       "failed": 0,
+       "held": 44
+      },
+      "good": {
+       "passed": 14,
+       "failed": 0,
+       "held": 38
+      }
+     },
+     {
+      "condition": "dim-moderate",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 1,
+       "failed": 0,
+       "held": 47
+      },
+      "good": {
+       "passed": 2,
+       "failed": 0,
+       "held": 50
+      }
+     },
+     {
+      "condition": "drops-mild",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 2,
+       "failed": 7,
+       "held": 39
+      },
+      "good": {
+       "passed": 1,
+       "failed": 3,
+       "held": 48
+      }
+     },
+     {
+      "condition": "drops-moderate",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 2,
+       "failed": 7,
+       "held": 39
+      },
+      "good": {
+       "passed": 1,
+       "failed": 2,
+       "held": 49
+      }
+     },
+     {
+      "condition": "glare-mild",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 2,
+       "failed": 3,
+       "held": 43
+      },
+      "good": {
+       "passed": 3,
+       "failed": 0,
+       "held": 49
+      }
+     },
+     {
+      "condition": "glare-moderate",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 0,
+       "failed": 1,
+       "held": 47
+      },
+      "good": {
+       "passed": 0,
+       "failed": 0,
+       "held": 52
+      }
+     },
+     {
+      "condition": "jpeg-mild",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 0,
+       "failed": 6,
+       "held": 42
+      },
+      "good": {
+       "passed": 0,
+       "failed": 3,
+       "held": 49
+      }
+     },
+     {
+      "condition": "jpeg-moderate",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 0,
+       "failed": 6,
+       "held": 42
+      },
+      "good": {
+       "passed": 0,
+       "failed": 3,
+       "held": 49
+      }
+     },
+     {
+      "condition": "motion-mild",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 3,
+       "failed": 7,
+       "held": 38
+      },
+      "good": {
+       "passed": 2,
+       "failed": 2,
+       "held": 48
+      }
+     },
+     {
+      "condition": "motion-moderate",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 0,
+       "failed": 1,
+       "held": 47
+      },
+      "good": {
+       "passed": 0,
+       "failed": 0,
+       "held": 52
+      }
+     },
+     {
+      "condition": "noise-mild",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 2,
+       "failed": 6,
+       "held": 40
+      },
+      "good": {
+       "passed": 1,
+       "failed": 2,
+       "held": 49
+      }
+     },
+     {
+      "condition": "noise-moderate",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 1,
+       "failed": 6,
+       "held": 41
+      },
+      "good": {
+       "passed": 0,
+       "failed": 2,
+       "held": 50
+      }
+     },
+     {
+      "condition": "shake-mild",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 1,
+       "failed": 7,
+       "held": 40
+      },
+      "good": {
+       "passed": 2,
+       "failed": 2,
+       "held": 48
+      }
+     },
+     {
+      "condition": "shake-moderate",
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 0,
+       "failed": 4,
+       "held": 44
+      },
+      "good": {
+       "passed": 0,
+       "failed": 3,
+       "held": 49
+      }
+     },
+     {
+      "condition": "clean",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 4,
+       "failed": 14,
+       "held": 30
+      },
+      "good": {
+       "passed": 17,
+       "failed": 4,
+       "held": 31
+      }
+     },
+     {
+      "condition": "defocus-mild",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 5,
+       "failed": 12,
+       "held": 31
+      },
+      "good": {
+       "passed": 20,
+       "failed": 3,
+       "held": 29
+      }
+     },
+     {
+      "condition": "defocus-moderate",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 4,
+       "failed": 9,
+       "held": 35
+      },
+      "good": {
+       "passed": 17,
+       "failed": 0,
+       "held": 35
+      }
+     },
+     {
+      "condition": "dim-mild",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 17,
+       "failed": 3,
+       "held": 28
+      },
+      "good": {
+       "passed": 42,
+       "failed": 0,
+       "held": 10
+      }
+     },
+     {
+      "condition": "dim-moderate",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 33,
+       "failed": 0,
+       "held": 15
+      },
+      "good": {
+       "passed": 51,
+       "failed": 0,
+       "held": 1
+      }
+     },
+     {
+      "condition": "drops-mild",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 4,
+       "failed": 14,
+       "held": 30
+      },
+      "good": {
+       "passed": 17,
+       "failed": 4,
+       "held": 31
+      }
+     },
+     {
+      "condition": "drops-moderate",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 3,
+       "failed": 14,
+       "held": 31
+      },
+      "good": {
+       "passed": 16,
+       "failed": 4,
+       "held": 32
+      }
+     },
+     {
+      "condition": "glare-mild",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 6,
+       "failed": 7,
+       "held": 35
+      },
+      "good": {
+       "passed": 24,
+       "failed": 2,
+       "held": 26
+      }
+     },
+     {
+      "condition": "glare-moderate",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 0,
+       "failed": 2,
+       "held": 46
+      },
+      "good": {
+       "passed": 4,
+       "failed": 0,
+       "held": 48
+      }
+     },
+     {
+      "condition": "jpeg-mild",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 1,
+       "failed": 15,
+       "held": 32
+      },
+      "good": {
+       "passed": 2,
+       "failed": 5,
+       "held": 45
+      }
+     },
+     {
+      "condition": "jpeg-moderate",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 0,
+       "failed": 14,
+       "held": 34
+      },
+      "good": {
+       "passed": 0,
+       "failed": 6,
+       "held": 46
+      }
+     },
+     {
+      "condition": "motion-mild",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 5,
+       "failed": 12,
+       "held": 31
+      },
+      "good": {
+       "passed": 20,
+       "failed": 4,
+       "held": 28
+      }
+     },
+     {
+      "condition": "motion-moderate",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 0,
+       "failed": 4,
+       "held": 44
+      },
+      "good": {
+       "passed": 4,
+       "failed": 2,
+       "held": 46
+      }
+     },
+     {
+      "condition": "noise-mild",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 4,
+       "failed": 14,
+       "held": 30
+      },
+      "good": {
+       "passed": 18,
+       "failed": 4,
+       "held": 30
+      }
+     },
+     {
+      "condition": "noise-moderate",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 4,
+       "failed": 12,
+       "held": 32
+      },
+      "good": {
+       "passed": 18,
+       "failed": 4,
+       "held": 30
+      }
+     },
+     {
+      "condition": "shake-mild",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 3,
+       "failed": 15,
+       "held": 30
+      },
+      "good": {
+       "passed": 17,
+       "failed": 4,
+       "held": 31
+      }
+     },
+     {
+      "condition": "shake-moderate",
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 3,
+       "failed": 8,
+       "held": 37
+      },
+      "good": {
+       "passed": 11,
+       "failed": 2,
+       "held": 39
+      }
+     }
+    ],
+    "bent boxes, clean": [
+     {
+      "line": "173 ms, one crop",
+      "defective": {
+       "passed": 0,
+       "failed": 6,
+       "held": 42
+      },
+      "good": {
+       "passed": 1,
+       "failed": 1,
+       "held": 50
+      }
+     },
+     {
+      "line": "223 ms, two crops",
+      "defective": {
+       "passed": 0,
+       "failed": 5,
+       "held": 43
+      },
+      "good": {
+       "passed": 0,
+       "failed": 1,
+       "held": 51
+      }
+     },
+     {
+      "line": "30 a second, two crops",
+      "defective": {
+       "passed": 3,
+       "failed": 12,
+       "held": 33
+      },
+      "good": {
+       "passed": 8,
+       "failed": 5,
+       "held": 39
+      }
+     }
+    ]
+   },
+   "right about a part": {
+    "right boxes": {
+     "173 ms, one crop": {
+      "clean": {
+       "parts": 100,
+       "reached": [
+        12,
+        16
+       ],
+       "calledBad": [
+        11,
+        14
+       ],
+       "calledGood": [
+        1,
+        2
+       ],
+       "byLeastSide": [
+        [
+         0,
+         0
+        ],
+        [
+         2,
+         2
+        ],
+        [
+         4,
+         5
+        ],
+        [
+         5,
+         5
+        ]
+       ]
+      },
+      "mild": {
+       "parts": 800,
+       "reached": [
+        112,
+        143
+       ],
+       "calledBad": [
+        67,
+        85
+       ],
+       "calledGood": [
+        45,
+        58
+       ],
+       "byLeastSide": [
+        [
+         1,
+         1
+        ],
+        [
+         13,
+         18
+        ],
+        [
+         24,
+         32
+        ],
+        [
+         29,
+         29
+        ]
+       ]
+      },
+      "moderate": {
+       "parts": 770,
+       "reached": [
+        66,
+        90
+       ],
+       "calledBad": [
+        50,
+        67
+       ],
+       "calledGood": [
+        16,
+        23
+       ],
+       "byLeastSide": [
+        [
+         2,
+         4
+        ],
+        [
+         10,
+         13
+        ],
+        [
+         20,
+         22
+        ],
+        [
+         18,
+         18
+        ]
+       ]
+      }
+     },
+     "223 ms, two crops": {
+      "clean": {
+       "parts": 89,
+       "reached": [
+        7,
+        12
+       ],
+       "calledBad": [
+        6,
+        9
+       ],
+       "calledGood": [
+        1,
+        3
+       ],
+       "byLeastSide": [
+        [
+         0,
+         0
+        ],
+        [
+         2,
+         4
+        ],
+        [
+         3,
+         3
+        ],
+        [
+         1,
+         1
+        ]
+       ]
+      },
+      "mild": {
+       "parts": 725,
+       "reached": [
+        68,
+        98
+       ],
+       "calledBad": [
+        43,
+        57
+       ],
+       "calledGood": [
+        25,
+        41
+       ],
+       "byLeastSide": [
+        [
+         0,
+         0
+        ],
+        [
+         13,
+         28
+        ],
+        [
+         19,
+         20
+        ],
+        [
+         11,
+         11
+        ]
+       ]
+      },
+      "moderate": {
+       "parts": 675,
+       "reached": [
+        35,
+        53
+       ],
+       "calledBad": [
+        31,
+        44
+       ],
+       "calledGood": [
+        4,
+        9
+       ],
+       "byLeastSide": [
+        [
+         1,
+         1
+        ],
+        [
+         8,
+         13
+        ],
+        [
+         16,
+         16
+        ],
+        [
+         6,
+         6
+        ]
+       ]
+      }
+     },
+     "30 a second, two crops": {
+      "clean": {
+       "parts": 100,
+       "reached": [
+        31,
+        39
+       ],
+       "calledBad": [
+        14,
+        18
+       ],
+       "calledGood": [
+        17,
+        21
+       ],
+       "byLeastSide": [
+        [
+         1,
+         1
+        ],
+        [
+         2,
+         5
+        ],
+        [
+         5,
+         6
+        ],
+        [
+         6,
+         6
+        ]
+       ]
+      },
+      "mild": {
+       "parts": 800,
+       "reached": [
+        252,
+        323
+       ],
+       "calledBad": [
+        92,
+        118
+       ],
+       "calledGood": [
+        160,
+        205
+       ],
+       "byLeastSide": [
+        [
+         5,
+         7
+        ],
+        [
+         15,
+         45
+        ],
+        [
+         34,
+         47
+        ],
+        [
+         38,
+         38
+        ]
+       ]
+      },
+      "moderate": {
+       "parts": 767,
+       "reached": [
+        185,
+        252
+       ],
+       "calledBad": [
+        64,
+        84
+       ],
+       "calledGood": [
+        121,
+        168
+       ],
+       "byLeastSide": [
+        [
+         3,
+         9
+        ],
+        [
+         10,
+         35
+        ],
+        [
+         26,
+         40
+        ],
+        [
+         25,
+         27
+        ]
+       ]
+      }
+     }
+    },
+    "bent boxes": {
+     "173 ms, one crop": {
+      "clean": {
+       "parts": 104,
+       "reached": [
+        7,
+        9
+       ],
+       "calledBad": [
+        6,
+        8
+       ],
+       "calledGood": [
+        1,
+        1
+       ],
+       "byLeastSide": [
+        [
+         0,
+         0
+        ],
+        [
+         2,
+         2
+        ],
+        [
+         3,
+         3
+        ],
+        [
+         1,
+         1
+        ]
+       ]
+      }
+     },
+     "223 ms, two crops": {
+      "clean": {
+       "parts": 87,
+       "reached": [
+        6,
+        7
+       ],
+       "calledBad": [
+        6,
+        7
+       ],
+       "calledGood": [
+        0,
+        0
+       ],
+       "byLeastSide": [
+        [
+         0,
+         0
+        ],
+        [
+         2,
+         2
+        ],
+        [
+         3,
+         3
+        ],
+        [
+         1,
+         1
+        ]
+       ]
+      }
+     },
+     "30 a second, two crops": {
+      "clean": {
+       "parts": 101,
+       "reached": [
+        20,
+        29
+       ],
+       "calledBad": [
+        12,
+        18
+       ],
+       "calledGood": [
+        8,
+        11
+       ],
+       "byLeastSide": [
+        [
+         0,
+         0
+        ],
+        [
+         2,
+         3
+        ],
+        [
+         5,
+         7
+        ],
+        [
+         5,
+         5
+        ]
+       ]
+      }
+     }
+    }
+   },
+   "the sign of a part's sum after 2, 3, 4, 5 and 6 looks when nothing stops": {
+    "clean": {
+     "good": {
+      "parts": 50,
+      "right": [
+       41,
+       41,
+       41,
+       40,
+       40
+      ]
+     },
+     "defective": {
+      "parts": 46,
+      "right": [
+       21,
+       21,
+       21,
+       21,
+       21
+      ]
+     }
+    },
+    "mild": {
+     "good": {
+      "parts": 400,
+      "right": [
+       336,
+       336,
+       334,
+       335,
+       336
+      ]
+     },
+     "defective": {
+      "parts": 368,
+      "right": [
+       147,
+       149,
+       149,
+       150,
+       150
+      ]
+     }
+    },
+    "moderate": {
+     "good": {
+      "parts": 400,
+      "right": [
+       321,
+       316,
+       315,
+       319,
+       318
+      ]
+     },
+     "defective": {
+      "parts": 368,
+      "right": [
+       147,
+       147,
+       145,
+       147,
+       143
+      ]
+     }
+    }
+   },
+   "right about a look that claims 1.5": {
+    "clean": {
+     "looks": 702,
+     "sure": 35,
+     "right": 33,
+     "share": 0.9444444444444443,
+     "said": 0.046875000000000014
+    },
+    "dim-mild": {
+     "looks": 702,
+     "sure": 0,
+     "right": 0,
+     "share": null,
+     "said": 0
+    },
+    "dim-moderate": {
+     "looks": 702,
+     "sure": 0,
+     "right": 0,
+     "share": null,
+     "said": 0
+    },
+    "motion-mild": {
+     "looks": 702,
+     "sure": 25,
+     "right": 25,
+     "share": 1,
+     "said": 0.03541666666666667
+    },
+    "motion-moderate": {
+     "looks": 702,
+     "sure": 14,
+     "right": 14,
+     "share": 1,
+     "said": 0.020833333333333336
+    },
+    "defocus-mild": {
+     "looks": 702,
+     "sure": 30,
+     "right": 30,
+     "share": 1,
+     "said": 0.040625
+    },
+    "defocus-moderate": {
+     "looks": 702,
+     "sure": 14,
+     "right": 14,
+     "share": 1,
+     "said": 0.020833333333333336
+    },
+    "noise-mild": {
+     "looks": 702,
+     "sure": 33,
+     "right": 32,
+     "share": 0.9705882352941176,
+     "said": 0.04427083333333334
+    },
+    "noise-moderate": {
+     "looks": 702,
+     "sure": 31,
+     "right": 31,
+     "share": 1,
+     "said": 0.04166666666666667
+    },
+    "jpeg-mild": {
+     "looks": 702,
+     "sure": 35,
+     "right": 33,
+     "share": 0.9444444444444443,
+     "said": 0.046875000000000014
+    },
+    "jpeg-moderate": {
+     "looks": 702,
+     "sure": 36,
+     "right": 34,
+     "share": 0.9304347826086955,
+     "said": 0.04991319444444448
+    },
+    "glare-mild": {
+     "looks": 702,
+     "sure": 11,
+     "right": 9,
+     "share": 0.8072289156626506,
+     "said": 0.015438988095238094
+    },
+    "glare-moderate": {
+     "looks": 702,
+     "sure": 6,
+     "right": 5,
+     "share": 0.8222222222222222,
+     "said": 0.008370535714285714
+    },
+    "drops-mild": {
+     "looks": 702,
+     "sure": 35,
+     "right": 33,
+     "share": 0.9444444444444443,
+     "said": 0.046875000000000014
+    },
+    "drops-moderate": {
+     "looks": 700,
+     "sure": 35,
+     "right": 33,
+     "share": 0.9444444444444443,
+     "said": 0.046875000000000014
+    },
+    "shake-mild": {
+     "looks": 700,
+     "sure": 37,
+     "right": 34,
+     "share": 0.9210526315789471,
+     "said": 0.04947916666666669
+    },
+    "shake-moderate": {
+     "looks": 694,
+     "sure": 47,
+     "right": 39,
+     "share": 0.825581395348837,
+     "said": 0.0639880952380953
+    }
+   },
+   "hits by size": {
+    "the own size": [
+     31,
+     50
+    ],
+    "160 px": [
+     34,
+     50
+    ],
+    "115 px": [
+     35,
+     50
+    ],
+    "80 px": [
+     33,
+     50
+    ]
+   },
+   "the three comparisons without a defect": {
+    "defective pictures without their defect against normal ones": {
+     "auroc": 0.4943576388888889,
+     "between": [
+      0.3719618055555556,
+      0.6139817629179332
+     ],
+     "of": [
+      48,
+      48
+     ]
+    }
+   },
+   "looks called \"not a known part\"": {
+    "clean": {
+     "good": [
+      0,
+      377
+     ],
+     "bad": [
+      7,
+      351
+     ]
+    },
+    "dim-mild": {
+     "good": [
+      0,
+      377
+     ],
+     "bad": [
+      0,
+      351
+     ]
+    },
+    "dim-moderate": {
+     "good": [
+      0,
+      377
+     ],
+     "bad": [
+      9,
+      351
+     ]
+    },
+    "motion-mild": {
+     "good": [
+      0,
+      377
+     ],
+     "bad": [
+      7,
+      351
+     ]
+    },
+    "motion-moderate": {
+     "good": [
+      0,
+      377
+     ],
+     "bad": [
+      7,
+      351
+     ]
+    },
+    "defocus-mild": {
+     "good": [
+      0,
+      377
+     ],
+     "bad": [
+      7,
+      351
+     ]
+    },
+    "defocus-moderate": {
+     "good": [
+      0,
+      377
+     ],
+     "bad": [
+      7,
+      351
+     ]
+    },
+    "noise-mild": {
+     "good": [
+      0,
+      377
+     ],
+     "bad": [
+      7,
+      351
+     ]
+    },
+    "noise-moderate": {
+     "good": [
+      0,
+      377
+     ],
+     "bad": [
+      7,
+      351
+     ]
+    },
+    "jpeg-mild": {
+     "good": [
+      0,
+      377
+     ],
+     "bad": [
+      7,
+      351
+     ]
+    },
+    "jpeg-moderate": {
+     "good": [
+      1,
+      377
+     ],
+     "bad": [
+      7,
+      351
+     ]
+    },
+    "glare-mild": {
+     "good": [
+      0,
+      377
+     ],
+     "bad": [
+      4,
+      351
+     ]
+    },
+    "glare-moderate": {
+     "good": [
+      0,
+      377
+     ],
+     "bad": [
+      5,
+      351
+     ]
+    },
+    "drops-mild": {
+     "good": [
+      0,
+      378
+     ],
+     "bad": [
+      7,
+      351
+     ]
+    },
+    "drops-moderate": {
+     "good": [
+      0,
+      378
+     ],
+     "bad": [
+      8,
+      350
+     ]
+    },
+    "shake-mild": {
+     "good": [
+      0,
+      376
+     ],
+     "bad": [
+      7,
+      350
+     ]
+    },
+    "shake-moderate": {
+     "good": [
+      0,
+      373
+     ],
+     "bad": [
+      7,
+      347
+     ]
+    }
+   },
+   "the AUROC of whole pictures beside the background's figure": {
+    "pictures": [
+     {
+      "value": 0.7396,
+      "low": 0.6328029375764994,
+      "high": 0.8335353535353536,
+      "of": 100
+     }
+    ],
+    "background": 0.72
+   }
+  }
+ }
+}

@@ -4,11 +4,11 @@ Made by `node evals/src/run.ts page` from `evals/results/nightly.json`; a test h
 
 > These results come from still photographs that this project sets in motion and degrades on purpose. They show how the inspector behaves under that controlled noise, not how robust it is on a real production line or through a real camera.
 
-**No inspector exists yet, so no score of one is here.** What follows are inspectors made to fail, and one that knows the truth, on 10,000 sequences of the 400 test pictures (run 52562009351) and the 400 clean sequences of calibration. Thresholds: `evals/src/harness/thresholds.json`, SHA-256 `08fc2b724274896c8cd533a1d6a4d9bf10d7f05652b126757517df87f4d932a8`.
+**No whole inspector exists yet, so no score of one is here.** Entry 13's verifier was read on test behind boxes from the truth, and its figures stand in [verifier.md](../verifier.md). What follows are inspectors made to fail, and one that knows the truth, on 10,000 sequences of the 400 test pictures (run 52562009351) and the 400 clean sequences of calibration. Thresholds: `evals/src/harness/thresholds.json`, SHA-256 `08fc2b724274896c8cd533a1d6a4d9bf10d7f05652b126757517df87f4d932a8`.
 
 ## The two gates that look at the defect
 
-A gate that is met shows that the defective part was ranked above its neighbours, or that the defect was pointed at and its part failed. It does not show that this took more than light and colour. The review found a pointer that learned only what good parts look like, in lightness and colour. It pointed at the defect in 0.50 of the candle and 0.46 of the cashew pictures, 50 of each and a verdict on every one, and met the peak's gate in both. Whether an inspector sees more than that will be read off its difference to that pointer on the same pictures, never off a gate.
+A gate that is met shows that the defective part was ranked above its neighbours, or that the defect was pointed at and its part failed. It does not show that this took more than light and colour. The review found a pointer that learned only what good parts look like, in lightness and colour. It pointed at the defect in 0.50 of the candle and 0.46 of the cashew pictures, 50 of each and a verdict on every one, and met the peak's gate in both. Whether more than that is needed was read on test, off a network's difference to such a pointer on the same pictures and never off a gate, and it may be said of no category.
 
 Each cell: the figure on the clean test sequences, from the lower end of its 95 % interval, which the gate asks to be above the floor; then the figure on calibration, where the cheats learned what they know.
 

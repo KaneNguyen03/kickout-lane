@@ -16,8 +16,20 @@ on:
           - time of the tracker
           - what the evidence sees of calibration
           - the evidence on calibration
+          - the verifier's list of settings
+          - the verifier's three questions
+          - light with spoiled frames
+          - the verifier's scores
+          - the verifier behind the machine
+          - the verifier's last checks
+          - the network's statistics
+          - the look, tried on calibration
+          - the look on calibration, counted again
+          - the look on calibration, counted with a planted fault
+          - the one look at test
+          - the look at test, counted again
       shifts:
-        description: For the tracker or the evidence, a run whose reading is taken instead of made again
+        description: For the tracker, the evidence, the verifier's questions or the look counted again, a run whose reading is taken instead of made again
         type: string
         default: ""
 
@@ -33,7 +45,7 @@ env:
 
 jobs:
   calibration:
-    if: "!startsWith(inputs.make, 'time of')"
+    if: "!startsWith(inputs.make, 'time of') && !contains(inputs.make, 'the verifier') && !startsWith(inputs.make, 'light') && !contains(inputs.make, 'the look') && !contains(inputs.make, 'one look') && !contains(inputs.make, 'the network')"
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     permissions:
@@ -357,3 +369,108 @@ jobs:
         run: node site/gate-time.ts
       - if: inputs.make == 'time of the tracker'
         run: node site/tracker-time.ts
+
+  verifier-list:
+    if: inputs.make == 'the verifier''s list of settings'
+    permissions:
+      actions: read
+      contents: read
+    uses: ./.github/workflows/verifier.yml
+    with:
+      stage: list
+
+  verifier-questions:
+    if: inputs.make == 'the verifier''s three questions'
+    permissions:
+      actions: read
+      contents: read
+    uses: ./.github/workflows/verifier.yml
+    with:
+      stage: questions
+      sums: ${{ inputs.shifts }}
+
+  light-again:
+    if: inputs.make == 'light with spoiled frames'
+    permissions:
+      actions: read
+      contents: read
+    uses: ./.github/workflows/verifier.yml
+    with:
+      stage: light
+
+  verifier-scores:
+    if: inputs.make == 'the verifier''s scores'
+    permissions:
+      actions: read
+      contents: read
+    uses: ./.github/workflows/verifier.yml
+    with:
+      stage: scores
+
+  verifier-machine:
+    if: inputs.make == 'the verifier behind the machine'
+    permissions:
+      actions: read
+      contents: read
+    uses: ./.github/workflows/verifier.yml
+    with:
+      stage: machine
+
+  verifier-checks:
+    if: inputs.make == 'the verifier''s last checks'
+    permissions:
+      actions: read
+      contents: read
+    uses: ./.github/workflows/verifier.yml
+    with:
+      stage: checks
+
+  network:
+    if: inputs.make == 'the network''s statistics'
+    permissions:
+      actions: read
+      contents: read
+    uses: ./.github/workflows/look.yml
+    with:
+      stage: network
+
+  look-tried:
+    if: inputs.make == 'the look, tried on calibration'
+    permissions:
+      actions: read
+      contents: read
+    uses: ./.github/workflows/look.yml
+    with:
+      stage: look
+
+  look-at-test:
+    if: inputs.make == 'the one look at test'
+    permissions:
+      actions: read
+      contents: read
+    uses: ./.github/workflows/look.yml
+    with:
+      stage: look
+      set: test
+
+  look-counted:
+    if: inputs.make == 'the look at test, counted again'
+    permissions:
+      actions: read
+      contents: read
+    uses: ./.github/workflows/look.yml
+    with:
+      stage: count
+      set: test
+      scores: ${{ inputs.shifts }}
+
+  look-counted-on-calibration:
+    if: startsWith(inputs.make, 'the look on calibration, counted')
+    permissions:
+      actions: read
+      contents: read
+    uses: ./.github/workflows/look.yml
+    with:
+      stage: count
+      scores: ${{ inputs.shifts }}
+      planted: ${{ contains(inputs.make, 'planted') && 'hits by size' || '' }}

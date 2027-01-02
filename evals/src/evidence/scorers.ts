@@ -61,7 +61,8 @@ const says = (bad: boolean, size: number, defectInPart: Box | null): Look => ({
   defectInPart: bad ? defectInPart : null,
 });
 
-type Eye = (parts: readonly number[]) => Look;
+export type At = { readonly frame: number; readonly handed: number };
+type Eye = (parts: readonly number[], at?: At) => Look;
 export type Scorer = {
   readonly name: string;
   readonly what: string;

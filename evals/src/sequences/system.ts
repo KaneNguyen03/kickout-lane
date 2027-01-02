@@ -2,6 +2,7 @@ type FileSystem = {
   readFileSync: ((path: string) => Uint8Array) &
     ((path: string, encoding: "utf8") => string);
   writeFileSync: (path: string | number, data: string | Uint8Array) => void;
+  appendFileSync: (path: string, data: string | Uint8Array) => void;
   mkdirSync: (path: string, options: { recursive: boolean }) => void;
   existsSync: (path: string) => boolean;
   statSync: (path: string) => { readonly mtime: Date };

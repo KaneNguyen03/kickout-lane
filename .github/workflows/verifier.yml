@@ -1,0 +1,767 @@
+name: verifier
+
+on:
+  workflow_call:
+    inputs:
+      stage:
+        required: true
+        type: string
+      sums:
+        default: ""
+        type: string
+
+permissions: {}
+
+env:
+  UV_LOCKED: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  PYTHONPATH: jobs/src
+
+jobs:
+  pictures:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - id: fit
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: data/extracted/fit
+          key: fit-${{ hashFiles('data/manifest.json') }}
+          lookup-only: true
+      - id: calibration
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: data/extracted/calibration
+          key: calibration-${{ hashFiles('data/manifest.json') }}
+          lookup-only: true
+      - if: steps.fit.outputs.cache-hit != 'true' || steps.calibration.outputs.cache-hit != 'true'
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.13.13"
+          enable-cache: false
+      - if: steps.fit.outputs.cache-hit != 'true' || steps.calibration.outputs.cache-hit != 'true'
+        run: |
+          uv sync
+          npm run dataset -- fetch
+          npm run dataset -- calibration
+          npm run dataset -- fit
+      - if: steps.fit.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: data/extracted/fit
+          key: fit-${{ hashFiles('data/manifest.json') }}
+      - if: steps.calibration.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: data/extracted/calibration
+          key: calibration-${{ hashFiles('data/manifest.json') }}
+
+  sums:
+    if: inputs.stage == 'list'
+    needs: pictures
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    strategy:
+      matrix:
+        category: [candle, capsules, cashew, pcb1]
+        source: [fit-0, fit-1, fit-2, fit-3, normals]
+    env:
+      PYTHONPATH: jobs/src:jobs/backbone/src
+      CATEGORY: ${{ matrix.category }}
+      SOURCE: ${{ matrix.source }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26.13.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.13.13"
+          enable-cache: false
+      - run: npm ci
+      - run: uv sync
+      - run: uv sync --project jobs/backbone
+      - name: weights
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/model.safetensors" https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k/resolve/76b303ec28c466e9df37f4745dfb7aef20ab87ae/model.safetensors
+          echo "46d2c063b18125884c48937afa4c49e18128869e52e8db96df48bf0a4d7ff697  $RUNNER_TEMP/model.safetensors" | sha256sum -c
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: data/extracted/fit
+          key: fit-${{ hashFiles('data/manifest.json') }}
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: data/extracted/calibration
+          key: calibration-${{ hashFiles('data/manifest.json') }}
+          fail-on-cache-miss: true
+      - name: sums
+        run: |
+          set -euo pipefail
+          mkdir -p out crops
+          verifier="uv run --locked --project jobs/backbone python -m kickout_lane_backbone.verifier"
+          pids=()
+          for part in 0 1 2 3; do
+            (
+              if [ "$SOURCE" = normals ]; then
+                node evals/src/verifier/main.ts fit --normals --category "$CATEGORY" --shard "$part" --of 4 --out "crops/$part"
+              else
+                node evals/src/verifier/main.ts fit --category "$CATEGORY" --shard "$((${SOURCE#fit-} * 4 + part))" --of 16 --out "crops/$part"
+              fi
+              $verifier sums "crops/$part" --weights "$RUNNER_TEMP/model.safetensors" --out "crops/sums-$part.npz"
+              rm "crops/$part.bin"
+            ) &
+            pids+=("$!")
+          done
+          for pid in "${pids[@]}"; do
+            wait "$pid"
+          done
+          uv run --locked python -m kickout_lane_jobs.verifier join crops/sums-*.npz --out "out/sums-$CATEGORY-$SOURCE.npz"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: sums-${{ matrix.category }}-${{ matrix.source }}
+          path: out/
+          retention-days: 14
+
+  looks:
+    if: inputs.stage == 'list'
+    needs: sums
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    strategy:
+      matrix:
+        category: [candle, capsules, cashew, pcb1]
+        half: [0, 1]
+    env:
+      PYTHONPATH: jobs/src:jobs/backbone/src
+      CATEGORY: ${{ matrix.category }}
+      HALF: ${{ matrix.half }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26.13.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.13.13"
+          enable-cache: false
+      - run: npm ci
+      - run: uv sync
+      - run: uv sync --project jobs/backbone
+      - name: weights
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/model.safetensors" https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k/resolve/76b303ec28c466e9df37f4745dfb7aef20ab87ae/model.safetensors
+          echo "46d2c063b18125884c48937afa4c49e18128869e52e8db96df48bf0a4d7ff697  $RUNNER_TEMP/model.safetensors" | sha256sum -c
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: data/extracted/calibration
+          key: calibration-${{ hashFiles('data/manifest.json') }}
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: sums-${{ matrix.category }}-*
+          path: sums/
+          merge-multiple: true
+      - name: looks
+        run: |
+          uv run --locked python -m kickout_lane_jobs.verifier join sums/*.npz --out sums.npz
+          set -euo pipefail
+          mkdir -p out crops
+          verifier="uv run --locked --project jobs/backbone python -m kickout_lane_backbone.verifier"
+          pids=()
+          for part in 0 1 2 3; do
+            (
+              node evals/src/verifier/main.ts looks --category "$CATEGORY" --shard "$((HALF * 4 + part))" --of 8 --out "crops/$part"
+              $verifier looks "crops/$part" --weights "$RUNNER_TEMP/model.safetensors" --sums sums.npz --out "out/clean-$CATEGORY-$HALF-$part.json"
+            ) &
+            pids+=("$!")
+          done
+          for pid in "${pids[@]}"; do
+            wait "$pid"
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: looks-${{ matrix.category }}-${{ matrix.half }}
+          path: out/
+          retention-days: 14
+
+  questions:
+    if: inputs.stage == 'questions'
+    needs: pictures
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions:
+      actions: read
+      contents: read
+    strategy:
+      matrix:
+        category: [candle, capsules, cashew, pcb1]
+        quarter: [0, 1, 2, 3]
+    env:
+      PYTHONPATH: jobs/src:jobs/backbone/src
+      CATEGORY: ${{ matrix.category }}
+      QUARTER: ${{ matrix.quarter }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26.13.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.13.13"
+          enable-cache: false
+      - run: npm ci
+      - run: uv sync
+      - run: uv sync --project jobs/backbone
+      - name: weights
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/model.safetensors" https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k/resolve/76b303ec28c466e9df37f4745dfb7aef20ab87ae/model.safetensors
+          echo "46d2c063b18125884c48937afa4c49e18128869e52e8db96df48bf0a4d7ff697  $RUNNER_TEMP/model.safetensors" | sha256sum -c
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: data/extracted/calibration
+          key: calibration-${{ hashFiles('data/manifest.json') }}
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: sums-${{ matrix.category }}-*
+          path: sums/
+          merge-multiple: true
+          run-id: ${{ inputs.sums }}
+          github-token: ${{ github.token }}
+      - name: questions
+        run: |
+          set -euo pipefail
+          uv run --locked python -m kickout_lane_jobs.verifier join sums/*.npz --out sums.npz
+          mkdir -p out crops
+          deep="uv run --locked --project jobs/backbone python -m kickout_lane_backbone.verifier"
+          shapes="$(node evals/src/verifier/main.ts shapes --category "$CATEGORY")"
+          mapfile -t conditions < <(node evals/src/verifier/main.ts conditions)
+          read_one() {
+            local part="$1" name="$2"
+            shift 2
+            local at="crops/$part-$name"
+            node evals/src/verifier/main.ts looks --defective --category "$CATEGORY" --shard "$((QUARTER * 4 + part))" --of 16 --out "$at" "$@"
+            $deep looks "$at" --weights "$RUNNER_TEMP/model.safetensors" --sums sums.npz --asked evals/results/verifier/asked.json --out "$at-deep.json"
+            rm "$at.bin" "$at.jsonl"
+            node evals/src/verifier/main.ts point "$at-deep.json" --out "out/$CATEGORY-$QUARTER-$part-$name.json"
+          }
+          pids=()
+          for part in 0 1 2 3; do
+            (
+              set -e
+              read_one "$part" clean --shapes "$shapes"
+              read_one "$part" far --far --shapes "$shapes"
+              for i in "${!conditions[@]}"; do
+                read_one "$part" "spoiled-$i" --condition "${conditions[$i]}" --shapes "$shapes"
+              done
+            ) &
+            pids+=("$!")
+          done
+          for pid in "${pids[@]}"; do
+            wait "$pid"
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: points-${{ matrix.category }}-${{ matrix.quarter }}
+          path: out/
+          retention-days: 14
+
+  light-sums:
+    if: inputs.stage == 'light'
+    needs: pictures
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    strategy:
+      matrix:
+        include:
+          - { category: candle, source: normals }
+          - { category: cashew, source: normals }
+          - { category: pcb1, source: normals }
+          - { category: capsules, source: fit-0 }
+          - { category: capsules, source: fit-1 }
+          - { category: capsules, source: fit-2 }
+          - { category: capsules, source: fit-3 }
+    env:
+      CATEGORY: ${{ matrix.category }}
+      SOURCE: ${{ matrix.source }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26.13.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.13.13"
+          enable-cache: false
+      - run: npm ci
+      - run: uv sync
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: data/extracted/fit
+          key: fit-${{ hashFiles('data/manifest.json') }}
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: data/extracted/calibration
+          key: calibration-${{ hashFiles('data/manifest.json') }}
+          fail-on-cache-miss: true
+      - name: light's sums
+        run: |
+          set -euo pipefail
+          mkdir -p out crops
+          pids=()
+          for part in 0 1 2 3; do
+            (
+              set -e
+              if [ "$SOURCE" = normals ]; then
+                node evals/src/verifier/main.ts fit --normals --for-light --shapes plain --category "$CATEGORY" --shard "$part" --of 4 --out "crops/$part"
+              else
+                node evals/src/verifier/main.ts fit --for-light --shapes plain --category "$CATEGORY" --shard "$((${SOURCE#fit-} * 4 + part))" --of 16 --out "crops/$part"
+              fi
+              uv run --locked python -m kickout_lane_jobs.verifier light-sums "crops/$part" --out "out/light-sums-$CATEGORY-$SOURCE-$part.npz"
+            ) &
+            pids+=("$!")
+          done
+          for pid in "${pids[@]}"; do
+            wait "$pid"
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: light-sums-${{ matrix.category }}-${{ matrix.source }}
+          path: out/
+          retention-days: 14
+
+  light-pointers:
+    if: inputs.stage == 'light'
+    needs: light-sums
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.13.13"
+          enable-cache: false
+      - run: uv sync
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: light-sums-*
+          path: sums/
+          merge-multiple: true
+      - run: |
+          mkdir -p out
+          uv run --locked python -m kickout_lane_jobs.verifier pointers sums/*.npz --out out/light-pointers.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: light-pointers
+          path: out/
+          retention-days: 14
+
+  light-looks:
+    if: inputs.stage == 'light'
+    needs: light-sums
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    strategy:
+      matrix:
+        category: [candle, capsules, cashew, pcb1]
+        quarter: [0, 1, 2, 3]
+    env:
+      CATEGORY: ${{ matrix.category }}
+      QUARTER: ${{ matrix.quarter }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26.13.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.13.13"
+          enable-cache: false
+      - run: npm ci
+      - run: uv sync
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: data/extracted/calibration
+          key: calibration-${{ hashFiles('data/manifest.json') }}
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: light-sums-${{ matrix.category }}-*
+          path: sums/
+          merge-multiple: true
+      - name: light's looks
+        run: |
+          set -euo pipefail
+          mkdir -p out crops
+          mapfile -t conditions < <(echo clean; node evals/src/verifier/main.ts conditions)
+          pids=()
+          for part in 0 1 2 3; do
+            (
+              set -e
+              for condition in "${conditions[@]}"; do
+                at="crops/$part-$condition"
+                node evals/src/verifier/main.ts looks --defective --shapes plain --category "$CATEGORY" --condition "$condition" --shard "$((QUARTER * 4 + part))" --of 16 --out "$at"
+                uv run --locked python -m kickout_lane_jobs.verifier light "$at" --sums sums/*.npz --out "$at-light.json"
+                rm "$at.bin" "$at.jsonl"
+                node evals/src/verifier/main.ts point "$at-light.json" --out "out/$CATEGORY-$QUARTER-$part-$condition.json"
+              done
+            ) &
+            pids+=("$!")
+          done
+          for pid in "${pids[@]}"; do
+            wait "$pid"
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: light-points-${{ matrix.category }}-${{ matrix.quarter }}
+          path: out/
+          retention-days: 14
+
+  scores:
+    if: inputs.stage == 'scores'
+    needs: pictures
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    permissions:
+      actions: read
+      contents: read
+    strategy:
+      matrix:
+        category: [candle, capsules, cashew, pcb1]
+        quarter: [0, 1, 2, 3]
+    env:
+      PYTHONPATH: jobs/src:jobs/backbone/src
+      CATEGORY: ${{ matrix.category }}
+      QUARTER: ${{ matrix.quarter }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26.13.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.13.13"
+          enable-cache: false
+      - run: npm ci
+      - run: uv sync
+      - run: uv sync --project jobs/backbone
+      - name: weights
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/model.safetensors" https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k/resolve/76b303ec28c466e9df37f4745dfb7aef20ab87ae/model.safetensors
+          echo "46d2c063b18125884c48937afa4c49e18128869e52e8db96df48bf0a4d7ff697  $RUNNER_TEMP/model.safetensors" | sha256sum -c
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: data/extracted/calibration
+          key: calibration-${{ hashFiles('data/manifest.json') }}
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: data/extracted/fit
+          key: fit-${{ hashFiles('data/manifest.json') }}
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: "*sums-${{ matrix.category }}-*"
+          path: sums/
+          merge-multiple: true
+          run-id: ${{ matrix.category == 'capsules' && '53169369059' || '53178842272' }}
+          github-token: ${{ github.token }}
+      - name: scores
+        run: |
+          set -euo pipefail
+          mkdir -p out crops
+          main="node evals/src/verifier/main.ts"
+          what="$($main what-runs --category "$CATEGORY")"
+          shapes="$($main shapes-that-run --category "$CATEGORY")"
+          $main asked-that-run --category "$CATEGORY" --out asked.json
+          uv run --locked python -m kickout_lane_jobs.verifier join sums/*.npz --out sums.npz
+          read_crops() {
+            local at="$1" out="$2"
+            shift 2
+            if [ "$what" = light ]; then
+              uv run --locked python -m kickout_lane_jobs.verifier light "$at" --sums sums.npz --out "$out" "$@"
+            else
+              uv run --locked --project jobs/backbone python -m kickout_lane_backbone.verifier looks "$at" --weights "$RUNNER_TEMP/model.safetensors" --sums sums.npz --asked asked.json --out "$out" "$@"
+            fi
+            rm "$at.bin" "$at.jsonl"
+          }
+          mapfile -t conditions < <(echo clean; $main conditions)
+          pids=()
+          for part in 0 1 2 3; do
+            (
+              set -e
+              shard=(--category "$CATEGORY" --shapes "$shapes" --shard "$((QUARTER * 4 + part))" --of 16)
+              looks() {
+                local name="$1"
+                shift
+                $main looks "${shard[@]}" --out "crops/$part-$name" "$@"
+                read_crops "crops/$part-$name" "out/$name-$CATEGORY-$QUARTER-$part.json"
+              }
+              for condition in "${conditions[@]}"; do
+                looks "$condition" --condition "$condition"
+              done
+              looks bent --boxes bent
+              looks sizes --sizes 160,115,80
+              if [ "$CATEGORY" != pcb1 ]; then
+                looks turns --turns 90,180
+              fi
+              if [ "$CATEGORY" = cashew ] || [ "$CATEGORY" = pcb1 ]; then
+                looks painted --defective --painted
+              fi
+              $main fit --held-out "${shard[@]}" --out "crops/$part-held"
+              read_crops "crops/$part-held" "out/held-$CATEGORY-$QUARTER-$part.json" --each-fold
+              $main tries "${shard[@]}" --out "crops/$part-tries"
+              read_crops "crops/$part-tries" "out/tries-$CATEGORY-$QUARTER-$part.json"
+            ) &
+            pids+=("$!")
+          done
+          for pid in "${pids[@]}"; do
+            wait "$pid"
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: scores-${{ matrix.category }}-${{ matrix.quarter }}
+          path: out/
+          retention-days: 14
+
+  machine:
+    if: inputs.stage == 'machine'
+    needs: pictures
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    permissions:
+      actions: read
+      contents: read
+    strategy:
+      matrix:
+        category: [candle, capsules, cashew, pcb1]
+        quarter: [0, 1, 2, 3]
+    env:
+      PYTHONPATH: jobs/src:jobs/backbone/src
+      CATEGORY: ${{ matrix.category }}
+      QUARTER: ${{ matrix.quarter }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26.13.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.13.13"
+          enable-cache: false
+      - run: npm ci
+      - run: uv sync
+      - run: uv sync --project jobs/backbone
+      - name: weights
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/model.safetensors" https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k/resolve/76b303ec28c466e9df37f4745dfb7aef20ab87ae/model.safetensors
+          echo "46d2c063b18125884c48937afa4c49e18128869e52e8db96df48bf0a4d7ff697  $RUNNER_TEMP/model.safetensors" | sha256sum -c
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: data/extracted/calibration
+          key: calibration-${{ hashFiles('data/manifest.json') }}
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: "*sums-${{ matrix.category }}-*"
+          path: sums/
+          merge-multiple: true
+          run-id: ${{ matrix.category == 'capsules' && '53169369059' || '53178842272' }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: seen-*
+          path: seen/
+          merge-multiple: true
+          run-id: 53105493290
+          github-token: ${{ github.token }}
+      - name: verdicts
+        run: |
+          set -euo pipefail
+          mkdir -p out crops
+          main="node evals/src/verifier/main.ts"
+          what="$($main what-runs --category "$CATEGORY")"
+          shapes="$($main shapes-that-run --category "$CATEGORY")"
+          $main asked-that-run --category "$CATEGORY" --out asked.json
+          uv run --locked python -m kickout_lane_jobs.verifier join sums/*.npz --out sums.npz
+          mapfile -t conditions < <(echo clean; $main conditions)
+          pids=()
+          for part in 0 1 2 3; do
+            (
+              set -e
+              shard=(--category "$CATEGORY" --shard "$((QUARTER * 4 + part))" --of 16)
+              verdicts() {
+                local name="$1" at="crops/$part-$1"
+                shift
+                $main looks "${shard[@]}" --for-the-machine --shapes "$shapes" --out "$at" "$@" seen/*.json
+                if [ "$what" = light ]; then
+                  uv run --locked python -m kickout_lane_jobs.verifier light "$at" --sums sums.npz --out "$at-looks.json"
+                else
+                  uv run --locked --project jobs/backbone python -m kickout_lane_backbone.verifier looks "$at" --weights "$RUNNER_TEMP/model.safetensors" --sums sums.npz --asked asked.json --out "$at-looks.json"
+                fi
+                rm "$at.bin" "$at.jsonl"
+                $main inspect "${shard[@]}" --out "out/$name-$CATEGORY-$QUARTER-$part.json" "$@" "$at-looks.json" seen/*.json
+                rm "$at-looks.json"
+              }
+              for condition in "${conditions[@]}"; do
+                verdicts "$condition" --condition "$condition"
+              done
+              verdicts bent --boxes bent
+            ) &
+            pids+=("$!")
+          done
+          for pid in "${pids[@]}"; do
+            wait "$pid"
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: verdicts-${{ matrix.category }}-${{ matrix.quarter }}
+          path: out/
+          retention-days: 14
+
+  bare:
+    if: inputs.stage == 'checks'
+    needs: pictures
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      actions: read
+      contents: read
+    env:
+      PYTHONPATH: jobs/src:jobs/backbone/src
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26.13.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.13.13"
+          enable-cache: false
+      - run: npm ci
+      - run: uv sync
+      - run: uv sync --project jobs/backbone
+      - name: weights
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/model.safetensors" https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k/resolve/76b303ec28c466e9df37f4745dfb7aef20ab87ae/model.safetensors
+          echo "46d2c063b18125884c48937afa4c49e18128869e52e8db96df48bf0a4d7ff697  $RUNNER_TEMP/model.safetensors" | sha256sum -c
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: data/extracted/calibration
+          key: calibration-${{ hashFiles('data/manifest.json') }}
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: sums-capsules-*
+          path: sums/
+          merge-multiple: true
+          run-id: 53169369059
+          github-token: ${{ github.token }}
+      - name: capsules on bare ground
+        run: |
+          set -euo pipefail
+          mkdir -p out crops
+          main="node evals/src/verifier/main.ts"
+          $main asked-that-run --category capsules --out asked.json
+          uv run --locked python -m kickout_lane_jobs.verifier join sums/*.npz --out sums.npz
+          pids=()
+          for part in 0 1 2 3; do
+            (
+              set -e
+              $main looks --defective --bare --category capsules --shapes square --shard "$part" --of 4 --out "crops/$part"
+              uv run --locked --project jobs/backbone python -m kickout_lane_backbone.verifier looks "crops/$part" --weights "$RUNNER_TEMP/model.safetensors" --sums sums.npz --asked asked.json --out "out/bare-capsules-0-$part.json"
+            ) &
+            pids+=("$!")
+          done
+          for pid in "${pids[@]}"; do
+            wait "$pid"
+          done
+      - name: time of a crop
+        run: |
+          lscpu | grep "Model name" | tee out/time.txt
+          node evals/src/verifier/main.ts time | tee -a out/time.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: bare
+          path: out/
+          retention-days: 14
+
+  masks:
+    if: inputs.stage == 'checks'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26.13.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.13.13"
+          enable-cache: false
+      - run: npm ci
+      - run: uv sync
+      - run: npm run dataset -- fetch
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: scores-*
+          path: scores/
+          merge-multiple: true
+          run-id: 53181310766
+          github-token: ${{ github.token }}
+      - name: points on masks
+        run: |
+          set -euo pipefail
+          mkdir -p out points
+          for category in candle capsules cashew pcb1; do
+            node evals/src/verifier/main.ts points --category "$category" scores/clean-"$category"-*.json --out "points/$category.json" | tee -a out/points.txt
+          done
+          uv run --locked python -m kickout_lane_jobs.verifier masks points/*.json --out out/masks.json
+          cat out/masks.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: masks
+          path: out/
+          retention-days: 14

@@ -1,0 +1,393 @@
+name: look
+
+on:
+  workflow_call:
+    inputs:
+      stage:
+        required: true
+        type: string
+      set:
+        default: calibration
+        type: string
+      scores:
+        default: ""
+        type: string
+      planted:
+        default: ""
+        type: string
+
+permissions: {}
+
+env:
+  UV_LOCKED: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  PYTHONPATH: jobs/src:jobs/backbone/src
+
+jobs:
+  network:
+    if: inputs.stage == 'network'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      actions: read
+      contents: read
+    strategy:
+      matrix:
+        include:
+          - { category: candle, network: c14-box ynn, shape: box }
+          - { category: capsules, network: c14-square nyn, shape: square }
+          - { category: cashew, network: p28-box nyn, shape: box }
+          - { category: pcb1, network: p28-square nyn, shape: square }
+    env:
+      CATEGORY: ${{ matrix.category }}
+      NETWORK: ${{ matrix.network }}
+      SHAPE: ${{ matrix.shape }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26.13.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.13.13"
+          enable-cache: false
+      - run: npm ci
+      - run: uv sync
+      - run: uv sync --project jobs/backbone
+      - name: weights
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/model.safetensors" https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k/resolve/76b303ec28c466e9df37f4745dfb7aef20ab87ae/model.safetensors
+          echo "46d2c063b18125884c48937afa4c49e18128869e52e8db96df48bf0a4d7ff697  $RUNNER_TEMP/model.safetensors" | sha256sum -c
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: data/extracted/fit
+          key: fit-${{ hashFiles('data/manifest.json') }}
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: sums-${{ matrix.category }}-*
+          path: sums/
+          merge-multiple: true
+          run-id: 53169369059
+          github-token: ${{ github.token }}
+      - name: statistics as a file, held to the exact ones
+        run: |
+          set -euo pipefail
+          mkdir -p out crops
+          uv run --locked python -m kickout_lane_jobs.verifier join sums/*.npz --out sums.npz
+          uv run --locked python -m kickout_lane_jobs.verifier.frozen network sums.npz --category "$CATEGORY" --name "$NETWORK" --bits 32 --out "out/network-$CATEGORY.json"
+          pids=()
+          for part in 0 1 2 3; do
+            (
+              set -e
+              node evals/src/verifier/main.ts fit --held-out --category "$CATEGORY" --shapes "$SHAPE" --shard "$part" --of 16 --out "crops/$part"
+              uv run --locked --project jobs/backbone python -m kickout_lane_backbone.network "crops/$part" --network "out/network-$CATEGORY.json" --weights "$RUNNER_TEMP/model.safetensors" --sums sums.npz --out "crops/looks-$part.json"
+            ) &
+            pids+=("$!")
+          done
+          for pid in "${pids[@]}"; do
+            wait "$pid"
+          done
+          uv run --locked python -m kickout_lane_jobs.verifier.frozen apart crops/looks-*.json --out "out/apart-$CATEGORY.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: network-${{ matrix.category }}
+          path: out/
+          retention-days: 14
+
+  allowed:
+    if: inputs.stage == 'look'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+    env:
+      SET: ${{ inputs.set }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26.13.1
+      - run: npm ci
+      - run: node evals/src/verifier/look/main.ts allowed --set "$SET"
+      - name: no look at test came before
+        if: inputs.set == 'test'
+        run: |
+          set -euo pipefail
+          for left in scores-of-test look-at-test; do
+            before="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=$left" --jq .total_count)"
+            if [ "$before" != 0 ]; then
+              echo "test has been read: an earlier run left $left"
+              exit 1
+            fi
+          done
+
+  read:
+    if: inputs.stage == 'look'
+    needs: allowed
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    permissions:
+      actions: read
+      contents: read
+    strategy:
+      matrix:
+        category: [candle, capsules, cashew, pcb1]
+        quarter: [0, 1, 2, 3]
+    env:
+      SET: ${{ inputs.set }}
+      CATEGORY: ${{ matrix.category }}
+      QUARTER: ${{ matrix.quarter }}
+    steps:
+      - name: no look at test came before
+        if: inputs.set == 'test'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for left in scores-of-test look-at-test; do
+            before="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=$left" --jq .total_count)"
+            if [ "$before" != 0 ]; then
+              echo "test has been read: an earlier run left $left"
+              exit 1
+            fi
+          done
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26.13.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.13.13"
+          enable-cache: false
+      - run: npm ci
+      - run: uv sync
+      - run: uv sync --project jobs/backbone
+      - name: weights
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/model.safetensors" https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k/resolve/76b303ec28c466e9df37f4745dfb7aef20ab87ae/model.safetensors
+          echo "46d2c063b18125884c48937afa4c49e18128869e52e8db96df48bf0a4d7ff697  $RUNNER_TEMP/model.safetensors" | sha256sum -c
+      - if: inputs.set != 'test'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: data/extracted/calibration
+          key: calibration-${{ hashFiles('data/manifest.json') }}
+          fail-on-cache-miss: true
+      - name: readings, without a count
+        run: |
+          set -euo pipefail
+          mkdir -p out crops
+          look="node evals/src/verifier/look/main.ts"
+          $look allowed --set "$SET"
+          runs="$($look reader --set "$SET" --category "$CATEGORY" --reader runs)"
+          other="$($look reader --set "$SET" --category "$CATEGORY" --reader other)"
+          read_by() {
+            local reader="$1" at="$2" to="$3"
+            if [ "$reader" = light ]; then
+              uv run --locked python -m kickout_lane_jobs.verifier.frozen light "$at" --out "$to"
+            else
+              uv run --locked --project jobs/backbone python -m kickout_lane_backbone.network "$at" --network "$reader" --weights "$RUNNER_TEMP/model.safetensors" --out "$to"
+            fi
+            rm "$at.bin" "$at.jsonl"
+          }
+          mapfile -t conditions < <($look conditions --set "$SET")
+          pids=()
+          for part in 0 1 2 3; do
+            (
+              set -e
+              shard=(--set "$SET" --category "$CATEGORY" --shard "$((QUARTER * 4 + part))" --of 16)
+              at="crops/$part"
+              to="$QUARTER-$part.json"
+              verdicts() {
+                local name="$1" phone=()
+                shift
+                if [ "$name" != bent ]; then
+                  phone=(--phone "out/unread-$CATEGORY-runs-$name.$to")
+                fi
+                $look crops "${shard[@]}" --reader runs --seen "$at-seen.json" --out "$at" "$@"
+                read_by "$runs" "$at" "$at-looks.json"
+                $look inspect "${shard[@]}" --seen "$at-seen.json" --looks "$at-looks.json" "${phone[@]}" --out "out/unread-$CATEGORY-verdicts.$name-$to" "$@"
+                rm "$at-looks.json"
+              }
+              for condition in "${conditions[@]}"; do
+                $look see "${shard[@]}" --condition "$condition" --out "$at-seen.json"
+                verdicts "$condition" --condition "$condition"
+                if [ "$condition" = clean ]; then
+                  verdicts bent --boxes bent
+                  $look crops "${shard[@]}" --reader runs --sizes --out "$at"
+                  read_by "$runs" "$at" "out/unread-$CATEGORY-runs-sizes.$to"
+                fi
+                $look crops "${shard[@]}" --reader other --condition "$condition" --out "$at"
+                read_by "$other" "$at" "out/unread-$CATEGORY-other-$condition.$to"
+              done
+            ) &
+            pids+=("$!")
+          done
+          for pid in "${pids[@]}"; do
+            wait "$pid"
+          done
+      - name: to the last steps, through the run's own cache
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: out
+          key: look-${{ github.run_id }}-${{ inputs.set }}-${{ matrix.category }}-${{ matrix.quarter }}
+
+  scores:
+    if: inputs.stage == 'look'
+    needs: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: out
+          key: look-${{ github.run_id }}-${{ inputs.set }}-candle-0
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: out
+          key: look-${{ github.run_id }}-${{ inputs.set }}-candle-1
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: out
+          key: look-${{ github.run_id }}-${{ inputs.set }}-candle-2
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: out
+          key: look-${{ github.run_id }}-${{ inputs.set }}-candle-3
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: out
+          key: look-${{ github.run_id }}-${{ inputs.set }}-capsules-0
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: out
+          key: look-${{ github.run_id }}-${{ inputs.set }}-capsules-1
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: out
+          key: look-${{ github.run_id }}-${{ inputs.set }}-capsules-2
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: out
+          key: look-${{ github.run_id }}-${{ inputs.set }}-capsules-3
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: out
+          key: look-${{ github.run_id }}-${{ inputs.set }}-cashew-0
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: out
+          key: look-${{ github.run_id }}-${{ inputs.set }}-cashew-1
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: out
+          key: look-${{ github.run_id }}-${{ inputs.set }}-cashew-2
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: out
+          key: look-${{ github.run_id }}-${{ inputs.set }}-cashew-3
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: out
+          key: look-${{ github.run_id }}-${{ inputs.set }}-pcb1-0
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: out
+          key: look-${{ github.run_id }}-${{ inputs.set }}-pcb1-1
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: out
+          key: look-${{ github.run_id }}-${{ inputs.set }}-pcb1-2
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: out
+          key: look-${{ github.run_id }}-${{ inputs.set }}-pcb1-3
+          fail-on-cache-miss: true
+      - name: all scores of all four categories are there
+        run: |
+          set -euo pipefail
+          found="$(find out -name 'unread-*.json' | wc -l)"
+          if [ "$found" != 3392 ]; then
+            echo "$found files of 3392"
+            exit 1
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: scores-of-${{ inputs.set }}
+          path: out/
+          retention-days: 90
+
+  count:
+    if: "!cancelled() && (inputs.stage == 'count' || (inputs.stage == 'look' && needs.scores.result == 'success'))"
+    needs: scores
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      actions: read
+      contents: read
+    env:
+      SET: ${{ inputs.set }}
+      READ_BY: ${{ inputs.scores || github.run_id }}
+      PLANTED: ${{ inputs.planted }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26.13.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.13.13"
+          enable-cache: false
+      - run: npm ci
+      - run: uv sync
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: scores-of-${{ inputs.set }}
+          path: unread/
+          run-id: ${{ inputs.scores || github.run_id }}
+          github-token: ${{ github.token }}
+      - name: the whole report, counted twice, or none
+        run: |
+          set -euo pipefail
+          mkdir -p out held
+          look="node evals/src/verifier/look/main.ts"
+          NODE_OPTIONS=--max-old-space-size=12000 $look report --set "$SET" --commit "$GITHUB_SHA" --run "$READ_BY" --out held/first.json unread/*.json
+          $look facts --set "$SET" --out held/facts.json
+          uv run --locked python -m kickout_lane_jobs.verifier.second unread --facts held/facts.json --first held/first.json --out out/look.json --off-by-one "$PLANTED"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: look-at-${{ inputs.set }}
+          path: out/
+          retention-days: 90
+      - name: the report again, in the log
+        if: always()
+        run: if [ -s out/look.json ]; then cat out/look.json; else echo "no figure was printed"; fi
