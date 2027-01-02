@@ -1,9 +1,12 @@
 import { describe, expect, it } from "vitest";
+import { truthOf } from "../evidence/scorers.ts";
+import { entriesOf } from "../harness/choice.ts";
 import { files, readJson, sha256 } from "../sequences/system.ts";
 import type { Table } from "../tracker/against.ts";
 import { runsTable } from "./answered.ts";
 import { beside, everyTableBeside, readCame, toldOfTest } from "./came.ts";
 import { SUMS } from "./inspect.ts";
+import { groupOf, leastOf } from "./figures.ts";
 import { RESULT } from "./look/frozen.ts";
 import { readReport, wholeTable, type Told } from "./report.ts";
 import { CATEGORIES } from "./runs.ts";
@@ -12,6 +15,8 @@ const answer = files.readFileSync("docs/verifier.md", "utf8");
 const every = files.readFileSync("docs/verifier-test.md", "utf8");
 const plan = files.readFileSync("docs/plan.md", "utf8");
 const readme = files.readFileSync("README.md", "utf8");
+const evidence = files.readFileSync("docs/evidence.md", "utf8");
+const harness = files.readFileSync("docs/evals/harness.md", "utf8");
 
 const rowsOf = (text: string) =>
   text
@@ -523,6 +528,7 @@ describe("what is written of the one look at test", () => {
       notSaid(plan, [
         `${withWord("cashew", CAMERA)} of 100 cashews and ${withWord("pcb1", CAMERA)} of 100 boards have one, so at most ${atMost(test, "clean")} of 400 pictures are covered [${atMost(calibration, "clean")} on calibration]`,
         `Under moderate motion it is at most ${atMost(test, "motion-moderate")} of 400 [${atMost(calibration, "motion-moderate")}]`,
+        `by the folds ${atMost(calibration, "clean")} and ${atMost(calibration, "motion-moderate")};`,
         `on test it was ${failedOf(bent.good)} with a verdict`,
         `${first} and ${second} of 1,855 capsules get no verdict on clean belts`,
         `would give ${inTurn(wrong.map(({ mean }) => mean.toFixed(1)))} wrong verdicts on average`,
@@ -538,6 +544,107 @@ describe("what is written of the one look at test", () => {
       const { passed, failed } = wordsOf(test, "capsules", name).bad;
       expect(passed + failed, name).toBe(0);
     }
+  });
+
+  it("good parts failed, and what a phone leaves without a verdict, stand in each place that says so", () => {
+    const good = (report: Told, category: Category, line = CAMERA) =>
+      wordsOf(report, category, line).good;
+    const failed = (category: Category) => failedOf(good(test, category));
+    const silent = (category: Category, line: string) => {
+      const found = wordsOf(test, category, line);
+      return (found.good.held + found.bad.held).toLocaleString("en");
+    };
+    const [phone = "", slower = ""] = SUMS.map(({ name }) => name);
+    const boards = `${silent("pcb1", phone)} and ${silent("pcb1", slower)} of 100`;
+    for (const line of [phone, slower]) {
+      const { passed, failed: bad, held } = good(test, "pcb1", line);
+      expect([passed, passed + bad + held], line).toEqual([1, 52]);
+    }
+    const paragraph = (name: string) =>
+      answer.split("\n").find((line) => line.startsWith(`- **${name}: `));
+    expect(paragraph("Candles")).toContain(
+      `Of the good ones with a verdict ${failed("candle")} are failed on clean belts at 30 frames a second`,
+    );
+    expect(paragraph("Cashews")).toContain(
+      `Of the good ones with a verdict ${failed("cashew")} are failed on clean belts at 30 frames a second`,
+    );
+    expect(paragraph("Capsules")).toContain(
+      `are passed and ${failed("capsules")} good ones are failed`,
+    );
+    expect(paragraph("Boards")).toContain(
+      `and ${failed("pcb1")} good ones with a verdict`,
+    );
+    expect(
+      notSaid(readme, [
+        `${failed("candle").replace(" of ", " of the ")} good candles that got a verdict, ${failed("capsules")} capsules, ${failed("cashew")} cashews and ${failed("pcb1")} boards`,
+        `${silent("capsules", phone)} of 1,855 capsules and ${silent("pcb1", phone)} of 100 boards then get no verdict, and of the others ${silent("candle", phone)} of 400 candles and ${silent("cashew", phone)} of 100 cashews`,
+      ]),
+    ).toEqual([]);
+    expect(
+      notSaid(plan, [
+        `${boards} get no verdict, and 1 of 52 good ones is passed at each`,
+        `1 of 52 good boards is passed at each of the two paces, and ${boards} boards get no verdict`,
+        `the folds have ${hitsAtGate(calibration, "cashew")} and meet it`,
+        `the folds ${inTurn([failedOf(good(calibration, "candle")), "1,147", failedOf(good(calibration, "cashew")), failedOf(good(calibration, "pcb1"))]).replace("1,147", `${good(calibration, "capsules").failed} of 1,147`)}`,
+        `by the folds at ${two(Object.values(must(calibration.figures["cashew"]).withoutADefect)[0]?.auroc)}`,
+      ]),
+    ).toEqual([]);
+    expect(
+      notSaid(evidence, [
+        "it passes 1 of 52 good boards at each of the two paces",
+        `${boards} boards get no verdict`,
+      ]),
+    ).toEqual([]);
+    expect(
+      notSaid(answer, [
+        `at 173 ms ${silent("capsules", phone)} of 1,855 and ${silent("pcb1", phone)} of 100 get no verdict on clean belts`,
+        `where the folds have ${hitsAtGate(calibration, "cashew")}`,
+      ]),
+    ).toEqual([]);
+    expect(
+      notSaid(harness, [
+        `in ${ownHits("candle")} of 50 pictures of candles, ${ownHits("cashew")} of cashews and ${ownHits("pcb1")} of boards, whatever the word`,
+      ]),
+    ).toEqual([]);
+  });
+
+  it("the limits of the count are counted", () => {
+    const sides = entriesOf("calibration")
+      .filter(({ label }) => label === "anomaly")
+      .flatMap((entry) => {
+        const taken = truthOf({ entry, condition: { kind: "clean" } });
+        return entry.parts.flatMap(([x, y, w, h], part) =>
+          entry.defective[part]
+            ? [
+                {
+                  taken: groupOf(must(leastOf(must(taken.defectInPart[part])))),
+                  all: entry.defects
+                    .filter(([a, b, c, d]) => {
+                      const [u, v] = [a + c / 2 - x, b + d / 2 - y];
+                      return u >= 0 && u <= w && v >= 0 && v <= h;
+                    })
+                    .map(([, , c, d]) => groupOf(Math.min(c / w, d / h))),
+                },
+              ]
+            : [],
+        );
+      });
+    const several = sides.filter(({ all }) => all.length > 1);
+    const below = sides.filter(({ taken, all }) => taken < Math.max(...all));
+    const without = (CATEGORIES as readonly Category[]).flatMap((one) =>
+      Object.values(
+        came(one)["the three comparisons without a defect"],
+      ).flatMap((found) => (found ? [must(found.auroc)] : [])),
+    );
+    const least = Math.min(...without);
+    expect(least).toBeGreaterThan(0.4);
+    expect(without).toHaveLength(5);
+    expect(
+      notSaid(answer, [
+        `Of calibration's ${sides.length} defective parts ${several.length} have more than one, and ${below.length} of them stand in a group below that of their widest defect`,
+        `the lowest is ${two(least)}, the cashews of the rare session`,
+      ]),
+    ).toEqual([]);
   });
 
   it("what was expected stands beside what came", () => {

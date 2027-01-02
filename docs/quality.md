@@ -24,7 +24,7 @@ So the measures were chosen by somebody who had seen calibration once. The colum
 
 **The first freeze looked better on shake:** 0.16 of the pictures under severe shake were covered on calibration and 0.55 under moderate, against 0.32 and 0.69 now. It was the unsure shifts that held the difference.
 
-**Whoever opens the gate again needs other pictures.** Calibration has been fitted on, and test has been read and is read again every night. Of the four categories only normal photographs are left, the 2,706 on which the verifier will be fitted. The same archive, under the same licence (CC BY 4.0), holds eight categories that were never part of this gate or of any sequence: chewinggum, fryum, macaroni1, macaroni2, pcb2, pcb3, pcb4 and pipe_fryum, each with 100 anomalous photographs. This project has read their borders once, for the background probe ([data.md](data.md)). They have no part boxes, no split and no sequences yet.
+**Whoever opens the gate again needs other pictures.** Calibration has been fitted on, and test has been read and is read again every night. Of the four categories only normal photographs are left, the 2,706 on which the verifier is fitted. The same archive, under the same licence (CC BY 4.0), holds eight categories that were never part of this gate or of any sequence: chewinggum, fryum, macaroni1, macaroni2, pcb2, pcb3, pcb4 and pipe_fryum, each with 100 anomalous photographs. This project has read their borders once, for the background probe ([data.md](data.md)). They have no part boxes, no split and no sequences yet.
 
 ## The measures and their limits
 

@@ -54,7 +54,7 @@ The look prints both readers in all four categories, so there is a file for each
 | 1 January 2027, 20:57 to 20:59 UTC, run 53198627803 at `4236375` | the statistics with the whitening in 16 bits, against the exact ones on looks at held-out good parts | **16 bits are not enough.** With a covariance for each cell some numbers are too large for them: candles lose the highest cell in 2,254 of 2,304 looks and capsules in 5,632 of 5,932. Cashews pass (none of 276 moved, 0.0002 apart), boards do not (1 of 624 moved). All four are written in 32 bits. |
 | 1 January 2027, 21:00 to 21:02 UTC, run 53198967389 at `678ddb5` | the same in 32 bits                                                                                  | **Taken.** The highest cell moves in none of 2,304, 5,932, 276 and 624 looks (candles, capsules, cashews, boards), and no score is off by more than 0.00002 of itself. They are the four files in `data/`.                                                                                              |
 
-**The trial,** written before it, 21:04 UTC. The whole look on calibration, with what would be frozen, to see that it runs through, that its report has the rows and no others, and how long it takes. **Its figures are of no worth and are printed nowhere:** setting, statistics and ratio have seen these pictures. Two of its counts can be held against the page all the same, since neither rests on what was learned: how many parts and looks there are.
+**The trial,** written before it, 21:04 UTC. The whole look on calibration, with what would be frozen, to see that it runs through, that its report has the rows and no others, and how long it takes. **Its figures are of no worth and are printed nowhere:** setting, statistics and ratio have seen these pictures. (Note of 2 January 2027, after the review: of no worth as a measure of quality. As a reference for entry 16's build some of them stand in the plan's amendment "what test took away".) Two of its counts can be held against the page all the same, since neither rests on what was learned: how many parts and looks there are.
 
 That trial, run 53199425912 at `6075b39`, was stopped at 21:37 UTC, before any report: the reading had come back, and the code it ran was about to change. **It was made again** with the code after the third change, run 53203637384 at `4fa88ef`, 21:39 to 23:30 UTC, **and it ran through.** All 3,392 files came together before anything was uploaded, and the last job wrote the report once. It has the ten rows in their order for each category and no others. What it counts of is what the page counts of: the parts in all 51 rows of words, the looks at good and at defective parts under each condition, the looks that claim or do not claim 1.5, and the parts with at least six looks are the same numbers in all four categories. The longest of the 16 reading jobs took 94 minutes of the 340 that it may. Its figures are kept nowhere.
 
@@ -218,5 +218,50 @@ Eleven of the cases, with all three such capsules, are kept in `jobs/tests/secon
 | One more good candle is failed on bent boxes          | `docs/plan.md`     |
 | The README's made block is changed by hand            | `README.md`        |
 | The background's figure has its old, wrong name       | `docs/verifier.md` |
+
+## The review, and what it changed
+
+2 January 2027. [The review of this entry](https://github.com/KaneNguyen03/kickout-lane/pull/13#pullrequestreview-6588915889) read `f0dc09c` and passed it with conditions. Before it had seen a figure of test it wrote a third count from the rule's words: 583 of 583 counts and figures of calibration agree with the page's, and 22 drawn pictures come out as worked out by hand. What changed after it are words, the README's made block and two tests of sentences.
+
+**What the frozen files give on calibration** is printed now, in the plan's amendment "what test took away", as a reference for entry 16's build. It is the report of run 53237584957, whose artefact `look-at-calibration` GitHub keeps until 2 April 2027 (`look.json`, SHA-256 `f25bd4433c99174bd9be7d91a97de0b57d2e75d14048d999a2b7834729681b73`). It is not in the repository, so no test holds these figures; the folds' beside them are held. Two things were seen in it beyond the review:
+
+- With what is frozen calibration misses "coverage, moderate" too: at most 162 of 400 pictures are covered under moderate motion, and 200 are asked for. The amendment had called that open, by the folds' 207.
+- So the list of missed gates that entry 16 starts from could be written out.
+
+**The sizes of defects, counted through the frozen code:** of calibration's 201 defective parts 34 have more than one defect. 6 stand in a group below that of their widest one, as the review says. In 17 any other of their defects stands in another group.
+
+**The bends of the two readings, tried again,** each alone, 07:59 to 08:52 UTC, on the tests of this entry without those of its pages. In none of the six is a test red but the one that holds the frozen hashes. It is in TypeScript and was not run with the four in Python. So the review's point stands, and entry 14 is told.
+
+| Bend                                                       | In                                                  | The tests                    |
+| ---------------------------------------------------------- | --------------------------------------------------- | ---------------------------- |
+| Light takes red for blue                                   | `jobs/src/kickout_lane_jobs/verifier/light.py`      | 62 of 62 green               |
+| Light's middle cell is the mean                            | `jobs/src/kickout_lane_jobs/verifier/pointer.py`    | 62 of 62 green               |
+| The network's middle cell is taken of all cells that count | `jobs/src/kickout_lane_jobs/verifier/settings.py`   | 62 of 62 green               |
+| A map is smoothed twice as wide                            | `jobs/src/kickout_lane_jobs/verifier/statistics.py` | 62 of 62 green               |
+| The crop is not asked which way a board lies               | `evals/src/verifier/crops.ts`                       | 90 of 91 green, the hash red |
+| The score at the gate is the last look's                   | `evals/src/verifier/inspect.ts`                     | 90 of 91 green, the hash red |
+
+A seventh, in which the crop is asked and the board then not turned, is red in two tests besides. One run was cut off by its time limit and left its bend in `crops.ts`. It was put back as soon as it was seen, and all 110 files have the plan's hashes.
+
+**Faults planted in the new sentences,** each alone, all 16 red, 08:23 to 08:53 UTC: the README's block in `evals/src/harness/published.test.ts`, the others in `evals/src/verifier/came.test.ts`.
+
+| Fault                                                       | In                      |
+| ----------------------------------------------------------- | ----------------------- |
+| One good candle less is failed                              | `docs/verifier.md`      |
+| One good cashew less is failed                              | `docs/verifier.md`      |
+| Ten good capsules less are failed                           | `docs/verifier.md`      |
+| The good boards with a verdict are calibration's            | `docs/verifier.md`      |
+| One good board less is failed in the README                 | `README.md`             |
+| The boards without a verdict are those of the other pace    | `README.md`             |
+| Two good boards are passed on a phone, in entry 18          | `docs/plan.md`          |
+| One board less is without a verdict, in the amendment       | `docs/plan.md`          |
+| One good cashew less is failed by the folds                 | `docs/plan.md`          |
+| The folds' comparison without a defect is another           | `docs/plan.md`          |
+| The evidence's page has the good boards of the made scorer  | `docs/evidence.md`      |
+| The harness's page has calibration's hits                   | `docs/evals/harness.md` |
+| The parts below their widest defect are another number      | `docs/verifier.md`      |
+| The lowest comparison without a defect is another           | `docs/verifier.md`      |
+| The README's made block still says that test "will be" read | `README.md`             |
+| The folds cover ten pictures more                           | `docs/plan.md`          |
 
 > These results come from still photographs that this project sets in motion and degrades on purpose. They show how the inspector behaves under that controlled noise, not how robust it is on a real production line or through a real camera.

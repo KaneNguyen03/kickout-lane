@@ -8,7 +8,7 @@ Made by `node evals/src/run.ts page` from `evals/results/nightly.json`; a test h
 
 ## The two gates that look at the defect
 
-A gate that is met shows that the defective part was ranked above its neighbours, or that the defect was pointed at and its part failed. It does not show that this took more than light and colour. The review found a pointer that learned only what good parts look like, in lightness and colour. It pointed at the defect in 0.50 of the candle and 0.46 of the cashew pictures, 50 of each and a verdict on every one, and met the peak's gate in both. Whether an inspector sees more than that will be read off its difference to that pointer on the same pictures, never off a gate.
+A gate that is met shows that the defective part was ranked above its neighbours, or that the defect was pointed at and its part failed. It does not show that this took more than light and colour. The review found a pointer that learned only what good parts look like, in lightness and colour. It pointed at the defect in 0.50 of the candle and 0.46 of the cashew pictures, 50 of each and a verdict on every one, and met the peak's gate in both. Whether more than that is needed was read on test, off a network's difference to such a pointer on the same pictures and never off a gate, and it may be said of no category.
 
 Each cell: the figure on the clean test sequences, from the lower end of its 95 % interval, which the gate asks to be above the floor; then the figure on calibration, where the cheats learned what they know.
 
