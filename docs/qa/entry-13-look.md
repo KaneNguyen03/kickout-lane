@@ -148,6 +148,8 @@ Eleven of the cases, with all three such capsules, are kept in `jobs/tests/secon
 
 **Held against the trial's report again,** all ten rows agree, each of the 3,005 numbers and words is noticed when it is moved, and the widest of 44 ends uses 0.43 of what it may.
 
+**The last step alone once more,** at `aa6214e`, 2 January 2027, 02:44 to 02:47 UTC, on the scores of run 53203637384. Run 53237584957: the two counts agree in all ten rows of all four categories, and the report that came out has the figures of the trial's, all of them. Run 53237594106, with the planted fault: for each of the four categories "hits by size: the own size / first", no figure in the log, and nothing uploaded.
+
 **Faults planted in the new rule,** each alone, all 11 red, 02:43 UTC. Two were green at first: no drawn case had a capsule whole in view while the touching box round it was still cut by the frame's edge. There is one now.
 
 | Fault                                                    | In                                              | Red in                                   |
