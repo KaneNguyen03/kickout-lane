@@ -12,3 +12,5 @@ The pictures and masks in this folder are adapted from the Visual Anomaly (VisA)
 These pictures are the test split of this project, not VisA's own test split.
 
 **Five files outside this folder are statistics of VisA's photographs too,** from the same source and under the same licence: `data/light-pointer.json`, `data/network-candle.json`, `data/network-capsules.json`, `data/network-cashew.json` and `data/network-pcb1.json`. They hold no picture, but for each cell of a crop the mean of good parts and how they vary. The first one's means are an average part in 28 by 28 cells. The four of the network were made through the weights of timm's `mobilenetv3_small_100.lamb_in1k`, https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k, under Apache-2.0, https://www.apache.org/licenses/LICENSE-2.0.
+
+**What entry 14 made of them** is VisA's in the same way: `data/browser/light-candle.json`, `light-cashew.json` and `light-pcb1.json` are `data/light-pointer.json` cut by category, and `evals/results/export/few-candle.json`, `few-cashew.json` and `few-pcb1.json` hold five numbers of light and colour for each of 28 by 28 cells of four photographed parts each.

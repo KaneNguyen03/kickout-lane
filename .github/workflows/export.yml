@@ -1,0 +1,404 @@
+name: export
+
+on:
+  workflow_call:
+    inputs:
+      stage:
+        default: compare
+        type: string
+      only:
+        default: ""
+        type: string
+  pull_request:
+    paths:
+      - "core/src/crop.ts"
+      - "core/src/evidence.ts"
+      - "core/src/heat.ts"
+      - "core/src/image.ts"
+      - "core/src/lab.ts"
+      - "core/src/light.ts"
+      - "core/src/shrink.ts"
+      - "core/src/turn.ts"
+      - "core/src/verifier.ts"
+      - "data/browser/**"
+      - "evals/src/export/**"
+      - "!evals/src/export/*.test.ts"
+      - "jobs/src/kickout_lane_jobs/export/**"
+      - ".github/workflows/export.yml"
+      - "uv.lock"
+  schedule:
+    - cron: "47 3 * * *"
+
+permissions: {}
+
+concurrency:
+  group: export ${{ github.event_name }} ${{ github.ref }} ${{ inputs.stage }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  UV_LOCKED: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  PYTHONPATH: jobs/src
+
+jobs:
+  bits:
+    if: inputs.stage == 'processors'
+    runs-on: ${{ matrix.system }}
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    strategy:
+      matrix:
+        system: [ubuntu-24.04, ubuntu-24.04-arm]
+        runner: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+        exclude:
+          - { system: ubuntu-24.04-arm, runner: 2 }
+          - { system: ubuntu-24.04-arm, runner: 3 }
+          - { system: ubuntu-24.04-arm, runner: 4 }
+          - { system: ubuntu-24.04-arm, runner: 5 }
+          - { system: ubuntu-24.04-arm, runner: 6 }
+          - { system: ubuntu-24.04-arm, runner: 7 }
+          - { system: ubuntu-24.04-arm, runner: 8 }
+          - { system: ubuntu-24.04-arm, runner: 9 }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.13.13"
+          enable-cache: false
+      - run: uv sync
+      - run: |
+          mkdir -p out
+          uv run --locked python -m kickout_lane_jobs.export.bits read --out "out/bits-${{ matrix.system }}-${{ matrix.runner }}.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: bits-${{ matrix.system }}-${{ matrix.runner }}
+          path: out/
+          retention-days: 14
+
+  bits-beside:
+    needs: bits
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.13.13"
+          enable-cache: false
+      - run: uv sync
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: bits-*
+          path: bits/
+          merge-multiple: true
+      - run: uv run --locked python -m kickout_lane_jobs.export.bits beside bits/*.json
+
+  changed:
+    if: inputs.stage != 'processors'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      since: ${{ steps.last.outputs.since }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - id: last
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          set -euo pipefail
+          since=yes
+          if [ "$EVENT" != workflow_dispatch ]; then
+            last="$(gh run list -R "$GITHUB_REPOSITORY" --workflow export.yml --branch "$BRANCH" --status success --limit 1 --json headSha --jq '.[0].headSha // ""')"
+            if [ -n "$last" ] && git diff --quiet "$last" HEAD -- core/src data/browser evals/src/export jobs/src/kickout_lane_jobs/export .github/workflows/export.yml uv.lock ':!*.test.ts'; then
+              since=no
+            fi
+          fi
+          echo "since=$since" >> "$GITHUB_OUTPUT"
+
+  pictures:
+    needs: changed
+    if: needs.changed.outputs.since == 'yes'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - id: calibration
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: data/extracted/calibration
+          key: calibration-${{ hashFiles('data/manifest.json') }}
+          lookup-only: true
+      - if: steps.calibration.outputs.cache-hit != 'true'
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.13.13"
+          enable-cache: false
+      - if: steps.calibration.outputs.cache-hit != 'true'
+        run: |
+          uv sync
+          npm run dataset -- fetch
+          npm run dataset -- calibration
+      - if: steps.calibration.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: data/extracted/calibration
+          key: calibration-${{ hashFiles('data/manifest.json') }}
+
+  compare:
+    if: inputs.stage != 'faults'
+    needs: pictures
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    strategy:
+      matrix:
+        category: [candle, cashew, pcb1]
+        quarter: [0, 1, 2, 3]
+    env:
+      CATEGORY: ${{ matrix.category }}
+      QUARTER: ${{ matrix.quarter }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26.13.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.13.13"
+          enable-cache: false
+      - run: npm ci
+      - run: uv sync
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: data/extracted/calibration
+          key: calibration-${{ hashFiles('data/manifest.json') }}
+          fail-on-cache-miss: true
+      - name: the same crops, read twice
+        run: |
+          set -euo pipefail
+          mkdir -p out crops
+          python="uv run --locked python -m kickout_lane_jobs.export.reference"
+          export="node evals/src/export/main.ts"
+          processor="$($python processor)"
+          mapfile -t conditions < <($export conditions)
+          pids=()
+          for part in 0 1 2 3; do
+            (
+              set -e
+              shard=(--category "$CATEGORY" --shard "$((QUARTER * 4 + part))" --of 16)
+              at="crops/$part"
+              both() {
+                local name="$1"
+                shift
+                $export crops "${shard[@]}" --at "$at" --seen "$at-seen.json" "$@"
+                $python crops "$at"
+                $export beside "${shard[@]}" --at "$at" --seen "$at-seen.json" --processor "$processor" --out "out/part-$CATEGORY-$QUARTER-$part-$name.json" "$@"
+                rm "$at.bin" "$at.jsonl" "$at.f32" "$at-own.json" "$at-python.json"
+              }
+              for condition in "${conditions[@]}"; do
+                node evals/src/verifier/look/main.ts see --set calibration "${shard[@]}" --condition "$condition" --out "$at-seen.json"
+                both "$condition" --condition "$condition"
+                if [ "$condition" = clean ]; then
+                  both bent --boxes bent
+                  both edge --row edge
+                fi
+              done
+            ) &
+            pids+=("$!")
+          done
+          for pid in "${pids[@]}"; do
+            wait "$pid"
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: parts-${{ matrix.category }}-${{ matrix.quarter }}
+          path: out/
+          retention-days: 14
+
+  planted:
+    if: inputs.stage == 'faults'
+    needs: pictures
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        fault:
+          - light takes red for blue
+          - the middle cell is the mean
+          - the crop is not asked which way a board lies
+          - rows and columns change places
+          - the shrinking loses half a pixel
+          - the drawing out loses half a pixel
+          - the clip comes before the mean
+          - the square of 0.3 lies elsewhere
+          - the crop is not cut at the picture's edge
+          - a part smaller than the map goes the other way
+          - two entries of the colours are not OpenCV's
+          - another limit for what is not a known part
+          - an exact half is rounded up
+    env:
+      FAULT: ${{ matrix.fault }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26.13.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.13.13"
+          enable-cache: false
+      - run: npm ci
+      - run: uv sync
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: data/extracted/calibration
+          key: calibration-${{ hashFiles('data/manifest.json') }}
+          fail-on-cache-miss: true
+      - name: each row with the fault planted in a copy
+        if: inputs.only == '' || inputs.only == matrix.fault
+        run: |
+          set -euo pipefail
+          mkdir ../copy
+          git archive HEAD | tar -x -C ../copy
+          mv node_modules .venv ../copy/
+          mkdir -p ../copy/data/extracted
+          mv data/extracted/calibration ../copy/data/extracted/
+          cd ../copy
+          export="node evals/src/export/main.ts"
+          $export plant --in . --fault "$FAULT"
+          mkdir -p out crops
+          mapfile -t conditions < <($export conditions)
+          for category in candle cashew pcb1; do
+            (
+              set +e
+              shard=(--category "$category" --shard 0 --of 16)
+              at="crops/$category"
+              both() {
+                local name="$1"
+                shift
+                {
+                  $export crops "${shard[@]}" --at "$at" --seen "$at-seen.json" "$@" &&
+                    uv run --locked python -m kickout_lane_jobs.export.reference crops "$at" &&
+                    $export beside "${shard[@]}" --at "$at" --seen "$at-seen.json" --out "out/part-$category-$name.json" "$@"
+                } || echo "$name, $category: stopped"
+              }
+              for condition in "${conditions[@]}"; do
+                node evals/src/verifier/look/main.ts see --set calibration "${shard[@]}" --condition "$condition" --out "$at-seen.json"
+                both "$condition" --condition "$condition"
+                if [ "$condition" = clean ]; then
+                  both bent --boxes bent
+                  both edge --row edge
+                fi
+              done
+            ) &
+          done
+          wait
+          if $export report --few --out report.json out/part-*.json > told.txt 2>&1; then
+            echo "GREEN with the fault: $FAULT"
+          fi
+          echo "FAULT $FAULT"
+          node -e 'for (const one of JSON.parse(require("node:fs").readFileSync("report.json", "utf8")).red) console.log("RED", one)'
+
+  few:
+    if: inputs.stage != 'faults'
+    needs: pictures
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26.13.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.13.13"
+          enable-cache: false
+      - run: npm ci
+      - run: uv sync
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: data/extracted/calibration
+          key: calibration-${{ hashFiles('data/manifest.json') }}
+          fail-on-cache-miss: true
+      - name: what the repository keeps, and the time
+        run: |
+          set -euo pipefail
+          mkdir -p out crops
+          python="uv run --locked python -m kickout_lane_jobs.export.reference"
+          export="node evals/src/export/main.ts"
+          processor="$($python processor)"
+          $python drawn --out out/drawn.json
+          for category in candle cashew pcb1; do
+            $export time --category "$category" --processor "$processor" | tee -a time.jsonl
+            node evals/src/verifier/look/main.ts see --set calibration --category "$category" --shard 0 --of 16 --out crops/seen.json
+            $export crops --category "$category" --shard 0 --of 16 --seen crops/seen.json --at crops/few
+            $python few crops/few --few 4 --out "out/few-$category.json"
+          done
+          jq -s . time.jsonl > out/time.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: kept
+          path: out/
+          retention-days: 14
+
+  report:
+    needs: compare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    env:
+      COMMIT: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26.13.1
+      - run: npm ci
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: parts-*
+          path: parts/
+          merge-multiple: true
+      - run: node evals/src/export/main.ts report --commit "$COMMIT" --run "$GITHUB_RUN_ID" --out report.json parts/part-*.json
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: light-against-python
+          path: report.json
+          retention-days: 90
