@@ -20,6 +20,7 @@ on:
           - the verifier's three questions
           - light with spoiled frames
           - light on several processors
+          - light in TypeScript against Python
           - the verifier's scores
           - the verifier behind the machine
           - the verifier's last checks
@@ -479,5 +480,15 @@ jobs:
   processors:
     if: inputs.make == 'light on several processors'
     permissions:
+      actions: read
+      contents: read
+    uses: ./.github/workflows/export.yml
+    with:
+      stage: processors
+
+  light-in-typescript:
+    if: inputs.make == 'light in TypeScript against Python'
+    permissions:
+      actions: read
       contents: read
     uses: ./.github/workflows/export.yml
