@@ -2,9 +2,11 @@ import argparse
 import json
 import math
 import sys
+import traceback
 from collections import defaultdict
 from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass
+from functools import cached_property
 from itertools import pairwise
 from pathlib import Path
 from typing import Any
@@ -13,6 +15,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 Point = tuple[float, float]
+Box = tuple[float, float, float, float]
 Counted = dict[str, Any]
 CATEGORIES = ("candle", "capsules", "cashew", "pcb1")
 WITHOUT_NEIGHBOURS = ("cashew", "pcb1")
@@ -25,12 +28,14 @@ NETWORKS = {
 }
 FRAME = (1280.0, 720.0)
 CLIP, SURE, SIDE = 1.5, 1.5, 1 / 56
+VIEWS, WHOLE, EQUAL = 3, 0.9, 1e-9
 LEAST = (0.05, 0.1, 0.2, math.inf)
 AFTER = (2, 3, 4, 5, 6)
 RARE_FROM = 462
 DRAWS = 20_000
 CLOSE = 1e-6
 SEED = 20270102
+MOST_PLACES = 12
 BENCH = "30 a second, two crops"
 BACKGROUND = "cloth not matched on, and the part's own colour"
 RESULTS = Path("evals/results/verifier")
@@ -130,6 +135,8 @@ def cut_by(corners: list[Point], side: Callable[[Point], float]) -> list[Point]:
 
 
 def share_in_view(corners: list[Point]) -> float:
+    if all(0 <= x <= FRAME[0] and 0 <= y <= FRAME[1] for x, y in corners):
+        return 1.0
     whole = area(corners)
     for side in (
         lambda point: point[0],
@@ -159,37 +166,128 @@ def union(boxes: Sequence[Sequence[float]]) -> float:
 
 
 @dataclass(frozen=True)
-class Photograph:
-    corners: list[float]
-    size: tuple[float, float]
+class Track:
+    part: int | None
+    fails_it: bool
 
-    def sides(self) -> tuple[Point, Point, Point]:
-        x, y, ax, ay, _, _, dx, dy = self.corners
-        return (x, y), (ax - x, ay - y), (dx - x, dy - y)
 
-    def back(self, at: Point) -> Point:
-        (x, y), (ax, ay), (dx, dy) = self.sides()
-        across, down = np.linalg.solve(
-            np.array([[ax, dx], [ay, dy]]), np.array([at[0] - x, at[1] - y])
-        )
-        return float(across) * self.size[0], float(down) * self.size[1]
+class Belt:
+    def __init__(self, entry: Counted, drawn: Counted) -> None:
+        self.entry = entry
+        self.scaled: tuple[float, float] = tuple(drawn["scaled"])
+        self.poses: dict[int, tuple[float, float, float]] = {
+            int(frame): tuple(pose) for frame, pose in drawn["frames"].items()
+        }
 
-    def view(self, box: Sequence[float]) -> float:
-        (x, y), (ax, ay), (dx, dy) = self.sides()
+    def corners(self, frame: int, box: Sequence[float]) -> list[Point]:
+        x, y, angle = self.poses[frame]
+        cos, sin = math.cos(angle), math.sin(angle)
         left, top, w, h = box
-        placed = [
+        placed = []
+        for u, v in (
+            (left, top),
+            (left + w, top),
+            (left + w, top + h),
+            (left, top + h),
+        ):
+            across = (u / self.entry["size"][0] - 0.5) * self.scaled[0]
+            down = (v / self.entry["size"][1] - 0.5) * self.scaled[1]
+            placed.append(
+                (x + across * cos - down * sin, y + across * sin + down * cos)
+            )
+        return placed
+
+    def back(self, frame: int, at: Point) -> Point:
+        x, y, angle = self.poses[frame]
+        cos, sin = math.cos(angle), math.sin(angle)
+        across = (at[0] - x) * cos + (at[1] - y) * sin
+        down = (at[1] - y) * cos - (at[0] - x) * sin
+        return (
+            (across / self.scaled[0] + 0.5) * self.entry["size"][0],
+            (down / self.scaled[1] + 0.5) * self.entry["size"][1],
+        )
+
+    def view(self, frame: int, box: Sequence[float]) -> float:
+        return share_in_view(self.corners(frame, box))
+
+    @cached_property
+    def views(self) -> dict[int, list[float]]:
+        return {
+            frame: [self.view(frame, box) for box in self.entry["parts"]]
+            for frame in sorted(self.poses)
+        }
+
+    def upright(self, frame: int) -> list[Box]:
+        placed = [self.corners(frame, box) for box in self.entry["parts"]]
+        return [
             (
-                x + ax * u / self.size[0] + dx * v / self.size[1],
-                y + ay * u / self.size[0] + dy * v / self.size[1],
+                max(0.0, min(x for x, _ in own)),
+                max(0.0, min(y for _, y in own)),
+                min(FRAME[0], max(x for x, _ in own)),
+                min(FRAME[1], max(y for _, y in own)),
             )
-            for u, v in (
-                (left, top),
-                (left + w, top),
-                (left + w, top + h),
-                (left, top + h),
-            )
+            for own in placed
         ]
-        return share_in_view(placed)
+
+    @cached_property
+    def least_area(self) -> float:
+        across = self.scaled[0] / self.entry["size"][0]
+        down = self.scaled[1] / self.entry["size"][1]
+        singles = sorted(
+            w * across * h * down
+            for (_, _, w, h), touching in zip(
+                self.entry["parts"], self.entry["touching"], strict=True
+            )
+            if not touching
+        )
+        return singles[(len(singles) - 1) // 2] / 4 if singles else 0.0
+
+    def lie_on(self, boxes: Sequence[Box]) -> list[int | None]:
+        every = np.array(boxes, dtype=np.float64)
+        touching = np.array(self.entry["touching"], dtype=np.bool_)[None, :]
+        low = np.maximum(every[:, None, :2], every[None, :, :2])
+        high = np.minimum(every[:, None, 2:], every[None, :, 2:])
+        shared = np.clip(high - low, 0, None).prod(axis=2)
+        own = np.clip(every[:, 2:] - every[:, :2], 0, None).prod(axis=1)[:, None]
+        over = np.where(touching, own, own + own.T - shared)
+        lies = (shared > 0) & ~(touching & (own < self.least_area))
+        agreed = np.divide(shared, over, out=np.zeros_like(shared), where=lies)
+        most = agreed.max(axis=1)
+        first = (agreed >= most[:, None] - EQUAL).argmax(axis=1)
+        return [
+            int(part) if best >= 0.5 - EQUAL else None
+            for part, best in zip(first, most, strict=True)
+        ]
+
+    @cached_property
+    def tracks(self) -> list[Track]:
+        lain: list[dict[int, int | None]] = [{} for _ in self.entry["parts"]]
+        for frame, views in self.views.items():
+            on = self.lie_on(self.upright(frame))
+            for part, view in enumerate(views):
+                if view > 0:
+                    lain[part][frame] = on[part]
+        return [self.followed(own, part) for part, own in enumerate(lain)]
+
+    def followed(self, lain: dict[int, int | None], handed: int) -> Track:
+        on = [part for part in lain.values() if part is not None]
+        if not on:
+            return Track(None, False)
+        votes = [on.count(part) for part in range(len(self.entry["parts"]))]
+        part = votes.index(max(votes))
+        if 2 * votes[part] < len(lain):
+            return Track(None, False)
+        inside = [frame for frame in lain if self.views[frame][handed] == 1]
+        if len(inside) < VIEWS:
+            return Track(part, False)
+        seen = [
+            frame
+            for frame, lay_on in lain.items()
+            if frame <= inside[VIEWS - 1]
+            and lay_on == part
+            and self.views[frame][part] >= WHOLE
+        ]
+        return Track(part, len(seen) >= VIEWS)
 
 
 def pointed_at(look: Counted, cell: int, cells: int) -> Point:
@@ -207,60 +305,66 @@ class Pointed:
     chance: float
 
 
-def pointed(
-    looks: Sequence[Counted],
-    name: str,
-    entry: Counted,
-    photographs: dict[str, list[float]],
-) -> Pointed:
+def pointed(looks: Sequence[Counted], name: str, belt: Belt) -> Pointed:
+    entry = belt.entry
     cells = 14 if "14" in name else 28
     best: dict[int, tuple[float, int, Counted]] = {}
     for look in looks:
         value = look["found"][name][1]
         if len(look["of"]) == 1:
-            part = look["of"][0]
-            if part not in best or (value, -look["frame"]) > best[part][:2]:
-                best[part] = (value, -look["frame"], look)
-    size = tuple(entry["size"])
-    at_all = [
-        (value, frame, -part, look)
-        for part, (value, frame, look) in best.items()
-        if Photograph(photographs[str(-frame)], size).view(entry["parts"][part]) >= 0.9
+            handed = look["of"][0]
+            if handed not in best or (value, -look["frame"]) > best[handed][:2]:
+                best[handed] = (value, -look["frame"], look)
+    scores: dict[int, float] = {}
+    points = []
+    for handed, (value, before, look) in best.items():
+        part = belt.tracks[handed].part
+        if part is not None:
+            scores[part] = max(value, scores.get(part, -math.inf))
+        if part is None or belt.views[-before][part] >= WHOLE:
+            points.append((value, before, -handed, look))
+    sides = [
+        [
+            scores.get(part)
+            for part, touching in enumerate(entry["touching"])
+            if not touching and entry["defective"][part] == is_bad
+        ]
+        for is_bad in (True, False)
     ]
-    sides = sorted(max(box[2], box[3]) for box in entry["parts"])
-    by = sides[math.ceil(len(sides) / 2) - 1] * SIDE
+    pairs = [
+        0.0 if a is None or b is None else (a > b) + 0.5 * (a == b)
+        for a in sides[0]
+        for b in sides[1]
+    ]
+    within = sum(pairs) / len(pairs) if pairs else None
+    longest = sorted(max(box[2], box[3]) for box in entry["parts"])
+    by = longest[(len(longest) - 1) // 2] * SIDE
     grown = [
         (x - by, y - by, w + 2 * by, h + 2 * by) for x, y, w, h in entry["defects"]
     ]
-    alone = [not touching for touching in entry["touching"]]
-    scores = {part: value for part, (value, _, _) in best.items()}
-    bad, good = (
-        [scores.get(i) for i, one in enumerate(alone) if one and marked[i] == side]
-        for marked in [entry["defective"]]
-        for side in (True, False)
-    )
-    pairs = [
-        0.0 if a is None or b is None else (a > b) + 0.5 * (a == b)
-        for a in bad
-        for b in good
-    ]
-    within = sum(pairs) / len(pairs) if pairs else None
-    if not at_all:
-        whole = union([*grown, *entry["parts"]])
-        return Pointed(False, within, union(grown) / whole)
-    _, frame, part, look = max(at_all, key=lambda one: one[:3])
-    photograph = Photograph(photographs[str(-frame)], size)
+    if not points:
+        return Pointed(False, within, union(grown) / union([*grown, *entry["parts"]]))
+    _, before, minus, look = max(points, key=lambda one: one[:3])
+    frame, track = -before, belt.tracks[-minus]
     targets = [
         box
         for box, defect in zip(grown, entry["defects"], strict=True)
-        if photograph.view(defect) >= 0.5
+        if belt.view(frame, defect) >= 0.5
     ]
-    shown = [box for box in entry["parts"] if photograph.view(box) >= 0.9]
-    u, v = photograph.back(pointed_at(look, look["found"][name][0], cells))
-    lies = any(x <= u <= x + w and y <= v <= y + h for x, y, w, h in targets)
-    counts = entry["defective"][-part] or not any(entry["defective"])
+    shown = [
+        box
+        for box, view in zip(entry["parts"], belt.views[frame], strict=True)
+        if view >= WHOLE
+    ]
+    u, v = belt.back(frame, pointed_at(look, look["found"][name][0], cells))
+    hit = (
+        track.fails_it
+        and track.part is not None
+        and (entry["defective"][track.part] or not any(entry["defective"]))
+        and any(x <= u <= x + w and y <= v <= y + h for x, y, w, h in targets)
+    )
     chance = union(targets) / union([*targets, *shown]) if targets else 0.0
-    return Pointed(lies and counts, within, chance)
+    return Pointed(hit, within, chance)
 
 
 def by_picture(looks: Iterable[Counted]) -> dict[str, list[Counted]]:
@@ -283,7 +387,7 @@ def mean(values: Iterable[float | None]) -> float | None:
 class Category:
     name: str
     entries: dict[str, Counted]
-    photographs: dict[str, dict[str, list[float]]]
+    drawn: dict[str, Counted]
     ratio: dict[str, float]
     light_runs: bool
 
@@ -308,19 +412,20 @@ class Category:
     def says(self, score: float) -> float:
         return self.ratio["slope"] * score + self.ratio["height"]
 
-    def points(self, looks: Iterable[Counted], name: str) -> dict[str, Pointed]:
-        own = list(looks)
-        [condition] = {look["condition"] for look in own}
-        found = by_picture(own)
+    def belts(self, condition: str) -> dict[str, Belt]:
         return {
-            picture: pointed(
-                found[picture],
-                name,
-                self.entries[picture],
-                self.photographs[f"{picture} {condition}"],
-            )
+            picture: Belt(self.entries[picture], self.drawn[f"{picture} {condition}"])
             for picture in self.defective
         }
+
+
+def points(
+    belts: dict[str, Belt], looks: Iterable[Counted], name: str
+) -> dict[str, Pointed]:
+    found = by_picture(looks)
+    return {
+        picture: pointed(found[picture], name, belt) for picture, belt in belts.items()
+    }
 
 
 def over(
@@ -350,13 +455,15 @@ def side_by_side(
         ) -> list[float | None]:
             return [over(levels, found, one, of) for one in category.defective]
 
-        def against(own: list[float | None], other: list[float | None]) -> Counted:
+        def against(
+            own: list[float | None], other: list[float | None], over_levels: float
+        ) -> Counted:
             apart = [
                 a - b
                 for a, b in zip(own, other, strict=True)
                 if a is not None and b is not None
             ]
-            step = 1 / len(apart) if len(levels) == 1 else 0.0
+            step = (1.0 if len(levels) == 1 else over_levels) / len(apart)
             return {
                 "difference": mean(apart),
                 "between": mean_ends(apart, step),
@@ -373,12 +480,12 @@ def side_by_side(
                 "light": sum(value or 0.0 for value in hits[1]),
                 "by chance, the backbone": sum(value or 0.0 for value in luck[0]),
                 "by chance, light": sum(value or 0.0 for value in luck[1]),
-                **against(*hits),
+                **against(hits[0], hits[1], 1 / 3),
             },
             "within": {
                 "backbone": mean(inside[0]),
                 "light": mean(inside[1]),
-                **against(*inside),
+                **against(inside[0], inside[1], 0.0),
             }
             if has_neighbours
             else None,
@@ -626,14 +733,15 @@ def counted(category: Category, folder: Path, set_: str) -> Counted:
     sizes: dict[str, list[int]] = {}
     comparisons: Counted = {}
 
-    def hits(points: dict[str, Pointed]) -> list[int]:
-        return [sum(one.hit for one in points.values()), len(points)]
+    def hits(found: dict[str, Pointed]) -> list[int]:
+        return [sum(one.hit for one in found.values()), len(found)]
 
     for condition in conditions:
         looks = read(folder, category.name, f"runs-{condition}")
-        runs[condition] = category.points(looks, category.runs)
-        other[condition] = category.points(
-            read(folder, category.name, f"other-{condition}"), category.other
+        belts = category.belts(condition)
+        runs[condition] = points(belts, looks, category.runs)
+        other[condition] = points(
+            belts, read(folder, category.name, f"other-{condition}"), category.other
         )
         for side, row in signs_of(category, looks).items():
             own = signs[level_of(condition)][side]
@@ -646,7 +754,9 @@ def counted(category: Category, folder: Path, set_: str) -> Counted:
     smaller = read(folder, category.name, "runs-sizes")
     for size in (160, 115, 80):
         at_size = [look for look in smaller if look["size"] == size]
-        sizes[f"{size} px"] = hits(category.points(at_size, category.runs))
+        sizes[f"{size} px"] = hits(
+            points(category.belts("clean"), at_size, category.runs)
+        )
     backbone, light = (other, runs) if category.light_runs else (runs, other)
     return {
         ROWS[0]: {
@@ -684,19 +794,40 @@ def as_named(first: Counted) -> Counted:
     return first | {ROWS[2]: named}
 
 
-def agree(own: object, other: object) -> bool:
+PLACES = ("first", "second", "third", "fourth", "fifth", "sixth")
+
+
+def named(items: Sequence[object]) -> dict[str, object]:
+    if all(isinstance(one, dict) and "gate" in one for one in items):
+        return {str(one["gate"]): one for one in items if isinstance(one, dict)}
+    return dict(zip(PLACES, items, strict=False))
+
+
+def places(own: object, other: object) -> list[str]:
+    """Names the places where two counts differ, and no value."""
+    if isinstance(own, list) and isinstance(other, list):
+        if len(own) != len(other):
+            return ["how many there are"]
+        if own and isinstance(own[0], dict) and "gate" in own[0]:
+            gates = named(other)
+            return [
+                name
+                for name, gate in named(own).items()
+                if name not in gates or places(gate, gates[name])
+            ]
+        own, other = named(own), named(other)
     if isinstance(own, dict):
-        return (
-            isinstance(other, dict)
-            and own.keys() == other.keys()
-            and all(agree(value, other[key]) for key, value in own.items())
-        )
-    if isinstance(own, list):
-        return (
-            isinstance(other, list)
-            and len(own) == len(other)
-            and all(agree(a, b) for a, b in zip(own, other, strict=True))
-        )
+        if not isinstance(other, dict) or own.keys() != other.keys():
+            return ["what is counted"]
+        return [
+            " / ".join((key, place)) if place else key
+            for key, value in own.items()
+            for place in places(value, other[key])
+        ]
+    return [] if is_same(own, other) else [""]
+
+
+def is_same(own: object, other: object) -> bool:
     if isinstance(own, Verdict):
         return own.is_close or own.met == other
     if isinstance(own, End):
@@ -726,9 +857,7 @@ def off_by_one(row: object) -> bool:
     return False
 
 
-def differing(
-    folder: Path, facts: Counted, first: Counted, planted: str
-) -> list[tuple[str, str]]:
+def differing(folder: Path, facts: Counted, first: Counted, planted: str) -> list[str]:
     learned = json.loads((RESULTS / "learned.json").read_text(encoding="utf-8"))
     runs = json.loads((RESULTS / "runs.json").read_text(encoding="utf-8"))
     found = []
@@ -736,7 +865,7 @@ def differing(
         category = Category(
             name,
             {one["id"]: one for one in facts["entries"] if one["category"] == name},
-            facts["photographs"],
+            facts["belts"],
             learned[name]["all"],
             runs[name]["what"] == "light",
         )
@@ -744,13 +873,14 @@ def differing(
         if planted:
             off_by_one(own[planted])
         other = as_named(first["categories"][name])
-        found += [
-            (name, row)
-            for row in ROWS
-            if row not in other or not agree(own[row], other[row])
-        ]
         if other.keys() != own.keys():
-            found.append((name, "the names of the rows"))
+            found.append(f"{name}: the names of the rows")
+            continue
+        for row in ROWS:
+            where = places(own[row], other[row])
+            found += [f"{name}: {row}: {place}" for place in where[:MOST_PLACES]]
+            if len(where) > MOST_PLACES:
+                found.append(f"{name}: {row}: and more")
     return found
 
 
@@ -770,12 +900,18 @@ def main(arguments: list[str]) -> int:
     try:
         found = differing(options.scores, facts, json.loads(text), options.off_by_one)
     except Exception as error:
-        print(f"the second count broke off: {type(error).__name__}")
+        own = [
+            frame
+            for frame in traceback.extract_tb(error.__traceback__)
+            if Path(frame.filename) == Path(__file__)
+        ][-1]
+        kind = type(error).__name__
+        print(f"the second count broke off: {kind} in {own.name}, line {own.lineno}")
         return 4
     if found:
         print("the two counts differ, and no figure is printed:")
-        for category, row in found:
-            print(f"  {category}: {row}")
+        for place in found:
+            print(f"  {place}")
         return 3
     print("the two counts agree in all ten rows of all four categories")
     options.out.write_text(text, encoding="utf-8")

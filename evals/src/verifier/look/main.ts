@@ -1,17 +1,10 @@
-import {
-  conditionName,
-  place,
-  planPose,
-  scaledSize,
-  type Condition,
-  type Plan,
-} from "@kickout-lane/core";
+import { conditionName, type Condition, type Plan } from "@kickout-lane/core";
 import { LINES } from "../../evidence/judge.ts";
 import { seenOf, type Seen } from "../../evidence/seen.ts";
 import { entriesOf, shardOf, type Job } from "../../harness/choice.ts";
 import { madeAsHashed } from "../../harness/looks.ts";
 import { photosInTurn } from "../../quality/readings.ts";
-import { opaqueName } from "../../harness/scenes.ts";
+import { opaqueName, sceneOf } from "../../harness/scenes.ts";
 import { planFor } from "../../sequences/make.ts";
 import { files, host, readJson, sha256 } from "../../sequences/system.ts";
 import { CLEAN, SPOILED } from "../answered.ts";
@@ -227,28 +220,29 @@ const report = () => {
   files.writeFileSync(out, `${JSON.stringify(told, null, 1)}\n`);
 };
 
-const facts = async () => {
+const facts = () => {
   const entries = entriesOf(set);
-  const photographs: Record<string, Record<string, readonly number[]>> = {};
-  for (const entry of entries.filter(({ label }) => label === "anomaly")) {
-    for (const own of EVERY) {
-      const plan = planFor(entry, own);
-      const size = scaledSize(plan.photo, plan.path);
-      photographs[`${entry.id} ${conditionName(own)}`] = Object.fromEntries(
-        (await LINES.phone.at.worked(plan)).map((frame) => [
-          frame,
-          place(
-            [0, 0, entry.width, entry.height],
-            plan.photo,
-            size,
-            planPose(plan, frame),
-          )
-            .corners.flat()
-            .map((value) => Number(value.toFixed(6))),
-        ]),
-      );
-    }
-  }
+  const belts = Object.fromEntries(
+    entries
+      .filter(({ label }) => label === "anomaly")
+      .flatMap((entry) =>
+        EVERY.map((own) => {
+          const { scaled, frames } = sceneOf(entry, own);
+          return [
+            `${entry.id} ${conditionName(own)}`,
+            {
+              scaled: [scaled.width, scaled.height],
+              frames: Object.fromEntries(
+                frames.map(({ frame, pose }) => [
+                  frame,
+                  [pose.x, pose.y, pose.angle],
+                ]),
+              ),
+            },
+          ];
+        }),
+      ),
+  );
   files.writeFileSync(
     out,
     JSON.stringify({
@@ -275,7 +269,7 @@ const facts = async () => {
           defects,
         }),
       ),
-      photographs,
+      belts,
     }),
   );
 };
