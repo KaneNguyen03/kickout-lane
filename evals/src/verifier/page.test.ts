@@ -154,6 +154,14 @@ describe("what is written of the light pointer", () => {
     const both = added([thrown("good"), thrown("bad")]);
     const phrases = [
       `${signed("candle", "candles")}; ${signed("cashew", "cashews")}; ${signed("pcb1", "boards")}`,
+      `Of the capsules it is ${[...signs("capsules", "good")]
+        .map((count) => (count ?? 0).toLocaleString("en"))
+        .join(" and ")
+        .replace(
+          / and (?=[^ ]+$)/,
+          " of ",
+        )} good ones and ${signs("capsules", "defective").slice(0, 2).join(" and ")} of 46 defective ones`,
+      `${(["90", "180"] as const).map((turn) => (figures["capsules"]?.turned?.[turn]?.goodCalledBad[0] ?? 0).toLocaleString("en")).join(" and ")} of 1,728 good ones where ${figures["capsules"]?.hits.own.goodCalledBad[0]} are upright`,
       `${inEvery("candle")} candles, ${inEvery("capsules")} capsules, ${inEvery("cashew")} cashews and ${inEvery("pcb1")} boards are called good in every look`,
       `${of(byLooks.slice(0, 3))} candles right after at most four looks and ${of(byLooks.slice(3))} after five or more`,
       `of ${said(candle.bad)} defective candles that got a verdict at 173 ms, ${candle.bad.passed} were passed`,

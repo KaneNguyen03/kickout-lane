@@ -78,11 +78,11 @@ export const answerTable = ({ figures, verdicts }: Report): Table => {
     ["On calibration, clean belts", ...CATEGORIES],
     ["what runs", ...inAll((category) => runOf(category, runs).what)],
     [
-      "points at the defect, of 50 pictures",
+      "its one point lies on the defect, whatever the word, of 50 pictures",
       ...inAll((category) => String(own(figures, category).hits.own.hits)),
     ],
     [
-      "the other would, of 50",
+      "the other's does, of 50",
       ...inAll((category) => {
         const settled = settledIn(
           deep?.[category] ?? {},

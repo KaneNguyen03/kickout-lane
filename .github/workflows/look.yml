@@ -12,6 +12,9 @@ on:
       scores:
         default: ""
         type: string
+      planted:
+        default: ""
+        type: string
 
 permissions: {}
 
@@ -133,6 +136,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 340
     permissions:
+      actions: read
       contents: read
     strategy:
       matrix:
@@ -143,6 +147,19 @@ jobs:
       CATEGORY: ${{ matrix.category }}
       QUARTER: ${{ matrix.quarter }}
     steps:
+      - name: no look at test came before
+        if: inputs.set == 'test'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for left in scores-of-test look-at-test; do
+            before="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=$left" --jq .total_count)"
+            if [ "$before" != 0 ]; then
+              echo "test has been read: an earlier run left $left"
+              exit 1
+            fi
+          done
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
@@ -219,7 +236,7 @@ jobs:
           for pid in "${pids[@]}"; do
             wait "$pid"
           done
-      - name: to the last steps, where nobody can read them
+      - name: to the last steps, through the run's own cache
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
           path: out
@@ -337,6 +354,8 @@ jobs:
       contents: read
     env:
       SET: ${{ inputs.set }}
+      READ_BY: ${{ inputs.scores || github.run_id }}
+      PLANTED: ${{ inputs.planted }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -344,17 +363,26 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 26.13.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.13.13"
+          enable-cache: false
       - run: npm ci
+      - run: uv sync
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: scores-of-${{ inputs.set }}
           path: unread/
           run-id: ${{ inputs.scores || github.run_id }}
           github-token: ${{ github.token }}
-      - name: the whole report, or none
+      - name: the whole report, counted twice, or none
         run: |
-          mkdir -p out
-          NODE_OPTIONS=--max-old-space-size=12000 node evals/src/verifier/look/main.ts report --set "$SET" --commit "$GITHUB_SHA" --out out/look.json unread/*.json
+          set -euo pipefail
+          mkdir -p out held
+          look="node evals/src/verifier/look/main.ts"
+          NODE_OPTIONS=--max-old-space-size=12000 $look report --set "$SET" --commit "$GITHUB_SHA" --run "$READ_BY" --out held/first.json unread/*.json
+          $look facts --set "$SET" --out held/facts.json
+          uv run --locked python -m kickout_lane_jobs.verifier.second unread --facts held/facts.json --first held/first.json --out out/look.json --off-by-one "$PLANTED"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: look-at-${{ inputs.set }}

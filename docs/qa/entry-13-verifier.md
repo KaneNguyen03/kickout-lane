@@ -59,7 +59,7 @@ Plan entry 13 (`docs/plan.md`, section 7), begun on 1 January 2027 (UTC). PyTorc
 
 **The recipe's one middle frame** is, for each part, the middle one of all frames of the belt at 30 a second in which the part is whole (`middleOf` in `evals/src/harness/sight.ts`).
 
-**One picture won and none lost is a win by this rule:** of 50 pictures that is 0.020 against a standard error of 0.0198. The rule was written so, and it stays.
+**One picture won and none lost is a win by this rule:** of 50 pictures that is 0.020 against a standard error of 0.0198. The rule was written so, and it stays. Among the 41 pictures of four folds the same event lies on the edge: the error is taken from 2,000 draws, and by the rule's seed it was a win for the cashews' first fold (0.0237 against 0.0244) and none for the boards' fourth (0.0248).
 
 ## The second change, and light with spoiled frames
 

@@ -24,6 +24,8 @@ on:
           - the verifier's last checks
           - the network's statistics
           - the look, tried on calibration
+          - the look on calibration, counted again
+          - the look on calibration, counted with a planted fault
           - the one look at test
           - the look at test, counted again
       shifts:
@@ -461,3 +463,14 @@ jobs:
       stage: count
       set: test
       scores: ${{ inputs.shifts }}
+
+  look-counted-on-calibration:
+    if: startsWith(inputs.make, 'the look on calibration, counted')
+    permissions:
+      actions: read
+      contents: read
+    uses: ./.github/workflows/look.yml
+    with:
+      stage: count
+      scores: ${{ inputs.shifts }}
+      planted: ${{ contains(inputs.make, 'planted') && 'hits by size' || '' }}
