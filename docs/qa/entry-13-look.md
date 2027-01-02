@@ -101,6 +101,11 @@ Each fault was planted alone, its tests were run, and the file was put back byte
 
 Written on 2 January 2027 (UTC), after the second reading. **It was held against the trial's report of calibration** before it was pushed: the scores of run 53203637384, the first count's report from the same run. All ten rows of all four categories agree. Then every one of the 3,005 numbers and words of the first report was moved in turn, a count by one, a figure by 0.001, an end of an interval by 0.2. **The second count noticed each of them.** Of the 44 ends of intervals the one that lies widest apart uses 0.52 of what it may.
 
+**The last step was run alone on the same scores,** on a runner, at `64500bb`, 2 January 2027, 00:50 to 00:51 UTC:
+
+- Run 53225005579, as it will run for test: "the two counts agree in all ten rows of all four categories", and the report came out. Its figures are those of the trial's report, all of them. It names run 53203637384, 3,392 files and their hash, and 110 frozen files.
+- Run 53225016370, with one count of the second code moved by one in "hits by size": "the two counts differ, and no figure is printed", and then the name of that row for each of the four categories. The step failed, nothing was uploaded, and the log of the last step says "no figure was printed". A fault cannot be planted this way where test is counted.
+
 **Faults planted in the second count and in the refusal,** each alone, all 20 red, 00:45 UTC. One was green at first: the drawn look at a good part pointed beside the defect anyway. It points at it now.
 
 | Fault                                                      | In                                              | Red in                                 |
